@@ -1,0 +1,31 @@
+# Production config for easygerman-a1 with free static assets.
+# Secrets (SECRET, ADMIN_PASSWORD) are NOT here; wrangler keeps the existing ones.
+name = "easygerman-a1"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+routes = [
+  { pattern = "easygerman.eu.org", custom_domain = true },
+  { pattern = "www.easygerman.eu.org", custom_domain = true },
+]
+
+rules = [ { type = "Text", globs = ["**/*.html"], fallthrough = false } ]
+
+kv_namespaces = [
+  { binding = "BOOKS", id = "300c649da8424f6e86522549cb0b89f4" },
+  { binding = "LIC",   id = "17a4d70090de4f6ebdebd0bcf622b5d2" },
+]
+
+[vars]
+ADMIN_USER = "admin"
+MAX_DEVICES = "3"
+E2_BUCKET = "easy-german"
+E2_HOST = "s3.us-west-4.idrivee2.com"
+E2_REGION = "us-west-4"
+
+# Images, fonts, app.js, app.css of every band (built by stage_from_kv.py).
+# index.html and book-data.js are never put here: they stay behind the licence.
+[assets]
+directory = "./dist"
+html_handling = "none"
+not_found_handling = "none"

@@ -1,0 +1,12 @@
+/:band/img/*
+  Cache-Control: public, max-age=604800
+  X-Content-Type-Options: nosniff
+/:band/fonts/*
+  Cache-Control: public, max-age=2592000
+  X-Content-Type-Options: nosniff
+/:band/app.js
+  Cache-Control: public, max-age=3600
+  X-Content-Type-Options: nosniff
+/:band/app.css
+  Cache-Control: public, max-age=3600
+  X-Content-Type-Options: nosniff
