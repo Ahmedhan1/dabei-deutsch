@@ -10,9 +10,11 @@ window.DD = (() => {
   let CFG = null;
   async function config() {
     if (CFG) return CFG;
-    try { CFG = await fetch("/api/config").then((r) => r.json()); } catch { CFG = {}; }
+    try { CFG = await fetch("/api/config").then((r) => r.json()); } catch { CFG = cached() || {}; }
+    try { localStorage.setItem("dd_cfg", JSON.stringify({ flash: CFG.flash || null })); } catch {}
     return CFG;
   }
+  const cached = () => { try { return JSON.parse(localStorage.getItem("dd_cfg") || "null"); } catch { return null; } };
   const salesNumber = (c) => ((c.phones?.sales || []).find((p) => p.whatsapp) || (c.phones?.sales || [])[0] || {}).number || "";
   const fill = (tpl, vars) => String(L(tpl) || "").replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
   const cur = (c) => L(c.currency) || "EGP";
@@ -45,17 +47,26 @@ window.DD = (() => {
   }
   async function mount(active) {
     document.body.insertAdjacentHTML("afterbegin", header(active));
+    if (I18N.forced && I18N.pref !== I18N.forced) {
+      const N = { en: ["This page is in Arabic.", "Open the English site"], de: ["Diese Seite ist auf Arabisch.", "Zur deutschen Website"] }[I18N.pref];
+      if (N) $("header.top").insertAdjacentHTML("afterend", `<div class="langnote" dir="ltr" lang="${I18N.pref}">${icon("world")} <span>${N[0]}</span> <a href="/">${N[1]} →</a></div>`);
+    }
     $("#langsw > button").onclick = () => $("#langsw").classList.toggle("open");
     $("#langsw ul").onclick = (e) => { const a = e.target.closest("a[data-l]"); if (a) { e.preventDefault(); I18N.set(a.dataset.l); } };
     document.addEventListener("click", (e) => { if (!e.target.closest("#langsw")) $("#langsw")?.classList.remove("open"); });
+    // offer bar: drawn at once from the last known settings (no page jump), then refreshed
+    let cdOn = false;
+    const flash = (f) => {
+      const bar = $("#flash"), on = !!(f && f.active && (!f.ends_at || Date.parse(f.ends_at) > Date.now()));
+      bar.classList.toggle("hide", !on); if (!on) { bar.innerHTML = ""; return; }
+      const html = `${icon("flame")} <span>${esc(L(f.label))} – ${esc(L(f.note))}</span>${f.ends_at ? '<span class="cd" id="cdTop"></span>' : ""}`;
+      if (bar.dataset.h !== html) { bar.dataset.h = html; bar.innerHTML = html; cdOn = false; }
+      if (f.ends_at && !cdOn) cdOn = countdown($("#cdTop"), f.ends_at);
+    };
+    flash((cached() || {}).flash);
     const c = await config();
     document.body.insertAdjacentHTML("beforeend", footer(c));
-    const f = c.flash;
-    if (f && f.active) {
-      const bar = $("#flash"); bar.classList.remove("hide");
-      bar.innerHTML = `${icon("flame")} <span>${esc(L(f.label))} – ${esc(L(f.note))}</span>${f.ends_at ? '<span class="cd" id="cdTop"></span>' : ""}`;
-      if (f.ends_at) countdown($("#cdTop"), f.ends_at);
-    }
+    flash(c.flash);
     I18N.apply();
     return c;
   }

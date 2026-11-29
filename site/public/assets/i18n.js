@@ -71,8 +71,17 @@
   let cur = LANGS.includes(q) ? q : (() => { try { return localStorage.getItem("dd_lang"); } catch { return null; } })();
   if (!LANGS.includes(cur)) cur = (navigator.language || "ar").slice(0, 2) === "de" ? "de" : (navigator.language || "").slice(0, 2) === "en" ? "en" : "ar";
   try { localStorage.setItem("dd_lang", cur); } catch {}
-  const root = document.documentElement;
+  const root = document.documentElement, pref = cur, forced = root.getAttribute("data-force-lang");
+  if (LANGS.includes(forced)) cur = forced; // page written in one language only (SEO pages): render it fully in that language
   if (!root.hasAttribute("data-keep-dir")) { root.lang = cur; root.dir = cur === "ar" ? "rtl" : "ltr"; }
+  // Pages are shipped in Arabic. For English/German hide the body until the texts are swapped,
+  // so the reader never sees Arabic text in a left-to-right layout (or the page jumping).
+  const waitI18n = cur !== "ar" && !root.hasAttribute("data-keep-dir");
+  if (waitI18n) {
+    root.classList.add("i18n-wait");
+    document.head.insertAdjacentHTML("beforeend", "<style id=\"i18nWait\">html.i18n-wait body{opacity:0}html body{transition:opacity .12s ease-out}</style>");
+    setTimeout(() => root.classList.remove("i18n-wait"), 2500); // never keep a page hidden
+  }
   const idx = LANGS.indexOf(cur);
   const t = (k) => (D[k] ? D[k][idx] ?? D[k][0] : k);
   const has = (x) => x != null && x !== "" && !(Array.isArray(x) && !x.length);
@@ -81,7 +90,7 @@
     el.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = t(e.dataset.i18n)));
     el.querySelectorAll("[data-i18n-ph]").forEach((e) => (e.placeholder = t(e.dataset.i18nPh)));
   }
-  function set(l) { try { localStorage.setItem("dd_lang", l); } catch {} const u = new URL(location.href); u.searchParams.delete("lang"); location.href = u.toString(); }
-  window.I18N = { lang: cur, langs: LANGS, t, L, apply, set, dict: D };
-  document.addEventListener("DOMContentLoaded", () => apply());
+  function set(l) { try { localStorage.setItem("dd_lang", l); } catch {} if (forced && l !== forced) { location.href = "/"; return; } const u = new URL(location.href); u.searchParams.delete("lang"); location.href = u.toString(); }
+  window.I18N = { lang: cur, pref, forced, langs: LANGS, t, L, apply, set, dict: D };
+  document.addEventListener("DOMContentLoaded", () => { apply(); requestAnimationFrame(() => root.classList.remove("i18n-wait")); });
 })();

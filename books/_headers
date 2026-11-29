@@ -10,3 +10,6 @@
 /:band/app.css
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
+/:band/timing.json
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff

@@ -51,6 +51,12 @@ for n in nos:
             if p.rsplit("/", 1)[1] not in SECRET: write(p, buf[o:o + l]); n_files += 1
     print("band", n, "ok", flush=True)
 import shutil; shutil.copy(os.path.join(os.path.dirname(OUT), "_headers"), os.path.join(OUT, "_headers"))
+# precise transcript timings (align_timing.py) next to each band's app.js
+TIM = os.path.join(os.path.dirname(OUT), "timing")
+for n in nos:
+    f = os.path.join(TIM, f"band{n}.json")
+    if os.path.exists(f) and os.path.isdir(os.path.join(OUT, f"band{n}")):
+        shutil.copy(f, os.path.join(OUT, f"band{n}", "timing.json")); print("timing", n)
 leaks = [r for r, _, fs in os.walk(OUT) for f in fs if f in SECRET]
 assert not leaks, leaks
 print("files", n_files, "bands", nos)

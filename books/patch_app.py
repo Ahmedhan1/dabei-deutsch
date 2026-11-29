@@ -2,12 +2,18 @@
 Each patch must match exactly once, otherwise the build stops."""
 import re
 
-# Transcript follows the video: position measured relative to the transcript box,
-# scroll only when the active line changes, and pause for 8 s whenever the reader
-# scrolls or touches the transcript themselves.
+# Transcript follows the video.
+# - Line times come from /band<N>/timing.json (aligned to the caption words, start + end with
+#   10 ms precision); the rounded whole-second times in book-data.js are only the fallback.
+# - The active line is the last one whose start has been reached (binary search, 100 ms tick).
+#   YouTube reports the play position in steps, so between two reports the position is
+#   extrapolated from the clock while the video plays (never more than 1 s past a report).
+# - Scroll only when the active line changes and leaves the visible band; pause following
+#   for 8 s whenever the reader scrolls or touches the transcript.
 NEW_POLL = r'''function startPoll(ch) {
     clearInterval(pollTimer);
-    let last = -1;
+    const T = ch.transcript, LEAD = 0.1;
+    let last = -1, rep = -1, repAt = 0;
     pollTimer = setInterval(() => {
       const box = $(".transcript");
       if (box && !box._egUser) {
@@ -16,12 +22,18 @@ NEW_POLL = r'''function startPoll(ch) {
         ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"].forEach(ev => box.addEventListener(ev, pause, { passive: true }));
       }
       if (!player || !player.getCurrentTime) return;
-      const t = player.getCurrentTime(); let idx = -1;
-      ch.transcript.forEach((s, i) => { if (s.t <= t + 0.3) idx = i; });
+      let t = +player.getCurrentTime() || 0; const now = performance.now();
+      const playing = player.getPlayerState && player.getPlayerState() === 1;
+      if (t !== rep) { rep = t; repAt = now; }
+      else if (playing) t = rep + Math.min(1, (now - repAt) / 1000) * ((player.getPlaybackRate && player.getPlaybackRate()) || 1);
+      let lo = 0, hi = T.length - 1, idx = -1;
+      while (lo <= hi) { const m = (lo + hi) >> 1; if (+T[m].t <= t + LEAD) { idx = m; lo = m + 1; } else hi = m - 1; }
       const segs = $$(".seg");
-      if (idx !== last) { if (segs[last]) segs[last].classList.remove("on"); last = idx; if (segs[idx]) segs[idx].classList.add("on"); }
+      if (idx === last && (idx < 0 || (segs[idx] && segs[idx].classList.contains("on")))) return;
+      if (segs[last]) segs[last].classList.remove("on");
+      last = idx;
       if (idx < 0 || !segs[idx]) return;
-      const el = segs[idx];
+      const el = segs[idx]; el.classList.add("on");
       if (!follow || !box || Date.now() < (box._egUntil || 0) || box.scrollHeight <= box.clientHeight) return;
       const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
       const h = Math.min(el.offsetHeight, box.clientHeight - 60);
@@ -29,11 +41,21 @@ NEW_POLL = r'''function startPoll(ch) {
         const target = Math.max(0, top - Math.max(30, Math.min(box.clientHeight / 3, box.clientHeight - h - 30)));
         box.scrollTo({ top: target, behavior: Math.abs(target - box.scrollTop) > box.clientHeight ? "auto" : "smooth" });
       }
-    }, 400);
+    }, 100);
   }
   '''
 
 PATTERN = re.compile(r"function startPoll\(ch\) \{.*?\n  (?=function stopPlayer\(\))", re.S)
+
+# Load the precise timings once (static file of the band; ignored when missing or not matching).
+TIMING_ANCHOR = "const B = window.BOOK, CH = B.chapters, KEY = "
+TIMING_LOADER = r'''
+  if (!CH.some(ch => (ch.transcript || []).some(s => s.e != null)))
+    fetch("/band" + B.book.no + "/timing.json").then(r => r.ok ? r.json() : null).then(j => {
+      if (!j || !j.chapters) return;
+      CH.forEach(ch => { const x = j.chapters[ch.kap]; if (x && ch.transcript && x.n === ch.transcript.length && x.video === ch.video_id) ch.transcript.forEach((s, i) => { s.t = x.t[i]; s.e = x.e[i]; }); });
+      document.querySelectorAll(".seg[data-i] .ts").forEach(b => { const m = location.hash.match(/^#k(\d+)/), ch = m && CH.find(c => c.kap == m[1]), s = ch && ch.transcript[b.closest(".seg").dataset.i]; if (s) { b.dataset.t = s.t; b.textContent = Math.floor(s.t / 60) + ":" + String(Math.floor(s.t % 60)).padStart(2, "0"); } });
+    }).catch(() => {});'''
 
 
 def patch(js: str) -> str:
@@ -41,6 +63,14 @@ def patch(js: str) -> str:
     if n != 1:
         raise SystemExit(f"app.js transcript patch: expected 1 match, got {n}")
     js = PATTERN.sub(lambda m: NEW_POLL, js)
+    if "/timing.json" not in js:
+        if js.count(TIMING_ANCHOR) != 1:
+            raise SystemExit("app.js timing patch: anchor not found exactly once")
+        i = js.index(TIMING_ANCHOR)
+        j = js.index("\n", i)
+        js = js[:j] + TIMING_LOADER + js[j:]
+    if js.count("player.seekTo(t, true)") == 1:
+        js = js.replace("player.seekTo(t, true)", "player.seekTo(Math.max(0, t - 0.15), true)")
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
 
 

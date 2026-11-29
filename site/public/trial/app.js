@@ -3,6 +3,12 @@
 (function () {
   "use strict";
   const B = window.BOOK, CH = B.chapters, KEY = "eg-a1-band" + B.book.no;
+  if (!CH.some(ch => (ch.transcript || []).some(s => s.e != null)))
+    fetch("/band" + B.book.no + "/timing.json").then(r => r.ok ? r.json() : null).then(j => {
+      if (!j || !j.chapters) return;
+      CH.forEach(ch => { const x = j.chapters[ch.kap]; if (x && ch.transcript && x.n === ch.transcript.length && x.video === ch.video_id) ch.transcript.forEach((s, i) => { s.t = x.t[i]; s.e = x.e[i]; }); });
+      document.querySelectorAll(".seg[data-i] .ts").forEach(b => { const m = location.hash.match(/^#k(\d+)/), ch = m && CH.find(c => c.kap == m[1]), s = ch && ch.transcript[b.closest(".seg").dataset.i]; if (s) { b.dataset.t = s.t; b.textContent = Math.floor(s.t / 60) + ":" + String(Math.floor(s.t % 60)).padStart(2, "0"); } });
+    }).catch(() => {});
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const mmss = s => { s = Math.floor(s || 0); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
@@ -50,13 +56,14 @@
     setTimeout(() => { if (!player) $("#ytFallback") && ($("#ytFallback").hidden = false); }, 6000);
   }
   function seek(ch, t) {
-    if (player && player.seekTo) { player.seekTo(t, true); player.playVideo && player.playVideo(); }
+    if (player && player.seekTo) { player.seekTo(Math.max(0, t - 0.15), true); player.playVideo && player.playVideo(); }
     else if ($("#ytHost")) mountPlayer(ch, t);
     else window.open(`https://www.youtube.com/watch?v=${ch.video_id}&t=${Math.floor(t)}s`, "_blank", "noopener");
   }
   function startPoll(ch) {
     clearInterval(pollTimer);
-    let last = -1;
+    const T = ch.transcript, LEAD = 0.1;
+    let last = -1, rep = -1, repAt = 0;
     pollTimer = setInterval(() => {
       const box = $(".transcript");
       if (box && !box._egUser) {
@@ -65,12 +72,18 @@
         ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"].forEach(ev => box.addEventListener(ev, pause, { passive: true }));
       }
       if (!player || !player.getCurrentTime) return;
-      const t = player.getCurrentTime(); let idx = -1;
-      ch.transcript.forEach((s, i) => { if (s.t <= t + 0.3) idx = i; });
+      let t = +player.getCurrentTime() || 0; const now = performance.now();
+      const playing = player.getPlayerState && player.getPlayerState() === 1;
+      if (t !== rep) { rep = t; repAt = now; }
+      else if (playing) t = rep + Math.min(1, (now - repAt) / 1000) * ((player.getPlaybackRate && player.getPlaybackRate()) || 1);
+      let lo = 0, hi = T.length - 1, idx = -1;
+      while (lo <= hi) { const m = (lo + hi) >> 1; if (+T[m].t <= t + LEAD) { idx = m; lo = m + 1; } else hi = m - 1; }
       const segs = $$(".seg");
-      if (idx !== last) { if (segs[last]) segs[last].classList.remove("on"); last = idx; if (segs[idx]) segs[idx].classList.add("on"); }
+      if (idx === last && (idx < 0 || (segs[idx] && segs[idx].classList.contains("on")))) return;
+      if (segs[last]) segs[last].classList.remove("on");
+      last = idx;
       if (idx < 0 || !segs[idx]) return;
-      const el = segs[idx];
+      const el = segs[idx]; el.classList.add("on");
       if (!follow || !box || Date.now() < (box._egUntil || 0) || box.scrollHeight <= box.clientHeight) return;
       const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
       const h = Math.min(el.offsetHeight, box.clientHeight - 60);
@@ -78,7 +91,7 @@
         const target = Math.max(0, top - Math.max(30, Math.min(box.clientHeight / 3, box.clientHeight - h - 30)));
         box.scrollTo({ top: target, behavior: Math.abs(target - box.scrollTop) > box.clientHeight ? "auto" : "smooth" });
       }
-    }, 400);
+    }, 100);
   }
   function stopPlayer() { clearInterval(pollTimer); if (player && player.destroy) try { player.destroy(); } catch (e) {} player = null; }
 
