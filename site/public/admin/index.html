@@ -1,52 +1,66 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-keep-dir>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>لوحة التحكم – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-body{background:#EEF1F7}.side{position:fixed;inset-block:0;inset-inline-start:0;width:230px;background:var(--deep);color:#fff;padding:18px 12px;overflow:auto}.side img{height:40px;margin:0 6px 18px}
-.side button{display:block;width:100%;text-align:start;font:600 15px var(--f);background:none;border:0;color:#B9C3DA;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:2px}.side button.on,.side button:hover{background:rgba(255,255,255,.08);color:#fff}.side .cnt{float:left;background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:12px}
-.mainA{margin-inline-start:230px;padding:24px}@media(max-width:820px){.side{position:static;width:auto;display:flex;flex-wrap:wrap;gap:4px}.side img{display:none}.side button{width:auto}.mainA{margin:0;padding:14px}}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.kpi{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--line)}.kpi b{display:block;font:800 30px var(--fl);color:var(--navy)}
+body{background:#EEF1F7}.side{position:fixed;inset-block:0;inset-inline-start:0;width:240px;background:var(--deep);color:#fff;padding:18px 12px;overflow:auto}.side img{height:38px;margin:0 6px 18px}
+.side button{display:flex;gap:10px;align-items:center;width:100%;text-align:start;font:500 15px var(--f);background:none;border:0;color:#AEB8D0;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:2px}.side button.on,.side button:hover{background:rgba(255,255,255,.08);color:#fff}.side .cnt{margin-inline-start:auto;background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:12px}.side .cnt:empty{display:none}
+.mainA{margin-inline-start:240px;padding:26px}@media(max-width:860px){.side{position:static;width:auto;display:flex;flex-wrap:wrap;gap:4px}.side img{display:none}.side button{width:auto}.mainA{margin:0;padding:14px}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.kpi{background:#fff;border-radius:16px;padding:16px;border:1px solid var(--line)}.kpi b{display:block;font:800 30px var(--fl);color:var(--navy2)}
 table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14.5px}table.t th,table.t td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}table.t th{background:#F6F7FB;font-size:13px;color:var(--muted)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.row2{grid-template-columns:1fr}}
-.pkE{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}.small{font-size:13px}.wtext{white-space:pre-wrap;direction:ltr;text-align:left;background:#F6F7FB;border-radius:8px;padding:8px;max-height:160px;overflow:auto;font-family:var(--fl);font-size:13.5px}
-.save{position:sticky;bottom:0;background:#EEF1F7;padding:12px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:700px){.row2,.row3{grid-template-columns:1fr}}
+.pkE{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}.small{font-size:13px}.wtext{white-space:pre-wrap;direction:ltr;text-align:left;background:#F6F7FB;border-radius:8px;padding:8px;max-height:160px;overflow:auto;font-family:var(--fl);font-size:13.5px}
+.save{position:sticky;bottom:0;background:#EEF1F7;padding:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.langbar{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-bottom:14px;width:fit-content}.langbar button{font:600 14px var(--f);border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer}.langbar button.on{background:var(--navy2);color:#fff}
+.ok-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#C9CED8;margin-inline-end:6px}.ok-dot.on{background:var(--ok)}
+.aimini{font-size:13px;background:#F7F5FF;border:1px solid #DCD6FF;border-radius:10px;padding:8px;margin-top:6px}
 </style>
 </head>
 <body>
-<div id="login" class="hide" style="max-width:420px;margin:12vh auto" ><div class="card"><img src="/assets/logo.svg" style="height:50px"><h3>لوحة التحكم</h3><form id="lf"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><button class="btn navy" style="width:100%;margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
+<div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" style="height:46px"><h3>لوحة التحكم</h3><form id="lf"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
 <div id="ui" class="hide">
-  <aside class="side"><img src="/assets/logo-dark.svg"><button data-v="overview" class="on">📊 نظرة عامة</button><button data-v="leads">🎯 نتايج الاختبار <span class="cnt" id="cLeads"></span></button><button data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button><button data-v="slots">📅 المواعيد والحجوزات</button><button data-v="packages">💳 الباقات والأسعار</button><button data-v="settings">⚙️ إعدادات الموقع</button><button data-v="account">🔐 الحساب</button><button onclick="location.href='/'">↗ فتح الموقع</button></aside>
+  <aside class="side"><img src="/assets/logo-dark.svg">
+    <button data-v="overview" class="on">📊 نظرة عامة</button><button data-v="leads">🎯 نتايج الاختبار <span class="cnt" id="cLeads"></span></button><button data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
+    <button data-v="slots">📅 المواعيد والحجوزات</button><button data-v="packages">💳 الباقات والأسعار</button><button data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
+    <button data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-v="ai">🤖 المدرّب الذكي (AI)</button><button data-v="account">🔐 الحساب</button><button onclick="open('/','_blank')">↗ فتح الموقع</button></aside>
   <main class="mainA" id="view"></main>
 </div>
 <script src="/assets/site.js"></script>
 <script>
 (() => {
-  const { $, $$, esc, wa, fmt } = DD;
+  const { $, $$, esc, wa } = DD;
   const api = async (p, opt = {}) => { const r = await fetch("/api/admin/" + p, { headers: { "Content-Type": "application/json" }, ...opt, body: opt.body ? JSON.stringify(opt.body) : undefined }); if (r.status === 401) { showLogin(); throw new Error("login"); } return r.json(); };
   const showLogin = () => { $("#ui").classList.add("hide"); $("#login").classList.remove("hide"); };
   $("#lf").onsubmit = async (e) => { e.preventDefault(); const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) }).then((x) => x.json()); if (r.ok) { $("#login").classList.add("hide"); start(); } else $("#lm").textContent = r.error; };
   const dt = (s) => s ? new Date(s).toLocaleString("ar-EG", { timeZone: "Africa/Cairo", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
+  // multilingual helpers: values are strings (= Arabic) or {ar, en, de}
+  let CL = "ar";
+  const gL = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[CL] ?? "" : CL === "ar" ? v ?? "" : "");
+  const sL = (v, val) => { const o = v && typeof v === "object" && !Array.isArray(v) ? { ...v } : { ar: v ?? "" }; if (val === "" || (Array.isArray(val) && !val.length)) delete o[CL]; else o[CL] = val; return o; };
+  const langbar = (redraw) => { const el = document.createElement("div"); el.className = "langbar"; el.innerHTML = `<span class="small muted">لغة المحتوى:</span>${[["ar", "العربية"], ["en", "English"], ["de", "Deutsch"]].map(([k, n]) => `<button data-cl="${k}" class="${CL === k ? "on" : ""}">${n}</button>`).join("")}`; el.onclick = (e) => { const b = e.target.closest("[data-cl]"); if (b) { redraw(true); CL = b.dataset.cl; redraw(); } }; return el; };
   const V = $("#view");
   const views = {
     async overview() {
-      const o = await api("overview");
-      $("#cLeads").textContent = o.leads_new || ""; $("#cQ").textContent = o.questions_new || "";
-      V.innerHTML = `<h2>نظرة عامة</h2><div class="kpis"><div class="kpi"><b>${o.leads_total}</b>نتيجة اختبار (كل الوقت)</div><div class="kpi"><b>${o.leads_24h}</b>آخر 24 ساعة</div><div class="kpi"><b>${o.leads_7d}</b>آخر 7 أيام</div><div class="kpi"><b>${o.leads_new}</b>لسه ما اتكلمش معاهم</div><div class="kpi"><b>${o.questions_new}</b>أسئلة جديدة</div><div class="kpi"><b>${o.bookings_next}</b>مكالمات جاية</div></div>
-        <h3 style="margin-top:24px">المستويات في نتايج الاختبار</h3><div class="kpis">${(o.levels || []).map((l) => `<div class="kpi"><b class="de">${esc(l.level || "؟")}</b>${l.n} شخص</div>`).join("") || "<p class='muted'>لسه مفيش نتايج.</p>"}</div>
-        <p class="muted" style="margin-top:24px">حسابات الطلاب، والواجبات، والترينرز، والشهادات، هتظهر هنا في المرحلة التانية.</p>`;
+      const o = await api("overview"); $("#cLeads").textContent = o.leads_new || ""; $("#cQ").textContent = o.questions_new || "";
+      const k = (n, t) => `<div class="kpi"><b>${n}</b>${t}</div>`;
+      V.innerHTML = `<h2>نظرة عامة</h2><div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}</div>
+        <h3 style="margin-top:24px">المستويات</h3><div class="kpis">${(o.levels || []).map((l) => k(`<span class="de">${esc(l.level || "؟")}</span>`, l.n + " شخص")).join("") || "<p class='muted'>لسه مفيش.</p>"}</div>
+        <h3 style="margin-top:24px">الأهداف</h3><div class="kpis">${(o.goals || []).map((g) => k(g.n, esc(g.goal || "—"))).join("")}</div>
+        <p class="muted" style="margin-top:24px">المدرّب الذكي: <span class="ok-dot ${o.ai_ready.groq ? "on" : ""}"></span>Groq · <span class="ok-dot ${o.ai_ready.gemini ? "on" : ""}"></span>Gemini ${o.ai_ready.mock ? "· (وضع تجربة)" : ""}</p>`;
     },
     async leads() {
-      const L = await api("leads");
-      V.innerHTML = `<h2>نتايج اختبار المستوى</h2><table class="t"><tr><th>التاريخ</th><th>الاسم والرقم</th><th>النتيجة</th><th>الكتابة والكلام</th><th>المتابعة</th></tr>${L.map((l) => { const s = JSON.parse(l.scores || "{}");
-        return `<tr><td class="small">${dt(l.created)}<br><span class="pill">${esc(l.goal || "")}</span></td><td><b>${esc(l.name)}</b><br><span class="de">${esc(l.phone)}</span><br><span class="small de">${esc(l.email || "")}</span><br><a class="btn wa sm" target="_blank" href="${wa(l.phone, `أهلاً ${l.name}، معاك فريق dabei Deutsch بخصوص نتيجة اختبار المستوى بتاعك (${s.label || l.level}).`)}">واتساب</a></td>
+      const Ls = await api("leads");
+      const aiMini = (a) => { if (!a) return ""; const w = a.writing, s = a.speaking; return `<div class="aimini">🤖 ${w ? `كتابة: <b class="de">${esc(w.cefr || "")}</b> · ${w.score ?? "-"}/100<br><small>${esc(w.summary || "")}</small>` : ""}${s ? `<br>كلام: <b class="de">${esc(s.cefr || "")}</b> · طلاقة ${s.fluency ?? "-"}<br><small class="de">„${esc((s.transcript || "").slice(0, 160))}“</small>` : ""}</div>`; };
+      V.innerHTML = `<h2>نتايج اختبار المستوى</h2><table class="t"><tr><th>التاريخ</th><th>الاسم والرقم</th><th>النتيجة</th><th>الكتابة والكلام + تقييم AI</th><th>المتابعة</th></tr>${Ls.map((l) => { const s = JSON.parse(l.scores || "{}"), ai = l.ai ? JSON.parse(l.ai) : null; const tr = l.trial_until && Date.parse(l.trial_until) > Date.now();
+        return `<tr><td class="small">${dt(l.created)}<br><span class="pill">${esc(l.goal || "")}</span><br><span class="small muted">${esc((l.lang || "ar").toUpperCase())}${tr ? " · 🎁 فصل مجاني شغال" : ""}</span></td><td><b>${esc(l.name)}</b><br><span class="de">${esc(l.phone)}</span><br><span class="small de">${esc(l.email || "")}</span><br><a class="btn wa sm" target="_blank" href="${wa(l.phone, `أهلاً ${l.name}، معاك فريق dabei Deutsch بخصوص نتيجة اختبار المستوى بتاعك (${s.label || l.level}).`)}">واتساب</a></td>
           <td><b class="de" style="font-size:20px">${esc(l.level)}</b><br>${esc(s.label || "")}<br>يبدأ من <b class="de">${esc(s.start || "")}</b><div class="small muted de">G ${s.Grammatik ?? "-"}% · L ${s.Lesen ?? "-"}% · H ${s.Hören ?? "-"}% · S ${s.Schreiben ?? "-"}%</div>الباقة المقترحة: <b class="de">${esc(l.package || "")}</b></td>
-          <td style="max-width:320px">${l.writing ? `<div class="wtext">${esc(l.writing)}</div>` : "<span class='muted small'>من غير كتابة</span>"}${l.speaking_key ? `<audio controls preload="none" style="width:100%;margin-top:6px" src="/api/admin/file?key=${encodeURIComponent(l.speaking_key)}"></audio>` : ""}</td>
-          <td><select class="f" data-id="${l.id}" data-k="status">${[["new", "جديد"], ["contacted", "اتكلمنا معاه"], ["won", "اشترك ✓"], ["lost", "مش مهتم"]].map(([v, t]) => `<option value="${v}"${l.status === v ? " selected" : ""}>${t}</option>`).join("")}</select><textarea class="f small" rows="2" data-id="${l.id}" data-k="note" placeholder="ملاحظة / تقييم الترينر">${esc(l.note || "")}</textarea><button class="btn navy sm" data-save="${l.id}">حفظ</button></td></tr>`; }).join("") || "<tr><td colspan=5 class='muted'>لسه مفيش نتايج.</td></tr>"}</table>`;
-      V.onclick = async (e) => { const id = e.target.dataset.save; if (!id) return; await api("leads", { method: "POST", body: { id, status: $(`select[data-id="${id}"]`).value, note: $(`textarea[data-id="${id}"]`).value } }); e.target.textContent = "اتحفظ ✓"; };
+          <td style="max-width:340px">${l.writing ? `<div class="wtext">${esc(l.writing)}</div>` : "<span class='muted small'>من غير كتابة</span>"}${l.speaking_key ? `<audio controls preload="none" style="width:100%;margin-top:6px" src="/api/admin/file?key=${encodeURIComponent(l.speaking_key)}"></audio>` : ""}${aiMini(ai)}</td>
+          <td><select class="f" data-id="${l.id}">${[["new", "جديد"], ["contacted", "اتكلمنا معاه"], ["won", "اشترك ✓"], ["lost", "مش مهتم"]].map(([v, t]) => `<option value="${v}"${l.status === v ? " selected" : ""}>${t}</option>`).join("")}</select><textarea class="f small" rows="2" data-note="${l.id}" placeholder="ملاحظة / تقييم الترينر">${esc(l.note || "")}</textarea><button class="btn navy sm" data-save="${l.id}">حفظ</button></td></tr>`; }).join("") || "<tr><td colspan=5 class='muted'>لسه مفيش نتايج.</td></tr>"}</table>`;
+      V.onclick = async (e) => { const id = e.target.dataset.save; if (!id) return; await api("leads", { method: "POST", body: { id, status: $(`select[data-id="${id}"]`).value, note: $(`textarea[data-note="${id}"]`).value } }); e.target.textContent = "اتحفظ ✓"; };
     },
     async questions() {
       const Q = await api("questions");
@@ -60,7 +74,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     async slots() {
       const d = await api("slots");
       V.innerHTML = `<h2>مواعيد مكالمات التعارف</h2><div class="card"><b>إضافة مواعيد</b><div class="row2"><div><label class="f">اليوم</label><input class="f" type="date" id="day"></div><div><label class="f">الأوقات (بتوقيت القاهرة، افصل بفاصلة)</label><input class="f de" id="times" placeholder="10:00, 10:30, 18:00"></div></div><label class="f">مدة المكالمة (دقيقة)</label><input class="f" id="mins" type="number" value="20" style="max-width:120px"><button class="btn navy" id="add" style="margin-top:10px">أضف</button> <span class="msg" id="am"></span></div>
-        <h3 style="margin-top:20px">المواعيد</h3><table class="t"><tr><th>الميعاد</th><th>الحالة</th><th></th></tr>${d.slots.map((s) => `<tr><td>${dt(s.starts_at)}</td><td>${s.booked ? "<b>محجوز</b>" : "متاح"}</td><td>${s.booked ? "" : `<button class="btn ghost sm" data-del="${s.id}">حذف</button>`}</td></tr>`).join("") || "<tr><td colspan=3 class='muted'>مفيش مواعيد.</td></tr>"}</table>
+        <h3 style="margin-top:20px">المواعيد</h3><table class="t"><tr><th>الميعاد</th><th>الحالة</th><th></th></tr>${d.slots.map((s) => `<tr><td>${dt(s.starts_at)}</td><td>${s.booked ? "<b>محجوز</b>" : "متاح"}</td><td>${s.booked ? "" : `<button class="btn soft sm" data-del="${s.id}">حذف</button>`}</td></tr>`).join("") || "<tr><td colspan=3 class='muted'>مفيش مواعيد.</td></tr>"}</table>
         <h3 style="margin-top:20px">الحجوزات</h3><table class="t"><tr><th>الميعاد</th><th>الاسم</th><th>الرقم</th><th>ملاحظة</th></tr>${d.bookings.map((b) => `<tr><td>${dt(b.starts_at)}</td><td>${esc(b.name)}</td><td class="de">${esc(b.phone)} <a class="btn wa sm" target="_blank" href="${wa(b.phone, `أهلاً ${b.name}، بنأكد ميعاد مكالمتك مع dabei Deutsch: ${dt(b.starts_at)}`)}">تأكيد</a></td><td>${esc(b.note || "")}</td></tr>`).join("") || "<tr><td colspan=4 class='muted'>مفيش حجوزات.</td></tr>"}</table>`;
       $("#add").onclick = async () => { const day = $("#day").value, times = $("#times").value.split(/[,،\s]+/).filter(Boolean);
         const starts = times.map((t) => { const [h, m] = t.split(":"); return new Date(`${day}T${String(h).padStart(2, "0")}:${(m || "00").padStart(2, "0")}:00+02:00`).toISOString(); });
@@ -69,51 +83,95 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     },
     async packages() {
       let P = await api("packages");
-      const draw = () => { V.innerHTML = `<h2>الباقات والأسعار</h2><p class="muted">التعديلات بتظهر على الموقع خلال دقيقة. السعر القديم بيظهر متشطب جنب الجديد ونسبة الخصم بتتحسب لوحدها.</p>` + P.map((p, i) => `<div class="pkE"><div class="row2"><div><label class="f">اسم الباقة</label><input class="f de" data-i="${i}" data-k="name" value="${esc(p.name)}"></div><div><label class="f">وصف قصير</label><input class="f" data-i="${i}" data-k="tagline" value="${esc(p.tagline)}"></div>
-        <div><label class="f">السعر القديم</label><input class="f" type="number" data-i="${i}" data-k="price_old" value="${p.price_old}"></div><div><label class="f">السعر الجديد</label><input class="f" type="number" data-i="${i}" data-k="price_new" value="${p.price_new}"></div>
-        <div><label class="f">المدة</label><input class="f" data-i="${i}" data-k="duration" value="${esc(p.duration)}"></div><div><label class="f">الكود (للنظام)</label><input class="f de" data-i="${i}" data-k="id" value="${esc(p.id)}"></div></div>
-        <label class="f">المميزات (كل ميزة في سطر)</label><textarea class="f" rows="6" data-i="${i}" data-k="features">${esc((p.features || []).join("\n"))}</textarea>
-        <label><input type="checkbox" data-i="${i}" data-k="highlight"${p.highlight ? " checked" : ""}> ⭐ مميزة (الأكثر طلبًا)</label> · <label><input type="checkbox" data-i="${i}" data-k="active"${p.active !== 0 ? " checked" : ""}> ظاهرة على الموقع</label>
-        <div style="margin-top:8px"><button class="btn ghost sm" data-up="${i}">↑</button> <button class="btn ghost sm" data-rm="${i}">حذف الباقة</button></div></div>`).join("") + `<div class="save"><button class="btn ghost" id="addP">+ باقة جديدة</button> <button class="btn gold" id="saveP">حفظ الباقات</button> <span class="msg ok" id="pm"></span></div>`; };
-      const read = () => $$("[data-i]").forEach((el) => { const p = P[+el.dataset.i], k = el.dataset.k; p[k] = el.type === "checkbox" ? (el.checked ? 1 : 0) : k === "features" ? el.value.split("\n").map((x) => x.trim()).filter(Boolean) : el.type === "number" ? +el.value : el.value; });
+      const CATS = [["level", "باقة مستوى"], ["bundle", "باقة شاملة"], ["special", "تدريب خاص"]];
+      const read = () => $$("[data-i]").forEach((el) => { const p = P[+el.dataset.i], k = el.dataset.k;
+        if (el.type === "checkbox") p[k] = el.checked ? 1 : 0; else if (el.type === "number") p[k] = +el.value;
+        else if (["name", "tagline", "duration", "badge"].includes(k)) p[k] = sL(p[k], el.value);
+        else if (k === "features") p[k] = sL(Array.isArray(p[k]) ? p[k] : p[k], el.value.split("\n").map((x) => x.trim()).filter(Boolean));
+        else p[k] = el.value; });
+      const draw = (justRead) => { if (justRead) return read();
+        V.innerHTML = `<h2>الباقات والأسعار</h2><p class="muted">اكتب نصوص كل باقة بالعربي، وبعدين بدّل اللغة فوق واكتبها بالإنجليزي والألماني (لو سبتها فاضية بيظهر العربي). السعر القديم بيظهر متشطب ونسبة الخصم بتتحسب لوحدها.</p><div id="lb"></div>` + P.map((p, i) => { const feats = gL(p.features); return `<div class="pkE"><div class="row3">
+          <div><label class="f">اسم الباقة</label><input class="f de" data-i="${i}" data-k="name" value="${esc(gL(p.name))}"></div><div><label class="f">وصف قصير</label><input class="f" data-i="${i}" data-k="tagline" value="${esc(gL(p.tagline))}"></div><div><label class="f">النوع</label><select class="f" data-i="${i}" data-k="category">${CATS.map(([v, t]) => `<option value="${v}"${(p.category || "bundle") === v ? " selected" : ""}>${t}</option>`).join("")}</select></div>
+          <div><label class="f">السعر القديم</label><input class="f" type="number" data-i="${i}" data-k="price_old" value="${p.price_old || 0}"></div><div><label class="f">السعر الجديد</label><input class="f" type="number" data-i="${i}" data-k="price_new" value="${p.price_new || 0}"></div><div><label class="f">المدة</label><input class="f" data-i="${i}" data-k="duration" value="${esc(gL(p.duration))}"></div>
+          <div><label class="f">شارة (اختياري)</label><input class="f" data-i="${i}" data-k="badge" value="${esc(gL(p.badge))}" placeholder="مثلاً: أوفر سعر"></div><div><label class="f">الكود</label><input class="f de" data-i="${i}" data-k="id" value="${esc(p.id)}"></div><div></div></div>
+          <label class="f">المميزات (كل ميزة في سطر)</label><textarea class="f" rows="5" data-i="${i}" data-k="features">${esc((Array.isArray(feats) ? feats : []).join("\n"))}</textarea>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px"><label><input type="checkbox" data-i="${i}" data-k="highlight"${p.highlight ? " checked" : ""}> ⭐ مميزة</label><label><input type="checkbox" data-i="${i}" data-k="coming_soon"${p.coming_soon ? " checked" : ""}> 🔒 قريبًا (من غير سعر)</label><label><input type="checkbox" data-i="${i}" data-k="active"${p.active !== 0 ? " checked" : ""}> ظاهرة على الموقع</label>
+          <button class="btn soft sm" data-up="${i}">↑ لفوق</button><button class="btn soft sm" data-rm="${i}">حذف</button></div></div>`; }).join("") + `<div class="save"><button class="btn soft" id="addP">+ باقة جديدة</button><button class="btn gold" id="saveP">حفظ الباقات</button><span class="msg ok" id="pm"></span></div>`;
+        $("#lb").replaceWith(langbar(draw)); };
       draw();
       V.onclick = async (e) => { const t = e.target;
-        if (t.id === "addP") { read(); P.push({ id: "new" + P.length, name: "باقة جديدة", tagline: "", price_old: 0, price_new: 0, duration: "", features: [], highlight: 0, active: 1 }); draw(); }
-        if (t.dataset.rm) { read(); P.splice(+t.dataset.rm, 1); draw(); }
+        if (t.id === "addP") { read(); P.push({ id: "new" + P.length, category: "bundle", name: { ar: "باقة جديدة" }, tagline: {}, price_old: 0, price_new: 0, duration: {}, features: {}, highlight: 0, coming_soon: 0, active: 1 }); draw(); }
+        if (t.dataset.rm) { read(); if (confirm("تحذف الباقة دي؟")) P.splice(+t.dataset.rm, 1); draw(); }
         if (t.dataset.up && +t.dataset.up > 0) { read(); const i = +t.dataset.up; [P[i - 1], P[i]] = [P[i], P[i - 1]]; draw(); }
-        if (t.id === "saveP") { read(); await api("packages", { method: "PUT", body: { packages: P } }); $("#pm").textContent = "اتحفظ ✓"; } };
+        if (t.id === "saveP") { read(); await api("packages", { method: "PUT", body: { packages: P } }); $("#pm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
+    },
+    async builder() {
+      const S = await api("settings"); const Bd = S.builder;
+      const draw = (justRead) => { if (justRead) return read();
+        V.innerHTML = `<h2>صمّم باقتك – الأسعار</h2><p class="muted">الزائر بيختار المستويات والإضافات، والسعر بيتحسب من هنا. الإضافة "لكل مستوى" بتتضرب في عدد المستويات.</p><div id="lb"></div>
+        <div class="card"><b>سعر كل مستوى</b><div class="row3" style="grid-template-columns:repeat(4,1fr)">${Object.entries(Bd.levels).map(([lv, pr]) => `<div><label class="f de">${lv}</label><input class="f" type="number" data-lv="${lv}" value="${pr}"></div>`).join("")}</div></div>
+        <div class="card" style="margin-top:12px"><b>الإضافات</b>${Bd.addons.map((a, i) => `<div class="row3" style="align-items:end;grid-template-columns:2fr 1fr 1fr auto"><div><label class="f">الاسم</label><input class="f" data-ai="${i}" data-k="name" value="${esc(gL(a.name))}"></div><div><label class="f">السعر</label><input class="f" type="number" data-ai="${i}" data-k="price" value="${a.price}"></div><label style="padding-bottom:12px"><input type="checkbox" data-ai="${i}" data-k="per_level"${a.per_level ? " checked" : ""}> لكل مستوى</label><button class="btn soft sm" data-rma="${i}" style="margin-bottom:8px">حذف</button></div>`).join("")}<button class="btn soft sm" id="adda" style="margin-top:10px">+ إضافة</button></div>
+        <div class="card" style="margin-top:12px"><b>خصم حسب عدد المستويات (%)</b><div class="row3">${[2, 3, 4].map((n) => `<div><label class="f">${n} مستويات</label><input class="f" type="number" data-disc="${n}" value="${Bd.discounts?.[n] || 0}"></div>`).join("")}</div></div>
+        <div class="save"><button class="btn gold" id="saveB">حفظ</button><span class="msg ok" id="bm"></span></div>`; $("#lb").replaceWith(langbar(draw)); };
+      const read = () => { $$("[data-lv]").forEach((x) => (Bd.levels[x.dataset.lv] = +x.value)); $$("[data-ai]").forEach((x) => { const a = Bd.addons[+x.dataset.ai], k = x.dataset.k; if (k === "name") a.name = sL(a.name, x.value); else if (k === "price") a.price = +x.value; else a.per_level = x.checked; }); Bd.discounts = Bd.discounts || {}; $$("[data-disc]").forEach((x) => (Bd.discounts[x.dataset.disc] = +x.value)); };
+      draw();
+      V.onclick = async (e) => { const t = e.target;
+        if (t.id === "adda") { read(); Bd.addons.push({ id: "x" + Date.now().toString(36), name: { ar: "إضافة جديدة" }, price: 0, per_level: false }); draw(); }
+        if (t.dataset.rma) { read(); Bd.addons.splice(+t.dataset.rma, 1); draw(); }
+        if (t.id === "saveB") { read(); await api("settings", { method: "PUT", body: { builder: Bd } }); $("#bm").textContent = "اتحفظ ✓"; } };
     },
     async settings() {
       const S = await api("settings");
-      const ph = (k, t) => `<div class="card" style="margin-bottom:12px"><b>${t}</b><div id="ph_${k}">${(S.phones[k] || []).map((p) => phRow(p)).join("")}</div><button class="btn ghost sm" data-addph="${k}">+ رقم</button></div>`;
-      const phRow = (p = {}) => `<div class="row2 phr" style="grid-template-columns:1fr 2fr auto auto;align-items:center"><input class="f" placeholder="الوصف" value="${esc(p.label || "")}"><input class="f de" placeholder="01xxxxxxxxx" value="${esc(p.number || "")}"><label class="small"><input type="checkbox"${p.whatsapp ? " checked" : ""}> واتساب</label><button class="btn ghost sm" data-rmph>×</button></div>`;
-      const f = S.flash || {}, toLocal = (iso) => iso ? new Date(new Date(iso).getTime() + 2 * 3600e3).toISOString().slice(0, 16) : "";
-      V.innerHTML = `<h2>إعدادات الموقع</h2>
-        <div class="card" style="margin-bottom:12px"><b>🔥 العرض / الفلاش سيل</b><div class="row2"><label><input type="checkbox" id="fA"${f.active ? " checked" : ""}> العرض شغال (شريط فوق الموقع + عدّاد)</label><div></div><div><label class="f">اسم العرض</label><input class="f" id="fL" value="${esc(f.label || "")}"></div><div><label class="f">جملة تحت العرض</label><input class="f" id="fN" value="${esc(f.note || "")}"></div><div><label class="f">العرض ينتهي (توقيت القاهرة) – فاضي = من غير عدّاد</label><input class="f" type="datetime-local" id="fE" value="${toLocal(f.ends_at)}"></div><div><label class="f">العملة</label><input class="f" id="cur" value="${esc(S.currency)}"></div></div></div>
-        ${ph("sales", "💳 أرقام المبيعات (زرار الاشتراك بيفتح أول رقم عليه واتساب)")}${ph("support", "🛠️ أرقام الدعم الفني")}${ph("trainer", "🧑‍🏫 أرقام الترينر")}
-        <div class="card" style="margin-bottom:12px"><b>💬 رسايل الواتساب الجاهزة</b><label class="f">رسالة الاشتراك (تقدر تستخدم {package} {price} {name} {level})</label><textarea class="f" rows="3" id="waB">${esc(S.wa_buy)}</textarea><label class="f">رسالة السؤال العام</label><input class="f" id="waA" value="${esc(S.wa_ask)}"></div>
-        <div class="card" style="margin-bottom:12px"><b>🏠 الصفحة الرئيسية</b><label class="f">العنوان الكبير (الجزء بعد … بيتلوّن)</label><input class="f" id="hT" value="${esc(S.hero.title)}"><label class="f">الوصف</label><textarea class="f" rows="3" id="hS">${esc(S.hero.sub)}</textarea>
-          <label class="f">الأرقام (كل سطر: رقم | وصف)</label><textarea class="f" rows="4" id="st">${esc((S.stats || []).map((x) => `${x.n} | ${x.t}`).join("\n"))}</textarea></div>
-        <div class="card" style="margin-bottom:12px"><b>💼 الشغل و ✈️ السفر</b><div class="row2"><div><label class="f">عنوان الشغل</label><input class="f" id="jT" value="${esc(S.jobs.title)}"><textarea class="f" rows="3" id="jP">${esc(S.jobs.text)}</textarea></div><div><label class="f">عنوان السفر</label><input class="f" id="tT" value="${esc(S.travel.title)}"><textarea class="f" rows="3" id="tP">${esc(S.travel.text)}</textarea></div></div></div>
-        <div class="card" style="margin-bottom:12px"><b>❓ الأسئلة الشائعة</b><p class="muted small mt0">كل سؤال في سطر يبدأ بـ س: وإجابته في السطر اللي بعده يبدأ بـ ج:</p><textarea class="f" rows="10" id="fq">${esc((S.faqs || []).map((x) => `س: ${x.q}\nج: ${x.a}`).join("\n"))}</textarea></div>
-        <div class="card" style="margin-bottom:12px"><b>⭐ آراء الطلاب</b><p class="muted small mt0">كل رأي في سطر: الاسم | الوصف | الرأي. (حط آراء حقيقية بس)</p><textarea class="f" rows="5" id="te">${esc((S.testimonials || []).map((x) => `${x.name} | ${x.meta || ""} | ${x.text}`).join("\n"))}</textarea></div>
-        <div class="save"><button class="btn gold" id="saveS">حفظ الإعدادات</button> <span class="msg ok" id="sm"></span></div>`;
+      const phRow = (p = {}) => `<div class="row2 phr" style="grid-template-columns:1fr 2fr auto auto;align-items:center"><input class="f" placeholder="الوصف" value="${esc(p.label || "")}"><input class="f de" placeholder="01xxxxxxxxx" value="${esc(p.number || "")}"><label class="small"><input type="checkbox"${p.whatsapp ? " checked" : ""}> واتساب</label><button class="btn soft sm" data-rmph>×</button></div>`;
+      const ph = (k, t) => `<div class="card" style="margin-bottom:12px"><b>${t}</b><div id="ph_${k}">${(S.phones[k] || []).map(phRow).join("")}</div><button class="btn soft sm" data-addph="${k}">+ رقم</button></div>`;
+      const toLocal = (iso) => iso ? new Date(new Date(iso).getTime() + 2 * 3600e3).toISOString().slice(0, 16) : "";
+      const read = () => {
+        ["sales", "support", "trainer"].forEach((k) => S.phones[k] = $$("#ph_" + k + " .phr").map((r) => { const i = r.querySelectorAll("input"); return { label: i[0].value, number: i[1].value.trim(), whatsapp: i[2].checked }; }).filter((p) => p.number));
+        S.flash.active = $("#fA").checked; S.flash.label = sL(S.flash.label, $("#fL").value); S.flash.note = sL(S.flash.note, $("#fN").value); S.flash.ends_at = $("#fE").value ? new Date($("#fE").value + ":00+02:00").toISOString() : "";
+        S.currency = sL(S.currency, $("#cur").value); S.wa_buy = sL(S.wa_buy, $("#waB").value); S.wa_ask = sL(S.wa_ask, $("#waA").value);
+        S.hero = { title: sL(S.hero.title, $("#hT").value), sub: sL(S.hero.sub, $("#hS").value) };
+        const st = $("#st").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]); S.stats = st.map(([n, t], i) => ({ n, t: sL((S.stats[i] || {}).t, t || "") }));
+        S.jobs = { title: sL(S.jobs.title, $("#jT").value), text: sL(S.jobs.text, $("#jP").value) }; S.travel = { title: sL(S.travel.title, $("#tT").value), text: sL(S.travel.text, $("#tP").value) };
+        const fq = []; $("#fq").value.split("\n").forEach((l) => { if (/^(س|Q)[:：]/.test(l)) fq.push({ q: l.replace(/^(س|Q)[:：]\s*/, ""), a: "" }); else if (/^(ج|A)[:：]/.test(l) && fq.length) fq[fq.length - 1].a = l.replace(/^(ج|A)[:：]\s*/, ""); });
+        S.faqs = fq.map((x, i) => ({ q: sL((S.faqs[i] || {}).q, x.q), a: sL((S.faqs[i] || {}).a, x.a) }));
+        const te = $("#te").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[2]); S.testimonials = te.map(([name, meta, text], i) => ({ name, meta: sL((S.testimonials[i] || {}).meta, meta), text: sL((S.testimonials[i] || {}).text, text) }));
+        S.trial = { ...(S.trial || {}), hours: +$("#trH").value || 24 };
+      };
+      const draw = (justRead) => { if (justRead) return read(); const f = S.flash || {};
+        V.innerHTML = `<h2>نصوص وإعدادات الموقع</h2><div id="lb"></div>
+        <div class="card" style="margin-bottom:12px"><b>🔥 العرض / الفلاش سيل</b><div class="row2"><label><input type="checkbox" id="fA"${f.active ? " checked" : ""}> العرض شغال (شريط فوق + عدّاد)</label><div></div><div><label class="f">اسم العرض</label><input class="f" id="fL" value="${esc(gL(f.label))}"></div><div><label class="f">جملة تحت العرض</label><input class="f" id="fN" value="${esc(gL(f.note))}"></div><div><label class="f">ينتهي (توقيت القاهرة) – فاضي = من غير عدّاد</label><input class="f" type="datetime-local" id="fE" value="${toLocal(f.ends_at)}"></div><div><label class="f">العملة</label><input class="f" id="cur" value="${esc(gL(S.currency))}"></div></div></div>
+        ${ph("sales", "💳 أرقام المبيعات (زرار الاشتراك بيفتح أول رقم عليه واتساب)")}${ph("support", "🛠️ الدعم الفني")}${ph("trainer", "🧑‍🏫 الترينر")}
+        <div class="card" style="margin-bottom:12px"><b>💬 رسايل الواتساب</b><label class="f">رسالة الاشتراك ({package} {price} {name} {level})</label><textarea class="f" rows="3" id="waB">${esc(gL(S.wa_buy))}</textarea><label class="f">رسالة السؤال العام</label><input class="f" id="waA" value="${esc(gL(S.wa_ask))}"></div>
+        <div class="card" style="margin-bottom:12px"><b>🏠 الصفحة الرئيسية</b><label class="f">العنوان (الجزء بعد … بيتلوّن)</label><input class="f" id="hT" value="${esc(gL(S.hero.title))}"><label class="f">الوصف</label><textarea class="f" rows="3" id="hS">${esc(gL(S.hero.sub))}</textarea>
+          <label class="f">الأرقام (كل سطر: رقم | وصف)</label><textarea class="f" rows="4" id="st">${esc((S.stats || []).map((x) => `${x.n} | ${gL(x.t)}`).join("\n"))}</textarea></div>
+        <div class="card" style="margin-bottom:12px"><b>💼 الشغل و ✈️ السفر</b><div class="row2"><div><label class="f">عنوان الشغل</label><input class="f" id="jT" value="${esc(gL(S.jobs.title))}"><textarea class="f" rows="3" id="jP">${esc(gL(S.jobs.text))}</textarea></div><div><label class="f">عنوان السفر</label><input class="f" id="tT" value="${esc(gL(S.travel.title))}"><textarea class="f" rows="3" id="tP">${esc(gL(S.travel.text))}</textarea></div></div></div>
+        <div class="card" style="margin-bottom:12px"><b>❓ الأسئلة الشائعة</b><p class="muted small mt0">كل سؤال في سطر يبدأ بـ س: (أو Q:) وإجابته في السطر اللي بعده بـ ج: (أو A:)</p><textarea class="f" rows="10" id="fq">${esc((S.faqs || []).map((x) => `س: ${gL(x.q)}\nج: ${gL(x.a)}`).join("\n"))}</textarea></div>
+        <div class="card" style="margin-bottom:12px"><b>⭐ آراء الطلاب</b><p class="muted small mt0">كل رأي في سطر: الاسم | الوصف | الرأي (آراء حقيقية بس)</p><textarea class="f" rows="5" id="te">${esc((S.testimonials || []).map((x) => `${x.name} | ${gL(x.meta)} | ${gL(x.text)}`).join("\n"))}</textarea></div>
+        <div class="card" style="margin-bottom:12px"><b>🎁 الفصل المجاني</b><label class="f">مدته (ساعات) بعد اختبار المستوى</label><input class="f" type="number" id="trH" value="${(S.trial || {}).hours || 24}" style="max-width:140px"><p class="muted small">الفصل المجاني: A1.2 – Ich habe gute Laune! (رقم الموبايل ياخده مرة واحدة بس).</p></div>
+        <div class="save"><button class="btn gold" id="saveS">حفظ الإعدادات</button><span class="msg ok" id="sm"></span></div>`; $("#lb").replaceWith(langbar(draw)); };
+      draw();
       V.onclick = async (e) => { const t = e.target;
         if (t.dataset.addph) $("#ph_" + t.dataset.addph).insertAdjacentHTML("beforeend", phRow());
         if (t.hasAttribute("data-rmph")) t.closest(".phr").remove();
-        if (t.id === "saveS") {
-          const phones = {}; ["sales", "support", "trainer"].forEach((k) => phones[k] = $$("#ph_" + k + " .phr").map((r) => { const i = r.querySelectorAll("input"); return { label: i[0].value, number: i[1].value.trim(), whatsapp: i[2].checked }; }).filter((p) => p.number));
-          const faqs = []; $("#fq").value.split("\n").forEach((l) => { if (/^س[:：]/.test(l)) faqs.push({ q: l.replace(/^س[:：]\s*/, ""), a: "" }); else if (/^ج[:：]/.test(l) && faqs.length) faqs[faqs.length - 1].a = l.replace(/^ج[:：]\s*/, ""); });
-          const ends = $("#fE").value ? new Date($("#fE").value + ":00+02:00").toISOString() : "";
-          await api("settings", { method: "PUT", body: { phones, currency: $("#cur").value, wa_buy: $("#waB").value, wa_ask: $("#waA").value,
-            flash: { active: $("#fA").checked, label: $("#fL").value, note: $("#fN").value, ends_at: ends }, hero: { title: $("#hT").value, sub: $("#hS").value },
-            stats: $("#st").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]).map(([n, t]) => ({ n, t: t || "" })),
-            jobs: { title: $("#jT").value, text: $("#jP").value }, travel: { title: $("#tT").value, text: $("#tP").value }, faqs,
-            testimonials: $("#te").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[2]).map(([name, meta, text]) => ({ name, meta, text })) } });
-          $("#sm").textContent = "اتحفظ ✓ (بيظهر على الموقع خلال دقيقة)"; } };
+        if (t.id === "saveS") { read(); const { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial } = S; await api("settings", { method: "PUT", body: { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial } }); $("#sm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
+    },
+    async ai() {
+      const [S, o] = await Promise.all([api("settings"), api("overview")]); const A = S.ai;
+      V.innerHTML = `<h2>🤖 المدرّب الذكي (AI)</h2><p class="muted">بيصحح كتابة وكلام اختبار المستوى والواجبات، وبيرد على أسئلة الطلاب في الشات. بيستخدم <b>Groq</b> الأول (مجاني وسريع جدًا)، ولو وقف بيستخدم <b>Google Gemini</b> (مجاني).</p>
+        <div class="card"><b>حالة المفاتيح</b><p><span class="ok-dot ${o.ai_ready.groq ? "on" : ""}"></span>Groq ${o.ai_ready.groq ? "متوصل ✓" : "مش متوصل"} &nbsp; <span class="ok-dot ${o.ai_ready.gemini ? "on" : ""}"></span>Gemini ${o.ai_ready.gemini ? "متوصل ✓" : "مش متوصل"}</p>
+          <p class="muted small mt0">المفاتيح بتتحط في Cloudflare بس (مش هنا) عشان الأمان: Workers &amp; Pages ← dabeideutsch ← Settings ← Variables and Secrets ← Add ← Secret: <b class="de">GROQ_API_KEY</b> و <b class="de">GEMINI_API_KEY</b>.</p>
+          <button class="btn navy sm" id="aiTest">جرّب المدرّب دلوقتي</button> <span id="aiT" class="small"></span></div>
+        <div class="card" style="margin-top:12px"><b>الإعدادات</b><div class="row2"><label><input type="checkbox" id="aEn"${A.enabled ? " checked" : ""}> المدرّب الذكي شغال</label><label><input type="checkbox" id="aCh"${A.chat ? " checked" : ""}> الشات مع الطلاب شغال</label>
+          <div><label class="f">الترتيب</label><select class="f" id="aOrd"><option value="groq,gemini"${A.order.join() === "groq,gemini" ? " selected" : ""}>Groq ثم Gemini</option><option value="gemini,groq"${A.order.join() === "gemini,groq" ? " selected" : ""}>Gemini ثم Groq</option></select></div>
+          <div><label class="f">حد أقصى للطلبات في اليوم (حماية من الاستهلاك)</label><input class="f" type="number" id="aCap" value="${A.daily_cap}"></div>
+          <div><label class="f">موديل Groq</label><input class="f de" id="aGq" value="${esc(A.groq_model)}"></div><div><label class="f">موديل Gemini</label><input class="f de" id="aGm" value="${esc(A.gemini_model)}"></div><div><label class="f">موديل تحويل الصوت لكتابة (Groq)</label><input class="f de" id="aW" value="${esc(A.whisper_model)}"></div></div>
+          <div class="save"><button class="btn gold" id="saveA">حفظ</button><span class="msg ok" id="am"></span></div></div>`;
+      $("#aiTest").onclick = async () => { $("#aiT").textContent = "…"; const r = await api("ai-test", { method: "POST" }); $("#aiT").innerHTML = r.ok ? `✓ <b>${esc(r.provider)}</b>: <span class="de">${esc(r.text)}</span>` : `✗ ${esc(r.error)}`; };
+      $("#saveA").onclick = async () => { const ai = { ...A, enabled: $("#aEn").checked, chat: $("#aCh").checked, order: $("#aOrd").value.split(","), daily_cap: +$("#aCap").value || 3000, groq_model: $("#aGq").value.trim(), gemini_model: $("#aGm").value.trim(), whisper_model: $("#aW").value.trim() };
+        await api("settings", { method: "PUT", body: { ai } }); $("#am").textContent = "اتحفظ ✓"; };
     },
     async account() {
-      V.innerHTML = `<h2>الحساب</h2><div class="card" style="max-width:480px"><b>تغيير الباسورد</b><label class="f">الباسورد الجديد (10 حروف على الأقل)</label><input class="f" type="password" id="np" autocomplete="new-password"><button class="btn navy" id="cp" style="margin-top:10px">غيّر</button> <span class="msg" id="cm"></span><hr style="margin:18px 0;border:0;border-top:1px solid var(--line)"><button class="btn ghost" id="lo">تسجيل خروج</button></div>`;
+      V.innerHTML = `<h2>الحساب</h2><div class="card" style="max-width:480px"><b>تغيير الباسورد</b><label class="f">الباسورد الجديد (10 حروف على الأقل)</label><input class="f" type="password" id="np" autocomplete="new-password"><button class="btn navy" id="cp" style="margin-top:10px">غيّر</button> <span class="msg" id="cm"></span><hr style="margin:18px 0;border:0;border-top:1px solid var(--line)"><button class="btn soft" id="lo">تسجيل خروج</button></div>`;
       $("#cp").onclick = async () => { const r = await api("password", { method: "POST", body: { password: $("#np").value } }); $("#cm").className = "msg " + (r.ok ? "ok" : "err"); $("#cm").textContent = r.ok ? "اتغير ✓" : r.error; };
       $("#lo").onclick = async () => { await api("logout", { method: "POST" }); location.reload(); };
     },

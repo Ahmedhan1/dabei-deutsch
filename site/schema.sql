@@ -1,18 +1,16 @@
--- Dabei Deutsch platform, phase 1 (D1 / SQLite)
+-- dabei Deutsch platform (D1 / SQLite)
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
-CREATE TABLE IF NOT EXISTS packages (
-  id TEXT PRIMARY KEY, sort INTEGER DEFAULT 0, name TEXT NOT NULL, tagline TEXT DEFAULT '',
-  price_old INTEGER DEFAULT 0, price_new INTEGER DEFAULT 0, duration TEXT DEFAULT '',
-  features TEXT DEFAULT '[]', highlight INTEGER DEFAULT 0, active INTEGER DEFAULT 1
-);
+-- data = JSON: {name, tagline, duration, features, badge: text or {ar,en,de}; price_old, price_new, highlight, category, coming_soon}
+CREATE TABLE IF NOT EXISTS packages2 (id TEXT PRIMARY KEY, sort INTEGER DEFAULT 0, data TEXT NOT NULL, active INTEGER DEFAULT 1);
 
 CREATE TABLE IF NOT EXISTS leads (
   id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, name TEXT, phone TEXT, email TEXT,
   goal TEXT, level TEXT, scores TEXT, detail TEXT, writing TEXT, speaking_key TEXT,
-  package TEXT, status TEXT DEFAULT 'new', note TEXT DEFAULT ''
+  package TEXT, status TEXT DEFAULT 'new', note TEXT DEFAULT '', ai TEXT, trial_until TEXT, lang TEXT
 );
 CREATE INDEX IF NOT EXISTS leads_created ON leads(created);
+CREATE INDEX IF NOT EXISTS leads_phone ON leads(phone);
 
 CREATE TABLE IF NOT EXISTS questions (
   id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, name TEXT, phone TEXT, topic TEXT,

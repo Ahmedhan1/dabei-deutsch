@@ -2,64 +2,70 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>واجب تجريبي – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<title>Hausaufgabe – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-main{max-width:980px;margin:0 auto;padding:26px 16px 70px}.hw-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-.st{font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px}.st.due{background:#FFF1D6;color:#9A6200}.st.done{background:#DDF3E6;color:#11643C}.st.late{background:#FDE7EA;color:#A3172A}
-.task{border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;background:#fff}.task h3{font-size:18px}.de-box{background:#F3F5FA;border-radius:12px;padding:12px 16px;direction:ltr;text-align:left;font-family:var(--fl)}
+main{max-width:980px;margin:0 auto;padding:30px 18px 80px}.hw-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.st{font-weight:700;border-radius:999px;padding:5px 12px;font-size:14px}.st.due{background:#FFF1D6;color:#9A6200}.st.done{background:#DDF3E6;color:#11643C}
+.task{border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;background:#fff;box-shadow:var(--sh)}.task h3{font-size:18px;display:flex;gap:8px;align-items:center}
+.de-box{background:#F3F5FA;border-radius:12px;padding:12px 16px;direction:ltr;text-align:left;font-family:var(--fl)}
 .starter{display:inline-block;background:#EEF1F8;border-radius:8px;padding:3px 8px;margin:3px;font:500 14px var(--fl);cursor:pointer;direction:ltr}
-.fbk{border-inline-start:4px solid var(--gold);background:#FFFBEA;border-radius:12px;padding:14px 16px;margin-top:12px}.fbk del{color:#A3172A}.fbk ins{color:#11643C;text-decoration:none;font-weight:700}
-.q3 .opt{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:6px 12px;margin:4px;cursor:pointer;direction:ltr}.q3 .opt.right{border-color:var(--ok);background:#E3F5EC}.q3 .opt.wrong{border-color:var(--red);background:#FDE7EA}
+.q3 .opt{display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;margin:4px;cursor:pointer;direction:ltr}.q3 .opt.right{border-color:var(--ok);background:#E3F5EC}.q3 .opt.wrong{border-color:var(--red);background:#FDE7EA}
 </style>
 </head>
 <body>
 <main>
-  <div class="hw-head"><div><div class="eyebrow">📝 واجب الدرس 1 · Hausaufgabe</div><h2 class="mt0">Das Dümmste, was ich je gemacht habe</h2></div><div><span class="st due" id="status">⏳ التسليم خلال 3 أيام</span></div></div>
-  <p class="muted">ده شكل الواجب اللي بيوصلك بعد كل درس. في الكورس، الترينر بتاعك بيصححه ويبعتلك ملاحظاته، ولو اتأخرت المنصة بتفكّرك.</p>
-
-  <div class="task"><h3>1) أسئلة سريعة على المفردات (تصحيح فوري)</h3><div id="quiz" class="q3"></div><div class="msg" id="qres"></div></div>
-
-  <div class="task"><h3>2) كتابة · Schreiben (حوالي 80 كلمة)</h3><div class="de-box" id="goal"></div><p class="muted" style="font-size:14px;margin-bottom:4px">جمل تساعدك تبدأ (اضغط عشان تضيفها):</p><div id="starters"></div>
-    <textarea class="f" id="txt" rows="8" style="direction:ltr;text-align:left;margin-top:8px" placeholder="Schreiben Sie hier…"></textarea><div class="muted" id="wc" style="font-size:14px">0 كلمة</div></div>
-
-  <div class="task"><h3>3) كلام · Sprechen (لحد دقيقتين)</h3><p class="muted mt0">احكي نفس القصة بصوتك. الترينر بيسمعها ويقيّم النطق والطلاقة.</p>
-    <button class="btn gold sm" id="rec">🎙️ سجّل</button> <span class="muted" id="rs"></span><audio id="pb" controls class="hide" style="width:100%;margin-top:8px"></audio></div>
-
-  <button class="btn navy" id="send" style="width:100%">سلّم الواجب</button>
-  <div id="after" class="hide">
-    <div class="fbk"><b>✅ تم التسليم.</b> في الكورس، الترينر بيرد خلال 48 ساعة. ده <b>مثال</b> لشكل التصحيح:
-      <div class="de-box" style="margin-top:10px">Das Dümmste, was ich je gemacht <del>hat</del> <ins>habe</ins>, war … Ich <del>bin</del> <ins>habe</ins> mein Handy im Taxi vergessen. Das war mir total peinlich, weil ich <del>hatte keine Nummer</del> <ins>keine Nummer hatte</ins>.</div>
-      <p style="margin:10px 0 0">💬 <b>ملاحظات الترينر:</b> أحسنت في استخدام «was» بعد Superlativ 👏. راجع ترتيب الكلمات بعد <span class="de">weil</span> (الفعل في الآخر). نطقك لـ <span class="de">„peinlich“</span> ممتاز. <b>الدرجة: 8/10</b></p></div>
-    <div class="card" style="margin-top:14px;text-align:center"><b>عايز ترينر يصحّحلك فعلًا؟</b><p class="muted">في باقة <span class="de">Pro + Trainer</span> كل واجب بيتصحح، ومعاك سيشن كلام كل أسبوع.</p><a class="btn gold" href="/#packages">شوف الباقات</a> <a class="btn ghost" href="/test/">اعرف مستواك الأول</a></div>
-  </div>
+  <div class="hw-head"><div><div class="eyebrow" id="ey"></div><h2 class="mt0 de" id="ttl" style="text-align:start"></h2></div><div><a class="btn soft sm" href="/trial/" id="back"></a> <span class="st due" id="status"></span></div></div>
+  <p class="muted" id="lead"></p>
+  <div class="task"><h3 id="h1"></h3><div id="quiz" class="q3"></div><div class="msg" id="qres"></div></div>
+  <div class="task"><h3 id="h2"></h3><div class="de-box" id="goal"></div><p class="muted" style="font-size:14px;margin-bottom:4px" id="stl"></p><div id="starters"></div>
+    <textarea class="f" id="txt" rows="8" style="direction:ltr;text-align:left;margin-top:8px" placeholder="Schreiben Sie hier…"></textarea><div class="muted" id="wc" style="font-size:14px">0</div></div>
+  <div class="task"><h3 id="h3"></h3><p class="muted mt0" id="spl"></p><button class="btn gold sm" id="rec"></button> <span class="muted" id="rs"></span><audio id="pb" controls class="hide" style="width:100%;margin-top:8px"></audio></div>
+  <button class="btn navy block" id="send"></button><div class="msg" id="sm"></div>
+  <div id="after" class="hide"><div id="aiOut"></div>
+    <div class="card" style="margin-top:16px;text-align:center"><b id="upT"></b><p class="muted" id="upX"></p><a class="btn gold" href="/#packages" id="upB"></a></div></div>
 </main>
-<script src="/assets/site.js"></script><script src="book-data.js"></script>
+<script src="/assets/site.js"></script><script src="/trial/book-data.js"></script>
 <script>
 (async () => {
-  await DD.mount();
-  const { $, esc } = DD, ch = BOOK.chapters[0], sm = ch.speaking_mission || {};
-  // quiz from chapter vocabulary
-  const vs = ch.vocabulary.filter((v) => v.en && v.de).slice(0, 12), pick = [vs[0], vs[3], vs[6]].filter(Boolean);
-  $("#quiz").innerHTML = pick.map((v, i) => { const opts = [v, ...vs.filter((x) => x !== v).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5);
-    return `<div style="margin:8px 0"><b class="de" style="direction:ltr;display:inline-block">„${esc(v.de)}“</b> = ${opts.map((o) => `<span class="opt" data-q="${i}" data-ok="${o === v ? 1 : 0}">${esc(o.en)}</span>`).join("")}</div>`; }).join("");
-  let right = 0, answered = new Set();
+  const c = await DD.mount(); if (c.ai) DD.coach();
+  const { $, esc, icon, post, lang } = DD, ch = BOOK.chapters[0], sm = ch.speaking_mission || {};
+  const X = { ar: { ey: "📝 واجب الدرس · Hausaufgabe", back: "← الدرس", due: "⏳ التسليم خلال 3 أيام", done: "✅ اتسلّم", lead: "ده شكل الواجب اللي بيوصلك بعد كل درس. المدرّب الذكي بيصححه في ثواني ويشرحلك كل غلطة، والترينر بيتابع معاك في الباقات.", h1: "1) أسئلة سريعة (تصحيح فوري)", h2: "2) كتابة · Schreiben", st: "جمل تساعدك تبدأ (اضغط عشان تضيفها):", h3: "3) كلام · Sprechen (لحد دقيقتين)", spl: "احكي بصوتك. المدرّب الذكي هيسمعك ويقيّم الطلاقة والقواعد.", rec: "🎙️ سجّل", stop: "⏹ وقف", again: "🎙️ سجّل تاني", recing: "بيسجّل…", recd: "تم ✓", mic: "اسمح للميكروفون من إعدادات المتصفح.", send: "سلّم الواجب واطلب تصحيح AI", checking: "المدرّب الذكي بيصحح… (ثواني)", res: (a, b) => `النتيجة: ${a}/${b}`, words: "كلمة", empty: "اكتب أو سجّل حاجة الأول.", aiOff: "التصحيح الذكي هيتفعل قريب. في الكورس الترينر بيصحح خلال 48 ساعة.", upT: "عايز تكمل كده في كل درس؟", upX: "اشترك وكل واجب هيتصحح فورًا بالـ AI، والترينر بيتابعك، ومعاك سيشن كلام كل أسبوع.", upB: "شوف الباقات" },
+    en: { ey: "📝 Lesson homework · Hausaufgabe", back: "← Lesson", due: "⏳ Due in 3 days", done: "✅ Submitted", lead: "This is the homework you get after each lesson. The AI coach corrects it in seconds and explains every mistake; in trainer packages your trainer follows up.", h1: "1) Quick questions (instant check)", h2: "2) Writing · Schreiben", st: "Sentence starters (tap to add):", h3: "3) Speaking · Sprechen (up to 2 minutes)", spl: "Tell it out loud. The AI coach listens and rates fluency and grammar.", rec: "🎙️ Record", stop: "⏹ Stop", again: "🎙️ Record again", recing: "Recording…", recd: "Done ✓", mic: "Please allow the microphone in your browser.", send: "Submit & get AI correction", checking: "The AI coach is correcting… (a few seconds)", res: (a, b) => `Score: ${a}/${b}`, words: "words", empty: "Write or record something first.", aiOff: "AI correction is coming soon. In the course your trainer corrects within 48 hours.", upT: "Want this for every lesson?", upX: "Subscribe: every homework is corrected instantly by AI, your trainer follows up, plus weekly speaking sessions.", upB: "See packages" },
+    de: { ey: "📝 Hausaufgabe", back: "← Lektion", due: "⏳ Abgabe in 3 Tagen", done: "✅ Abgegeben", lead: "So sieht die Hausaufgabe nach jeder Lektion aus. Der KI-Coach korrigiert in Sekunden und erklärt jeden Fehler; in Trainer-Paketen begleitet dich dein Trainer.", h1: "1) Schnelle Fragen (Sofort-Check)", h2: "2) Schreiben", st: "Satzanfänge (antippen zum Einfügen):", h3: "3) Sprechen (bis 2 Minuten)", spl: "Erzähl es laut. Der KI-Coach hört zu und bewertet Flüssigkeit und Grammatik.", rec: "🎙️ Aufnehmen", stop: "⏹ Stopp", again: "🎙️ Neu aufnehmen", recing: "Aufnahme läuft…", recd: "Fertig ✓", mic: "Bitte das Mikrofon erlauben.", send: "Abgeben & KI-Korrektur erhalten", checking: "Der KI-Coach korrigiert… (wenige Sekunden)", res: (a, b) => `Ergebnis: ${a}/${b}`, words: "Wörter", empty: "Bitte zuerst etwas schreiben oder aufnehmen.", aiOff: "KI-Korrektur kommt bald. Im Kurs korrigiert dein Trainer innerhalb von 48 Stunden.", upT: "Das für jede Lektion?", upX: "Jetzt buchen: jede Hausaufgabe sofort per KI korrigiert, Trainer-Betreuung und wöchentliche Sprechstunden.", upB: "Pakete ansehen" } }[lang];
+  ["ey", "back", "lead", "h1", "h2", "h3", "spl", "upT", "upX", "upB"].forEach((k) => ($("#" + k).textContent = X[k]));
+  $("#status").textContent = X.due; $("#stl").textContent = X.st; $("#rec").textContent = X.rec; $("#send").textContent = X.send; $("#ttl").textContent = ch.title_de;
+  const vs = ch.vocabulary.filter((v) => v.en && v.de), pick = [vs[0], vs[3], vs[6]].filter(Boolean);
+  $("#quiz").innerHTML = pick.map((v, i) => { const opts = [v, ...vs.filter((x) => x !== v).sort(() => Math.random() - 0.5).slice(0, 2)].sort(() => Math.random() - 0.5);
+    return `<div style="margin:8px 0"><b class="de" style="display:inline-block">„${esc(v.de)}“</b> = ${opts.map((o) => `<span class="opt" data-q="${i}" data-ok="${o === v ? 1 : 0}">${esc(o.en)}</span>`).join("")}</div>`; }).join("");
+  let right = 0; const answered = new Set();
   $("#quiz").onclick = (e) => { const o = e.target.closest(".opt"); if (!o || answered.has(o.dataset.q)) return; answered.add(o.dataset.q); const ok = o.dataset.ok === "1"; o.classList.add(ok ? "right" : "wrong"); right += ok;
-    if (!ok) document.querySelector(`.opt[data-q="${o.dataset.q}"][data-ok="1"]`).classList.add("right"); if (answered.size === pick.length) $("#qres").textContent = `النتيجة: ${right}/${pick.length}`; };
-  $("#goal").textContent = (sm.goal || "").split(" / ")[0];
+    if (!ok) document.querySelector(`.opt[data-q="${o.dataset.q}"][data-ok="1"]`).classList.add("right"); if (answered.size === pick.length) $("#qres").textContent = X.res(right, pick.length); };
+  const task = (sm.goal || "").split(" / ")[0]; $("#goal").textContent = task;
   $("#starters").innerHTML = (sm.starters || []).map((s) => `<span class="starter">${esc(s)}</span>`).join("");
   $("#starters").onclick = (e) => { const s = e.target.closest(".starter"); if (!s) return; const t = $("#txt"); t.value += (t.value ? " " : "") + s.textContent.replace(/…$/, ""); t.focus(); t.oninput(); };
-  $("#txt").oninput = () => { const n = ($("#txt").value.match(/\p{L}+/gu) || []).length; $("#wc").textContent = `${n} كلمة` + (n >= 80 ? " ✓" : ""); };
-  let rec = null;
+  $("#txt").oninput = () => { $("#wc").textContent = `${($("#txt").value.match(/\p{L}+/gu) || []).length} ${X.words}`; };
+  let rec = null, blob = null;
   $("#rec").onclick = async () => {
     if (rec && rec.state === "recording") return rec.stop();
-    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }), c = []; rec = new MediaRecorder(st); rec.ondataavailable = (e) => c.push(e.data);
-      rec.onstop = () => { st.getTracks().forEach((t) => t.stop()); $("#pb").src = URL.createObjectURL(new Blob(c, { type: rec.mimeType })); $("#pb").classList.remove("hide"); $("#rec").textContent = "🎙️ سجّل تاني"; $("#rs").textContent = "تم ✓"; };
-      rec.start(); $("#rec").textContent = "⏹ وقف"; $("#rs").textContent = "بيسجّل…"; setTimeout(() => rec.state === "recording" && rec.stop(), 120000);
-    } catch { $("#rs").textContent = "اسمح للميكروفون من إعدادات المتصفح."; }
+    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }), parts = []; rec = new MediaRecorder(st, MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 32000 } : {}); rec.ondataavailable = (e) => parts.push(e.data);
+      rec.onstop = () => { st.getTracks().forEach((t) => t.stop()); blob = new Blob(parts, { type: (rec.mimeType || "audio/webm").split(";")[0] }); $("#pb").src = URL.createObjectURL(blob); $("#pb").classList.remove("hide"); $("#rec").textContent = X.again; $("#rs").textContent = X.recd; };
+      rec.start(); $("#rec").textContent = X.stop; $("#rs").textContent = X.recing; setTimeout(() => rec.state === "recording" && rec.stop(), 120000);
+    } catch { $("#rs").textContent = X.mic; }
   };
-  $("#send").onclick = () => { $("#status").className = "st done"; $("#status").textContent = "✅ اتسلّم"; $("#send").classList.add("hide"); $("#after").classList.remove("hide"); $("#after").scrollIntoView({ behavior: "smooth" }); };
+  $("#send").onclick = async () => {
+    const text = $("#txt").value.trim(), m = $("#sm");
+    if (text.length < 10 && !blob) { m.className = "msg err"; m.textContent = X.empty; return; }
+    $("#send").disabled = true; m.className = "msg"; m.textContent = X.checking;
+    let audio_key = null;
+    if (blob && blob.size > 1000 && c.ai) { const u = await fetch("/api/upload?kind=hw", { method: "POST", headers: { "Content-Type": blob.type || "audio/webm" }, body: blob }).then((r) => r.json()).catch(() => ({})); audio_key = u.key || null; }
+    const r = c.ai ? await post("/api/ai/homework", { text, task, level: "A1", audio_key }) : { ok: false };
+    m.textContent = ""; $("#status").className = "st done"; $("#status").textContent = X.done; $("#send").classList.add("hide"); $("#after").classList.remove("hide");
+    $("#aiOut").innerHTML = r.ok && r.ai && (r.ai.writing || r.ai.speaking) ? DD.aiWriting(r.ai.writing) + DD.aiSpeaking(r.ai.speaking) : `<div class="aibox"><div class="h">${icon("sparkles")}</div>${r.error ? esc(r.error) : X.aiOff}</div>`;
+    $("#after").scrollIntoView({ behavior: "smooth" });
+  };
 })();
 </script>
 </body>

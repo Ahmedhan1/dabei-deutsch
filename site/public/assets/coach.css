@@ -1,0 +1,9 @@
+:root{--line:#E6E9F0;--sh2:0 20px 60px rgba(11,18,34,.16);--f:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif}
+.coach .f{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;width:100%}.coach .btn{font:600 14px var(--f);border:0;border-radius:10px;padding:8px 14px;background:#1E2A44;color:#fff;cursor:pointer}.coach .ic,.coach-btn .ic{width:20px;height:20px;vertical-align:middle}
+/* coach widget */
+.coach-btn{position:fixed;bottom:20px;inset-inline-end:20px;z-index:70;display:flex;gap:8px;align-items:center;background:#4B3FB5;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 15px var(--f);box-shadow:0 12px 30px rgba(75,63,181,.4);cursor:pointer}
+.coach{position:fixed;bottom:84px;inset-inline-end:20px;z-index:71;width:min(400px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));background:#fff;border-radius:20px;box-shadow:var(--sh2);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}.coach.open{display:flex}
+.coach header{background:#4B3FB5;color:#fff;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}.coach header button{background:none;border:0;color:#fff;cursor:pointer}
+.coach .msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FAFAFE}.coach .m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.55;white-space:pre-wrap}.coach .m.u{align-self:flex-end;background:#4B3FB5;color:#fff}.coach .m.a{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+html[dir=rtl] .coach .m.u{align-self:flex-start}html[dir=rtl] .coach .m.a{align-self:flex-end}
+.coach form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.coach form input{flex:1}

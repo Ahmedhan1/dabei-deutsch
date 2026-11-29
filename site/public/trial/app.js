@@ -1,4 +1,4 @@
-/* Easy German B1 – interactive edition. No build step, no external libraries.
+/* Easy German A1 – interactive edition. No build step, no external libraries.
    Data: window.BOOK (book-data.js, generated from 02_content). Storage: localStorage only (this device). */
 (function () {
   "use strict";
@@ -110,7 +110,7 @@
     sidebar();
     $("#main").innerHTML = `<div class="hero"><div class="wrap"><div class="k">${esc(B.series)} · ${esc(B.book.label)} · ${esc(B.book.code)}</div>
       <div class="home-hero"><img class="cover" src="img/cover.jpg" alt="Buchcover" onerror="this.style.display='none'"><div><h1>${esc(B.book.subtitle)}</h1><p class="hook">${CH.length} Kapitel – jedes Kapitel ist ein echtes Easy-German-Video. Watch, read along, learn the words, practise and speak.</p>
-      <p class="hook" style="font-size:15px;color:#D8C8E8">So geht's: Kapitel wählen → Start → Video &amp; Transkript → Wortschatz → Grammatik → Übungen → Sprechen. Gespeicherte Wörter (☆) werden zu Karteikarten.</p>
+      <p class="hook" style="font-size:15px;color:#A8C2A4">So geht's: Kapitel wählen → Start → Video &amp; Transkript → Wortschatz → Grammatik → Übungen → Sprechen. Gespeicherte Wörter (☆) werden zu Karteikarten.</p>
       ${CH.length ? `<button class="btn" id="continue">▶ ${resumeLabel()}</button>` : ""}</div></div></div></div>
       <div class="wrap"><div class="sec-title"><span class="l">≡</span><h2>Kapitel</h2></div>
       <div class="chapter-cards">${CH.map(c => `<button data-kap="${c.kap}"><img src="img/${c.video_id}.jpg" alt=""><div class="c"><span>Kapitel ${c.kap} · ${mmss(c.duration_s)} min</span><b>${esc(c.title_de)}</b><span>${esc(c.title_en)}</span>${progressBar(c)}</div></button>`).join("")}</div>
@@ -132,7 +132,7 @@
   const TABS = [["start", "Start"], ["video", "Video & Transkript"], ["words", "Wortschatz"], ["grammar", "Grammatik"], ["practice", "Übungen"], ["speak", "Sprechen"]];
   function renderChapter(ch, tab) {
     curChapter = ch; S.opened[ch.kap] = Date.now(); save(); sidebar(ch.kap);
-    $("#main").innerHTML = `<div class="hero"><div class="wrap"><div class="k">Kapitel ${ch.kap} · Video ${ch.episode} der B1-Playlist</div>
+    $("#main").innerHTML = `<div class="hero"><div class="wrap"><div class="k">Kapitel ${ch.kap} · Video ${ch.episode} der A1-Playlist</div>
       <h1>${esc(ch.title_de)}</h1><div class="sub">${esc(ch.title_en)}</div></div></div>
       <div class="tabs"><div class="wrap" role="tablist">${TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === tab}" data-tab="${k}">${l}</button>`).join("")}</div></div>
       <div class="wrap" id="tabBody" role="tabpanel"></div>`;
@@ -152,7 +152,7 @@
         <button class="btn" id="goVideo">▶ Video & Transkript</button></div></div>
       ${ch.frames && ch.frames.length ? `${sec("▶", "Szenen aus dem Video")}<div class="scenes">${ch.frames.map(f => `<button class="scene" data-t="${f.t}"><img src="img/${f.file}" alt="Szene bei ${mmss(f.t)}" loading="lazy"><span>${mmss(f.t)}${f.approx ? " ca." : ""} · ${esc(f.caption)}</span></button>`).join("")}</div>` : ""}
       ${sec("A", "Das Video")}
-      <div class="card"><span class="tag">Editorial introduction</span><p>${esc(m.intro)}</p><p class="notice"><b>Format:</b> ${esc(m.format)}${m.speakers && m.speakers.length ? ` · <b>Im Video:</b> ${esc(m.speakers.map(s => typeof s === "string" ? s : (s.role ? `${s.name} (${s.role})` : s.name)).join(", "))}` : ""}</p></div>
+      <div class="card"><span class="tag">Editorial introduction</span><p>${esc(m.intro)}</p><p class="notice"><b>Format:</b> ${esc(m.format)}${m.speakers && m.speakers.length ? ` · <b>Im Video:</b> ${esc(m.speakers.join(", "))}` : ""}</p></div>
       <div class="card"><b>Vor dem Sehen · Before you watch</b><ol>${m.before_watch.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
         <label for="pred">Your predictions / Ihre Notizen:</label><textarea id="pred">${esc(S.notes[ch.kap + ":pred"] || "")}</textarea></div>
       ${ch.culture_note && ch.culture_note.text ? `<div class="card" style="background:var(--tint)"><b>🌍 Landeskunde · ${esc(ch.culture_note.title)}</b><p>${esc(ch.culture_note.text)}</p></div>` : ""}`;
@@ -333,7 +333,7 @@
     el.innerHTML = sec("H", "Übungen") + `<p class="notice">Closed exercises are checked automatically with explanations. Open tasks: write your answer, then compare with the model answer.</p>` +
       ch.exercises.map((ex, i) => exBlock(ch, ex, ch.exnum.second + 1 + i)).join("") +
       sec("G", "Deutsch im Alltag") + `<p class="notice"><span class="tag">Neu geschrieben</span> New dialogues written for this book – not from the video.</p>` +
-      ch.real_life.map(d => `<div class="card"><b>${esc(d.title)}</b><p class="notice">${esc(d.context)}</p>${d.lines.map(l => `<p><b style="color:var(--c-primary)">${esc(l.speaker)}:</b> ${esc(l.text)} ${canTTS ? `<button class="btn sm sec tts" data-say="${esc(l.text)}" aria-label="anhören (Computerstimme)">🔊</button>` : ""}</p>`).join("")}</div>`).join("");
+      ch.real_life.map(d => `<div class="card"><b>${esc(d.title)}</b><p class="notice">${esc(d.context)}</p>${d.lines.map(l => `<p><b style="color:var(--green)">${esc(l.speaker)}:</b> ${esc(l.text)} ${canTTS ? `<button class="btn sm sec tts" data-say="${esc(l.text)}" aria-label="anhören (Computerstimme)">🔊</button>` : ""}</p>`).join("")}</div>`).join("");
     wireExercises(ch, el);
     $$(".tts", el).forEach(b => b.onclick = () => speak(b.dataset.say));
   }

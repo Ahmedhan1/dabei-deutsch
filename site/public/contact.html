@@ -2,50 +2,54 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تواصل معانا – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<title>Contact – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
-<style>.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.slots button{font:600 14px var(--f);border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;cursor:pointer}.slots button.on{border-color:var(--gold);background:#FFF6D6}.day{font-weight:700;margin-top:14px;color:var(--navy)}</style>
+<style>.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.slots button{font:600 14px var(--f);border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;cursor:pointer}.slots button.on{border-color:var(--navy2);background:#F1F3F8}.day{font-weight:700;margin-top:14px}
+.ct h3{display:flex;gap:10px;align-items:center}.ct h3 .ic{color:var(--navy2)}</style>
 </head>
 <body>
-<section style="padding-top:50px"><div class="wrap">
-  <div class="center"><div class="eyebrow">تواصل معانا</div><h2>إحنا هنا عشانك</h2><p class="lead">ابعت سؤالك ونرد عليك على واتساب، أو احجز مكالمة تعارف مجانية مع فريقنا.</p></div>
-  <div class="grid g3" id="phones" style="margin-bottom:26px"></div>
-  <div class="grid g2">
-    <div class="card"><h3>✉️ ابعت سؤالك</h3>
-      <form id="qf"><label class="f">الاسم</label><input class="f" name="name" required maxlength="80">
-        <label class="f">رقم الموبايل (واتساب)</label><input class="f de" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx">
-        <label class="f">الموضوع</label><select class="f" name="topic"><option>الاشتراك والأسعار</option><option>المستويات والمحتوى</option><option>مشكلة تقنية</option><option>السفر والشغل</option><option>حاجة تانية</option></select>
-        <label class="f">سؤالك</label><textarea class="f" name="message" rows="5" required maxlength="3000"></textarea>
-        <div id="ts1" style="margin-top:10px"></div><button class="btn navy" style="margin-top:12px;width:100%">ابعت</button><div class="msg" id="qm"></div></form></div>
-    <div class="card"><h3>📅 احجز مكالمة تعارف (مجانًا)</h3><p class="muted mt0">نتكلم عن هدفك ومستواك ونقترح عليك الأنسب. المواعيد بتوقيت القاهرة.</p>
-      <div id="slotWrap"><p class="muted">بنحمّل المواعيد…</p></div>
-      <form id="bf" class="hide"><label class="f">الاسم</label><input class="f" name="name" required maxlength="80">
-        <label class="f">رقم الموبايل (واتساب)</label><input class="f de" name="phone" required inputmode="tel" maxlength="30">
-        <label class="f">عايز تتكلم في إيه؟ (اختياري)</label><input class="f" name="note" maxlength="500">
-        <div id="ts2" style="margin-top:10px"></div><button class="btn gold" style="margin-top:12px;width:100%">احجز الميعاد</button><div class="msg" id="bm"></div></form></div>
+<section style="padding-top:56px"><div class="wrap">
+  <div class="center head"><div class="eyebrow" data-i18n="c_eyebrow"></div><h2 data-i18n="c_title"></h2><p class="lead" data-i18n="c_lead"></p></div>
+  <div class="grid g3 ct" id="phones" style="margin-bottom:22px"></div>
+  <div class="grid g2 ct">
+    <div class="card"><h3><svg class="ic"><use href="/assets/icons.svg#i-mail"/></svg><span data-i18n="c_q"></span></h3>
+      <form id="qf"><label class="f" data-i18n="c_name"></label><input class="f" name="name" required maxlength="80" autocomplete="name">
+        <label class="f" data-i18n="c_phone"></label><input class="f de" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel">
+        <label class="f" data-i18n="c_topic"></label><select class="f" name="topic" id="topic"></select>
+        <label class="f" data-i18n="c_msg"></label><textarea class="f" name="message" rows="5" required maxlength="3000"></textarea>
+        <div id="ts1" style="margin-top:10px"></div><button class="btn navy block" style="margin-top:12px" data-i18n="c_send"></button><div class="msg" id="qm"></div></form></div>
+    <div class="card"><h3><svg class="ic"><use href="/assets/icons.svg#i-calendar"/></svg><span data-i18n="c_book"></span></h3><p class="muted mt0" data-i18n="c_book_lead"></p>
+      <div id="slotWrap"><p class="muted" data-i18n="c_loading"></p></div>
+      <form id="bf" class="hide"><label class="f" data-i18n="c_name"></label><input class="f" name="name" required maxlength="80" autocomplete="name">
+        <label class="f" data-i18n="c_phone"></label><input class="f de" name="phone" required inputmode="tel" maxlength="30" autocomplete="tel">
+        <label class="f" data-i18n="c_note"></label><input class="f" name="note" maxlength="500">
+        <div id="ts2" style="margin-top:10px"></div><button class="btn gold block" style="margin-top:12px" data-i18n="c_book_btn"></button><div class="msg" id="bm"></div></form></div>
   </div>
 </div></section>
 <script src="/assets/site.js"></script>
 <script>
 (async () => {
-  const { $, esc, wa, post } = DD;
+  const { $, esc, wa, post, icon, t, L, lang } = DD;
   const c = await DD.mount("/contact");
-  const grp = [["sales", "المبيعات والاشتراك", "💳"], ["support", "الدعم الفني", "🛠️"], ["trainer", "الترينر", "🧑‍🏫"]];
-  $("#phones").innerHTML = grp.map(([k, t, i]) => `<div class="card"><h3>${i} ${t}</h3>${(c.phones?.[k] || []).map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0"><b class="de">${esc(p.number)}</b>${p.whatsapp ? `<a class="btn wa sm" href="${wa(p.number, c.wa_ask)}" target="_blank" rel="noopener">واتساب</a>` : `<a class="btn ghost sm" href="tel:${esc(p.number)}">اتصال</a>`}</div>`).join("")}</div>`).join("");
+  const loc = lang === "ar" ? "ar-EG" : lang === "de" ? "de-DE" : "en-GB";
+  const grp = [["sales", "g_sales", "phone"], ["support", "g_support", "headset"], ["trainer", "g_trainer", "school"]];
+  $("#phones").innerHTML = grp.map(([k, lbl, ic]) => `<div class="card"><h3>${icon(ic)} ${t(lbl)}</h3>${(c.phones?.[k] || []).map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:8px"><b class="de">${esc(p.number)}</b>${p.whatsapp ? `<a class="btn wa sm" href="${wa(p.number, L(c.wa_ask))}" target="_blank" rel="noopener">${icon("brand-whatsapp")} ${t("wa")}</a>` : `<a class="btn soft sm" href="tel:${esc(p.number)}">${icon("phone")} ${t("call")}</a>`}</div>`).join("")}</div>`).join("");
+  $("#topic").innerHTML = t("c_topics").map((x) => `<option>${esc(x)}</option>`).join("");
   const t1 = await DD.turnstile($("#ts1")), t2 = await DD.turnstile($("#ts2"));
   $("#qf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.ts = t1(); const m = $("#qm"); m.className = "msg"; m.textContent = "…";
-    const r = await post("/api/question", d); m.className = "msg " + (r.ok ? "ok" : "err"); m.textContent = r.ok ? "وصلنا سؤالك ✓ هنرد عليك على واتساب قريب." : r.error; if (r.ok) e.target.reset(); };
+    const r = await post("/api/question", d); m.className = "msg " + (r.ok ? "ok" : "err"); m.textContent = r.ok ? t("c_sent") : r.error; if (r.ok) e.target.reset(); };
   let slot = null;
   const r = await fetch("/api/slots").then((x) => x.json()).catch(() => ({ slots: [] }));
-  if (!r.slots.length) $("#slotWrap").innerHTML = `<p class="muted">مفيش مواعيد متاحة دلوقتي. كلمنا على واتساب ونحدد ميعاد.</p><a class="btn wa" href="${wa(DD.salesNumber(c), "أهلاً، عايز أحجز مكالمة تعارف.")}" target="_blank" rel="noopener">احجز على واتساب</a>`;
+  if (!r.slots.length) $("#slotWrap").innerHTML = `<p class="muted">${t("c_none")}</p><a class="btn wa" href="${wa(DD.salesNumber(c), L(c.wa_ask))}" target="_blank" rel="noopener">${icon("brand-whatsapp")} ${t("c_book_wa")}</a>`;
   else {
-    const byDay = {}; r.slots.forEach((s) => { const d = new Date(s.starts_at); const k = d.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Cairo" }); (byDay[k] = byDay[k] || []).push(s); });
-    $("#slotWrap").innerHTML = Object.entries(byDay).map(([d, l]) => `<div class="day">${d}</div><div class="slots">${l.map((s) => `<button type="button" data-id="${s.id}">${new Date(s.starts_at).toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" })}</button>`).join("")}</div>`).join("");
+    const byDay = {}; r.slots.forEach((s) => { const k = new Date(s.starts_at).toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Cairo" }); (byDay[k] = byDay[k] || []).push(s); });
+    $("#slotWrap").innerHTML = Object.entries(byDay).map(([d, l]) => `<div class="day">${d}</div><div class="slots">${l.map((s) => `<button type="button" data-id="${s.id}">${new Date(s.starts_at).toLocaleTimeString(loc, { hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" })}</button>`).join("")}</div>`).join("");
     $("#slotWrap").onclick = (e) => { const b = e.target.closest("button[data-id]"); if (!b) return; document.querySelectorAll(".slots button").forEach((x) => x.classList.toggle("on", x === b)); slot = +b.dataset.id; $("#bf").classList.remove("hide"); };
   }
   $("#bf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.slot_id = slot; d.ts = t2(); const m = $("#bm"); m.className = "msg"; m.textContent = "…";
-    const x = await post("/api/book", d); m.className = "msg " + (x.ok ? "ok" : "err"); m.textContent = x.ok ? "تم الحجز ✓ هنكلمك في الميعاد على واتساب." : x.error; if (x.ok) { e.target.reset(); document.querySelector(".slots button.on")?.remove(); } };
+    const x = await post("/api/book", d); m.className = "msg " + (x.ok ? "ok" : "err"); m.textContent = x.ok ? t("c_booked") : x.error; if (x.ok) { e.target.reset(); document.querySelector(".slots button.on")?.remove(); } };
 })();
 </script>
 </body>
