@@ -17,4 +17,5 @@ binding = "LIC"
 id = "17a4d70090de4f6ebdebd0bcf622b5d2"
 
 [vars]
+GOOGLE_CLIENT_ID = "1034143294736-ln0nfrhtbf9eblevo8j7l9c67njveo13.apps.googleusercontent.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAGYcaAV00RiRTjKf"

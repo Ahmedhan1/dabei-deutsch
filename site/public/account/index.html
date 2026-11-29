@@ -61,7 +61,7 @@
   $("#fR").onsubmit = async (e) => { e.preventDefault(); done(await post("/api/auth/register", { ...Object.fromEntries(new FormData(e.target)), ts: ts() })); };
   if (c.google) {
     $("#gbox").classList.remove("hide");
-    const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.onload = () => {
+    const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.onerror = () => $("#gbox").classList.add("hide"); s.onload = () => { if (!window.google || !google.accounts) { $("#gbox").classList.add("hide"); return; }
       google.accounts.id.initialize({ client_id: c.google, callback: async (resp) => done(await post("/api/auth/google", { credential: resp.credential })) });
       google.accounts.id.renderButton($("#gbtn"), { theme: "outline", size: "large", text: "continue_with", locale: lang, width: 360 });
     }; document.head.appendChild(s);

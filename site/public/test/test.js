@@ -62,8 +62,8 @@
     const icons = ["book-2", "notebook", "headset", "microphone"];
     box.innerHTML = `<div class="card tcard"><div class="eyebrow">${TX.eyebrow}</div><h2 class="mt0">${TX.h}</h2><p class="muted">${TX.intro}</p>
       <div class="grid g4 parts">${[0, 1, 2, 3].map((i) => `<div class="part">${icon(icons[i])}<b>${i === 3 ? TX.parts[3] + " + " + TX.parts[4] : TX.parts[i]}</b><small class="muted">${TX.dur[i]}</small></div>`).join("")}</div>
-      <label class="f">${TX.goal}</label><select class="f" id="goal"><option value="">${TX.pick}</option>${TX.goals.map((g) => `<option>${esc(g)}</option>`).join("")}</select>
-      <label class="f">${TX.self}</label><select class="f" id="self">${TX.selfs.map((s, i) => `<option value="${i}"${i === 1 ? " selected" : ""}>${esc(s)}</option>`).join("")}</select>
+      <label class="f" for="goal">${TX.goal}</label><select class="f" id="goal"><option value="">${TX.pick}</option>${TX.goals.map((g) => `<option>${esc(g)}</option>`).join("")}</select>
+      <label class="f" for="self">${TX.self}</label><select class="f" id="self">${TX.selfs.map((s, i) => `<option value="${i}"${i === 1 ? " selected" : ""}>${esc(s)}</option>`).join("")}</select>
       <p class="muted" style="font-size:14px;display:flex;gap:8px">${icon("bolt")} ${TX.tip}</p><button class="btn gold block" id="go">${TX.start} ${icon("arrow-right", "ic flipx")}</button></div>`;
     $("#go").onclick = () => { S.goal = $("#goal").value; S.start = Math.min(+$("#self").value, 2); grammar(); };
   }
