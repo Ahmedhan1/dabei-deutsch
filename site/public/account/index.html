@@ -48,14 +48,16 @@
     de: { st: "Lernbereich", list: ["Lektionen und Bücher an einem Ort", "Hausaufgaben mit KI-Sofortkorrektur und Trainer", "Wöchentliche Sprechstunde buchen", "Prüfungen bestehen, Zertifikat erhalten", "Punkte, Wettbewerbe und Monatspreise"], tL: "Einloggen", tR: "Konto erstellen", login: "Handynummer oder E-Mail", pw: "Passwort", bL: "Einloggen", forgot: "Passwort vergessen? Schreib dem Support per WhatsApp – wir setzen ein neues.", name: "Vollständiger Name (steht auf dem Zertifikat)", phone: "Handy (WhatsApp)", mail: "E-Mail (optional)", rpw: "Passwort (mind. 8 Zeichen)", bR: "Konto erstellen", or: "oder", first: "Vorname", last: "Nachname", country: "Land", city: "Stadt", bd: "Geburtsdatum", bp: "Geburtsort" } }[lang];
   const c = await DD.mount();
   const me = await fetch("/api/me").then((r) => r.json()).catch(() => ({}));
-  if (me.ok) return location.replace(new URLSearchParams(location.search).get("next") === "/test/" ? "/test/" : "/app/");
+  const nxt = new URLSearchParams(location.search).get("next"), dest = nxt && /^\/[\w\/-]*$/.test(nxt) ? nxt : "/app/", isTrial = new URLSearchParams(location.search).has("trial");
+  if (me.ok) return location.replace(dest);
   $("#sTitle").textContent = X.st; $("#sList").innerHTML = X.list.map((x) => `<li>${icon("check")}<span>${x}</span></li>`).join("");
   [["tL", "tL"], ["tR", "tR"], ["lLogin", "login"], ["lPw", "pw"], ["bL", "bL"], ["forgot", "forgot"], ["rFirst", "first"], ["rLast", "last"], ["rCountry", "country"], ["rCity", "city"], ["rBd", "bd"], ["rBp", "bp"], ["rPhone", "phone"], ["rMail", "mail"], ["rPw", "rpw"], ["bR", "bR"], ["orT", "or"]].forEach(([id, k]) => ($("#" + id).textContent = X[k]));
   const sup = ((c.phones?.support || [])[0] || {}).number; if (sup) $("#forgot").innerHTML = `${esc(X.forgot)} <a href="${wa(sup, L(c.wa_ask))}" target="_blank" rel="noopener" class="de">${esc(sup)}</a>`;
   const tab = (r) => { $("#tL").classList.toggle("on", !r); $("#tR").classList.toggle("on", r); $("#fL").classList.toggle("hide", r); $("#fR").classList.toggle("hide", !r); $("#m").textContent = ""; };
-  $("#tL").onclick = () => tab(false); $("#tR").onclick = () => tab(true); if (location.hash === "#register") tab(true);
+  $("#tL").onclick = () => tab(false); $("#tR").onclick = () => tab(true); if (location.hash === "#register" || isTrial) tab(true);
+  if (isTrial) { const TB = { ar: "🎁 اعمل حساب مجاني في دقيقة (أو ادخل بحسابك / بجوجل) ويتفتحلك فصل A1.2 كامل مجانًا لمدة 24 ساعة: فيديوهات وتفريغ، شادوينج، واجب ومدرّب ذكي بيصحح.", en: "🎁 Create a free account in a minute (or log in / use Google) and the full A1.2 chapter unlocks for 24 hours: videos with transcript, shadowing, homework and an AI coach.", de: "🎁 Erstelle in einer Minute ein Gratis-Konto (oder logge dich ein / mit Google) – dann ist Kapitel A1.2 24 Stunden komplett frei: Videos mit Transkript, Shadowing, Hausaufgabe und KI-Coach." };
+    $("#fL").insertAdjacentHTML("beforebegin", `<div style="margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#FFF4CC;color:#5A4300;font-weight:600;line-height:1.6">${esc(TB[lang] || TB.ar)}</div>`); }
   const ts = await DD.turnstile($("#ts"));
-  const nxt = new URLSearchParams(location.search).get("next"), dest = nxt && /^\/[\w\/-]*$/.test(nxt) ? nxt : "/app/";
   const done = (r) => { if (r.ok) location.replace(dest); else { $("#m").className = "msg err"; $("#m").textContent = r.error || "…"; } };
   $("#fL").onsubmit = async (e) => { e.preventDefault(); done(await post("/api/auth/login", Object.fromEntries(new FormData(e.target)))); };
   $("#fR").onsubmit = async (e) => { e.preventDefault(); done(await post("/api/auth/register", { ...Object.fromEntries(new FormData(e.target)), ts: ts() })); };

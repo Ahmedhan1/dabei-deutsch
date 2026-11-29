@@ -45,6 +45,11 @@
       cpT: "Profil vervollständigen", cpX: "Diese Angaben stehen genau so auf deinen Zertifikaten, und wir brauchen sie für den Kontakt.", first: "Vorname", last: "Nachname", country: "Land", city: "Stadt", bdate: "Geburtsdatum", bplace: "Geburtsort", cpSave: "Speichern & weiter",
       lbTitle: "Champions des Monats", lbX: "Punkte: Hausaufgabe 10 + 5 pünktlich · Sitzung 10 · Prüfung 50 · sehr gute Hausaufgabe 10.", phone: "Handynummer", newPw: "Neues Passwort (optional)", save: "Speichern", saved: "Gespeichert ✓", ui: "Sprache" },
   }[lang];
+  const TRX = {"ar": ["🎁 الفصل المجاني A1.2 مستنيك", "24 ساعة كاملة تجرب فيها كل حاجة: فيديوهات بتفريغ متزامن، شادوينج بصوتك، واجب ومدرّب ذكي بيصحح فورًا. الوقت بيبدأ أول ما تفتحه.", "افتح الفصل المجاني", "⏳ الفصل المجاني مفتوح دلوقتي", "باقيلك", "كمّل الفصل", "انتهت التجربة المجانية", "عجبك؟ اشترك وكمّل الكورس كله مع ترينر وسيشنز كلام."], "en": ["🎁 Your free A1.2 chapter is waiting", "24 full hours to try everything: videos with synced transcript, shadowing with your voice, homework and an AI coach that corrects instantly. The clock starts when you open it.", "Open the free chapter", "⏳ Your free chapter is open", "Time left", "Continue the chapter", "Free trial ended", "Liked it? Subscribe and continue the whole course with a trainer and speaking sessions."], "de": ["🎁 Dein Gratis-Kapitel A1.2 wartet", "24 Stunden alles testen: Videos mit synchronem Transkript, Shadowing mit deiner Stimme, Hausaufgabe und KI-Coach mit Sofortkorrektur. Die Zeit startet beim ersten Öffnen.", "Gratis-Kapitel öffnen", "⏳ Dein Gratis-Kapitel ist offen", "Noch", "Weiterlernen", "Gratis-Test beendet", "Gefallen? Abonniere und lerne den ganzen Kurs mit Trainer und Sprechstunden."]}[lang];
+  const trialCard = () => { const u = ME.trial, n = Date.now();
+    if (u && u <= n) return `<div class="card" style="margin-bottom:14px;background:#F6F7FB"><h3 class="mt0">${TRX[6]}</h3><p class="muted" style="margin-bottom:0">${TRX[7]}</p></div>`;
+    const left = u ? Math.max(1, Math.round((u - n) / 36e5)) : 0;
+    return `<div class="card" style="margin-bottom:14px;border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${u ? TRX[3] : TRX[0]}</h3><p class="muted">${u ? `${TRX[4]}: <b class="de">${left}h</b>` : TRX[1]}</p><a class="btn gold" href="/trial/">${icon("player-play")} ${u ? TRX[5] : TRX[2]}</a></div>`; };
   const loc = lang === "ar" ? "ar-EG" : lang === "de" ? "de-DE" : "en-GB";
   const dt = (s, o = { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) => new Date(s).toLocaleString(loc, { timeZone: "Africa/Cairo", ...o });
   const api = (p) => fetch(p).then((r) => r.json());
@@ -81,7 +86,7 @@
     async home() {
       if (!active) {
         const num = DD.salesNumber(C);
-        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + plCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, DD.fill(C.wa_buy, { package: "-", price: "-", name: ME.user.name, level: localStorage.getItem("dd_level") || "-" }))}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
+        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + plCard() + trialCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, DD.fill(C.wa_buy, { package: "-", price: "-", name: ME.user.name, level: localStorage.getItem("dd_level") || "-" }))}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
         return;
       }
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;

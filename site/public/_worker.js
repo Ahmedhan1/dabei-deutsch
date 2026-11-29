@@ -133,6 +133,15 @@ async function trialPass(env, req) {
   if (!exp || !s || !safeEq(await hmac(env.SECRET, `trial:${exp}:${id}`), s)) return null;
   return +exp > Date.now() ? { exp: +exp, id: +id } : null;
 }
+// A logged-in account gets the free chapter once (24 h from the first open), on any device.
+async function accountTrial(env, req, u) {
+  const prev = await env.DB.prepare("SELECT id, trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
+  if (prev) return { exp: Date.parse(prev.trial_until), id: prev.id };
+  const s = await getSettings(env), until = Date.now() + (+(s.trial?.hours || 24)) * 3600e3;
+  const r = await env.DB.prepare("INSERT INTO leads (created, name, phone, email, goal, trial_until, lang, user_id, review, country, city) VALUES (?1,?2,?3,?4,'free chapter',?5,?6,?7,'trial',?8,?9) RETURNING id")
+    .bind(new Date().toISOString(), [u.first_name, u.last_name].filter(Boolean).join(" ") || u.name || "", u.phone || "", u.email || "", new Date(until).toISOString(), lang((req.headers.get("Accept-Language") || "").slice(0, 2)), u.id, u.country || "", u.city || "").first();
+  return { exp: until, id: r.id };
+}
 async function trialCookie(env, exp, id) { return `ddt=${exp}.${id}.${await hmac(env.SECRET, `trial:${exp}:${id}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${Math.max(0, Math.round((exp - Date.now()) / 1000))}`; }
 
 // ---------- AI (Groq first, Gemini as fallback; both have free tiers) ----------
@@ -223,11 +232,18 @@ async function api(req, env, ctx, p) {
   const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method;
 
   if (p === "/trial/book-data.js") {
-    const t = await trialPass(env, req);
-    if (!t) return new Response(`location.replace("/test/?trial=1");`, { headers: { "Content-Type": "application/javascript", "Cache-Control": "no-store" } });
+    const js = (b, x = {}) => new Response(b, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", ...x } });
+    let t = await trialPass(env, req), extra = {};
+    if (!t) {
+      const u = await userSession(env, req);
+      if (!u) return js(`location.replace("/account/?trial=1&next="+encodeURIComponent(location.pathname));`);
+      t = await accountTrial(env, req, u);
+      if (!(t.exp > Date.now())) return js(`alert(${JSON.stringify(msg(req, "trialUsed"))});location.replace("/#packages");`);
+      extra = { "Set-Cookie": await trialCookie(env, t.exp, t.id) };
+    }
     const o = await env.UPLOADS.get("private/trial-book-data.js");
     if (!o) return new Response("/* missing */", { status: 404 });
-    return new Response(await o.text() + `\nwindow.TRIAL_UNTIL=${t.exp};\n`, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", ...H } });
+    return js(await o.text() + `\nwindow.TRIAL_UNTIL=${t.exp};\n`, { ...H, ...extra });
   }
 
   if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, env, p, ctx);
@@ -377,7 +393,7 @@ async function api(req, env, ctx, p) {
         bookings_next: (await q("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE s.starts_at > ?1 AND b.status = 'booked'", now())).n,
         ai_today: ((await q("SELECT n FROM hits WHERE k = ?1", "ai:" + today)) || { n: 0 }).n,
         students_active: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active'")).n, students_pending: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'pending'")).n,
-        queue: (await q("SELECT COUNT(*) n FROM submissions WHERE status = 'submitted'")).n, placements_pending: (await q("SELECT COUNT(*) n FROM leads WHERE user_id IS NOT NULL AND (review IS NULL OR review <> 'released')")).n, unread: (await q("SELECT COUNT(*) n FROM messages WHERE sender = 'student' AND seen = 0")).n, certs: (await q("SELECT COUNT(*) n FROM certificates")).n,
+        queue: (await q("SELECT COUNT(*) n FROM submissions WHERE status = 'submitted'")).n, placements_pending: (await q("SELECT COUNT(*) n FROM leads WHERE user_id IS NOT NULL AND (review IS NULL OR review NOT IN ('released', 'trial'))")).n, unread: (await q("SELECT COUNT(*) n FROM messages WHERE sender = 'student' AND seen = 0")).n, certs: (await q("SELECT COUNT(*) n FROM certificates")).n,
         ai_ready: { groq: !!env.GROQ_API_KEY, gemini: !!env.GEMINI_API_KEY, mock: !!env.AI_MOCK },
         levels: (await DB.prepare("SELECT level, COUNT(*) n FROM leads GROUP BY level ORDER BY level").all()).results,
         goals: (await DB.prepare("SELECT goal, COUNT(*) n FROM leads GROUP BY goal ORDER BY n DESC LIMIT 6").all()).results,
@@ -614,8 +630,9 @@ async function studentApi(req, env, p, ctx) {
     const ex = level ? await examStatus(env, u.id, level) : null;
     const streak = (await DB.prepare("SELECT DISTINCT substr(created,1,10) d FROM points WHERE user_id = ?1 ORDER BY d DESC LIMIT 60").bind(u.id).all()).results.map((x) => x.d);
     let st = 0; for (let i = 0; i < streak.length; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); if (streak.includes(d)) st++; else if (i > 0) break; }
-    const pl = await q("SELECT id, created, level, review, final, cert_id FROM leads WHERE user_id = ?1 ORDER BY id DESC LIMIT 1", u.id);
-    return json({ ok: true, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
+    const pl = await q("SELECT id, created, level, review, final, cert_id FROM leads WHERE user_id = ?1 AND COALESCE(review, '') <> 'trial' ORDER BY id DESC LIMIT 1", u.id);
+    const tr = await DB.prepare("SELECT trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
+    return json({ ok: true, trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
   }
   if (p === "/api/placement" && Mth === "POST") {
     if (await limited(env, "pl:" + u.id, 4, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
@@ -636,7 +653,7 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, id: r.id, trial, trial_until: until }, 200, trial === "active" ? { "Set-Cookie": await trialCookie(env, until, r.id) } : {});
   }
   if (p === "/api/me/placement") {
-    const pl = await DB.prepare("SELECT * FROM leads WHERE user_id = ?1 ORDER BY id DESC LIMIT 1").bind(u.id).first();
+    const pl = await DB.prepare("SELECT * FROM leads WHERE user_id = ?1 AND COALESCE(review, '') <> 'trial' ORDER BY id DESC LIMIT 1").bind(u.id).first();
     if (!pl) return json({ ok: true, placement: null });
     if (pl.review !== "released") return json({ ok: true, placement: { id: pl.id, created: pl.created, review: pl.review } });
     return json({ ok: true, placement: { id: pl.id, created: pl.created, review: pl.review, level: pl.level, scores: JSON.parse(pl.scores || "{}"), detail: JSON.parse(pl.detail || "{}"), final: JSON.parse(pl.final || "{}"), ai: pl.ai ? JSON.parse(pl.ai) : null, cert_id: pl.cert_id, note: pl.note } });
@@ -764,7 +781,7 @@ async function staffApi(req, env, p, staff) {
   if (p === "/api/admin/whoami") return json({ ok: true, role: staff.role, uid: staff.uid });
   if (p === "/api/admin/placements") {
     if (Mth === "GET") {
-      const r = (await DB.prepare(`SELECT l.*, u.first_name, u.last_name, u.birth_date, u.birth_place, u.country ucountry, u.city ucity, u.email uemail, u.status ustatus FROM leads l LEFT JOIN users u ON u.id = l.user_id ORDER BY l.id DESC LIMIT 2000`).all()).results;
+      const r = (await DB.prepare(`SELECT l.*, u.first_name, u.last_name, u.birth_date, u.birth_place, u.country ucountry, u.city ucity, u.email uemail, u.status ustatus FROM leads l LEFT JOIN users u ON u.id = l.user_id WHERE COALESCE(l.review, '') <> 'trial' ORDER BY l.id DESC LIMIT 2000`).all()).results;
       return json(r.map((x) => ({ ...x, scores: JSON.parse(x.scores || "{}"), detail: JSON.parse(x.detail || "{}"), ai: x.ai ? JSON.parse(x.ai) : null, final: x.final ? JSON.parse(x.final) : null })));
     }
     const b = await body(req, 10000), l = await DB.prepare("SELECT * FROM leads WHERE id = ?1").bind(int(b.id)).first();
