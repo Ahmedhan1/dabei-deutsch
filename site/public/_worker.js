@@ -59,7 +59,7 @@ const DEFAULT_SETTINGS = {
     ],
     discounts: { 2: 10, 3: 15, 4: 20 },
   },
-  ai: { enabled: true, order: ["groq", "gemini"], groq_model: "openai/gpt-oss-120b", gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash", whisper_model: "whisper-large-v3-turbo", daily_cap: 3000, chat: true },
+  ai: { enabled: true, order: ["groq", "gemini"], groq_model: "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b", gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash", whisper_model: "whisper-large-v3-turbo,whisper-large-v3", daily_cap: 3000, chat: true },
   signature: { img: "", name: "", title: "" },
   trial: { hours: 24, book: "A1.2" },
 };
@@ -96,6 +96,8 @@ async function getSettings(env) {
   const rows = (await env.DB.prepare("SELECT key, value FROM settings").all()).results || [];
   const s = structuredClone(DEFAULT_SETTINGS);
   for (const r of rows) { try { s[r.key] = JSON.parse(r.value); } catch {} }
+  if (s.ai.groq_model === "openai/gpt-oss-120b") s.ai.groq_model = DEFAULT_SETTINGS.ai.groq_model;
+  if (s.ai.whisper_model === "whisper-large-v3-turbo") s.ai.whisper_model = DEFAULT_SETTINGS.ai.whisper_model;
   if (/llama-3\.3|^gemini-2\.5-flash$/.test(String(s.ai.groq_model) + "|" + String(s.ai.gemini_model))) { s.ai.groq_model = DEFAULT_SETTINGS.ai.groq_model; s.ai.gemini_model = DEFAULT_SETTINGS.ai.gemini_model; }
   return s;
 }
@@ -155,12 +157,14 @@ async function llm(env, cfg, system, turns, wantJson) {
   const errors = [];
   for (const prov of cfg.order || ["groq", "gemini"]) {
     try {
-      if (prov === "groq" && env.GROQ_API_KEY) {
+      if (prov === "groq" && env.GROQ_API_KEY) for (const gq of String(cfg.groq_model || "").split(",").map((x) => x.trim()).filter(Boolean)) try {
         const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({ model: cfg.groq_model, temperature: 0.3, max_tokens: 1800, messages: [{ role: "system", content: system }, ...turns], ...(wantJson ? { response_format: { type: "json_object" } } : {}) }) });
-        if (!r.ok) throw new Error("groq " + r.status);
-        return { text: (await r.json()).choices[0].message.content, provider: "groq" };
-      }
+          body: JSON.stringify({ model: gq, temperature: 0.3, max_tokens: 1800, messages: [{ role: "system", content: system }, ...turns], ...(wantJson ? { response_format: { type: "json_object" } } : {}) }) });
+        if (!r.ok) throw new Error("groq " + gq + " " + r.status);
+        const txt = (await r.json()).choices[0].message.content;
+        if (wantJson) { let ok = null; try { ok = parseJson(txt); } catch {} if (!ok) throw new Error("groq " + gq + " bad json"); }
+        return { text: txt, provider: "groq:" + gq };
+      } catch (e) { errors.push(String(e.message || e)); }
       if (prov === "gemini" && env.GEMINI_API_KEY) for (const gm of String(cfg.gemini_model || "").split(",").map((x) => x.trim()).filter(Boolean)) try {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent`, { method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "Content-Type": "application/json" },
           body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: turns.map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.content }] })),
@@ -176,9 +180,11 @@ async function llm(env, cfg, system, turns, wantJson) {
 async function stt(env, cfg, blob, type) {
   if (env.AI_MOCK) return "Ich heiße Sara und ich komme aus Kairo. Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.";
   if (env.GROQ_API_KEY) {
-    const fd = new FormData(); fd.append("file", new File([blob], "audio." + (type.split("/")[1] || "webm"), { type })); fd.append("model", cfg.whisper_model || "whisper-large-v3-turbo"); fd.append("language", "de"); fd.append("response_format", "json");
+    for (const wm of String(cfg.whisper_model || "whisper-large-v3-turbo").split(",").map((x) => x.trim()).filter(Boolean)) {
+    const fd = new FormData(); fd.append("file", new File([blob], "audio." + (type.split("/")[1] || "webm"), { type })); fd.append("model", wm); fd.append("language", "de"); fd.append("response_format", "json");
     const r = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY }, body: fd });
     if (r.ok) return (await r.json()).text || "";
+    }
   }
   if (env.GEMINI_API_KEY) {
     const b = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
@@ -261,7 +267,7 @@ async function api(req, env, ctx, p) {
   if (p === "/api/trial/status") { const t = await trialPass(env, req); return json({ active: !!t, until: t ? t.exp : null }); }
 
   if (p === "/api/lead" && Mth === "POST") {
-    if (await limited(env, "lead:" + ip, 8, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "lead:" + ip, 40, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req);
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     const name = str(b.name, 80), phone = str(b.phone, 30).replace(/[^\d+]/g, "");
@@ -279,7 +285,7 @@ async function api(req, env, ctx, p) {
   if (p === "/api/upload" && Mth === "POST") {
     const kind = new URL(req.url).searchParams.get("kind") === "hw" ? "hw" : "tests";
     if (kind === "hw" && !(await trialPass(env, req)) && !(await userSession(env, req))) return json({ ok: false, error: msg(req, "trial") }, 403);
-    if (await limited(env, "up:" + ip, 12, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "up:" + ip, 60, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
     const type = (req.headers.get("Content-Type") || "").split(";")[0];
     if (!/^audio\/(webm|ogg|mp4|mpeg|wav|x-m4a|aac)$/.test(type)) return json({ ok: false, error: "unsupported" }, 415);
     const buf = await req.arrayBuffer();
@@ -296,7 +302,7 @@ async function api(req, env, ctx, p) {
     try {
       if (p === "/api/ai/assess") {
         if (!b.id || !safeEq(String(b.token || ""), await hmac(env.SECRET, "lead:" + int(b.id)))) return json({ ok: false }, 403);
-        if (await limited(env, "aa:" + ip, 6, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
+        if (await limited(env, "aa:" + ip, 60, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
         const lead = await env.DB.prepare("SELECT * FROM leads WHERE id = ?1").bind(int(b.id)).first();
         if (!lead) return json({ ok: false }, 404);
         if (lead.ai) return json({ ok: true, ai: JSON.parse(lead.ai) });
@@ -310,7 +316,7 @@ async function api(req, env, ctx, p) {
       }
       if (!(await trialPass(env, req)) && !(await userSession(env, req))) return json({ ok: false, error: msg(req, "trial") }, 403);
       if (p === "/api/ai/homework") {
-        if (await limited(env, "ah:" + ip, 12, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
+        if (await limited(env, "ah:" + ip, 80, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
         const out = {}, lv = str(b.level, 4) || "A1";
         if (str(b.text, 4000).length > 10) out.writing = await assessWriting(env, cfg, L, str(b.task, 600), lv, str(b.text, 4000));
         if (/^hw\/[\w.-]+$/.test(b.audio_key || "")) { const o = await env.UPLOADS.get(b.audio_key); if (o) out.speaking = await assessSpeaking(env, cfg, L, str(b.task, 600), lv, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); }
@@ -318,7 +324,7 @@ async function api(req, env, ctx, p) {
       }
       if (p === "/api/ai/chat") {
         if (!cfg.chat) return json({ ok: false, error: msg(req, "ai") }, 503);
-        if (await limited(env, "ac:" + ip, 40, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
+        if (await limited(env, "ac:" + ip, 150, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
         const turns = (b.messages || []).slice(-10).map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: str(m.content, 1500) })).filter((m) => m.content);
         if (!turns.length || turns[turns.length - 1].role !== "user") return json({ ok: false }, 400);
         const r = await llm(env, cfg, CHAT_SYS(L), turns, false);
@@ -328,7 +334,7 @@ async function api(req, env, ctx, p) {
   }
 
   if (p === "/api/question" && Mth === "POST") {
-    if (await limited(env, "q:" + ip, 6, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "q:" + ip, 25, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 20000);
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     const m = str(b.message, 3000), phone = str(b.phone, 30).replace(/[^\d+]/g, "");
@@ -341,7 +347,7 @@ async function api(req, env, ctx, p) {
     return json({ slots: r.results || [] });
   }
   if (p === "/api/book" && Mth === "POST") {
-    if (await limited(env, "b:" + ip, 4, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "b:" + ip, 15, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 20000);
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     const phone = str(b.phone, 30).replace(/[^\d+]/g, "");
@@ -582,7 +588,7 @@ async function studentApi(req, env, p, ctx) {
   }
   // ----- auth -----
   if (p === "/api/auth/register" && Mth === "POST") {
-    if (await limited(env, "reg:" + ip, 5, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "reg:" + ip, 40, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 5000);
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     const pv = profileVals(b), name = str(b.name, 80) || `${pv.first_name} ${pv.last_name}`.trim(), phone = normPhone(b.phone), email = normEmail(b.email), pw = String(b.password || "");
@@ -593,7 +599,7 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true }, 200, { "Set-Cookie": await userCookie(env, r.id) });
   }
   if (p === "/api/auth/login" && Mth === "POST") {
-    if (await limited(env, "login:" + ip, 12, 900)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "login:" + ip, 40, 900)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 3000), id = str(b.login, 120);
     const u = await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone = ?1 OR email = ?2)").bind(normPhone(id), normEmail(id)).first();
     if (!u || !(await checkPw(String(b.password || ""), u.pass))) return json({ ok: false, error: M[lang(b.lang)].badlogin }, 403);

@@ -27,6 +27,7 @@
 .g2f{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:520px){.g2f{grid-template-columns:1fr}}
 @media(max-width:860px){.auth{grid-template-columns:1fr}.auth .side{padding:36px 22px}}
 </style>
+<style>#gbtn{max-width:100%;overflow:hidden}#gbtn iframe{max-width:100%!important}</style>
 </head>
 <body>
 <div class="auth">
@@ -65,7 +66,7 @@
     $("#gbox").classList.remove("hide");
     const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.onerror = () => $("#gbox").classList.add("hide"); s.onload = () => { if (!window.google || !google.accounts) { $("#gbox").classList.add("hide"); return; }
       google.accounts.id.initialize({ client_id: c.google, callback: async (resp) => done(await post("/api/auth/google", { credential: resp.credential })) });
-      google.accounts.id.renderButton($("#gbtn"), { theme: "outline", size: "large", text: "continue_with", locale: lang, width: 360 });
+      google.accounts.id.renderButton($("#gbtn"), { theme: "outline", size: "large", text: "continue_with", locale: lang, width: Math.max(200, Math.min(360, Math.floor($("#gbox").clientWidth || 300))) });
     }; document.head.appendChild(s);
   }
 })();

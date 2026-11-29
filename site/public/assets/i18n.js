@@ -90,7 +90,15 @@
     el.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = t(e.dataset.i18n)));
     el.querySelectorAll("[data-i18n-ph]").forEach((e) => (e.placeholder = t(e.dataset.i18nPh)));
   }
-  function set(l) { try { localStorage.setItem("dd_lang", l); } catch {} if (forced && l !== forced) { location.href = "/"; return; } const u = new URL(location.href); u.searchParams.delete("lang"); location.href = u.toString(); }
+  // Always reload: assigning the same URL (e.g. "/#packages" or "/app/#acct") would only jump to the anchor.
+  function set(l) {
+    try { localStorage.setItem("dd_lang", l); } catch {}
+    if (forced && l !== forced) { location.href = "/"; return; }
+    const u = new URL(location.href); u.searchParams.delete("lang");
+    if (u.toString() !== location.href) location.replace(u.toString()); else location.reload();
+  }
+  // back/forward cache: a page restored from memory may show the previous language
+  addEventListener("pageshow", (e) => { if (!e.persisted) return; let p = null; try { p = localStorage.getItem("dd_lang"); } catch {} if (LANGS.includes(p) && p !== pref) location.reload(); });
   window.I18N = { lang: cur, pref, forced, langs: LANGS, t, L, apply, set, dict: D };
   document.addEventListener("DOMContentLoaded", () => { apply(); requestAnimationFrame(() => root.classList.remove("i18n-wait")); });
 })();
