@@ -1,9 +1,10 @@
-# easydeutsch deploy
+# dabei Deutsch – deploy
 
-Deploys the Worker `easygerman-a1` and the Pages site `easydeutsch.pages.dev`.
+Two buttons in **Actions**. Both need the repo secret `CLOUDFLARE_API_TOKEN` (Workers Scripts Edit, Workers KV Storage Read, Cloudflare Pages Edit, D1 Edit).
 
-- Book content is **not** in this repo. `stage_from_kv.py` reads the public files (images, fonts, app.js, app.css) from Cloudflare KV at deploy time.
-- `index.html` and `book-data.js` are never copied. They stay behind the licence check in the Worker.
-- Secrets (SECRET, ADMIN_PASSWORD, the API token) are never stored here.
+| Workflow | What it deploys |
+|---|---|
+| Deploy dabei Deutsch website | `site/` → https://dabeideutsch.pages.dev (website, placement test, free trial chapter, admin) |
+| Deploy books (Worker + easydeutsch.pages.dev) | `books/` → the licensed book reader (images from KV, book text stays behind the licence) |
 
-Run: Actions → "Deploy Worker with static assets" → Run workflow. It needs the repo secret `CLOUDFLARE_API_TOKEN`.
+No secrets and no paid book content live here. Admin password, signing key and Turnstile secret are stored in Cloudflare only.

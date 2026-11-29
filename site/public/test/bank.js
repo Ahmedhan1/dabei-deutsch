@@ -1,0 +1,122 @@
+// dabei Deutsch – Einstufungstest. Original items (not taken from Goethe/telc), modelled on their task types.
+// a = index of the correct option. topic = for the detailed report.
+window.BANK = {
+  levels: ["A1", "A2", "B1", "B2"],
+  grammar: {
+    A1: [
+      { q: "Ich ___ aus Ägypten.", o: ["komme", "kommst", "kommt"], a: 0, topic: "Verbkonjugation" },
+      { q: "Wie ___ du? – Ich heiße Sara.", o: ["heiße", "heißt", "heißen"], a: 1, topic: "Verbkonjugation" },
+      { q: "Ich habe ___ Bruder und zwei Schwestern.", o: ["ein", "eine", "einen"], a: 2, topic: "Akkusativ" },
+      { q: "___ wohnst du? – In Kairo.", o: ["Wo", "Wer", "Was"], a: 0, topic: "W-Fragen" },
+      { q: "Am Wochenende ___ wir Fußball.", o: ["spiele", "spielt", "spielen"], a: 2, topic: "Verbkonjugation" },
+      { q: "Ich fahre ___ Bus zur Arbeit.", o: ["mit dem", "mit den", "mit der"], a: 0, topic: "Dativ nach Präpositionen" },
+      { q: "Der Kurs beginnt ___ 9 Uhr.", o: ["am", "um", "im"], a: 1, topic: "Zeitangaben" },
+      { q: "Ich habe Hunger. Ich möchte etwas ___.", o: ["essen", "trinken", "schlafen"], a: 0, topic: "Wortschatz Alltag" },
+      { q: "Das ist meine Mutter. ___ ist Lehrerin.", o: ["Er", "Sie", "Es"], a: 1, topic: "Personalpronomen" },
+    ],
+    A2: [
+      { q: "Gestern ___ ich ins Kino gegangen.", o: ["habe", "bin", "war"], a: 1, topic: "Perfekt (haben/sein)" },
+      { q: "Ich kann nicht kommen, ___ ich krank bin.", o: ["denn", "deshalb", "weil"], a: 2, topic: "Nebensätze (weil/dass)" },
+      { q: "Kannst du ___ bitte helfen?", o: ["mir", "mich", "ich"], a: 0, topic: "Dativ" },
+      { q: "Das Buch liegt ___ Tisch.", o: ["auf den", "auf dem", "auf der"], a: 1, topic: "Wechselpräpositionen" },
+      { q: "Mein Bruder ist zwei Jahre ___ als ich.", o: ["alt", "älter", "am ältesten"], a: 1, topic: "Komparativ" },
+      { q: "Ich freue mich schon ___ den Urlaub im Sommer.", o: ["über", "für", "auf"], a: 2, topic: "Verben mit Präpositionen" },
+      { q: "Als Kind ___ ich nie Gemüse essen.", o: ["wollte", "will", "gewollt"], a: 0, topic: "Präteritum Modalverben" },
+      { q: "Weißt du, ___ der Zug ankommt?", o: ["dass", "wann", "denn"], a: 1, topic: "Indirekte Fragen" },
+      { q: "Ich muss zum Arzt. Ich habe um drei Uhr einen ___.", o: ["Termin", "Zeit", "Stunde"], a: 0, topic: "Wortschatz Alltag" },
+    ],
+    B1: [
+      { q: "Das ist der Mann, ___ ich gestern geholfen habe.", o: ["den", "dem", "der"], a: 1, topic: "Relativsätze" },
+      { q: "Wenn ich mehr Zeit ___, würde ich öfter reisen.", o: ["hätte", "habe", "hatte"], a: 0, topic: "Konjunktiv II" },
+      { q: "Obwohl es stark regnete, ___ spazieren.", o: ["wir gingen", "gingen wir", "gehen wir"], a: 1, topic: "Satzbau / Konnektoren" },
+      { q: "Die Wohnung ___ letztes Jahr komplett renoviert.", o: ["wird", "wurde", "war"], a: 1, topic: "Passiv" },
+      { q: "Ich habe leider vergessen, die Tür ___.", o: ["abschließen", "zu abschließen", "abzuschließen"], a: 2, topic: "Infinitiv mit zu" },
+      { q: "___ des schlechten Wetters fand das Konzert statt.", o: ["Trotz", "Wegen", "Während"], a: 0, topic: "Genitiv-Präpositionen" },
+      { q: "Je mehr du übst, ___ besser sprichst du.", o: ["als", "desto", "so"], a: 1, topic: "je … desto" },
+      { q: "Er tut so, als ___ er alles wüsste.", o: ["ob", "wenn", "dass"], a: 0, topic: "als ob" },
+      { q: "Ich möchte mich um die Stelle als Pflegekraft ___.", o: ["bewerben", "anmelden", "vorstellen"], a: 0, topic: "Wortschatz Beruf" },
+    ],
+    B2: [
+      { q: "Der Antrag muss bis Freitag ___ werden.", o: ["einreichen", "eingereicht", "einzureichen"], a: 1, topic: "Passiv mit Modalverben" },
+      { q: "___ der Vertrag unterschrieben ist, können wir anfangen.", o: ["Solange", "Seitdem", "Sobald"], a: 2, topic: "Temporale Konnektoren" },
+      { q: "Hätte ich das früher gewusst, ___ ich anders entschieden.", o: ["hätte", "würde", "wäre"], a: 0, topic: "Konjunktiv II Vergangenheit" },
+      { q: "Ob das Projekt Erfolg hat, ___ von vielen Faktoren ab.", o: ["liegt", "hängt", "kommt"], a: 1, topic: "Verben mit Präpositionen" },
+      { q: "Bei dem Streit handelt es sich nur ___ ein Missverständnis.", o: ["um", "über", "von"], a: 0, topic: "Feste Wendungen" },
+      { q: "Die ___ Mitarbeiter wurden befördert.", o: ["erfolgreich arbeitende", "erfolgreich arbeitenden", "erfolgreich gearbeitet"], a: 1, topic: "Partizipialattribute" },
+      { q: "Der Zeuge behauptet, er ___ zur Tatzeit zu Hause gewesen.", o: ["ist", "sei", "wäre gewesen"], a: 1, topic: "Konjunktiv I (indirekte Rede)" },
+      { q: "___ man es auch dreht und wendet – das Problem bleibt.", o: ["Wie", "Was", "Wo"], a: 0, topic: "Konzessive Sätze" },
+      { q: "Wegen fehlender Mittel wurde das Projekt ___.", o: ["vorgestellt", "eingestellt", "ausgestellt"], a: 1, topic: "Wortschatz B2" },
+    ],
+  },
+  reading: {
+    A1: { title: "Eine Nachricht", text: "Hallo Lena,\nich bin jetzt in Berlin! Meine Wohnung ist klein, aber schön. Sie hat zwei Zimmer und einen Balkon. Morgen beginne ich meinen Deutschkurs. Der Kurs ist von Montag bis Freitag, immer von 9 bis 12 Uhr. Am Samstag möchte ich ins Museum gehen. Kommst du mit?\nLiebe Grüße\nOmar",
+      items: [
+        { q: "Omars Wohnung hat drei Zimmer.", o: ["richtig", "falsch"], a: 1 },
+        { q: "Der Kurs ist am Vormittag.", o: ["richtig", "falsch"], a: 0 },
+        { q: "Omar möchte am Sonntag ins Museum.", o: ["richtig", "falsch"], a: 1 },
+        { q: "Was möchte Omar von Lena wissen?", o: ["Wo das Museum ist.", "Ob sie mitkommt.", "Wann der Kurs beginnt."], a: 1 },
+      ] },
+    A2: { title: "Aushang im Stadtteilzentrum", text: "Sprachcafé – Deutsch sprechen, Leute kennenlernen!\nJeden Donnerstag von 18 bis 20 Uhr treffen sich bei uns Menschen aus vielen Ländern, um zusammen Deutsch zu sprechen. Der Eintritt ist frei, Getränke kosten einen Euro. Bitte melden Sie sich vorher per E-Mail an, weil der Raum nur Platz für 25 Personen hat. Im Dezember findet das Sprachcafé nicht statt, denn das Zentrum wird renoviert. Ab Januar geht es wie gewohnt weiter.",
+      items: [
+        { q: "Für das Sprachcafé muss man Eintritt bezahlen.", o: ["richtig", "falsch"], a: 1 },
+        { q: "Man soll sich vorher anmelden.", o: ["richtig", "falsch"], a: 0 },
+        { q: "Im Dezember gibt es kein Sprachcafé.", o: ["richtig", "falsch"], a: 0 },
+        { q: "Warum soll man sich anmelden?", o: ["Weil der Raum klein ist.", "Weil die Getränke etwas kosten.", "Weil das Zentrum renoviert wird."], a: 0 },
+      ] },
+    B1: { title: "Forum: Homeoffice – Fluch oder Segen?", text: "Seit zwei Jahren arbeite ich drei Tage pro Woche von zu Hause aus. Am Anfang fand ich das großartig: Ich spare jeden Tag fast zwei Stunden Fahrzeit und kann mir die Arbeit freier einteilen. Inzwischen sehe ich das differenzierter. Mir fehlt der spontane Austausch mit den Kollegen, und manchmal fällt es mir schwer, nach Feierabend wirklich abzuschalten, weil der Laptop ja immer auf dem Küchentisch steht. Trotzdem möchte ich nicht zurück ins Büro – ich wünsche mir nur klarere Regeln, zum Beispiel feste Zeiten, in denen man nicht erreichbar sein muss. (Jana, 34)",
+      items: [
+        { q: "Was war für Jana am Anfang der größte Vorteil?", o: ["Sie musste nicht mehr pendeln.", "Sie verdiente mehr Geld.", "Sie hatte mehr Kontakt zu Kollegen."], a: 0 },
+        { q: "Was ist heute ein Problem für sie?", o: ["Der Laptop ist zu langsam.", "Sie kann nach der Arbeit schlecht abschalten.", "Ihr Chef kontrolliert sie zu viel."], a: 1 },
+        { q: "Jana möchte wieder jeden Tag ins Büro gehen.", o: ["richtig", "falsch"], a: 1 },
+        { q: "Was wünscht sich Jana?", o: ["Mehr Homeoffice-Tage.", "Klare Regeln zur Erreichbarkeit.", "Einen eigenen Raum im Büro."], a: 1 },
+      ] },
+    B2: { title: "Fachkräfte gesucht – aber wie?", text: "Deutschland braucht in den kommenden Jahren Hunderttausende zusätzliche Fachkräfte, vor allem in der Pflege, im Handwerk und in der IT. Mit dem neuen Fachkräfteeinwanderungsgesetz sollen die Hürden für Bewerberinnen und Bewerber aus dem Ausland sinken. Kritiker bemängeln jedoch, dass Gesetze allein wenig bewirken, solange die Anerkennung ausländischer Abschlüsse Monate dauert und Behörden überlastet sind. Hinzu kommt, dass viele Zugewanderte das Land nach wenigen Jahren wieder verlassen – nicht selten, weil sie sich gesellschaftlich nicht willkommen fühlen. Fachleute fordern daher, Integration nicht als Aufgabe der Neuankommenden allein zu verstehen, sondern auch Unternehmen und Nachbarschaften stärker einzubinden.",
+      items: [
+        { q: "Was soll das neue Gesetz bewirken?", o: ["Weniger Menschen sollen nach Deutschland kommen.", "Der Weg für ausländische Fachkräfte soll leichter werden.", "Ausländische Abschlüsse sollen nicht mehr nötig sein."], a: 1 },
+        { q: "Was kritisieren die Kritiker vor allem?", o: ["Die langsame Anerkennung und überlastete Behörden.", "Die hohen Löhne in der Pflege.", "Dass zu viele IT-Fachkräfte kommen."], a: 0 },
+        { q: "Laut Text verlassen manche Zugewanderte Deutschland, weil sie sich nicht willkommen fühlen.", o: ["richtig", "falsch"], a: 0 },
+        { q: "Welche Schlussfolgerung ziehen die Fachleute?", o: ["Integration ist allein Sache der Zugewanderten.", "Unternehmen sollen weniger ausländische Kräfte einstellen.", "Integration ist eine gemeinsame Aufgabe der Gesellschaft."], a: 2 },
+      ] },
+  },
+  // Listening: read aloud by the browser (German voice). Max 2 plays, like the real exam.
+  listening: {
+    A1: [
+      { title: "Durchsage am Bahnhof", lines: [["A", "Achtung am Gleis drei: Der Zug nach München fährt heute nicht um zehn Uhr fünfzehn, sondern um zehn Uhr vierzig. Wir bitten um Entschuldigung."]],
+        items: [{ q: "Wann fährt der Zug?", o: ["10:15", "10:40", "10:50"], a: 1 }, { q: "Von welchem Gleis?", o: ["Gleis 2", "Gleis 3", "Gleis 13"], a: 1 }] },
+      { title: "In der Bäckerei", lines: [["B", "Guten Tag! Was kostet das Brot?"], ["A", "Das Brot kostet zwei Euro fünfzig."], ["B", "Und die Brötchen?"], ["A", "Ein Brötchen kostet vierzig Cent."], ["B", "Dann nehme ich ein Brot und vier Brötchen, bitte."]],
+        items: [{ q: "Wie viel kostet das Brot?", o: ["2,15 €", "2,50 €", "5,20 €"], a: 1 }, { q: "Wie viele Brötchen kauft die Person?", o: ["zwei", "vier", "vierzig"], a: 1 }] },
+    ],
+    A2: [
+      { title: "Nachricht auf der Mailbox", lines: [["A", "Hallo Herr Said, hier ist die Praxis Doktor Becker. Ihr Termin am Dienstag muss leider ausfallen, weil die Ärztin krank ist. Können Sie stattdessen am Donnerstag um halb elf kommen? Bitte rufen Sie uns kurz zurück. Vielen Dank!"]],
+        items: [{ q: "Warum fällt der Termin aus?", o: ["Herr Said ist krank.", "Die Ärztin ist krank.", "Die Praxis ist geschlossen."], a: 1 }, { q: "Wann ist der neue Termin?", o: ["Dienstag, 10:30", "Donnerstag, 10:30", "Donnerstag, 11:30"], a: 1 }] },
+      { title: "Am Montag im Büro", lines: [["A", "Na, was hast du am Wochenende gemacht?"], ["B", "Ich war mit meiner Schwester am See. Wir wollten eigentlich schwimmen, aber das Wasser war noch viel zu kalt."], ["A", "Oh nein! Und dann?"], ["B", "Dann haben wir ein Picknick gemacht und Karten gespielt. Es war trotzdem schön."]],
+        items: [{ q: "Warum sind sie nicht geschwommen?", o: ["Es hat geregnet.", "Das Wasser war zu kalt.", "Der See war geschlossen."], a: 1 }, { q: "Was haben sie stattdessen gemacht?", o: ["Picknick und Karten spielen", "Fahrrad fahren", "Essen im Restaurant"], a: 0 }] },
+    ],
+    B1: [
+      { title: "Radiomeldung", lines: [["A", "In vielen deutschen Städten wird das Fahrrad immer beliebter. Laut einer neuen Umfrage fahren vierzig Prozent der Befragten mindestens einmal pro Woche mit dem Rad zur Arbeit. Als Gründe nennen sie vor allem ihre Gesundheit und die hohen Benzinpreise. Allerdings kritisieren viele, dass es noch zu wenige sichere Radwege gibt."]],
+        items: [{ q: "Wie viele fahren mindestens einmal pro Woche mit dem Rad zur Arbeit?", o: ["14 %", "40 %", "4 %"], a: 1 }, { q: "Was kritisieren viele?", o: ["Die Fahrräder sind zu teuer.", "Es gibt zu wenige sichere Radwege.", "Die Busse sind zu voll."], a: 1 }] },
+      { title: "Vorstellungsgespräch", lines: [["A", "Und warum möchten Sie gerade bei uns arbeiten?"], ["B", "Ich habe gelesen, dass Ihre Firma viel Wert auf Weiterbildung legt. Das ist mir wichtig, weil ich mich beruflich weiterentwickeln möchte."], ["A", "Haben Sie schon Erfahrung im Kundenservice?"], ["B", "Ja, ich habe drei Jahre an der Rezeption eines Hotels gearbeitet."]],
+        items: [{ q: "Warum möchte die Bewerberin dort arbeiten?", o: ["Wegen des hohen Gehalts.", "Wegen der Weiterbildungsmöglichkeiten.", "Weil die Firma in der Nähe ist."], a: 1 }, { q: "Welche Erfahrung hat sie?", o: ["Drei Jahre im Hotel an der Rezeption.", "Drei Jahre in einem Callcenter.", "Keine Erfahrung."], a: 0 }] },
+    ],
+    B2: [
+      { title: "Aus einem Vortrag", lines: [["A", "Viele Eltern befürchten, dass Mehrsprachigkeit ihre Kinder überfordert. Die Forschung zeigt jedoch eher das Gegenteil: Kinder, die mit zwei Sprachen aufwachsen, können sich häufig besser konzentrieren und flexibler zwischen Aufgaben wechseln. Entscheidend ist allerdings, dass beide Sprachen regelmäßig und in möglichst unterschiedlichen Situationen verwendet werden."]],
+        items: [{ q: "Was zeigt die Forschung laut Vortrag?", o: ["Mehrsprachigkeit überfordert Kinder.", "Mehrsprachige Kinder können sich oft besser konzentrieren.", "Kinder sollten erst spät eine zweite Sprache lernen."], a: 1 }, { q: "Was ist laut Sprecherin entscheidend?", o: ["Dass die Eltern Lehrer sind.", "Dass beide Sprachen regelmäßig und vielfältig benutzt werden.", "Dass die Kinder früh lesen lernen."], a: 1 }] },
+      { title: "Diskussion: Vier-Tage-Woche", lines: [["A", "Ich finde, die Vier-Tage-Woche sollte überall eingeführt werden."], ["B", "Grundsätzlich bin ich nicht dagegen. Aber für kleine Betriebe könnte das schwierig werden, weil sie nicht einfach mehr Personal einstellen können."], ["A", "Studien zeigen aber, dass die Produktivität oft sogar steigt."], ["B", "Mag sein, doch das gilt nicht für alle Branchen – denken Sie nur an die Pflege."]],
+        items: [{ q: "Wie steht die zweite Person zur Vier-Tage-Woche?", o: ["Sie ist völlig dagegen.", "Sie ist teilweise skeptisch.", "Sie ist begeistert."], a: 1 }, { q: "Welches Beispiel nennt sie?", o: ["Die IT-Branche", "Die Pflege", "Die Schule"], a: 1 }] },
+    ],
+  },
+  writing: {
+    A1: { task: "Sie können am Samstag nicht zum Treffen mit Ihrer Freundin Anna kommen. Schreiben Sie ihr eine kurze Nachricht: Warum können Sie nicht kommen? Schlagen Sie einen neuen Termin vor.", min: 30 },
+    A2: { task: "Sie waren am Wochenende auf einer Feier. Schreiben Sie einem Freund eine E-Mail: Wo waren Sie? Wer war da? Was haben Sie gemacht? Wie war es?", min: 50 },
+    B1: { task: "In einem Internetforum wird gefragt: „Ist Homeoffice besser als Arbeiten im Büro?“ Schreiben Sie Ihre Meinung. Nennen Sie Gründe und Beispiele.", min: 80 },
+    B2: { task: "Sie haben an einer Sprachschule einen Kurs besucht, mit dem Sie nicht zufrieden waren. Schreiben Sie eine formelle Beschwerde: Was war das Problem? Welche Folgen hatte das für Sie? Was erwarten Sie jetzt von der Schule?", min: 120 },
+  },
+  speaking: {
+    A1: "Stellen Sie sich vor: Name, Herkunft, Wohnort, Sprachen, Beruf, Hobbys.",
+    A2: "Erzählen Sie von Ihrem letzten Urlaub oder Ausflug: Wo waren Sie, mit wem, was haben Sie gemacht?",
+    B1: "Warum möchten Sie Deutsch lernen? Was sind Ihre Pläne für die Zukunft? Begründen Sie.",
+    B2: "Welche Vor- und Nachteile hat es, im Ausland zu arbeiten? Nehmen Sie Stellung und begründen Sie Ihre Meinung.",
+  },
+  // first book to start with, per level (book codes of the library)
+  books: { A1: 5, A2: 6, B1: 7, B2: 5 },
+};

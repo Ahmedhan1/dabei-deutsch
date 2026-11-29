@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>لوحة التحكم – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{background:#EEF1F7}.side{position:fixed;inset-block:0;inset-inline-start:0;width:230px;background:var(--deep);color:#fff;padding:18px 12px;overflow:auto}.side img{height:40px;margin:0 6px 18px}
+.side button{display:block;width:100%;text-align:start;font:600 15px var(--f);background:none;border:0;color:#B9C3DA;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:2px}.side button.on,.side button:hover{background:rgba(255,255,255,.08);color:#fff}.side .cnt{float:left;background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:12px}
+.mainA{margin-inline-start:230px;padding:24px}@media(max-width:820px){.side{position:static;width:auto;display:flex;flex-wrap:wrap;gap:4px}.side img{display:none}.side button{width:auto}.mainA{margin:0;padding:14px}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.kpi{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--line)}.kpi b{display:block;font:800 30px var(--fl);color:var(--navy)}
+table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14.5px}table.t th,table.t td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}table.t th{background:#F6F7FB;font-size:13px;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.row2{grid-template-columns:1fr}}
+.pkE{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}.small{font-size:13px}.wtext{white-space:pre-wrap;direction:ltr;text-align:left;background:#F6F7FB;border-radius:8px;padding:8px;max-height:160px;overflow:auto;font-family:var(--fl);font-size:13.5px}
+.save{position:sticky;bottom:0;background:#EEF1F7;padding:12px 0}
+</style>
+</head>
+<body>
+<div id="login" class="hide" style="max-width:420px;margin:12vh auto" ><div class="card"><img src="/assets/logo.svg" style="height:50px"><h3>لوحة التحكم</h3><form id="lf"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><button class="btn navy" style="width:100%;margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
+<div id="ui" class="hide">
+  <aside class="side"><img src="/assets/logo-dark.svg"><button data-v="overview" class="on">📊 نظرة عامة</button><button data-v="leads">🎯 نتايج الاختبار <span class="cnt" id="cLeads"></span></button><button data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button><button data-v="slots">📅 المواعيد والحجوزات</button><button data-v="packages">💳 الباقات والأسعار</button><button data-v="settings">⚙️ إعدادات الموقع</button><button data-v="account">🔐 الحساب</button><button onclick="location.href='/'">↗ فتح الموقع</button></aside>
+  <main class="mainA" id="view"></main>
+</div>
+<script src="/assets/site.js"></script>
+<script>
+(() => {
+  const { $, $$, esc, wa, fmt } = DD;
+  const api = async (p, opt = {}) => { const r = await fetch("/api/admin/" + p, { headers: { "Content-Type": "application/json" }, ...opt, body: opt.body ? JSON.stringify(opt.body) : undefined }); if (r.status === 401) { showLogin(); throw new Error("login"); } return r.json(); };
+  const showLogin = () => { $("#ui").classList.add("hide"); $("#login").classList.remove("hide"); };
+  $("#lf").onsubmit = async (e) => { e.preventDefault(); const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) }).then((x) => x.json()); if (r.ok) { $("#login").classList.add("hide"); start(); } else $("#lm").textContent = r.error; };
+  const dt = (s) => s ? new Date(s).toLocaleString("ar-EG", { timeZone: "Africa/Cairo", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
+  const V = $("#view");
+  const views = {
+    async overview() {
+      const o = await api("overview");
+      $("#cLeads").textContent = o.leads_new || ""; $("#cQ").textContent = o.questions_new || "";
+      V.innerHTML = `<h2>نظرة عامة</h2><div class="kpis"><div class="kpi"><b>${o.leads_total}</b>نتيجة اختبار (كل الوقت)</div><div class="kpi"><b>${o.leads_24h}</b>آخر 24 ساعة</div><div class="kpi"><b>${o.leads_7d}</b>آخر 7 أيام</div><div class="kpi"><b>${o.leads_new}</b>لسه ما اتكلمش معاهم</div><div class="kpi"><b>${o.questions_new}</b>أسئلة جديدة</div><div class="kpi"><b>${o.bookings_next}</b>مكالمات جاية</div></div>
+        <h3 style="margin-top:24px">المستويات في نتايج الاختبار</h3><div class="kpis">${(o.levels || []).map((l) => `<div class="kpi"><b class="de">${esc(l.level || "؟")}</b>${l.n} شخص</div>`).join("") || "<p class='muted'>لسه مفيش نتايج.</p>"}</div>
+        <p class="muted" style="margin-top:24px">حسابات الطلاب، والواجبات، والترينرز، والشهادات، هتظهر هنا في المرحلة التانية.</p>`;
+    },
+    async leads() {
+      const L = await api("leads");
+      V.innerHTML = `<h2>نتايج اختبار المستوى</h2><table class="t"><tr><th>التاريخ</th><th>الاسم والرقم</th><th>النتيجة</th><th>الكتابة والكلام</th><th>المتابعة</th></tr>${L.map((l) => { const s = JSON.parse(l.scores || "{}");
+        return `<tr><td class="small">${dt(l.created)}<br><span class="pill">${esc(l.goal || "")}</span></td><td><b>${esc(l.name)}</b><br><span class="de">${esc(l.phone)}</span><br><span class="small de">${esc(l.email || "")}</span><br><a class="btn wa sm" target="_blank" href="${wa(l.phone, `أهلاً ${l.name}، معاك فريق dabei Deutsch بخصوص نتيجة اختبار المستوى بتاعك (${s.label || l.level}).`)}">واتساب</a></td>
+          <td><b class="de" style="font-size:20px">${esc(l.level)}</b><br>${esc(s.label || "")}<br>يبدأ من <b class="de">${esc(s.start || "")}</b><div class="small muted de">G ${s.Grammatik ?? "-"}% · L ${s.Lesen ?? "-"}% · H ${s.Hören ?? "-"}% · S ${s.Schreiben ?? "-"}%</div>الباقة المقترحة: <b class="de">${esc(l.package || "")}</b></td>
+          <td style="max-width:320px">${l.writing ? `<div class="wtext">${esc(l.writing)}</div>` : "<span class='muted small'>من غير كتابة</span>"}${l.speaking_key ? `<audio controls preload="none" style="width:100%;margin-top:6px" src="/api/admin/file?key=${encodeURIComponent(l.speaking_key)}"></audio>` : ""}</td>
+          <td><select class="f" data-id="${l.id}" data-k="status">${[["new", "جديد"], ["contacted", "اتكلمنا معاه"], ["won", "اشترك ✓"], ["lost", "مش مهتم"]].map(([v, t]) => `<option value="${v}"${l.status === v ? " selected" : ""}>${t}</option>`).join("")}</select><textarea class="f small" rows="2" data-id="${l.id}" data-k="note" placeholder="ملاحظة / تقييم الترينر">${esc(l.note || "")}</textarea><button class="btn navy sm" data-save="${l.id}">حفظ</button></td></tr>`; }).join("") || "<tr><td colspan=5 class='muted'>لسه مفيش نتايج.</td></tr>"}</table>`;
+      V.onclick = async (e) => { const id = e.target.dataset.save; if (!id) return; await api("leads", { method: "POST", body: { id, status: $(`select[data-id="${id}"]`).value, note: $(`textarea[data-id="${id}"]`).value } }); e.target.textContent = "اتحفظ ✓"; };
+    },
+    async questions() {
+      const Q = await api("questions");
+      V.innerHTML = `<h2>الأسئلة</h2><table class="t"><tr><th>التاريخ</th><th>من</th><th>السؤال</th><th>الرد</th></tr>${Q.map((q) => `<tr><td class="small">${dt(q.created)}<br><span class="pill">${esc(q.topic)}</span></td><td><b>${esc(q.name)}</b><br><span class="de">${esc(q.phone)}</span></td><td style="white-space:pre-wrap;max-width:360px">${esc(q.message)}</td>
+        <td><textarea class="f small" rows="3" id="a${q.id}">${esc(q.answer || "")}</textarea><select class="f small" id="s${q.id}">${[["new", "جديد"], ["answered", "اترد عليه"]].map(([v, t]) => `<option value="${v}"${q.status === v ? " selected" : ""}>${t}</option>`).join("")}</select>
+        <button class="btn navy sm" data-q="${q.id}">حفظ</button> <button class="btn wa sm" data-wa="${q.id}" data-phone="${esc(q.phone)}">رد على واتساب</button></td></tr>`).join("") || "<tr><td colspan=4 class='muted'>مفيش أسئلة.</td></tr>"}</table>`;
+      V.onclick = async (e) => { const t = e.target;
+        if (t.dataset.q) { await api("questions", { method: "POST", body: { id: t.dataset.q, answer: $("#a" + t.dataset.q).value, status: $("#s" + t.dataset.q).value } }); t.textContent = "اتحفظ ✓"; }
+        if (t.dataset.wa) { window.open(wa(t.dataset.phone, $("#a" + t.dataset.wa).value), "_blank"); await api("questions", { method: "POST", body: { id: t.dataset.wa, answer: $("#a" + t.dataset.wa).value, status: "answered" } }); } };
+    },
+    async slots() {
+      const d = await api("slots");
+      V.innerHTML = `<h2>مواعيد مكالمات التعارف</h2><div class="card"><b>إضافة مواعيد</b><div class="row2"><div><label class="f">اليوم</label><input class="f" type="date" id="day"></div><div><label class="f">الأوقات (بتوقيت القاهرة، افصل بفاصلة)</label><input class="f de" id="times" placeholder="10:00, 10:30, 18:00"></div></div><label class="f">مدة المكالمة (دقيقة)</label><input class="f" id="mins" type="number" value="20" style="max-width:120px"><button class="btn navy" id="add" style="margin-top:10px">أضف</button> <span class="msg" id="am"></span></div>
+        <h3 style="margin-top:20px">المواعيد</h3><table class="t"><tr><th>الميعاد</th><th>الحالة</th><th></th></tr>${d.slots.map((s) => `<tr><td>${dt(s.starts_at)}</td><td>${s.booked ? "<b>محجوز</b>" : "متاح"}</td><td>${s.booked ? "" : `<button class="btn ghost sm" data-del="${s.id}">حذف</button>`}</td></tr>`).join("") || "<tr><td colspan=3 class='muted'>مفيش مواعيد.</td></tr>"}</table>
+        <h3 style="margin-top:20px">الحجوزات</h3><table class="t"><tr><th>الميعاد</th><th>الاسم</th><th>الرقم</th><th>ملاحظة</th></tr>${d.bookings.map((b) => `<tr><td>${dt(b.starts_at)}</td><td>${esc(b.name)}</td><td class="de">${esc(b.phone)} <a class="btn wa sm" target="_blank" href="${wa(b.phone, `أهلاً ${b.name}، بنأكد ميعاد مكالمتك مع dabei Deutsch: ${dt(b.starts_at)}`)}">تأكيد</a></td><td>${esc(b.note || "")}</td></tr>`).join("") || "<tr><td colspan=4 class='muted'>مفيش حجوزات.</td></tr>"}</table>`;
+      $("#add").onclick = async () => { const day = $("#day").value, times = $("#times").value.split(/[,،\s]+/).filter(Boolean);
+        const starts = times.map((t) => { const [h, m] = t.split(":"); return new Date(`${day}T${String(h).padStart(2, "0")}:${(m || "00").padStart(2, "0")}:00+02:00`).toISOString(); });
+        const r = await api("slots", { method: "POST", body: { starts, minutes: +$("#mins").value } }); $("#am").textContent = `اتضاف ${r.added} ✓`; setTimeout(() => views.slots(), 700); };
+      V.onclick = async (e) => { if (e.target.dataset.del) { await api("slots", { method: "POST", body: { delete: e.target.dataset.del } }); views.slots(); } };
+    },
+    async packages() {
+      let P = await api("packages");
+      const draw = () => { V.innerHTML = `<h2>الباقات والأسعار</h2><p class="muted">التعديلات بتظهر على الموقع خلال دقيقة. السعر القديم بيظهر متشطب جنب الجديد ونسبة الخصم بتتحسب لوحدها.</p>` + P.map((p, i) => `<div class="pkE"><div class="row2"><div><label class="f">اسم الباقة</label><input class="f de" data-i="${i}" data-k="name" value="${esc(p.name)}"></div><div><label class="f">وصف قصير</label><input class="f" data-i="${i}" data-k="tagline" value="${esc(p.tagline)}"></div>
+        <div><label class="f">السعر القديم</label><input class="f" type="number" data-i="${i}" data-k="price_old" value="${p.price_old}"></div><div><label class="f">السعر الجديد</label><input class="f" type="number" data-i="${i}" data-k="price_new" value="${p.price_new}"></div>
+        <div><label class="f">المدة</label><input class="f" data-i="${i}" data-k="duration" value="${esc(p.duration)}"></div><div><label class="f">الكود (للنظام)</label><input class="f de" data-i="${i}" data-k="id" value="${esc(p.id)}"></div></div>
+        <label class="f">المميزات (كل ميزة في سطر)</label><textarea class="f" rows="6" data-i="${i}" data-k="features">${esc((p.features || []).join("\n"))}</textarea>
+        <label><input type="checkbox" data-i="${i}" data-k="highlight"${p.highlight ? " checked" : ""}> ⭐ مميزة (الأكثر طلبًا)</label> · <label><input type="checkbox" data-i="${i}" data-k="active"${p.active !== 0 ? " checked" : ""}> ظاهرة على الموقع</label>
+        <div style="margin-top:8px"><button class="btn ghost sm" data-up="${i}">↑</button> <button class="btn ghost sm" data-rm="${i}">حذف الباقة</button></div></div>`).join("") + `<div class="save"><button class="btn ghost" id="addP">+ باقة جديدة</button> <button class="btn gold" id="saveP">حفظ الباقات</button> <span class="msg ok" id="pm"></span></div>`; };
+      const read = () => $$("[data-i]").forEach((el) => { const p = P[+el.dataset.i], k = el.dataset.k; p[k] = el.type === "checkbox" ? (el.checked ? 1 : 0) : k === "features" ? el.value.split("\n").map((x) => x.trim()).filter(Boolean) : el.type === "number" ? +el.value : el.value; });
+      draw();
+      V.onclick = async (e) => { const t = e.target;
+        if (t.id === "addP") { read(); P.push({ id: "new" + P.length, name: "باقة جديدة", tagline: "", price_old: 0, price_new: 0, duration: "", features: [], highlight: 0, active: 1 }); draw(); }
+        if (t.dataset.rm) { read(); P.splice(+t.dataset.rm, 1); draw(); }
+        if (t.dataset.up && +t.dataset.up > 0) { read(); const i = +t.dataset.up; [P[i - 1], P[i]] = [P[i], P[i - 1]]; draw(); }
+        if (t.id === "saveP") { read(); await api("packages", { method: "PUT", body: { packages: P } }); $("#pm").textContent = "اتحفظ ✓"; } };
+    },
+    async settings() {
+      const S = await api("settings");
+      const ph = (k, t) => `<div class="card" style="margin-bottom:12px"><b>${t}</b><div id="ph_${k}">${(S.phones[k] || []).map((p) => phRow(p)).join("")}</div><button class="btn ghost sm" data-addph="${k}">+ رقم</button></div>`;
+      const phRow = (p = {}) => `<div class="row2 phr" style="grid-template-columns:1fr 2fr auto auto;align-items:center"><input class="f" placeholder="الوصف" value="${esc(p.label || "")}"><input class="f de" placeholder="01xxxxxxxxx" value="${esc(p.number || "")}"><label class="small"><input type="checkbox"${p.whatsapp ? " checked" : ""}> واتساب</label><button class="btn ghost sm" data-rmph>×</button></div>`;
+      const f = S.flash || {}, toLocal = (iso) => iso ? new Date(new Date(iso).getTime() + 2 * 3600e3).toISOString().slice(0, 16) : "";
+      V.innerHTML = `<h2>إعدادات الموقع</h2>
+        <div class="card" style="margin-bottom:12px"><b>🔥 العرض / الفلاش سيل</b><div class="row2"><label><input type="checkbox" id="fA"${f.active ? " checked" : ""}> العرض شغال (شريط فوق الموقع + عدّاد)</label><div></div><div><label class="f">اسم العرض</label><input class="f" id="fL" value="${esc(f.label || "")}"></div><div><label class="f">جملة تحت العرض</label><input class="f" id="fN" value="${esc(f.note || "")}"></div><div><label class="f">العرض ينتهي (توقيت القاهرة) – فاضي = من غير عدّاد</label><input class="f" type="datetime-local" id="fE" value="${toLocal(f.ends_at)}"></div><div><label class="f">العملة</label><input class="f" id="cur" value="${esc(S.currency)}"></div></div></div>
+        ${ph("sales", "💳 أرقام المبيعات (زرار الاشتراك بيفتح أول رقم عليه واتساب)")}${ph("support", "🛠️ أرقام الدعم الفني")}${ph("trainer", "🧑‍🏫 أرقام الترينر")}
+        <div class="card" style="margin-bottom:12px"><b>💬 رسايل الواتساب الجاهزة</b><label class="f">رسالة الاشتراك (تقدر تستخدم {package} {price} {name} {level})</label><textarea class="f" rows="3" id="waB">${esc(S.wa_buy)}</textarea><label class="f">رسالة السؤال العام</label><input class="f" id="waA" value="${esc(S.wa_ask)}"></div>
+        <div class="card" style="margin-bottom:12px"><b>🏠 الصفحة الرئيسية</b><label class="f">العنوان الكبير (الجزء بعد … بيتلوّن)</label><input class="f" id="hT" value="${esc(S.hero.title)}"><label class="f">الوصف</label><textarea class="f" rows="3" id="hS">${esc(S.hero.sub)}</textarea>
+          <label class="f">الأرقام (كل سطر: رقم | وصف)</label><textarea class="f" rows="4" id="st">${esc((S.stats || []).map((x) => `${x.n} | ${x.t}`).join("\n"))}</textarea></div>
+        <div class="card" style="margin-bottom:12px"><b>💼 الشغل و ✈️ السفر</b><div class="row2"><div><label class="f">عنوان الشغل</label><input class="f" id="jT" value="${esc(S.jobs.title)}"><textarea class="f" rows="3" id="jP">${esc(S.jobs.text)}</textarea></div><div><label class="f">عنوان السفر</label><input class="f" id="tT" value="${esc(S.travel.title)}"><textarea class="f" rows="3" id="tP">${esc(S.travel.text)}</textarea></div></div></div>
+        <div class="card" style="margin-bottom:12px"><b>❓ الأسئلة الشائعة</b><p class="muted small mt0">كل سؤال في سطر يبدأ بـ س: وإجابته في السطر اللي بعده يبدأ بـ ج:</p><textarea class="f" rows="10" id="fq">${esc((S.faqs || []).map((x) => `س: ${x.q}\nج: ${x.a}`).join("\n"))}</textarea></div>
+        <div class="card" style="margin-bottom:12px"><b>⭐ آراء الطلاب</b><p class="muted small mt0">كل رأي في سطر: الاسم | الوصف | الرأي. (حط آراء حقيقية بس)</p><textarea class="f" rows="5" id="te">${esc((S.testimonials || []).map((x) => `${x.name} | ${x.meta || ""} | ${x.text}`).join("\n"))}</textarea></div>
+        <div class="save"><button class="btn gold" id="saveS">حفظ الإعدادات</button> <span class="msg ok" id="sm"></span></div>`;
+      V.onclick = async (e) => { const t = e.target;
+        if (t.dataset.addph) $("#ph_" + t.dataset.addph).insertAdjacentHTML("beforeend", phRow());
+        if (t.hasAttribute("data-rmph")) t.closest(".phr").remove();
+        if (t.id === "saveS") {
+          const phones = {}; ["sales", "support", "trainer"].forEach((k) => phones[k] = $$("#ph_" + k + " .phr").map((r) => { const i = r.querySelectorAll("input"); return { label: i[0].value, number: i[1].value.trim(), whatsapp: i[2].checked }; }).filter((p) => p.number));
+          const faqs = []; $("#fq").value.split("\n").forEach((l) => { if (/^س[:：]/.test(l)) faqs.push({ q: l.replace(/^س[:：]\s*/, ""), a: "" }); else if (/^ج[:：]/.test(l) && faqs.length) faqs[faqs.length - 1].a = l.replace(/^ج[:：]\s*/, ""); });
+          const ends = $("#fE").value ? new Date($("#fE").value + ":00+02:00").toISOString() : "";
+          await api("settings", { method: "PUT", body: { phones, currency: $("#cur").value, wa_buy: $("#waB").value, wa_ask: $("#waA").value,
+            flash: { active: $("#fA").checked, label: $("#fL").value, note: $("#fN").value, ends_at: ends }, hero: { title: $("#hT").value, sub: $("#hS").value },
+            stats: $("#st").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]).map(([n, t]) => ({ n, t: t || "" })),
+            jobs: { title: $("#jT").value, text: $("#jP").value }, travel: { title: $("#tT").value, text: $("#tP").value }, faqs,
+            testimonials: $("#te").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[2]).map(([name, meta, text]) => ({ name, meta, text })) } });
+          $("#sm").textContent = "اتحفظ ✓ (بيظهر على الموقع خلال دقيقة)"; } };
+    },
+    async account() {
+      V.innerHTML = `<h2>الحساب</h2><div class="card" style="max-width:480px"><b>تغيير الباسورد</b><label class="f">الباسورد الجديد (10 حروف على الأقل)</label><input class="f" type="password" id="np" autocomplete="new-password"><button class="btn navy" id="cp" style="margin-top:10px">غيّر</button> <span class="msg" id="cm"></span><hr style="margin:18px 0;border:0;border-top:1px solid var(--line)"><button class="btn ghost" id="lo">تسجيل خروج</button></div>`;
+      $("#cp").onclick = async () => { const r = await api("password", { method: "POST", body: { password: $("#np").value } }); $("#cm").className = "msg " + (r.ok ? "ok" : "err"); $("#cm").textContent = r.ok ? "اتغير ✓" : r.error; };
+      $("#lo").onclick = async () => { await api("logout", { method: "POST" }); location.reload(); };
+    },
+  };
+  function start() { $("#ui").classList.remove("hide"); views.overview().catch(() => {}); }
+  $$(".side button[data-v]").forEach((b) => b.onclick = () => { $$(".side button").forEach((x) => x.classList.toggle("on", x === b)); V.onclick = null; views[b.dataset.v]().catch(() => {}); });
+  api("overview").then(() => start()).catch(() => {});
+})();
+</script>
+</body>
+</html>

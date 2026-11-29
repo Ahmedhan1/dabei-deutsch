@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استوديو الشادوينج – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+main{max-width:1180px;margin:0 auto;padding:26px 16px 70px}.studio{display:grid;grid-template-columns:1.25fr .9fr;gap:20px;align-items:start}@media(max-width:900px){.studio{grid-template-columns:1fr}}
+.ratio{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}.ratio>*{position:absolute;inset:0;width:100%;height:100%}
+.target{font:600 24px/1.5 var(--fl);direction:ltr;text-align:left;margin:16px 0 4px}.target .w{border-radius:6px;padding:0 2px}.target .ok{background:#DDF3E6;color:#11643C}.target .miss{background:#FDE7EA;color:#A3172A;text-decoration:underline wavy}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.ctl select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px}
+.score{display:flex;align-items:center;gap:14px;background:#F3F5FA;border-radius:14px;padding:14px;margin-top:10px}.ring{--p:0;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#E3E6EE 0);display:grid;place-items:center;flex:none}.ring b{background:#fff;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font:800 18px var(--fl)}
+.list{max-height:68vh;overflow:auto;padding:4px}.it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:12px;cursor:pointer;border:2px solid transparent}.it:hover{background:#F3F5FA}.it.on{border-color:var(--gold);background:#FFFBEA}
+.it .de{font-size:15.5px;text-align:left}.it .n{font:700 12px var(--fl);color:var(--muted)}.it .best{font:700 13px var(--fl);border-radius:8px;padding:2px 7px;background:#EEF1F8}.it .best.g{background:#DDF3E6;color:#11643C}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}.steps4 div{background:#F3F5FA;border-radius:12px;padding:10px;text-align:center;font-size:14px}.steps4 b{display:block;font-size:20px}
+.lock{opacity:.75}.note{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">🎙️ استوديو الشادوينج · Shadowing</div><h2 class="mt0">اسمع… كرّر… سجّل… قارن</h2>
+  <p class="muted mt0">الشادوينج إنك تكرر ورا المتحدث الأصلي بنفس النغمة والسرعة. ده من أقوى الطرق لتحسين النطق والطلاقة. كل جملة هنا من الفيديو الحقيقي.</p>
+  <div class="steps4"><div><b>1</b>اسمع الجملة</div><div><b>2</b>كرّرها بصوت عالي</div><div><b>3</b>سجّل صوتك</div><div><b>4</b>قارن وخد تقييمك</div></div>
+  <div class="studio">
+    <div class="card">
+      <div class="ratio"><div id="yt"></div></div>
+      <div class="target" id="target">…</div><div class="muted note" id="trans"></div>
+      <div class="ctl">
+        <button class="btn navy sm" id="play">▶ اسمع الجملة</button>
+        <label class="muted note"><input type="checkbox" id="loop"> كرّر تلقائي</label>
+        <select id="rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option></select>
+        <button class="btn gold sm" id="rec">🎙️ سجّل</button>
+        <button class="btn ghost sm" id="mine" disabled>🔊 صوتي</button>
+        <button class="btn ghost sm" id="both" disabled>🔁 الأصلي ثم صوتي</button>
+      </div>
+      <div class="score" id="score"><div class="ring" id="ring"><b id="pct">–</b></div><div id="fb" class="muted">سجّل الجملة وهتظهر هنا الكلمات اللي نطقتها صح وتقييمك.</div></div>
+      <div class="card lock" style="margin-top:14px;box-shadow:none"><b>📤 ابعت للترينر</b><p class="muted mt0 note">في الباقات اللي فيها ترينر، بتبعت أحسن تسجيل وهو يرد عليك بملاحظاته على النطق والنغمة.</p><a class="btn gold sm" href="/#packages">شوف الباقات</a></div>
+    </div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>جمل الفيديو</b><span class="muted note" id="prog"></span></div><div class="list" id="list"></div></div>
+  </div>
+</main>
+<script src="/assets/site.js"></script><script src="book-data.js"></script>
+<script>
+(async () => {
+  await DD.mount();
+  const { $, $$, esc } = DD, ch = BOOK.chapters[0], KEY = "dd_shadow_" + ch.video_id;
+  const segs = ch.transcript.map((s, i) => ({ ...s, end: (ch.transcript[i + 1] || { t: s.t + 6 }).t, i }))
+    .filter((s) => { const n = s.text.split(/\s+/).length; return n >= 3 && n <= 18 && s.end - s.t <= 12 && s.end > s.t; });
+  const best = JSON.parse(localStorage.getItem(KEY) || "{}");
+  let cur = 0, player = null, stopAt = 0, blob = null, audio = null;
+  const norm = (w) => w.toLowerCase().normalize("NFC").replace(/[^\p{L}\p{N}]/gu, "");
+  function renderList() {
+    $("#list").innerHTML = segs.map((s, k) => `<div class="it${k === cur ? " on" : ""}" data-k="${k}"><span class="n">${Math.floor(s.t / 60)}:${String(Math.floor(s.t % 60)).padStart(2, "0")}</span><span class="de">${esc(s.text)}</span><span class="best${best[s.id] >= 80 ? " g" : ""}">${best[s.id] != null ? best[s.id] + "%" : "—"}</span></div>`).join("");
+    const done = Object.keys(best).length, good = Object.values(best).filter((v) => v >= 80).length;
+    $("#prog").textContent = `${done}/${segs.length} اتمرنت · ${good} ممتاز`;
+  }
+  function select(k) {
+    cur = k; const s = segs[k]; $("#target").innerHTML = s.text.split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(" ");
+    $("#trans").textContent = s.speaker ? `🗣 ${s.speaker}` : ""; blob = null; $("#mine").disabled = $("#both").disabled = true;
+    $("#pct").textContent = best[s.id] != null ? best[s.id] + "%" : "–"; $("#ring").style.setProperty("--p", best[s.id] || 0); $("#fb").textContent = "اسمع الجملة، وبعدين سجّلها.";
+    renderList(); $(".it.on")?.scrollIntoView({ block: "nearest" });
+  }
+  $("#list").onclick = (e) => { const it = e.target.closest(".it"); if (it) { select(+it.dataset.k); playSeg(); } };
+  // YouTube
+  window.onYouTubeIframeAPIReady = () => { player = new YT.Player("yt", { videoId: ch.video_id, playerVars: { rel: 0, playsinline: 1, modestbranding: 1, origin: location.origin }, events: { onReady: () => setInterval(watch, 120) } }); };
+  const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+  function watch() { if (!player || !stopAt || !player.getCurrentTime) return; if (player.getCurrentTime() >= stopAt) { player.pauseVideo(); stopAt = 0; if ($("#loop").checked) setTimeout(playSeg, 1200); } }
+  function playSeg() { if (!player || !player.seekTo) return; const sg = segs[cur]; player.setPlaybackRate(+$("#rate").value); player.seekTo(Math.max(0, sg.t - 0.2), true); player.playVideo(); stopAt = sg.end + 0.15; }
+  $("#play").onclick = playSeg;
+  // record + speech recognition
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, recog = null, heard = "";
+  $("#rec").onclick = async () => {
+    if (rec && rec.state === "recording") { rec.stop(); return; }
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ audio: true }); const ch2 = [];
+      rec = new MediaRecorder(st); rec.ondataavailable = (e) => ch2.push(e.data);
+      rec.onstop = () => { st.getTracks().forEach((t) => t.stop()); blob = new Blob(ch2, { type: rec.mimeType }); $("#mine").disabled = $("#both").disabled = false; $("#rec").textContent = "🎙️ سجّل تاني"; if (recog) try { recog.stop(); } catch {} setTimeout(evaluate, 500); };
+      heard = ""; if (SR) { recog = new SR(); recog.lang = "de-DE"; recog.interimResults = false; recog.continuous = true; recog.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) heard += " " + e.results[i][0].transcript; }; try { recog.start(); } catch {} }
+      rec.start(); $("#rec").textContent = "⏹ وقف"; $("#fb").textContent = "بيسجّل… قول الجملة دلوقتي.";
+      setTimeout(() => rec && rec.state === "recording" && rec.stop(), Math.max(4000, (segs[cur].end - segs[cur].t) * 2000 + 2000));
+    } catch { $("#fb").textContent = "مقدرناش نوصل للميكروفون. اسمح بيه من إعدادات المتصفح."; }
+  };
+  function evaluate() {
+    const sg = segs[cur], words = sg.text.split(/\s+/), said = heard.split(/\s+/).map(norm).filter(Boolean);
+    if (!SR) { $("#fb").innerHTML = "التقييم التلقائي شغال على Chrome وEdge. اسمع تسجيلك وقارنه بالأصلي."; return; }
+    if (!said.length) { $("#fb").textContent = "ماسمعناش كلام واضح. قرّب من الميكروفون وجرب تاني."; return; }
+    const pool = [...said]; let ok = 0;
+    const html = words.map((w) => { const n = norm(w); const j = pool.indexOf(n); const hit = n && j >= 0; if (hit) { pool.splice(j, 1); ok++; } return `<span class="w ${hit ? "ok" : "miss"}">${esc(w)}</span>`; }).join(" ");
+    const p = Math.round((ok / words.filter((w) => norm(w)).length) * 100);
+    $("#target").innerHTML = html; $("#pct").textContent = p + "%"; $("#ring").style.setProperty("--p", p);
+    $("#fb").innerHTML = (p >= 85 ? "🔥 ممتاز! نطقك واضح جدًا." : p >= 60 ? "👍 كويس! ركّز على الكلمات الحمرا وجرب تاني." : "💪 كمّل تدريب: اسمع بالسرعة 0.75 وكرر كلمة كلمة.") + `<br><small class="de">Erkannt: „${esc(heard.trim())}“</small>`;
+    if (best[sg.id] == null || p > best[sg.id]) { best[sg.id] = p; localStorage.setItem(KEY, JSON.stringify(best)); renderList(); }
+  }
+  $("#mine").onclick = () => { if (!blob) return; audio = new Audio(URL.createObjectURL(blob)); audio.play(); };
+  $("#both").onclick = () => { playSeg(); const wait = (segs[cur].end - segs[cur].t) / +$("#rate").value * 1000 + 600; setTimeout(() => $("#mine").click(), wait); };
+  select(0);
+})();
+</script>
+</body>
+</html>

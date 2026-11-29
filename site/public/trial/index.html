@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probekapitel B1 – dabei Deutsch</title>
+<meta name="description" content="Interactive edition of the Easy German B1 video course book">
+<link rel="icon" href="/assets/icon.svg"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css">
+<script src="book-data.js"></script>
+</head>
+<body>
+<div class="trialbar"><a href="/" style="background:none;padding:0"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><span>🎁 فصل تجريبي مجاني · ده درس واحد من 217</span>
+<nav><a href="/trial/shadowing">🎙️ شادوينج</a><a href="/trial/homework">📝 واجب تجريبي</a><a href="/test/">🎯 اختبار المستوى</a><a class="cta" href="/#packages">اشترك وافتح كل الدروس</a></nav></div>
+<a class="skip" href="#main">Zum Inhalt springen / Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Kapitel-Menü öffnen" aria-expanded="false" aria-controls="sidebar">☰</button>
+  <div class="brand"><span class="logo">DABEI<br>DEUTSCH</span><span class="bt" id="bookTitle"></span></div>
+  <nav class="topnav" aria-label="Bereiche">
+    <button data-view="home">Start</button>
+    <button data-view="flash">Karteikarten <span class="badge" id="dueBadge" hidden></span></button>
+    <button data-view="mywords">Meine Wörter</button>
+    <button data-view="progress">Fortschritt</button>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Kapitel">
+    <ol id="chapterList"></ol>
+    <p class="privacy">🔒 Your progress, notes and recordings are stored only in this browser on this device. Nothing is uploaded. Videos are played from YouTube (internet connection required).</p>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

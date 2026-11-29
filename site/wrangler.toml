@@ -1,0 +1,15 @@
+name = "dabeideutsch"
+pages_build_output_dir = "./public"
+compatibility_date = "2025-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dabei"
+database_id = "efae6fd4-0a6c-4c20-abb7-06e98e42455d"
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "dabei-uploads"
+
+[vars]
+TURNSTILE_SITEKEY = "0x4AAAAAAGYcaAV00RiRTjKf"
