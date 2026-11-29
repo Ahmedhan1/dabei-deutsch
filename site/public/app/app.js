@@ -1,0 +1,172 @@
+// dabei Deutsch – student dashboard (ar / en / de)
+(async () => {
+  const { $, $$, esc, icon, post, lang, wa, L, fmt } = DD;
+  const X = {
+    ar: { home: "الرئيسية", hw: "الواجبات", exam: "امتحان المستوى", sess: "سيشن الكلام", msgs: "الترينر", files: "ملفات PDF", certs: "شهاداتي", rank: "الترتيب", acct: "حسابي", out: "خروج", books: "افتح كتبي",
+      hi: (n) => `أهلاً ${n} 👋`, level: "مستواك الحالي", pts: "نقطك", streak: "أيام متتالية", rankM: "ترتيبك الشهر ده", next: "السيشن الجاية", none: "مفيش", progress: "تقدّم المستوى", hwDone: (a, b) => `${a} من ${b} واجبات`,
+      key: "كود كتبك", keyHow: "افتح موقع الكتب وادخل الكود ده مرة واحدة على كل جهاز.", openBooks: "افتح الكتب", copy: "نسخ", copied: "اتنسخ ✓",
+      pending: "حسابك اتعمل ✓ ومستني التفعيل", pendingX: "أول ما تشترك، فريقنا بيفعّل حسابك ويفتحلك كتبك وواجباتك وترينرك. لو لسه ما اشتركتش، اختار باقتك أو كلمنا.", buy: "اشترك على واتساب", seePk: "شوف الباقات", test: "اعمل اختبار المستوى",
+      due: "التسليم", status: { open: "مطلوب", late: "متأخر", submitted: "اتسلّم – مستني الترينر", reviewed: "اتصحح ✓" }, write: "اكتب إجابتك بالألماني…", rec: "🎙️ سجّل", stop: "⏹ وقف", again: "🎙️ سجّل تاني", send: "سلّم واطلب تصحيح AI", sending: "المدرّب الذكي بيصحح…", resend: "سلّم تاني", trainerSays: "تصحيح الترينر", grade: "الدرجة", gotPts: (n) => `+${n} نقطة 🎉`,
+      lateWarn: (n) => `⚠️ عندك ${n} واجب متأخر. خلّصهم عشان تقدر تدخل امتحان المستوى.`,
+      exLocked: (n) => `🔒 الامتحان هيتفتح لما تخلّص كل واجبات المستوى (فاضل ${n}).`, exWait: (h) => `⏳ تقدر تعيد الامتحان بعد ${h} ساعة. راجع النقط اللي محتاجها مع الترينر.`, exPassed: "✅ نجحت في امتحان المستوى ده! شهادتك في «شهاداتي».", exReady: "جاهز؟ الامتحان بنفس نظام جوته وtelc: قواعد، قراءة، استماع (مرتين بس)، كتابة، وكلام. النجاح من 60%.", exStart: "ابدأ الامتحان", exSubmit: "سلّم الامتحان", exGrading: "بنصحح الامتحان…",
+      passed: "🎉 مبروك! نجحت", failed: "المرة الجاية هتعدّي 💪", score: "الدرجة", viewCert: "شوف الشهادة", play: "▶ اسمع", left2: "مرتين", left1: "مرة واحدة", left0: "خلصت",
+      sessTitle: "سيشن الكلام الأسبوعية", sessUsed: (a, b) => `استخدمت ${a} من ${b} سيشن`, book: "احجز", cancel: "إلغاء", mine: "سيشنز محجوزة", openS: "مواعيد متاحة", join: "ادخل السيشن", attended: "حضرت ✓", seats: (n) => `${n} أماكن`,
+      msgPh: "اكتب رسالتك للترينر…", sendM: "ابعت", noMsgs: "ابدأ المحادثة مع الترينر. بيرد عادة خلال يوم.", wTrainer: "كلّم الترينر على واتساب",
+      noFiles: "الملفات هتظهر هنا أول ما تتضاف لمستواك.", dl: "تحميل", dlLeft: (n) => `${n} تحميل متبقي`, noCerts: "شهاداتك هتظهر هنا بعد ما تنجح في امتحان المستوى.", verify: "رابط التحقق", printC: "اطبع / PDF",
+      lbTitle: "أبطال الشهر", lbX: "النقط: واجب 10 + 5 لو في ميعاده · سيشن 10 · امتحان 50 · واجب ممتاز 10.", phone: "رقم الموبايل", newPw: "باسورد جديد (اختياري)", save: "حفظ", saved: "اتحفظ ✓", ui: "لغة الموقع" },
+    en: { home: "Home", hw: "Homework", exam: "Level exam", sess: "Speaking sessions", msgs: "Trainer", files: "PDF files", certs: "Certificates", rank: "Leaderboard", acct: "Account", out: "Log out", books: "Open my books",
+      hi: (n) => `Hi ${n} 👋`, level: "Current level", pts: "Points", streak: "Day streak", rankM: "Your rank this month", next: "Next session", none: "None", progress: "Level progress", hwDone: (a, b) => `${a} of ${b} homework done`,
+      key: "Your book key", keyHow: "Open the book site and enter this key once on each device.", openBooks: "Open books", copy: "Copy", copied: "Copied ✓",
+      pending: "Your account is created ✓ and waiting for activation", pendingX: "As soon as you subscribe, our team activates your books, homework and trainer. Not subscribed yet? Pick a package or message us.", buy: "Subscribe on WhatsApp", seePk: "See packages", test: "Take the placement test",
+      due: "Due", status: { open: "To do", late: "Late", submitted: "Submitted – awaiting trainer", reviewed: "Reviewed ✓" }, write: "Write your answer in German…", rec: "🎙️ Record", stop: "⏹ Stop", again: "🎙️ Record again", send: "Submit & get AI correction", sending: "The AI coach is correcting…", resend: "Submit again", trainerSays: "Trainer feedback", grade: "Grade", gotPts: (n) => `+${n} points 🎉`,
+      lateWarn: (n) => `⚠️ You have ${n} late homework. Finish it to unlock the level exam.`,
+      exLocked: (n) => `🔒 The exam unlocks when all homework for this level is done (${n} left).`, exWait: (h) => `⏳ You can retake the exam in ${h} hours. Review with your trainer first.`, exPassed: "✅ You passed this level! Your certificate is under “Certificates”.", exReady: "Ready? Goethe/telc format: grammar, reading, listening (twice only), writing and speaking. Pass mark 60%.", exStart: "Start the exam", exSubmit: "Submit exam", exGrading: "Grading your exam…",
+      passed: "🎉 Congratulations – you passed!", failed: "You'll make it next time 💪", score: "Score", viewCert: "View certificate", play: "▶ Play", left2: "2 plays", left1: "1 play", left0: "done",
+      sessTitle: "Weekly speaking sessions", sessUsed: (a, b) => `Used ${a} of ${b} sessions`, book: "Book", cancel: "Cancel", mine: "Booked sessions", openS: "Available times", join: "Join session", attended: "Attended ✓", seats: (n) => `${n} seats`,
+      msgPh: "Write to your trainer…", sendM: "Send", noMsgs: "Start the conversation – your trainer usually replies within a day.", wTrainer: "WhatsApp your trainer",
+      noFiles: "Files appear here once they are added for your level.", dl: "Download", dlLeft: (n) => `${n} downloads left`, noCerts: "Certificates appear here after you pass a level exam.", verify: "Verification link", printC: "Print / PDF",
+      lbTitle: "Champions of the month", lbX: "Points: homework 10 + 5 on time · session 10 · exam 50 · excellent homework 10.", phone: "Mobile number", newPw: "New password (optional)", save: "Save", saved: "Saved ✓", ui: "Site language" },
+    de: { home: "Start", hw: "Hausaufgaben", exam: "Niveau-Prüfung", sess: "Sprechstunden", msgs: "Trainer", files: "PDF-Dateien", certs: "Zertifikate", rank: "Rangliste", acct: "Konto", out: "Abmelden", books: "Meine Bücher",
+      hi: (n) => `Hallo ${n} 👋`, level: "Aktuelles Niveau", pts: "Punkte", streak: "Tage in Folge", rankM: "Dein Rang diesen Monat", next: "Nächste Sitzung", none: "Keine", progress: "Fortschritt im Niveau", hwDone: (a, b) => `${a} von ${b} Hausaufgaben`,
+      key: "Dein Bücher-Schlüssel", keyHow: "Öffne die Bücherseite und gib den Schlüssel einmal pro Gerät ein.", openBooks: "Bücher öffnen", copy: "Kopieren", copied: "Kopiert ✓",
+      pending: "Konto erstellt ✓ – wartet auf Freischaltung", pendingX: "Sobald du gebucht hast, schaltet unser Team Bücher, Hausaufgaben und Trainer frei. Noch nicht gebucht? Paket wählen oder schreib uns.", buy: "Per WhatsApp buchen", seePk: "Pakete ansehen", test: "Einstufungstest machen",
+      due: "Abgabe", status: { open: "Offen", late: "Verspätet", submitted: "Abgegeben – Trainer prüft", reviewed: "Korrigiert ✓" }, write: "Schreib deine Antwort auf Deutsch…", rec: "🎙️ Aufnehmen", stop: "⏹ Stopp", again: "🎙️ Neu aufnehmen", send: "Abgeben & KI-Korrektur", sending: "Der KI-Coach korrigiert…", resend: "Erneut abgeben", trainerSays: "Feedback vom Trainer", grade: "Note", gotPts: (n) => `+${n} Punkte 🎉`,
+      lateWarn: (n) => `⚠️ ${n} Hausaufgaben sind überfällig. Erledige sie, um die Prüfung freizuschalten.`,
+      exLocked: (n) => `🔒 Die Prüfung wird freigeschaltet, wenn alle Hausaufgaben erledigt sind (noch ${n}).`, exWait: (h) => `⏳ Wiederholung in ${h} Stunden möglich. Übe vorher mit deinem Trainer.`, exPassed: "✅ Bestanden! Dein Zertifikat findest du unter „Zertifikate“.", exReady: "Bereit? Format wie Goethe/telc: Grammatik, Lesen, Hören (nur zweimal), Schreiben, Sprechen. Bestehensgrenze 60 %.", exStart: "Prüfung starten", exSubmit: "Prüfung abgeben", exGrading: "Prüfung wird bewertet…",
+      passed: "🎉 Glückwunsch – bestanden!", failed: "Beim nächsten Mal klappt's 💪", score: "Ergebnis", viewCert: "Zertifikat ansehen", play: "▶ Abspielen", left2: "2×", left1: "1×", left0: "fertig",
+      sessTitle: "Wöchentliche Sprechstunden", sessUsed: (a, b) => `${a} von ${b} Sitzungen genutzt`, book: "Buchen", cancel: "Absagen", mine: "Gebuchte Sitzungen", openS: "Freie Termine", join: "Teilnehmen", attended: "Teilgenommen ✓", seats: (n) => `${n} Plätze`,
+      msgPh: "Nachricht an deinen Trainer…", sendM: "Senden", noMsgs: "Starte das Gespräch – meist antwortet dein Trainer innerhalb eines Tages.", wTrainer: "Trainer per WhatsApp",
+      noFiles: "Dateien erscheinen hier, sobald sie für dein Niveau hochgeladen sind.", dl: "Herunterladen", dlLeft: (n) => `noch ${n} Downloads`, noCerts: "Zertifikate erscheinen nach bestandener Niveau-Prüfung.", verify: "Prüf-Link", printC: "Drucken / PDF",
+      lbTitle: "Champions des Monats", lbX: "Punkte: Hausaufgabe 10 + 5 pünktlich · Sitzung 10 · Prüfung 50 · sehr gute Hausaufgabe 10.", phone: "Handynummer", newPw: "Neues Passwort (optional)", save: "Speichern", saved: "Gespeichert ✓", ui: "Sprache" },
+  }[lang];
+  const loc = lang === "ar" ? "ar-EG" : lang === "de" ? "de-DE" : "en-GB";
+  const dt = (s, o = { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) => new Date(s).toLocaleString(loc, { timeZone: "Africa/Cairo", ...o });
+  const api = (p) => fetch(p).then((r) => r.json());
+  let ME = await api("/api/me").catch(() => ({}));
+  if (!ME.ok) return location.replace("/account/");
+  const C = await DD.config();
+  const active = ME.user.status === "active" && ME.enrollment;
+  const V = $("#view");
+  const tabs = active ? [["home", "chart-line"], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["certs", "certificate"], ["rank", "award"], ["acct", "user-check"]] : [["home", "chart-line"], ["msgs", "message-circle"], ["acct", "user-check"]];
+  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a>${tabs.map(([k, ic]) => `<button data-v="${k}">${icon(ic)} ${X[k]}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}
+    <div class="foot">${esc(ME.user.name)}<br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>`;
+  $("#logout").onclick = async (e) => { e.preventDefault(); await post("/api/auth/logout", {}); location.replace("/"); };
+  if (C.ai && active) DD.coach();
+  const top = (title, extra = "") => `<div class="topline"><h2>${title}</h2>${extra}</div>`;
+  const views = {
+    async home() {
+      if (!active) {
+        const num = DD.salesNumber(C);
+        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, DD.fill(C.wa_buy, { package: "-", price: "-", name: ME.user.name, level: localStorage.getItem("dd_level") || "-" }))}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
+        return;
+      }
+      const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
+      const ns = ME.next_session;
+      V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="https://easydeutsch.pages.dev/" target="_blank" rel="noopener">${icon("book-2")} ${X.books}</a>`) +
+        `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>#${ME.rank}</b></div></div>
+        <div class="grid g2" style="margin-top:14px"><div class="card" style="display:flex;gap:18px;align-items:center"><div class="lvl-ring" style="--p:${pr}"><div>${pr}%<small>${X.progress}</small></div></div><div><h3 class="mt0">${X.progress} <span class="de">${esc(ME.level)}</span></h3><p class="muted mt0">${X.hwDone(ex.total - ex.open, ex.total)}</p>
+          <button class="btn navy sm" data-go="${ex.open ? "hw" : "exam"}">${ex.open ? X.hw : X.exam}</button></div></div>
+          <div class="card"><h3 class="mt0">${icon("calendar")} ${X.next}</h3>${ns ? `<p><b>${dt(ns.starts_at)}</b><br><span class="muted">${esc(ns.title || "")}</span></p>` : `<p class="muted">${X.none}</p>`}<p class="muted mt0">${X.sessUsed(e.sessions_used, e.sessions_total)}</p><button class="btn soft sm" data-go="sess">${X.sess}</button></div></div>
+        ${ME.user.lic_key ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("lock")} ${X.key}</h3><div class="keybox"><code class="de" id="lk">${esc(ME.user.lic_key)}</code><button class="btn soft sm" id="cpk">${X.copy}</button><a class="btn navy sm" href="https://easydeutsch.pages.dev/" target="_blank" rel="noopener">${X.openBooks}</a></div><p class="muted" style="font-size:14px;margin-bottom:0">${X.keyHow}</p></div>` : ""}
+        ${ME.certificates.length ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("certificate")} ${X.certs}</h3>${ME.certificates.map((c) => `<a class="pill de" style="margin:4px" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${esc(c.level)} · ${c.score}%</a>`).join("")}</div>` : ""}`;
+      $("#cpk")?.addEventListener("click", () => navigator.clipboard.writeText($("#lk").textContent).then(() => ($("#cpk").textContent = X.copied)));
+    },
+    async hw() {
+      const r = await api("/api/me/assignments"); const late = r.items.filter((x) => x.status === "late").length;
+      V.innerHTML = top(`${X.hw} · <span class="de">${esc(r.level)}</span>`) + (late ? `<div class="card" style="border-color:#F5C2C9;background:#FFF5F6;margin-bottom:12px">${X.lateWarn(late)}</div>` : "") + r.items.map((a) => {
+        const s = a.submission, ai = s && s.ai;
+        return `<div class="hw" id="a${a.id}"><div class="hd"><h3 class="mt0 de" style="text-align:start">${esc(a.title)}</h3><span class="st ${a.status}">${X.status[a.status]}</span></div><small class="muted">${X.due}: ${dt(a.due, { day: "numeric", month: "long" })}</small><div class="task">${esc(a.task)}</div>
+          ${s && s.status === "reviewed" ? `<div class="aibox" style="border-color:#BFE6D0;background:#F3FBF6"><div class="h" style="color:var(--ok)">${icon("school")} ${X.trainerSays} · ${X.grade} ${s.grade}/100</div>${esc(s.feedback || "")}</div>` : ""}
+          ${ai ? DD.aiWriting(ai.writing) + DD.aiSpeaking(ai.speaking) : ""}
+          <details${s ? "" : " open"}><summary class="muted" style="cursor:pointer;margin-top:8px">${s ? X.resend : X.send}</summary><textarea class="f de" rows="6" data-t="${a.id}" style="text-align:left;margin-top:8px" placeholder="${esc(X.write)}"></textarea>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn soft sm" data-rec="${a.id}">${X.rec}</button><span class="muted" data-rs="${a.id}"></span><audio data-pb="${a.id}" controls class="hide"></audio></div>
+          <button class="btn gold" data-send="${a.id}" style="margin-top:10px">${X.send}</button> <span class="msg" data-m="${a.id}"></span></details></div>`;
+      }).join("");
+      const recs = {};
+      V.onclick = async (e) => {
+        const t = e.target.closest("button"); if (!t) return;
+        if (t.dataset.rec) { const id = t.dataset.rec; recs[id] = recs[id] || DRec((st, s, url) => { $(`[data-rs="${id}"]`).textContent = st === "rec" ? `${s}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { const a = $(`[data-pb="${id}"]`); a.src = url; a.classList.remove("hide"); } }); try { await recs[id].toggle(); } catch { $(`[data-rs="${id}"]`).textContent = "🎙️ ✗"; } }
+        if (t.dataset.send) {
+          const id = t.dataset.send, m = $(`[data-m="${id}"]`); t.disabled = true; m.className = "msg"; m.textContent = X.sending;
+          const audio_key = recs[id] ? await recs[id].upload() : null;
+          const res = await post("/api/me/submit", { assignment_id: +id, text: $(`[data-t="${id}"]`).value, audio_key });
+          if (!res.ok) { m.className = "msg err"; m.textContent = res.error || "✗"; t.disabled = false; return; }
+          if (res.points) m.textContent = X.gotPts(res.points);
+          setTimeout(() => views.hw().then(() => $(`#a${id}`)?.scrollIntoView({ behavior: "smooth" })), 600);
+        }
+      };
+    },
+    async exam() {
+      const r = await api("/api/me/exam"), s = r.status;
+      if (!r.exam) { V.innerHTML = top(`${X.exam} · <span class="de">${esc(ME.level)}</span>`) + `<div class="card">${s.passed ? X.exPassed : s.wait_ms ? X.exWait(Math.ceil(s.wait_ms / 36e5)) : X.exLocked(s.open)}${s.last_score != null ? `<p class="muted">${X.score}: ${s.last_score}%</p>` : ""}${!s.passed && s.open ? `<button class="btn navy sm" data-go="hw">${X.hw}</button>` : ""}</div>`; return; }
+      const E = r.exam;
+      V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card"><p>${X.exReady}</p><button class="btn gold" id="exGo">${X.exStart}</button></div>`;
+      $("#exGo").onclick = () => {
+        const mc = (it, name) => `<div class="mc">${it.o.map((o, i) => `<label class="opt"><input type="radio" name="${name}" value="${i}"><span class="de">${esc(o)}</span></label>`).join("")}</div>`;
+        const q = (it, name, n) => `<div class="qq"><div class="qt">${n ? n + ". " : ""}${esc(it.q).replace("___", "<u>&nbsp;&nbsp;&nbsp;&nbsp;</u>")}</div>${mc(it, name)}</div>`;
+        V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`, `<span class="clockw" style="font:700 18px var(--fl)">⏱ <b id="clk">60:00</b></span>`) +
+          `<div class="card"><div class="eyebrow">Teil 1 · Sprachbausteine</div>${E.grammar.map((it, i) => q(it, "g" + i, i + 1)).join("")}</div>
+          <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 2 · Lesen</div><div class="text">${esc(E.reading.text).replace(/\n/g, "<br>")}</div>${E.reading.items.map((it, i) => q(it, "r" + i, i + 1)).join("")}</div>
+          <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 3 · Hören</div>${E.listening.map((c, ci) => `<div style="margin:10px 0"><button class="btn gold sm" data-play="${ci}">${X.play}</button> <span class="muted" data-pl="${ci}">${X.left2}</span></div>${c.items.map((it, i) => q(it, `h${ci}_${i}`, i + 1)).join("")}`).join("")}</div>
+          <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 4 · Schreiben</div><div class="text">${esc(E.writing)}</div><textarea class="f de" rows="8" id="exW" style="text-align:left"></textarea></div>
+          <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 5 · Sprechen</div><div class="text">${esc(E.speaking)}</div><button class="btn soft sm" id="exRec">${X.rec}</button> <span class="muted" id="exRs"></span><audio id="exPb" controls class="hide" style="width:100%;margin-top:8px"></audio></div>
+          <button class="btn navy block" id="exSend" style="margin-top:14px">${X.exSubmit}</button><div class="msg" id="exM"></div>`;
+        const plays = {}; let rec = null;
+        const end = Date.now() + 60 * 60e3, iv = setInterval(() => { const s2 = Math.max(0, Math.round((end - Date.now()) / 1000)); $("#clk").textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (!s2) { clearInterval(iv); $("#exSend").click(); } }, 1000);
+        V.onclick = async (ev) => {
+          const t = ev.target.closest("button"); if (!t) return;
+          if (t.dataset.play) { const ci = t.dataset.play; plays[ci] = (plays[ci] || 0) + 1; if (plays[ci] > 2) return; DSpeak.speak(E.listening[ci].lines, E.level === "A1" ? 0.85 : E.level === "A2" ? 0.92 : 1); $(`[data-pl="${ci}"]`).textContent = plays[ci] >= 2 ? X.left0 : X.left1; if (plays[ci] >= 2) t.disabled = true; }
+          if (t.id === "exRec") { rec = rec || DRec((st, s2, url) => { $("#exRs").textContent = st === "rec" ? `${s2}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { $("#exPb").src = url; $("#exPb").classList.remove("hide"); } }); try { await rec.toggle(); } catch {} }
+          if (t.id === "exSend") {
+            clearInterval(iv); t.disabled = true; $("#exM").textContent = X.exGrading;
+            const answers = {}; $$("input[type=radio]:checked").forEach((x) => (answers[x.name] = +x.value));
+            const res = await post("/api/me/exam", { answers, writing: $("#exW").value, audio_key: rec ? await rec.upload() : null });
+            if (!res.ok) { $("#exM").className = "msg err"; $("#exM").textContent = res.error || "✗"; return; }
+            ME = await api("/api/me");
+            V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>${res.passed ? X.passed : X.failed}</h2><div style="font:900 64px var(--fl);color:${res.passed ? "var(--ok)" : "var(--red)"}">${res.score}%</div>
+              <div class="grid g3" style="text-align:start;margin-top:14px">${Object.entries(res.detail).map(([k, v]) => `<div class="card"><small class="de">${k}</small><b style="font:800 24px var(--fl);display:block">${v}%</b></div>`).join("")}</div>
+              ${res.cert ? `<a class="btn gold" style="margin-top:14px" href="/cert/?id=${encodeURIComponent(res.cert)}" target="_blank">${icon("certificate")} ${X.viewCert}</a>` : ""}</div>${DD.aiWriting(res.ai?.writing)}${DD.aiSpeaking(res.ai?.speaking)}`;
+          }
+        };
+      };
+    },
+    async sess() {
+      const r = await api("/api/me/sessions"), used = r.mine.filter((m) => true).length;
+      V.innerHTML = top(X.sessTitle, `<span class="pill">${X.sessUsed(used, r.total)}</span>`) +
+        `<h3>${X.mine}</h3>${r.mine.map((m) => `<div class="slot"><div><b>${dt(m.starts_at)}</b> · ${m.minutes} min<br><span class="muted">${esc(m.title || "")}</span></div><div>${m.attended ? `<span class="st reviewed">${X.attended}</span>` : m.link ? `<a class="btn gold sm" href="${esc(m.link)}" target="_blank" rel="noopener">${X.join}</a>` : Date.parse(m.starts_at) > Date.now() ? `<button class="btn soft sm" data-cancel="${m.id}">${X.cancel}</button>` : ""}</div></div>`).join("") || `<p class="muted">${X.none}</p>`}
+        <h3>${X.openS}</h3>${r.open.filter((o) => !r.mine.some((m) => m.id === o.id)).map((o) => `<div class="slot"><div><b>${dt(o.starts_at)}</b> · ${o.minutes} min ${o.level ? `<span class="pill de">${o.level}</span>` : ""}<br><span class="muted">${esc(o.title || "")} · ${X.seats(o.capacity - o.booked)}</span></div><button class="btn navy sm" data-book="${o.id}" ${o.capacity - o.booked <= 0 ? "disabled" : ""}>${X.book}</button></div>`).join("") || `<p class="muted">${X.none}</p>`}<div class="msg" id="sm"></div>`;
+      V.onclick = async (e) => { const t = e.target.closest("button"); if (!t) return;
+        if (t.dataset.book || t.dataset.cancel) { const res = await post("/api/me/sessions", t.dataset.book ? { slot_id: +t.dataset.book } : { slot_id: +t.dataset.cancel, cancel: 1 }); if (!res.ok) { $("#sm").className = "msg err"; $("#sm").textContent = res.error || "✗"; } else views.sess(); } };
+    },
+    async msgs() {
+      const r = await api("/api/me/messages"); $("#unread") && ($("#unread").textContent = "");
+      const tr = ME.trainer;
+      V.innerHTML = top(X.msgs, tr && tr.phone ? `<a class="btn wa sm" target="_blank" rel="noopener" href="${wa(tr.phone, "")}">${icon("brand-whatsapp")} ${X.wTrainer}</a>` : "") +
+        `<div class="chat" id="chat">${r.messages.map((m) => `<div class="m ${m.sender === "student" ? "me" : "them"}">${esc(m.body)}<small>${dt(m.created)}</small></div>`).join("") || `<div class="empty">${X.noMsgs}</div>`}</div>
+        <form id="mf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="mi" maxlength="2000" placeholder="${esc(X.msgPh)}" autocomplete="off"><button class="btn navy">${X.sendM}</button></form>`;
+      $("#chat").scrollTop = 1e6;
+      $("#mf").onsubmit = async (e) => { e.preventDefault(); const v = $("#mi").value.trim(); if (!v) return; const res = await post("/api/me/messages", { body: v }); if (res.ok) views.msgs(); };
+    },
+    async files() {
+      const r = await api("/api/me/files");
+      V.innerHTML = top(X.files) + (r.files.map((f) => `<div class="slot"><div>${icon("notebook")} <b>${esc(f.title)}</b> <span class="pill de">${f.level}</span><br><small class="muted">${(f.size / 1048576).toFixed(1)} MB · ${X.dlLeft(Math.max(0, r.max - f.used))}</small></div><a class="btn navy sm" href="/api/me/file?id=${f.id}">${X.dl}</a></div>`).join("") || `<div class="card empty">${X.noFiles}</div>`);
+    },
+    async certs() {
+      V.innerHTML = top(X.certs) + (ME.certificates.map((c) => `<div class="slot"><div>${icon("certificate")} <b class="de">German ${esc(c.level)}</b> · ${c.score}%<br><small class="muted de">${esc(c.id)} · ${dt(c.issued, { day: "numeric", month: "long", year: "numeric" })}</small></div><div style="display:flex;gap:6px"><a class="btn gold sm" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${X.printC}</a><button class="btn soft sm" data-copy="${location.origin}/verify/?id=${encodeURIComponent(c.id)}">${X.verify}</button></div></div>`).join("") || `<div class="card empty">${X.noCerts}</div>`);
+      V.onclick = (e) => { const b = e.target.closest("[data-copy]"); if (b) navigator.clipboard.writeText(b.dataset.copy).then(() => (b.textContent = X.copied)); };
+    },
+    async rank() {
+      const r = await api("/api/me/leaderboard");
+      V.innerHTML = top(X.lbTitle) + `<div class="card"><ol class="lb" style="list-style:none;padding:0;margin:0">${r.top.map((x, i) => `<li class="${x.me ? "me" : ""}"><b>${i + 1}. ${esc(x.name)}</b><span>${fmt(x.pts)}</span></li>`).join("") || `<li class="muted">—</li>`}</ol><p class="muted" style="font-size:14px">${X.lbX}</p></div>`;
+    },
+    async acct() {
+      V.innerHTML = top(X.acct) + `<div class="card" style="max-width:520px"><p><b>${esc(ME.user.name)}</b><br><span class="muted de">${esc(ME.user.email || "")}</span></p><form id="pf"><label class="f">${X.phone}</label><input class="f de" name="phone" value="${esc(ME.user.phone || "")}"><label class="f">${X.newPw}</label><input class="f" type="password" name="password" minlength="8" autocomplete="new-password">
+        <label class="f">${X.ui}</label><select class="f" name="lang">${[["ar", "العربية"], ["en", "English"], ["de", "Deutsch"]].map(([k, n]) => `<option value="${k}"${lang === k ? " selected" : ""}>${n}</option>`).join("")}</select><button class="btn navy" style="margin-top:12px">${X.save}</button> <span class="msg" id="pm"></span></form></div>`;
+      $("#pf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); if (!d.password) delete d.password; const res = await post("/api/me/profile", d); $("#pm").className = "msg " + (res.ok ? "ok" : "err"); $("#pm").textContent = res.ok ? X.saved : res.error; if (res.ok && d.lang !== lang) I18N.set(d.lang); };
+    },
+  };
+  const go = (v) => { $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); V.onclick = null; history.replaceState(null, "", "#" + v); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
+  $("#nav").onclick = (e) => { const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+  const start = location.hash.slice(1); go(views[start] && tabs.some((t) => t[0] === start) ? start : "home");
+})();

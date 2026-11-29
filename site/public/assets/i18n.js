@@ -63,7 +63,7 @@
     tr_expired: ["انتهت مدة الفصل المجاني. اشترك عشان تكمّل!", "Your free chapter has expired – subscribe to continue!", "Dein Gratis-Kapitel ist abgelaufen – jetzt buchen!"],
     coach_title: ["dabei Coach · المدرّب الذكي", "dabei Coach · AI tutor", "dabei Coach · KI-Tutor"], coach_hello: ["أهلاً! أنا المدرّب الذكي 👋 اسألني أي حاجة عن الألماني: قواعد، كلمات، أو اكتبلي جملة وأنا أصححهالك.", "Hi! I'm your AI coach 👋 Ask me anything about German – grammar, words – or write a sentence and I'll correct it.", "Hallo! Ich bin dein KI-Coach 👋 Frag mich alles zu Deutsch – oder schreib einen Satz, ich korrigiere ihn."],
     coach_ph: ["اكتب سؤالك أو جملة بالألماني…", "Type a question or a German sentence…", "Frage oder deutschen Satz eingeben…"], coach_send: ["ابعت", "Send", "Senden"], coach_off: ["المدرّب الذكي هيتفعل قريب.", "The AI coach will be available soon.", "Der KI-Coach ist bald verfügbar."],
-    lang: ["العربية", "English", "Deutsch"],
+    lang: ["العربية", "English", "Deutsch"], nav_login: ["دخول الطلاب", "Student login", "Login"], make_acct: ["اعمل حسابك على المنصة", "Create your platform account", "Konto erstellen"],
   };
   const LANGS = ["ar", "en", "de"];
   const q = new URLSearchParams(location.search).get("lang");

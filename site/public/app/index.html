@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>dabei Deutsch – Lernbereich</title><link rel="icon" href="/assets/icon.svg"><meta name="theme-color" content="#0B1222">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/assets/i18n.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{background:#F2F4F8}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.nav{background:var(--deep);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}.nav img{height:38px;margin:0 8px 20px}
+.nav button{display:flex;gap:10px;align-items:center;width:100%;font:500 15px var(--f);background:none;border:0;color:#AEB8D0;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:start;margin-bottom:2px}.nav button .ic{width:20px;height:20px}.nav button.on,.nav button:hover{background:rgba(255,255,255,.08);color:#fff}.nav .b{margin-inline-start:auto;background:var(--red);color:#fff;border-radius:999px;font-size:12px;padding:0 7px}.nav .b:empty{display:none}
+.nav .foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#8C97B2}
+.main{padding:26px;max-width:1150px;width:100%}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.topline h2{margin:0}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:4px;padding:10px}.nav img{display:none}.nav button{width:auto;padding:8px 10px;font-size:14px}.nav .foot{display:none}.main{padding:14px}}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:900px){.kp{grid-template-columns:repeat(2,1fr)}}.kp .card{padding:18px}.kp b{display:block;font:800 30px var(--fl);color:var(--navy2)}.kp small{color:var(--muted)}
+.lvl-ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),#E6E9F0 0);display:grid;place-items:center;flex:none}.lvl-ring div{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:800 26px/1 var(--fl)}.lvl-ring small{display:block;font:500 12px var(--f);color:var(--muted)}
+.hw{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px;margin-bottom:12px}.hw .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.st{font-weight:700;border-radius:999px;padding:3px 10px;font-size:13px}.st.open{background:#FFF1D6;color:#9A6200}.st.late{background:#FDE7EA;color:var(--red)}.st.submitted{background:#EEF0FF;color:#4B3FB5}.st.reviewed{background:#E3F5EC;color:var(--ok)}
+.task{background:#F3F5FA;border-radius:12px;padding:12px 14px;direction:ltr;text-align:left;font-family:var(--fl);margin:10px 0}
+.lb li{display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px}.lb li.me{background:var(--gold-soft);font-weight:700}.lb li:nth-child(-n+3) b::before{content:"🏆 "}
+.chat{height:420px;overflow:auto;background:#FAFAFE;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}.chat .m{max-width:80%;padding:9px 12px;border-radius:12px;white-space:pre-wrap}.chat .m.me{align-self:flex-start;background:var(--navy2);color:#fff}.chat .m.them{align-self:flex-end;background:#fff;border:1px solid var(--line)}.chat small{display:block;font-size:11px;opacity:.7}
+.qq{padding:12px 0;border-bottom:1px dashed var(--line)}.qt{font-size:18px;font-weight:600;margin-bottom:8px;text-align:left;direction:ltr}.mc{display:flex;gap:8px;flex-wrap:wrap;direction:ltr}.opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;background:#fff}.opt:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
+.text{background:#F3F5FA;border-radius:12px;padding:14px 16px;text-align:left;direction:ltr;line-height:1.7;margin:10px 0;font-family:var(--fl)}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;margin-bottom:8px;flex-wrap:wrap}
+.keybox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#F3F5FA;border-radius:12px;padding:10px 14px}.keybox code{font:700 17px var(--fl);letter-spacing:.04em}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="nav" id="nav"></aside>
+  <main class="main" id="view"><p class="muted">…</p></main>
+</div>
+<script src="/assets/site.js"></script>
+<script src="/test/speak.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@ window.DD = (() => {
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const { t, L, lang } = window.I18N;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const fmt = (n) => Number(n || 0).toLocaleString(lang === "ar" ? "ar-EG" : lang === "de" ? "de-DE" : "en-US");
+  const fmt = (n) => Number(n || 0).toLocaleString(lang === "de" ? "de-DE" : "en-US");
   const intl = (num) => { const d = String(num).replace(/\D/g, ""); return d.startsWith("0") ? "20" + d.slice(1) : d; };
   const wa = (num, text) => `https://wa.me/${intl(num)}?text=${encodeURIComponent(text || "")}`;
   const icon = (n, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="/assets/icons.svg#i-${n}"/></svg>`;
@@ -23,7 +23,7 @@ window.DD = (() => {
     return `<div class="flash hide" id="flash"></div><header class="top"><div class="wrap"><a class="logo" href="/" aria-label="dabei Deutsch"><img src="/assets/logo.svg" alt="dabei Deutsch" width="190" height="42"></a>
       <nav id="mainnav">${links.map(([h, k]) => `<a href="${h}"${active === h ? ' class="on"' : ""}>${t(k)}</a>`).join("")}</nav>
       <div class="end"><div class="langsw" id="langsw"><button type="button" aria-label="Language">${icon("world")}<span>${lang.toUpperCase()}</span></button><ul>${I18N.langs.map((l) => `<li><a href="#" data-l="${l}"${l === lang ? ' class="on"' : ""}>${names[l]}</a></li>`).join("")}</ul></div>
-      <a class="btn gold sm cta" href="/test/">${t("cta_trial")}</a><button class="burger" aria-label="Menu" onclick="document.getElementById('mainnav').classList.toggle('open')">${icon("menu-2")}</button></div></div></header>`;
+      <a class="btn soft sm" href="/app/">${icon("user-check")}<span class="hide-sm">${t("nav_login")}</span></a><a class="btn gold sm cta" href="/test/">${t("cta_trial")}</a><button class="burger" aria-label="Menu" onclick="document.getElementById('mainnav').classList.toggle('open')">${icon("menu-2")}</button></div></div></header>`;
   }
   function footer(c) {
     const ph = (list) => (list || []).map((p) => `<a class="de" href="${p.whatsapp ? wa(p.number, L(c.wa_ask)) : "tel:" + esc(p.number)}" target="_blank" rel="noopener">${esc(p.number)}</a>`).join("");

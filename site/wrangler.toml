@@ -11,5 +11,10 @@ database_id = "efae6fd4-0a6c-4c20-abb7-06e98e42455d"
 binding = "UPLOADS"
 bucket_name = "dabei-uploads"
 
+# Books licence store (new keys only, created when a student is enrolled)
+[[kv_namespaces]]
+binding = "LIC"
+id = "17a4d70090de4f6ebdebd0bcf622b5d2"
+
 [vars]
 TURNSTILE_SITEKEY = "0x4AAAAAAGYcaAV00RiRTjKf"

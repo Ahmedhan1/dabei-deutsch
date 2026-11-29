@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verify certificate – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/assets/i18n.js"></script><link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<section style="padding-top:56px"><div class="wrap" style="max-width:620px"><div class="card" id="box">
+  <h2 id="h"></h2><form id="f" style="display:flex;gap:8px"><input class="f de" id="id" placeholder="DD-B1-XXXX-XX" required><button class="btn navy" id="b"></button></form><div id="out" style="margin-top:16px"></div></div></div></section>
+<script src="/assets/site.js"></script>
+<script>
+(async () => {
+  await DD.mount(); const { $, esc, icon, lang } = DD;
+  const X = { ar: { h: "التحقق من شهادة", b: "تحقق", ok: "شهادة سليمة ✓", no: "مفيش شهادة بالرقم ده.", n: "الاسم", l: "المستوى", s: "الدرجة", d: "تاريخ الإصدار", v: "عرض الشهادة" }, en: { h: "Verify a certificate", b: "Verify", ok: "Valid certificate ✓", no: "No certificate with this ID.", n: "Name", l: "Level", s: "Score", d: "Issued", v: "View certificate" }, de: { h: "Zertifikat prüfen", b: "Prüfen", ok: "Gültiges Zertifikat ✓", no: "Kein Zertifikat mit dieser Nummer.", n: "Name", l: "Niveau", s: "Ergebnis", d: "Ausgestellt", v: "Zertifikat ansehen" } }[lang];
+  $("#h").textContent = X.h; $("#b").textContent = X.b;
+  const check = async (id) => { const r = await fetch("/api/cert?id=" + encodeURIComponent(id)).then((x) => x.json()).catch(() => ({}));
+    $("#out").innerHTML = r.ok ? `<div class="aibox" style="border-color:#BFE6D0;background:#F3FBF6"><div class="h" style="color:var(--ok)">${icon("shield-check")} ${X.ok}</div><p class="mt0">${X.n}: <b>${esc(r.cert.name)}</b><br>${X.l}: <b class="de">${esc(r.cert.level)}</b><br>${X.s}: <b>${r.cert.score}%</b><br>${X.d}: <b>${new Date(r.cert.issued).toLocaleDateString(lang === "de" ? "de-DE" : lang === "en" ? "en-GB" : "ar-EG", { day: "numeric", month: "long", year: "numeric" })}</b></p><a class="btn gold sm" href="/cert/?id=${encodeURIComponent(r.cert.id)}">${X.v}</a></div>` : `<p class="msg err">${X.no}</p>`; };
+  const q = new URLSearchParams(location.search).get("id"); if (q) { $("#id").value = q; check(q); }
+  $("#f").onsubmit = (e) => { e.preventDefault(); check($("#id").value.trim()); };
+})();
+</script>
+</body>
+</html>

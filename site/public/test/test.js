@@ -196,7 +196,7 @@
       <div class="card" style="border:2px solid var(--gold);margin-top:18px"><small class="muted">${TX.rec2}</small><h3 class="de" style="margin:4px 0;text-align:start">${esc(L(pk.name))}</h3><div class="muted">${esc(L(pk.tagline))}</div>
         <div class="price"><span class="new">${fmt(pk.price_new)}</span><span class="cur">${esc(C)}</span>${pk.price_old > pk.price_new ? `<span class="old">${fmt(pk.price_old)}</span>` : ""}</div>
         <a class="btn wa block" href="${wa(salesNumber(c), msg)}" target="_blank" rel="noopener">${icon("brand-whatsapp")} ${TX.sendWa}</a>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn soft sm" href="/#packages">${TX.all}</a><button class="btn soft sm" onclick="print()">${TX.print}</button></div></div></div>`;
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn navy sm" href="/account/#register">${I18N.t("make_acct")}</a><a class="btn soft sm" href="/#packages">${TX.all}</a><button class="btn soft sm" onclick="print()">${TX.print}</button></div></div></div>`;
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (!c.ai || (!S.w && !S.blob)) { $("#aiOut").innerHTML = (S.w || S.blob) ? `<p class="muted">${TX.aiNo}</p>` : ""; return; }
     const a = await post("/api/ai/assess", { id: S.lead.id, token: S.lead.token, task: S.wTask, speak_task: S.spTask });

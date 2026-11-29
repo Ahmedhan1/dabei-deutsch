@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zertifikat – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;background:#E9ECF2;font-family:Inter,sans-serif;color:#141B2D}
+.bar{display:flex;justify-content:center;gap:10px;padding:14px}.bar button,.bar a{font:600 15px Inter;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:#1E2A44;color:#fff;text-decoration:none}.bar .g{background:#F2B705;color:#0B1222}
+.page{width:297mm;height:210mm;margin:0 auto 30px;background:#fff;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.frame{position:absolute;inset:10mm;border:2.5px solid #F2B705;border-radius:6px}.frame::after{content:"";position:absolute;inset:3mm;border:1px solid #E7D8A0}
+.corner{position:absolute;width:64mm;height:64mm;background:#0B1222;transform:rotate(45deg)}.c1{top:-40mm;left:-40mm}.c2{bottom:-40mm;right:-40mm}.corner::after{content:"";position:absolute;inset:8mm;border:2px solid #F2B705}
+.in{position:absolute;inset:18mm 26mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.in img{height:16mm;margin-top:2mm}.t{letter-spacing:.42em;font-weight:800;font-size:11pt;color:#D7263D;margin-top:7mm}.z{font:700 34pt "Playfair Display",serif;margin:2mm 0 0}
+.pre{color:#5D6678;margin-top:6mm;font-size:11pt}.nm{font:italic 600 34pt "Playfair Display",serif;color:#1E2A44;margin:3mm 0 1mm;padding:0 14mm 2mm;border-bottom:1.5px solid #E6E9F0;min-width:140mm}
+.txt{font-size:12.5pt;max-width:200mm;line-height:1.6;margin-top:4mm}.txt b{color:#1E2A44}
+.row{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;font-size:9.5pt;color:#5D6678;text-align:left}
+.seal{width:30mm;height:30mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE07A,#F2B705 55%,#C99400);display:grid;place-items:center;font:900 20pt Inter;color:#0B1222;box-shadow:inset 0 0 0 2.2mm #fff,0 0 0 .6mm #F2B705}
+.sig{border-top:1px solid #9AA1B2;padding-top:2mm;width:58mm;text-align:center}.qr{width:24mm;height:24mm}
+.err{max-width:520px;margin:12vh auto;background:#fff;border-radius:16px;padding:28px;text-align:center}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none}}
+@media screen and (max-width:1150px){.page{transform:scale(calc(100vw / 1180px));transform-origin:top center;margin-bottom:calc(-210mm * (1 - 100vw / 1180px))}}
+</style>
+</head>
+<body>
+<div class="bar"><button class="g" onclick="print()">Print / PDF</button><a href="#" id="ver">Verify</a><a href="/app/#certs">dabei Deutsch</a></div>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(async () => {
+  const id = new URLSearchParams(location.search).get("id") || "", esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const r = await fetch("/api/cert?id=" + encodeURIComponent(id)).then((x) => x.json()).catch(() => ({}));
+  const root = document.getElementById("root"), vurl = `${location.origin}/verify/?id=${encodeURIComponent(id)}`;
+  document.getElementById("ver").href = vurl;
+  if (!r.ok) { root.innerHTML = `<div class="err"><h2>Certificate not found</h2><p>ID: ${esc(id)}</p></div>`; return; }
+  const c = r.cert, grade = c.score >= 90 ? "sehr gut" : c.score >= 80 ? "gut" : c.score >= 70 ? "befriedigend" : "ausreichend", date = new Date(c.issued).toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" });
+  root.innerHTML = `<div class="page"><div class="corner c1"></div><div class="corner c2"></div><div class="frame"></div><div class="in">
+    <img src="/assets/logo.svg" alt="dabei Deutsch"><div class="t">CERTIFICATE OF COMPLETION</div><div class="z">Zertifikat</div>
+    <div class="pre">Hiermit wird bestätigt, dass · This is to certify that</div><div class="nm">${esc(c.name)}</div>
+    <div class="txt">den Kurs <b>Deutsch ${esc(c.level)}</b> erfolgreich abgeschlossen und die Abschlussprüfung mit dem Prädikat <b>„${grade}“ (${c.score} %)</b> bestanden hat.<br><span style="color:#5D6678;font-size:11pt">has successfully completed <b>German ${esc(c.level)}</b> (CEFR) and passed the final exam with <b>${c.score}%</b>.</span></div>
+    <div class="row"><div><div class="sig">dabei Deutsch · Kursleitung</div><div style="margin-top:3mm">Ausgestellt / Issued: ${date}<br>ID: <b>${esc(c.id)}</b></div></div><div class="seal">${esc(c.level)}</div><div style="text-align:right"><div id="qr" class="qr" style="margin-left:auto"></div><div style="margin-top:2mm">Verify: ${esc(location.host)}/verify</div></div></div>
+  </div></div>`;
+  document.title = `Zertifikat ${c.level} – ${c.name}`;
+  if (window.QRCode) new QRCode(document.getElementById("qr"), { text: vurl, width: 90, height: 90, correctLevel: QRCode.CorrectLevel.M });
+})();
+</script>
+</body>
+</html>

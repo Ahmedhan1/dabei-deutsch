@@ -21,12 +21,12 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 </style>
 </head>
 <body>
-<div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" style="height:46px"><h3>لوحة التحكم</h3><form id="lf"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
+<div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" style="height:46px"><h3>لوحة التحكم</h3><form id="lf"><label class="f">إيميل الترينر <small class="muted">(سيبه فاضي لو إنت الأدمن)</small></label><input class="f de" type="email" id="em" autocomplete="username"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
 <div id="ui" class="hide">
   <aside class="side"><img src="/assets/logo-dark.svg">
-    <button data-v="overview" class="on">📊 نظرة عامة</button><button data-v="leads">🎯 نتايج الاختبار <span class="cnt" id="cLeads"></span></button><button data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
-    <button data-v="slots">📅 المواعيد والحجوزات</button><button data-v="packages">💳 الباقات والأسعار</button><button data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
-    <button data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-v="ai">🤖 المدرّب الذكي (AI)</button><button data-v="account">🔐 الحساب</button><button onclick="open('/','_blank')">↗ فتح الموقع</button></aside>
+    <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات PDF</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-admin data-v="leads">🎯 نتايج الاختبار <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
+    <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
+    <button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 المدرّب الذكي (AI)</button><button data-admin data-v="account">🔐 الحساب</button><button onclick="open('/','_blank')">↗ فتح الموقع</button></aside>
   <main class="mainA" id="view"></main>
 </div>
 <script src="/assets/site.js"></script>
@@ -35,7 +35,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   const { $, $$, esc, wa } = DD;
   const api = async (p, opt = {}) => { const r = await fetch("/api/admin/" + p, { headers: { "Content-Type": "application/json" }, ...opt, body: opt.body ? JSON.stringify(opt.body) : undefined }); if (r.status === 401) { showLogin(); throw new Error("login"); } return r.json(); };
   const showLogin = () => { $("#ui").classList.add("hide"); $("#login").classList.remove("hide"); };
-  $("#lf").onsubmit = async (e) => { e.preventDefault(); const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) }).then((x) => x.json()); if (r.ok) { $("#login").classList.add("hide"); start(); } else $("#lm").textContent = r.error; };
+  $("#lf").onsubmit = async (e) => { e.preventDefault(); const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value, email: $("#em").value.trim() || undefined }) }).then((x) => x.json()); if (r.ok) { $("#login").classList.add("hide"); start(); } else $("#lm").textContent = r.error; };
   const dt = (s) => s ? new Date(s).toLocaleString("ar-EG", { timeZone: "Africa/Cairo", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
   // multilingual helpers: values are strings (= Arabic) or {ar, en, de}
   let CL = "ar";
@@ -45,9 +45,9 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   const V = $("#view");
   const views = {
     async overview() {
-      const o = await api("overview"); $("#cLeads").textContent = o.leads_new || ""; $("#cQ").textContent = o.questions_new || "";
+      const o = await api("overview"); $("#cLeads").textContent = o.leads_new || ""; $("#cQ").textContent = o.questions_new || ""; $("#cSt").textContent = o.students_pending || ""; $("#cQu").textContent = o.queue || ""; $("#cIn").textContent = o.unread || "";
       const k = (n, t) => `<div class="kpi"><b>${n}</b>${t}</div>`;
-      V.innerHTML = `<h2>نظرة عامة</h2><div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}</div>
+      V.innerHTML = `<h2>نظرة عامة</h2><div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}${k(o.students_active, "طلاب شغالين")}${k(o.students_pending, "حسابات مستنية تفعيل")}${k(o.queue, "واجبات مستنية تصحيح")}${k(o.unread, "رسايل طلاب جديدة")}${k(o.certs, "شهادات اتصدرت")}</div>
         <h3 style="margin-top:24px">المستويات</h3><div class="kpis">${(o.levels || []).map((l) => k(`<span class="de">${esc(l.level || "؟")}</span>`, l.n + " شخص")).join("") || "<p class='muted'>لسه مفيش.</p>"}</div>
         <h3 style="margin-top:24px">الأهداف</h3><div class="kpis">${(o.goals || []).map((g) => k(g.n, esc(g.goal || "—"))).join("")}</div>
         <p class="muted" style="margin-top:24px">المدرّب الذكي: <span class="ok-dot ${o.ai_ready.groq ? "on" : ""}"></span>Groq · <span class="ok-dot ${o.ai_ready.gemini ? "on" : ""}"></span>Gemini ${o.ai_ready.mock ? "· (وضع تجربة)" : ""}</p>`;
@@ -170,15 +170,106 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       $("#saveA").onclick = async () => { const ai = { ...A, enabled: $("#aEn").checked, chat: $("#aCh").checked, order: $("#aOrd").value.split(","), daily_cap: +$("#aCap").value || 3000, groq_model: $("#aGq").value.trim(), gemini_model: $("#aGm").value.trim(), whisper_model: $("#aW").value.trim() };
         await api("settings", { method: "PUT", body: { ai } }); $("#am").textContent = "اتحفظ ✓"; };
     },
+
+    async students() {
+      const d = await api("students"), T = d.trainers, isA = ROLE === "admin";
+      const tsel = (v, id) => `<select class="f small" data-tr="${id}"><option value="">— بدون ترينر —</option>${T.map((t) => `<option value="${t.id}"${+v === t.id ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>`;
+      const stl = { pending: "⏳ مستني التفعيل", active: "✅ شغال", paused: "⏸ موقوف", blocked: "⛔ محظور" };
+      V.innerHTML = `<h2>الطلاب</h2><p class="muted">الطالب بيعمل حساب من الموقع، وإنت بتفعّله هنا بعد الدفع: تختار المستويات والترينر والمدة، و<b>كود الكتب بيتعمل لوحده</b>.</p>
+        <input class="f" id="flt" placeholder="بحث بالاسم أو الرقم…" style="max-width:320px;margin-bottom:10px">
+        <table class="t" id="stT"><tr><th>الطالب</th><th>الحالة</th><th>الاشتراك</th><th>نشاط</th><th>${isA ? "تفعيل / تعديل" : ""}</th></tr>${d.students.map((u) => `<tr data-q="${esc((u.name + " " + (u.phone || "") + " " + (u.email || "")).toLowerCase())}"><td><b>${esc(u.name)}</b><br><span class="de small">${esc(u.phone || "")}</span><br><span class="de small muted">${esc(u.email || "")}</span>${u.phone ? `<br><a class="btn wa sm" target="_blank" href="${wa(u.phone, "")}">واتساب</a>` : ""}</td>
+          <td>${stl[u.status] || u.status}${u.lic_key ? `<br><small class="de">🔑 ${esc(u.lic_key)}</small>` : ""}</td>
+          <td>${u.levels ? `<b class="de">${JSON.parse(u.levels).join(" → ")}</b><br>الحالي: <b class="de">${esc(u.current_level || "")}</b><br><small>${dt(u.start)} → ${dt(u.end)}</small><br><small>${esc(u.package || "")} · ${u.sessions_total} سيشن</small>` : "—"}</td>
+          <td class="small">⭐ ${u.pts} نقطة<br>📝 ${u.subs} واجب<br>${u.unread ? `💬 ${u.unread} رسالة جديدة<br>` : ""}آخر دخول: ${u.last_seen ? dt(u.last_seen) : "—"}</td>
+          <td>${isA ? `<details><summary class="btn soft sm">${u.status === "active" ? "تعديل" : "تفعيل"}</summary><div style="margin-top:8px;min-width:260px">
+            <div class="small">المستويات:</div>${["A1", "A2", "B1", "B2"].map((l) => `<label class="small" style="margin-inline-end:8px"><input type="checkbox" data-lv="${u.id}" value="${l}"${u.levels && JSON.parse(u.levels).includes(l) ? " checked" : ""}> ${l}</label>`).join("")}
+            <div class="row2"><input class="f small" data-pk="${u.id}" placeholder="الباقة" value="${esc(u.package || "")}"><input class="f small" type="number" data-mo="${u.id}" placeholder="شهور" value="3"></div>
+            <div class="row2"><input class="f small" type="number" data-se="${u.id}" placeholder="سيشنز" value="${u.sessions_total || 12}">${tsel(u.trainer_id, u.id)}</div>
+            <button class="btn gold sm" data-enroll="${u.id}">حفظ وتفعيل</button>
+            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${u.status === "active" ? `<button class="btn soft sm" data-st="${u.id}" data-v2="paused">إيقاف</button>` : u.status === "paused" ? `<button class="btn soft sm" data-st="${u.id}" data-v2="active">رجوع</button>` : ""}<button class="btn soft sm" data-pw="${u.id}">باسورد جديد</button>${u.current_level ? `<select class="f small" data-cl="${u.id}" style="width:auto">${["A1", "A2", "B1", "B2"].map((l) => `<option${u.current_level === l ? " selected" : ""}>${l}</option>`).join("")}</select>` : ""}</div>
+            <textarea class="f small" rows="2" data-note="${u.id}" placeholder="ملاحظة">${esc(u.note || "")}</textarea><button class="btn soft sm" data-savenote="${u.id}">حفظ الملاحظة</button></div></details>` : ""}</td></tr>`).join("") || "<tr><td colspan=5 class='muted'>لسه مفيش طلاب.</td></tr>"}</table>`;
+      $("#flt").oninput = () => { const q = $("#flt").value.toLowerCase(); $$("#stT tr[data-q]").forEach((r) => r.classList.toggle("hide", !r.dataset.q.includes(q))); };
+      const act = (id, body) => api("students", { method: "POST", body: { id, ...body } });
+      V.onclick = async (e) => { const t = e.target, id = t.dataset.enroll || t.dataset.st || t.dataset.pw || t.dataset.savenote;
+        if (t.dataset.enroll) { const r = await act(id, { action: "enroll", levels: $$(`[data-lv="${id}"]:checked`).map((x) => x.value), package: $(`[data-pk="${id}"]`).value, months: +$(`[data-mo="${id}"]`).value, sessions: +$(`[data-se="${id}"]`).value, trainer_id: $(`[data-tr="${id}"]`).value }); if (!r.ok) return alert(r.error || "✗"); alert("اتفعّل ✓" + (r.lic_key ? "\nكود الكتب: " + r.lic_key : "")); views.students(); }
+        if (t.dataset.st) { await act(id, { action: "status", status: t.dataset.v2 }); views.students(); }
+        if (t.dataset.pw) { const pw = prompt("الباسورد الجديد (8 حروف على الأقل):"); if (pw) { const r = await act(id, { action: "password", password: pw }); alert(r.ok ? "اتغير ✓ ابعته للطالب على واتساب." : r.error); } }
+        if (t.dataset.savenote) { await act(id, { action: "note", note: $(`[data-note="${id}"]`).value }); t.textContent = "اتحفظ ✓"; } };
+      V.onchange = async (e) => { const t = e.target; if (t.dataset.cl) { await act(t.dataset.cl, { action: "level", level: t.value }); } };
+    },
+    async queue() {
+      const d = await api("queue"); $("#cQu").textContent = d.items.length || "";
+      const ai = (a) => !a ? "" : `<div class="aimini">🤖 ${a.writing ? `كتابة <b class="de">${esc(a.writing.cefr || "")}</b> ${a.writing.score ?? ""}/100 – ${esc(a.writing.summary || "")}` : ""}${a.speaking ? `<br>كلام <b class="de">${esc(a.speaking.cefr || "")}</b> – <span class="de">„${esc((a.speaking.transcript || "").slice(0, 200))}“</span>` : ""}</div>`;
+      V.innerHTML = `<h2>طابور التصحيح</h2>${d.overdue.length ? `<div class="card" style="margin-bottom:14px;border-color:#F5C2C9"><b>⚠️ طلاب متأخرين في الواجبات (${d.overdue.length})</b>${d.overdue.map((o) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);gap:8px"><span><b>${esc(o.name)}</b> <span class="de small">${esc(o.current_level)}</span><br><small class="de">${o.overdue.map(esc).join(" · ")}</small></span>${o.phone ? `<a class="btn wa sm" target="_blank" href="${wa(o.phone, `أهلاً ${o.name} 👋 تذكير من dabei Deutsch: عندك واجبات متأخرة (${o.overdue.join("، ")}). خلّصهم النهارده عشان تكمّل وتدخل امتحان المستوى 💪`)}">ذكّره</a>` : ""}</div>`).join("")}</div>` : ""}
+        ${d.items.map((s) => `<div class="pkE"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(s.name)} · <span class="de">${esc(s.level)} – ${esc(s.title)}</span></b><span class="small muted">${dt(s.created)}${s.late ? " · ⚠️ متأخر" : ""}</span></div><div class="wtext" style="margin-top:6px">${esc(s.text || "")}</div>${s.audio_key ? `<audio controls preload="none" style="width:100%;margin-top:6px" src="/api/admin/hwfile?key=${encodeURIComponent(s.audio_key)}"></audio>` : ""}${ai(s.ai)}
+          <div class="row2" style="grid-template-columns:120px 1fr auto;align-items:center;margin-top:8px"><input class="f" type="number" min="0" max="100" data-g="${s.id}" placeholder="الدرجة" value="${s.ai?.writing?.score ?? ""}"><input class="f" data-fb="${s.id}" placeholder="ملاحظاتك للطالب (بتوصله كرسالة)"><button class="btn navy sm" data-rv="${s.id}">تم التصحيح</button></div></div>`).join("") || "<p class='muted'>مفيش واجبات مستنية تصحيح 🎉</p>"}`;
+      V.onclick = async (e) => { const id = e.target.dataset.rv; if (!id) return; await api("queue", { method: "POST", body: { id, grade: +$(`[data-g="${id}"]`).value, feedback: $(`[data-fb="${id}"]`).value } }); e.target.closest(".pkE").remove(); };
+    },
+    async inbox(uid) {
+      const list = await api("messages"); $("#cIn").textContent = list.reduce((a, x) => a + (x.unread || 0), 0) || "";
+      V.innerHTML = `<h2>رسايل الطلاب</h2><div class="row2" style="grid-template-columns:280px 1fr"><div class="card" style="padding:8px;max-height:70vh;overflow:auto">${list.map((u) => `<button class="btn soft block" style="justify-content:space-between;margin-bottom:6px" data-u="${u.id}"><span>${esc(u.name)}</span>${u.unread ? `<span class="cnt">${u.unread}</span>` : ""}</button>`).join("") || "<p class='muted'>مفيش رسايل.</p>"}</div><div id="thread" class="card"><p class="muted">اختار طالب.</p></div></div>`;
+      const open = async (id) => { const m = await api("messages?user=" + id); $("#thread").innerHTML = `<div style="max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px" id="tm">${m.map((x) => `<div style="align-self:${x.sender === "student" ? "flex-end" : "flex-start"};background:${x.sender === "student" ? "#fff" : "#1E2A44"};color:${x.sender === "student" ? "inherit" : "#fff"};border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:80%;white-space:pre-wrap">${esc(x.body)}<br><small style="opacity:.7">${dt(x.created)}</small></div>`).join("")}</div><form id="rf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="ri" placeholder="ردّك…"><button class="btn navy">ابعت</button></form>`;
+        $("#tm").scrollTop = 1e6; $("#rf").onsubmit = async (e) => { e.preventDefault(); if (!$("#ri").value.trim()) return; await api("messages", { method: "POST", body: { user: id, body: $("#ri").value } }); open(id); }; };
+      V.onclick = (e) => { const b = e.target.closest("[data-u]"); if (b) open(+b.dataset.u); };
+      if (uid) open(uid);
+    },
+    async groups() {
+      const d = await api("sessions"), isA = ROLE === "admin";
+      V.innerHTML = `<h2>سيشن الكلام</h2>${isA ? `<div class="card"><b>إضافة سيشنز</b><div class="row3"><div><label class="f">اليوم</label><input class="f" type="date" id="gd"></div><div><label class="f">الأوقات (بتوقيت القاهرة)</label><input class="f de" id="gt" placeholder="19:00, 21:00"></div><div><label class="f">المستوى</label><select class="f" id="gl"><option value="">كل المستويات</option>${["A1", "A2", "B1", "B2"].map((l) => `<option>${l}</option>`).join("")}</select></div>
+        <div><label class="f">العنوان / الموضوع</label><input class="f" id="gti" placeholder="Speaking Club: Arbeit"></div><div><label class="f">عدد الأماكن</label><input class="f" type="number" id="gc" value="6"></div><div><label class="f">لينك (Meet/Zoom)</label><input class="f de" id="gk" placeholder="https://meet.google.com/..."></div></div>
+        <label class="f">تكرار أسبوعي (عدد الأسابيع)</label><input class="f" type="number" id="gw" value="1" style="max-width:120px"><button class="btn navy" id="ga" style="margin-top:10px">أضف</button> <span class="msg" id="gm"></span></div>` : ""}
+        <h3 style="margin-top:18px">السيشنز</h3>${d.slots.map((s) => { const bs = d.bookings.filter((b) => b.slot_id === s.id); return `<div class="pkE"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${dt(s.starts_at)} · ${esc(s.title || "")} ${s.level ? `<span class="pill de">${s.level}</span>` : ""}</b><span class="small">${s.booked}/${s.capacity} ${isA && !s.booked ? `<button class="btn soft sm" data-gdel="${s.id}">حذف</button>` : ""}</span></div>
+          <div style="display:flex;gap:6px;margin:6px 0"><input class="f small de" data-lk="${s.id}" value="${esc(s.link || "")}" placeholder="لينك السيشن"><button class="btn soft sm" data-lks="${s.id}">حفظ اللينك</button></div>${bs.map((b) => `<div class="small" style="display:flex;justify-content:space-between;padding:4px 0"><span>${esc(b.name)} <span class="de">${esc(b.phone || "")}</span></span>${b.attended ? "✅ حضر" : `<button class="btn soft sm" data-att="${b.id}">حضر ✓</button>`}</div>`).join("")}</div>`; }).join("") || "<p class='muted'>مفيش سيشنز.</p>"}`;
+      $("#ga") && ($("#ga").onclick = async () => { const day = $("#gd").value, times = $("#gt").value.split(/[,،\s]+/).filter(Boolean), weeks = Math.max(1, +$("#gw").value || 1), starts = [];
+        for (let w = 0; w < weeks; w++) times.forEach((t) => { const [h, m] = t.split(":"); const d0 = new Date(`${day}T${String(h).padStart(2, "0")}:${(m || "00").padStart(2, "0")}:00+02:00`); starts.push(new Date(d0.getTime() + w * 7 * 864e5).toISOString()); });
+        const r = await api("sessions", { method: "POST", body: { starts, level: $("#gl").value, title: $("#gti").value, capacity: +$("#gc").value, link: $("#gk").value, minutes: 45 } }); $("#gm").textContent = `اتضاف ${r.added} ✓`; setTimeout(() => views.groups(), 600); });
+      V.onclick = async (e) => { const t = e.target;
+        if (t.dataset.att) { await api("sessions", { method: "POST", body: { attend: t.dataset.att } }); t.outerHTML = "✅ حضر"; }
+        if (t.dataset.gdel) { await api("sessions", { method: "POST", body: { delete: t.dataset.gdel } }); views.groups(); }
+        if (t.dataset.lks) { await api("sessions", { method: "POST", body: { update: t.dataset.lks, link: $(`[data-lk="${t.dataset.lks}"]`).value } }); t.textContent = "اتحفظ ✓"; } };
+    },
+    async assign(lv = "A1") {
+      const A = await api("assignments?level=" + lv);
+      V.innerHTML = `<h2>الواجبات</h2><p class="muted">كل مستوى ليه واجباته. ميعاد التسليم = بداية اشتراك الطالب + عدد الأيام. لازم الطالب يسلّم كل واجبات المستوى قبل امتحان المستوى.</p><div class="langbar">${["A1", "A2", "B1", "B2"].map((l) => `<button data-al="${l}" class="${l === lv ? "on" : ""}">${l}</button>`).join("")}</div>
+        ${A.map((a) => `<div class="pkE"><div class="row3" style="grid-template-columns:2fr 100px 100px"><div><label class="f">العنوان</label><input class="f de" data-at="${a.id}" value="${esc(a.title)}"></div><div><label class="f">بعد (يوم)</label><input class="f" type="number" data-ad="${a.id}" value="${a.due_days}"></div><div><label class="f">الترتيب</label><input class="f" type="number" data-as="${a.id}" value="${a.sort}"></div></div><label class="f">المطلوب (بالألماني)</label><textarea class="f de" rows="3" data-ak="${a.id}">${esc(a.task)}</textarea><label><input type="checkbox" data-aa="${a.id}"${a.active ? " checked" : ""}> مفعّل</label> <button class="btn navy sm" data-asv="${a.id}">حفظ</button></div>`).join("")}
+        <div class="pkE"><b>+ واجب جديد لـ <span class="de">${lv}</span></b><input class="f de" id="nt" placeholder="Titel"><textarea class="f de" rows="3" id="nk" placeholder="Aufgabe…"></textarea><input class="f" type="number" id="nd" value="7" style="max-width:120px"> يوم <button class="btn gold sm" id="nadd">أضف</button></div>`;
+      V.onclick = async (e) => { const t = e.target;
+        if (t.dataset.al) views.assign(t.dataset.al);
+        if (t.dataset.asv) { const id = t.dataset.asv; await api("assignments", { method: "POST", body: { id, title: $(`[data-at="${id}"]`).value, task: $(`[data-ak="${id}"]`).value, due_days: +$(`[data-ad="${id}"]`).value, sort: +$(`[data-as="${id}"]`).value, active: $(`[data-aa="${id}"]`).checked } }); t.textContent = "اتحفظ ✓"; }
+        if (t.id === "nadd") { await api("assignments", { method: "POST", body: { level: lv, title: $("#nt").value, task: $("#nk").value, due_days: +$("#nd").value } }); views.assign(lv); } };
+    },
+    async files() {
+      const F = await api("files");
+      V.innerHTML = `<h2>ملفات PDF للطلاب</h2><p class="muted">الطالب بيشوف ملفات مستوياته بس، وينزّل كل ملف 5 مرات بالكتير، والملف بيتسمّى باسمه. (الحد الأقصى للملف الواحد 95 MB)</p>
+        <div class="card"><div class="row3"><div><label class="f">المستوى</label><select class="f" id="fl">${["A1", "A2", "B1", "B2"].map((l) => `<option>${l}</option>`).join("")}</select></div><div><label class="f">العنوان</label><input class="f" id="ft" placeholder="B1.1 – Kursbuch (PDF)"></div><div><label class="f">الملف</label><input class="f" type="file" id="ff" accept="application/pdf"></div></div><button class="btn navy" id="fu" style="margin-top:10px">ارفع</button> <span class="msg" id="fm"></span></div>
+        <table class="t" style="margin-top:14px"><tr><th>المستوى</th><th>الملف</th><th>الحجم</th><th>تحميلات</th><th></th></tr>${F.map((f) => `<tr><td class="de">${f.level}</td><td>${esc(f.title)}</td><td>${(f.size / 1048576).toFixed(1)} MB</td><td>${f.dl}</td><td><button class="btn soft sm" data-fdel="${f.id}">حذف</button></td></tr>`).join("") || "<tr><td colspan=5 class='muted'>مفيش ملفات.</td></tr>"}</table>`;
+      $("#fu").onclick = async () => { const file = $("#ff").files[0]; if (!file || !$("#ft").value) return ($("#fm").textContent = "اختار ملف واكتب عنوان"); $("#fm").textContent = "بيترفع…";
+        const r = await fetch(`/api/admin/files?level=${$("#fl").value}&title=${encodeURIComponent($("#ft").value)}`, { method: "POST", headers: { "Content-Type": "application/pdf" }, body: file }).then((x) => x.json()).catch(() => ({})); $("#fm").textContent = r.ok ? "اترفع ✓" : r.error || "✗"; if (r.ok) setTimeout(() => views.files(), 500); };
+      V.onclick = async (e) => { if (e.target.dataset.fdel && confirm("تحذف الملف؟")) { await fetch("/api/admin/files?id=" + e.target.dataset.fdel, { method: "DELETE" }); views.files(); } };
+    },
+    async trainers() {
+      const T = await api("trainers");
+      V.innerHTML = `<h2>الترينرز</h2><p class="muted">الترينر بيدخل من نفس صفحة الأدمن بالإيميل والباسورد، وبيشوف طلابه بس: طابور التصحيح، والرسايل، والسيشنز.</p>
+        <table class="t"><tr><th>الاسم</th><th>الإيميل</th><th>الرقم</th><th>طلاب</th><th></th></tr>${T.map((t) => `<tr><td>${esc(t.name)}</td><td class="de">${esc(t.email)}</td><td class="de">${esc(t.phone || "")}</td><td>${t.students}</td><td>${t.status === "active" ? `<button class="btn soft sm" data-tdel="${t.id}">إيقاف</button>` : "⛔"}</td></tr>`).join("") || "<tr><td colspan=5 class='muted'>مفيش ترينرز.</td></tr>"}</table>
+        <div class="card" style="margin-top:14px"><b>+ ترينر جديد</b><div class="row2"><input class="f" id="tn" placeholder="الاسم"><input class="f de" id="tp" placeholder="رقم الموبايل"><input class="f de" id="te" placeholder="الإيميل"><input class="f" id="tpw" placeholder="باسورد (10 حروف على الأقل)"></div><button class="btn navy" id="tadd" style="margin-top:10px">أضف</button> <span class="msg" id="tm"></span></div>`;
+      $("#tadd").onclick = async () => { const r = await api("trainers", { method: "POST", body: { name: $("#tn").value, phone: $("#tp").value, email: $("#te").value, password: $("#tpw").value } }); $("#tm").textContent = r.ok ? "اتضاف ✓" : r.error; if (r.ok) setTimeout(() => views.trainers(), 500); };
+      V.onclick = async (e) => { if (e.target.dataset.tdel) { await api("trainers", { method: "POST", body: { delete: e.target.dataset.tdel } }); views.trainers(); } };
+    },
     async account() {
       V.innerHTML = `<h2>الحساب</h2><div class="card" style="max-width:480px"><b>تغيير الباسورد</b><label class="f">الباسورد الجديد (10 حروف على الأقل)</label><input class="f" type="password" id="np" autocomplete="new-password"><button class="btn navy" id="cp" style="margin-top:10px">غيّر</button> <span class="msg" id="cm"></span><hr style="margin:18px 0;border:0;border-top:1px solid var(--line)"><button class="btn soft" id="lo">تسجيل خروج</button></div>`;
       $("#cp").onclick = async () => { const r = await api("password", { method: "POST", body: { password: $("#np").value } }); $("#cm").className = "msg " + (r.ok ? "ok" : "err"); $("#cm").textContent = r.ok ? "اتغير ✓" : r.error; };
       $("#lo").onclick = async () => { await api("logout", { method: "POST" }); location.reload(); };
     },
   };
-  function start() { $("#ui").classList.remove("hide"); views.overview().catch(() => {}); }
+  let ROLE = "admin";
+  async function start() {
+    $("#ui").classList.remove("hide");
+    const w = await api("whoami").catch(() => ({ role: "admin" })); ROLE = w.role || "admin";
+    if (ROLE !== "admin") { $$(".side [data-admin]").forEach((b) => b.remove()); $$(".side button").forEach((b) => b.classList.remove("on")); $(".side button[data-v=queue]").classList.add("on"); return views.queue().catch(() => {}); }
+    views.overview().catch(() => {});
+  }
   $$(".side button[data-v]").forEach((b) => b.onclick = () => { $$(".side button").forEach((x) => x.classList.toggle("on", x === b)); V.onclick = null; views[b.dataset.v]().catch(() => {}); });
-  api("overview").then(() => start()).catch(() => {});
+  api("whoami").then((w) => { if (w && w.ok) start(); }).catch(() => {});
 })();
 </script>
 </body>

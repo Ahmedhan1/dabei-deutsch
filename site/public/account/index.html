@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/assets/i18n.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.auth{min-height:calc(100vh - 70px);display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.auth .side{background:var(--deep);color:#fff;padding:60px 48px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.auth .side::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 0,rgba(242,183,5,.18),transparent 60%)}.auth .side>*{position:relative}.auth .side li{display:flex;gap:10px;padding:8px 0;color:#C3CBDD}.auth .side li .ic{color:var(--gold)}
+.auth .form{display:grid;place-items:center;padding:40px 20px}.auth .card{width:min(440px,100%)}.sw{display:flex;background:#F1F3F8;border-radius:12px;padding:5px;margin-bottom:18px}.sw button{flex:1;font:600 15px var(--f);border:0;background:none;border-radius:9px;padding:9px;cursor:pointer;color:var(--muted)}.sw button.on{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:16px 0}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+@media(max-width:860px){.auth{grid-template-columns:1fr}.auth .side{padding:36px 22px}}
+</style>
+</head>
+<body>
+<div class="auth">
+  <div class="side"><img src="/assets/logo-dark.svg" alt="" style="height:44px;margin-bottom:26px"><h2 id="sTitle"></h2><ul style="list-style:none;padding:0;margin:0" id="sList"></ul></div>
+  <div class="form"><div class="card">
+    <div class="sw"><button id="tL" class="on"></button><button id="tR"></button></div>
+    <div id="gbox" class="hide"><div id="gbtn" style="display:flex;justify-content:center"></div><div class="or" id="orT"></div></div>
+    <form id="fL"><label class="f" id="lLogin"></label><input class="f de" name="login" required autocomplete="username"><label class="f" id="lPw"></label><input class="f" type="password" name="password" required autocomplete="current-password"><button class="btn navy block" style="margin-top:16px" id="bL"></button><p class="muted" style="font-size:14px" id="forgot"></p></form>
+    <form id="fR" class="hide"><label class="f" id="rName"></label><input class="f" name="name" required maxlength="80" autocomplete="name"><label class="f" id="rPhone"></label><input class="f de" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel"><label class="f" id="rMail"></label><input class="f de" type="email" name="email" maxlength="120" autocomplete="email"><label class="f" id="rPw"></label><input class="f" type="password" name="password" required minlength="8" autocomplete="new-password"><div id="ts" style="margin-top:10px"></div><button class="btn gold block" style="margin-top:14px" id="bR"></button></form>
+    <div class="msg" id="m"></div>
+  </div></div>
+</div>
+<script src="/assets/site.js"></script>
+<script>
+(async () => {
+  const { $, esc, icon, post, lang, wa, L } = DD;
+  const X = { ar: { st: "منطقة الطلاب", list: ["دروسك وكتبك في مكان واحد", "واجبات بتصحيح AI فوري وترينر بيتابعك", "احجز سيشن الكلام الأسبوعية", "امتحن وخد شهادتك برقم تحقق", "نقط ومسابقات وجوايز كل شهر"], tL: "تسجيل دخول", tR: "حساب جديد", login: "رقم الموبايل أو الإيميل", pw: "الباسورد", bL: "دخول", forgot: "نسيت الباسورد؟ كلم الدعم الفني على واتساب ونعيّنلك واحد جديد.", name: "الاسم بالكامل (هيتكتب على الشهادة)", phone: "رقم الموبايل (واتساب)", mail: "الإيميل (اختياري)", rpw: "باسورد (8 حروف على الأقل)", bR: "إنشاء الحساب", or: "أو", google: "Google" },
+    en: { st: "Student area", list: ["Your lessons and books in one place", "Homework with instant AI correction and a trainer", "Book your weekly speaking session", "Pass exams and get verifiable certificates", "Points, contests and monthly prizes"], tL: "Log in", tR: "Create account", login: "Mobile number or email", pw: "Password", bL: "Log in", forgot: "Forgot your password? Message support on WhatsApp and we'll set a new one.", name: "Full name (printed on your certificate)", phone: "Mobile (WhatsApp)", mail: "Email (optional)", rpw: "Password (min. 8 characters)", bR: "Create account", or: "or" },
+    de: { st: "Lernbereich", list: ["Lektionen und Bücher an einem Ort", "Hausaufgaben mit KI-Sofortkorrektur und Trainer", "Wöchentliche Sprechstunde buchen", "Prüfungen bestehen, Zertifikat erhalten", "Punkte, Wettbewerbe und Monatspreise"], tL: "Einloggen", tR: "Konto erstellen", login: "Handynummer oder E-Mail", pw: "Passwort", bL: "Einloggen", forgot: "Passwort vergessen? Schreib dem Support per WhatsApp – wir setzen ein neues.", name: "Vollständiger Name (steht auf dem Zertifikat)", phone: "Handy (WhatsApp)", mail: "E-Mail (optional)", rpw: "Passwort (mind. 8 Zeichen)", bR: "Konto erstellen", or: "oder" } }[lang];
+  const c = await DD.mount();
+  const me = await fetch("/api/me").then((r) => r.json()).catch(() => ({}));
+  if (me.ok) return location.replace("/app/");
+  $("#sTitle").textContent = X.st; $("#sList").innerHTML = X.list.map((x) => `<li>${icon("check")}<span>${x}</span></li>`).join("");
+  [["tL", "tL"], ["tR", "tR"], ["lLogin", "login"], ["lPw", "pw"], ["bL", "bL"], ["forgot", "forgot"], ["rName", "name"], ["rPhone", "phone"], ["rMail", "mail"], ["rPw", "rpw"], ["bR", "bR"], ["orT", "or"]].forEach(([id, k]) => ($("#" + id).textContent = X[k]));
+  const sup = ((c.phones?.support || [])[0] || {}).number; if (sup) $("#forgot").innerHTML = `${esc(X.forgot)} <a href="${wa(sup, L(c.wa_ask))}" target="_blank" rel="noopener" class="de">${esc(sup)}</a>`;
+  const tab = (r) => { $("#tL").classList.toggle("on", !r); $("#tR").classList.toggle("on", r); $("#fL").classList.toggle("hide", r); $("#fR").classList.toggle("hide", !r); $("#m").textContent = ""; };
+  $("#tL").onclick = () => tab(false); $("#tR").onclick = () => tab(true); if (location.hash === "#register") tab(true);
+  const ts = await DD.turnstile($("#ts"));
+  const done = (r) => { if (r.ok) location.replace("/app/"); else { $("#m").className = "msg err"; $("#m").textContent = r.error || "…"; } };
+  $("#fL").onsubmit = async (e) => { e.preventDefault(); done(await post("/api/auth/login", Object.fromEntries(new FormData(e.target)))); };
+  $("#fR").onsubmit = async (e) => { e.preventDefault(); done(await post("/api/auth/register", { ...Object.fromEntries(new FormData(e.target)), ts: ts() })); };
+  if (c.google) {
+    $("#gbox").classList.remove("hide");
+    const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.onload = () => {
+      google.accounts.id.initialize({ client_id: c.google, callback: async (resp) => done(await post("/api/auth/google", { credential: resp.credential })) });
+      google.accounts.id.renderButton($("#gbtn"), { theme: "outline", size: "large", text: "continue_with", locale: lang, width: 360 });
+    }; document.head.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
