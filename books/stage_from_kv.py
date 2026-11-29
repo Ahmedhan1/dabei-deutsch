@@ -9,7 +9,7 @@ S = requests.Session(); S.headers["Authorization"] = "Bearer " + os.environ["CLO
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
 SECRET = {"index.html", "book-data.js"}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from patch_app import patch
+from patch_app import patch, patch_css
 
 def get(k):
     for _ in range(5):
@@ -29,6 +29,7 @@ def write(path, data):
     name = path.rsplit("/", 1)[1]
     if name in SECRET: return
     if name == "app.js": data = patch(data.decode("utf-8")).encode("utf-8")
+    if name == "app.css": data = patch_css(data.decode("utf-8")).encode("utf-8")
     f = OUT + path; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "wb").write(data)
 
 books = json.loads(get("pack:/_meta/books.json"))

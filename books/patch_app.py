@@ -42,3 +42,11 @@ def patch(js: str) -> str:
         raise SystemExit(f"app.js transcript patch: expected 1 match, got {n}")
     js = PATTERN.sub(lambda m: NEW_POLL, js)
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
+
+
+# Reserve space for scene images inside the transcript so lazy loading does not shift the lines.
+CSS_ADD = "\n.tframe img{aspect-ratio:16/9;object-fit:cover;background:rgba(127,127,127,.15)}\n.transcript{overscroll-behavior:contain}\n"
+
+
+def patch_css(css: str) -> str:
+    return css if ".tframe img{aspect-ratio" in css else css + CSS_ADD

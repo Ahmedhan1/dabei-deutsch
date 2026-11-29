@@ -5,8 +5,8 @@
   Cache-Control: public, max-age=2592000
   X-Content-Type-Options: nosniff
 /:band/app.js
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache
   X-Content-Type-Options: nosniff
 /:band/app.css
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache
   X-Content-Type-Options: nosniff
