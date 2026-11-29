@@ -28,7 +28,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 </style>
 </head>
 <body>
-<div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" style="height:46px"><h3>لوحة التحكم</h3><form id="lf"><label class="f">إيميل الترينر <small class="muted">(سيبه فاضي لو إنت الأدمن)</small></label><input class="f de" type="email" id="em" autocomplete="username"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
+<div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" style="height:46px"><h3>لوحة التحكم</h3><form method="post" action="#" id="lf"><label class="f">إيميل الترينر <small class="muted">(سيبه فاضي لو إنت الأدمن)</small></label><input class="f de" type="email" id="em" autocomplete="username"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><div id="lts" style="margin-top:12px"></div><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
 <div id="ui" class="hide">
   <aside class="side"><img src="/assets/logo-dark.svg">
     <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات PDF</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
@@ -40,9 +40,18 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 <script>
 (() => {
   const { $, $$, esc, wa } = DD;
+  // in-page notices and dialogs (never block the page with alert/confirm/prompt)
+  document.body.insertAdjacentHTML("beforeend", `<div id="dlgToast" role="status" aria-live="polite" style="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:1000;display:grid;gap:8px;width:min(520px,calc(100vw - 32px))"></div>
+    <div id="dlg" class="hide" style="position:fixed;inset:0;z-index:1001;background:rgba(11,18,34,.55);display:grid;place-items:center;padding:16px"><div class="card" role="dialog" aria-modal="true" style="max-width:520px;width:100%;display:grid;gap:12px"><div id="dlgM" style="white-space:pre-wrap;line-height:1.7"></div><input class="f hide" id="dlgI"><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn soft sm" id="dlgN">إلغاء</button><button class="btn gold sm" id="dlgY">تمام</button></div></div></div>`);
+  const notify = (msg, ok) => { const el = document.createElement("div"); const good = ok ?? !/✗|غلط|مينفعش|فشل|خطأ/.test(String(msg)); el.className = "card"; el.style.cssText = `padding:12px 16px;white-space:pre-wrap;box-shadow:0 12px 30px rgba(0,0,0,.18);border-color:${good ? "#9ED9B8" : "#F5C2C9"};background:${good ? "#F1FBF5" : "#FFF5F6"}`; el.textContent = String(msg); $("#dlgToast").appendChild(el); setTimeout(() => el.remove(), good ? 4500 : 9000); };
+  const dialog = (msg, input) => new Promise((res) => { $("#dlgM").textContent = msg; const i = $("#dlgI"); i.classList.toggle("hide", !input); i.value = ""; i.type = input === "password" ? "password" : "text"; $("#dlg").classList.remove("hide"); (input ? i : $("#dlgY")).focus();
+    const done = (v) => { $("#dlg").classList.add("hide"); $("#dlgY").onclick = $("#dlgN").onclick = i.onkeydown = null; res(v); };
+    $("#dlgY").onclick = () => done(input ? i.value : true); $("#dlgN").onclick = () => done(input ? null : false); i.onkeydown = (e) => { if (e.key === "Enter") done(i.value); if (e.key === "Escape") done(null); }; });
+  const ask = (msg) => dialog(msg, false), askText = (msg, type) => dialog(msg, type || "text");
   const api = async (p, opt = {}) => { const r = await fetch("/api/admin/" + p, { headers: { "Content-Type": "application/json" }, ...opt, body: opt.body ? JSON.stringify(opt.body) : undefined }); if (r.status === 401) { showLogin(); throw new Error("login"); } return r.json(); };
-  const showLogin = () => { $("#ui").classList.add("hide"); $("#login").classList.remove("hide"); };
-  $("#lf").onsubmit = async (e) => { e.preventDefault(); const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value, email: $("#em").value.trim() || undefined }) }).then((x) => x.json()); if (r.ok) { $("#login").classList.add("hide"); start(); } else $("#lm").textContent = r.error; };
+  const showLogin = () => { $("#ui").classList.add("hide"); $("#login").classList.remove("hide"); showLoginTs(); };
+  let lts = null; const showLoginTs = async () => { if (!lts) lts = await DD.turnstile($("#lts")); };
+  $("#lf").onsubmit = async (e) => { e.preventDefault(); await showLoginTs(); const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value, email: $("#em").value.trim() || undefined, ts: lts ? lts() : "" }) }).then((x) => x.json()); if (r.ok) { $("#login").classList.add("hide"); start(); } else { $("#lm").textContent = r.error; if (window.turnstile) try { turnstile.reset(); } catch {} } };
   const dt = (s) => s ? new Date(s).toLocaleString("ar-EG", { timeZone: "Africa/Cairo", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
   // multilingual helpers: values are strings (= Arabic) or {ar, en, de}
   let CL = "ar";
@@ -69,7 +78,9 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     async overview() {
       const o = await api("overview"); $("#cLeads").textContent = o.placements_pending || ""; $("#cQ").textContent = o.questions_new || ""; $("#cSt").textContent = o.students_pending || ""; $("#cQu").textContent = o.queue || ""; $("#cIn").textContent = o.unread || "";
       const k = (n, t) => `<div class="kpi"><b>${n}</b>${t}</div>`;
-      V.innerHTML = `<h2>نظرة عامة</h2><div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}${k(o.students_active, "طلاب شغالين")}${k(o.students_pending, "حسابات مستنية تفعيل")}${k(o.queue, "واجبات مستنية تصحيح")}${k(o.unread, "رسايل طلاب جديدة")}${k(o.certs, "شهادات اتصدرت")}</div>
+      const RC = { bad: ["#FFF5F6", "#F5C2C9", "⛔"], warn: ["#FFF9E6", "#F2D98A", "⚠️"], info: ["#F3F5FB", "#DCE1EE", "ℹ️"], ok: ["#F1FBF5", "#9ED9B8", "✅"] };
+      const ready = (o.ready || []).map((r) => { const c = RC[r.level] || RC.info; return `<div style="background:${c[0]};border:1px solid ${c[1]};border-radius:12px;padding:10px 14px;margin-bottom:8px">${c[2]} ${esc(r.text)}</div>`; }).join("");
+      V.innerHTML = `<h2>نظرة عامة</h2>${ready ? `<h3 style="margin:6px 0 10px">جاهزية البيع</h3>${ready}` : ""}<div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}${k(o.students_active, "طلاب شغالين")}${k(o.students_pending, "حسابات مستنية تفعيل")}${k(o.queue, "واجبات مستنية تصحيح")}${k(o.unread, "رسايل طلاب جديدة")}${k(o.certs, "شهادات اتصدرت")}</div>
         <h3 style="margin-top:24px">المستويات</h3><div class="kpis">${(o.levels || []).map((l) => k(`<span class="de">${esc(l.level || "؟")}</span>`, l.n + " شخص")).join("") || "<p class='muted'>لسه مفيش.</p>"}</div>
         <h3 style="margin-top:24px">الأهداف</h3><div class="kpis">${(o.goals || []).map((g) => k(g.n, esc(g.goal || "—"))).join("")}</div>
         <p class="muted" style="margin-top:24px">المدرّب الذكي: <span class="ok-dot ${o.ai_ready.groq ? "on" : ""}"></span>Groq · <span class="ok-dot ${o.ai_ready.gemini ? "on" : ""}"></span>Gemini ${o.ai_ready.mock ? "· (وضع تجربة)" : ""}</p>`;
@@ -123,7 +134,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       draw();
       V.onclick = async (e) => { const t = e.target;
         if (t.id === "addP") { read(); P.push({ id: "new" + P.length, category: "bundle", name: { ar: "باقة جديدة" }, tagline: {}, price_old: 0, price_new: 0, duration: {}, features: {}, highlight: 0, coming_soon: 0, active: 1 }); draw(); }
-        if (t.dataset.rm) { read(); if (confirm("تحذف الباقة دي؟")) P.splice(+t.dataset.rm, 1); draw(); }
+        if (t.dataset.rm) { read(); if (await ask("تحذف الباقة دي؟")) P.splice(+t.dataset.rm, 1); draw(); }
         if (t.dataset.up && +t.dataset.up > 0) { read(); const i = +t.dataset.up; [P[i - 1], P[i]] = [P[i], P[i - 1]]; draw(); }
         if (t.id === "saveP") { read(); await api("packages", { method: "PUT", body: { packages: P } }); $("#pm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
     },
@@ -150,6 +161,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       const read = () => {
         ["sales", "support", "trainer"].forEach((k) => S.phones[k] = $$("#ph_" + k + " .phr").map((r) => { const i = r.querySelectorAll("input"); return { label: i[0].value, number: i[1].value.trim(), whatsapp: i[2].checked }; }).filter((p) => p.number));
         S.flash.active = $("#fA").checked; S.flash.label = sL(S.flash.label, $("#fL").value); S.flash.note = sL(S.flash.note, $("#fN").value); S.flash.ends_at = $("#fE").value ? new Date($("#fE").value + ":00+02:00").toISOString() : "";
+        S.links = { ...(S.links || {}), books: /^https:\/\/[\w.-]+(\/.*)?$/.test($("#lkB").value.trim()) ? $("#lkB").value.trim() : ((S.links || {}).books || "https://easydeutsch.pages.dev/") };
         S.currency = sL(S.currency, $("#cur").value); S.wa_buy = sL(S.wa_buy, $("#waB").value); S.wa_ask = sL(S.wa_ask, $("#waA").value);
         S.hero = { title: sL(S.hero.title, $("#hT").value), sub: sL(S.hero.sub, $("#hS").value) };
         const st = $("#st").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]); S.stats = st.map(([n, t], i) => ({ n, t: sL((S.stats[i] || {}).t, t || "") }));
@@ -162,7 +174,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       const draw = (justRead) => { if (justRead) return read(); const f = S.flash || {};
         V.innerHTML = `<h2>نصوص وإعدادات الموقع</h2><div id="lb"></div>
         <div class="card" style="margin-bottom:12px"><b>🔥 العرض / الفلاش سيل</b><div class="row2"><label><input type="checkbox" id="fA"${f.active ? " checked" : ""}> العرض شغال (شريط فوق + عدّاد)</label><div></div><div><label class="f">اسم العرض</label><input class="f" id="fL" value="${esc(gL(f.label))}"></div><div><label class="f">جملة تحت العرض</label><input class="f" id="fN" value="${esc(gL(f.note))}"></div><div><label class="f">ينتهي (توقيت القاهرة) – فاضي = من غير عدّاد</label><input class="f" type="datetime-local" id="fE" value="${toLocal(f.ends_at)}"></div><div><label class="f">العملة</label><input class="f" id="cur" value="${esc(gL(S.currency))}"></div></div></div>
-        ${ph("sales", "💳 أرقام المبيعات (زرار الاشتراك بيفتح أول رقم عليه واتساب)")}${ph("support", "🛠️ الدعم الفني")}${ph("trainer", "🧑‍🏫 الترينر")}
+        <div class="card" style="margin-bottom:12px"><b>📚 رابط تطبيق الكتب</b><p class="small muted mt0">اللي بيفتح لما الطالب يدوس «افتح كتبي». لو ربطت books.dabeideutsch.com حطه هنا.</p><input class="f de" id="lkB" value="${esc((S.links || {}).books || "")}" placeholder="https://books.dabeideutsch.com/"></div>${ph("sales", "💳 أرقام المبيعات (زرار الاشتراك بيفتح أول رقم عليه واتساب)")}${ph("support", "🛠️ الدعم الفني")}${ph("trainer", "🧑‍🏫 الترينر")}
         <div class="card" style="margin-bottom:12px"><b>💬 رسايل الواتساب</b><label class="f">رسالة الاشتراك ({package} {price} {name} {level})</label><textarea class="f" rows="3" id="waB">${esc(gL(S.wa_buy))}</textarea><label class="f">رسالة السؤال العام</label><input class="f" id="waA" value="${esc(gL(S.wa_ask))}"></div>
         <div class="card" style="margin-bottom:12px"><b>🏠 الصفحة الرئيسية</b><label class="f">العنوان (الجزء بعد … بيتلوّن)</label><input class="f" id="hT" value="${esc(gL(S.hero.title))}"><label class="f">الوصف</label><textarea class="f" rows="3" id="hS">${esc(gL(S.hero.sub))}</textarea>
           <label class="f">الأرقام (كل سطر: رقم | وصف)</label><textarea class="f" rows="4" id="st">${esc((S.stats || []).map((x) => `${x.n} | ${gL(x.t)}`).join("\n"))}</textarea></div>
@@ -196,16 +208,16 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 
     async placements() {
       const L = await api("placements"), isA = ROLE === "admin";
-      const pend = L.filter((l) => l.review !== "released").length; $("#cLeads").textContent = pend || "";
+      const pend = L.filter((l) => l.user_id && l.review !== "released").length, anon = L.filter((l) => !l.user_id && l.review !== "released").length; $("#cLeads").textContent = pend || "";
       const SK = ["Hören", "Lesen", "Schreiben", "Sprechen"];
       const auto = (l) => { const sc = l.scores || {}, ai = l.ai || {}; const p = (v) => (v == null ? 0 : Math.round(v * 25) / 100);
         return { Hören: p(sc["Hören"]), Lesen: p(sc.Lesen), Schreiben: p(ai.writing?.score ?? sc.Schreiben), Sprechen: p(ai.speaking ? (ai.speaking.fluency + ai.speaking.grammar + ai.speaking.vocabulary + ai.speaking.task) / 4 : null) }; };
       const filt = $("#plf") ? $("#plf").value : "pending";
       V.innerHTML = `<h2>مراجعة اختبار المستوى</h2><p class="muted">الطالب بيخلّص الاختبار ويسجّل ببياناته، ونتيجته بتفضل مقفولة لحد ما الترينر المعتمد يسمع تسجيله ويراجع كتابته ويعتمدها. أول ما تدوس <b>"اعتماد وإرسال"</b>، الشهادة بتطلع والتقرير بيوصله في حسابه.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><select class="f" id="plf" style="width:auto"><option value="pending">مستني المراجعة (${pend})</option><option value="released">اتعتمد</option><option value="all">الكل (${L.length})</option></select>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><select class="f" id="plf" style="width:auto"><option value="pending">مستني المراجعة (${pend})</option><option value="anon">بدون حساب – قديم (${anon})</option><option value="released">اتعتمد</option><option value="all">الكل (${L.length})</option></select>
         <input class="f" id="pls" placeholder="بحث بالاسم أو الرقم…" style="max-width:260px">${isA ? `<button class="btn gold sm" id="xls">⬇️ تصدير Excel</button>` : ""}</div>
-        <div id="plList">${L.map((l) => { const a = l.final?.points || auto(l), sc = l.scores || {}, nm = [l.first_name, l.last_name].filter(Boolean).join(" ") || l.name, waMsg = `أهلاً ${l.first_name || l.name} 👋 نتيجة اختبار المستوى في dabei Deutsch جاهزة: ${l.final?.level || l.level}. شوف التقرير والشهادة في حسابك: ${location.origin}/app/#placement`;
-          return `<div class="pkE" data-r="${l.review === "released" ? "released" : "pending"}" data-q="${esc((nm + " " + (l.phone || "") + " " + (l.email || "")).toLowerCase())}">
+        <div id="plList">${L.map((l) => { const a = l.final?.points || auto(l), sc = l.scores || {}, nm = [l.first_name, l.last_name].filter(Boolean).join(" ") || l.name, waMsg = `أهلاً ${l.first_name || l.name} 👋 نتيجة اختبار المستوى في dabei Deutsch جاهزة: ${l.final?.level || l.level}. شوف التقرير والشهادة في حسابك: ${window.DD_SITE || "https://dabeideutsch.com"}/app/#placement`;
+          return `<div class="pkE" data-r="${l.review === "released" ? "released" : l.user_id ? "pending" : "anon"}" data-q="${esc((nm + " " + (l.phone || "") + " " + (l.email || "")).toLowerCase())}">
           <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:17px">${esc(nm)}</b> ${l.review === "released" ? '<span class="pill" style="background:#E3F5EC;color:var(--ok)">✓ اتعتمد</span>' : '<span class="pill" style="background:#FFF1D6;color:#9A6200">⏳ مستني</span>'}
             <div class="small"><span class="de">${esc(l.phone || "")}</span> · <span class="de">${esc(l.email || l.uemail || "")}</span> · ${esc(l.country || l.ucountry || "")} ${esc(l.city || l.ucity || "")}${l.birth_date ? ` · مواليد ${esc(l.birth_date)} ${esc(l.birth_place || "")}` : ""}</div>
             <div class="small muted">${dt(l.created)} · ${esc(l.goal || "")} · ${(l.lang || "ar").toUpperCase()} · التقدير الآلي: <b class="de">${esc(sc.label || l.level)}</b> (G ${sc.Grammatik ?? "-"}% · L ${sc.Lesen ?? "-"}% · H ${sc["Hören"] ?? "-"}%)</div></div>
@@ -224,8 +236,11 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       V.onclick = async (e) => {
         const id = e.target.dataset.rel;
         if (id) { const points = {}; $$(`[data-p="${id}"]`).forEach((x) => (points[x.dataset.k] = +x.value)); e.target.disabled = true;
-          const r = await api("placements", { method: "POST", body: { id, action: "release", level: $(`[data-lv="${id}"]`).value, start: $(`[data-st="${id}"]`).value, note: $(`[data-nt="${id}"]`).value, points } });
-          if (r.ok) { e.target.textContent = "اتعتمد ✓"; e.target.closest(".pkE").dataset.r = "released"; } else { alert(r.error || "✗"); e.target.disabled = false; } }
+          const send = (extra) => api("placements", { method: "POST", body: { id, action: "release", level: $(`[data-lv="${id}"]`).value, start: $(`[data-st="${id}"]`).value, note: $(`[data-nt="${id}"]`).value, points, ...extra } });
+          let r = await send({});
+          if (!r.ok && (r.code === "missing" || r.code === "low") && await ask(r.error + "\n\nتعتمدها كتقرير مراجعة بس (من غير شهادة)؟")) r = await send({ report_only: true });
+          else if (!r.ok) notify(r.error || "✗");
+          if (r.ok) { e.target.textContent = r.cert_id ? "اتعتمد ✓ + شهادة" : "اتعتمد ✓ (تقرير بدون شهادة)"; e.target.closest(".pkE").dataset.r = "released"; } else e.target.disabled = false; }
         if (e.target.id === "xls") exportXlsx(L);
       };
     },
@@ -239,7 +254,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       $("#sgF").onchange = () => { const f = $("#sgF").files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const sc = Math.min(1, 700 / im.width, 240 / im.height), c = document.createElement("canvas"); c.width = im.width * sc; c.height = im.height * sc; const x = c.getContext("2d"); x.drawImage(im, 0, 0, c.width, c.height);
         const d = x.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { if (d.data[i] > 235 && d.data[i + 1] > 235 && d.data[i + 2] > 235) d.data[i + 3] = 0; } x.putImageData(d, 0, 0);
         img = c.toDataURL("image/png"); $("#sgPrev").innerHTML = `<img src="${img}" style="max-height:100px;max-width:100%">`; }; im.src = rd.result; }; rd.readAsDataURL(f); };
-      $("#sgS").onclick = async () => { if (img.length > 300000) return alert("الصورة كبيرة، جرّب صورة أصغر"); await api("settings", { method: "PUT", body: { signature: { img, name: $("#sgN").value, title: $("#sgT").value } } }); $("#sgM").textContent = "اتحفظ ✓"; };
+      $("#sgS").onclick = async () => { if (img.length > 300000) return notify("الصورة كبيرة، جرّب صورة أصغر"); await api("settings", { method: "PUT", body: { signature: { img, name: $("#sgN").value, title: $("#sgT").value } } }); $("#sgM").textContent = "اتحفظ ✓"; };
       $("#sgD").onclick = async () => { img = ""; await api("settings", { method: "PUT", body: { signature: { img: "", name: $("#sgN").value, title: $("#sgT").value } } }); views.signature(); };
     },
     async students() {
@@ -262,9 +277,9 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       $("#flt").oninput = () => { const q = $("#flt").value.toLowerCase(); $$("#stT tr[data-q]").forEach((r) => r.classList.toggle("hide", !r.dataset.q.includes(q))); };
       const act = (id, body) => api("students", { method: "POST", body: { id, ...body } });
       V.onclick = async (e) => { const t = e.target, id = t.dataset.enroll || t.dataset.st || t.dataset.pw || t.dataset.savenote;
-        if (t.dataset.enroll) { const r = await act(id, { action: "enroll", levels: $$(`[data-lv="${id}"]:checked`).map((x) => x.value), package: $(`[data-pk="${id}"]`).value, months: +$(`[data-mo="${id}"]`).value, sessions: +$(`[data-se="${id}"]`).value, trainer_id: $(`[data-tr="${id}"]`).value }); if (!r.ok) return alert(r.error || "✗"); alert("اتفعّل ✓" + (r.lic_key ? "\nكود الكتب: " + r.lic_key : "")); views.students(); }
+        if (t.dataset.enroll) { const r = await act(id, { action: "enroll", levels: $$(`[data-lv="${id}"]:checked`).map((x) => x.value), package: $(`[data-pk="${id}"]`).value, months: +$(`[data-mo="${id}"]`).value, sessions: +$(`[data-se="${id}"]`).value, trainer_id: $(`[data-tr="${id}"]`).value }); if (!r.ok) return notify(r.error || "✗"); notify("اتفعّل ✓" + (r.lic_key ? "\nكود الكتب: " + r.lic_key : ""), true); if (!$(`[data-tr="${id}"]`).value) notify("⚠️ الطالب ده اتفعّل من غير ترينر. لو باقته فيها ترينر أو سيشنز، اختار له ترينر.", false); views.students(); }
         if (t.dataset.st) { await act(id, { action: "status", status: t.dataset.v2 }); views.students(); }
-        if (t.dataset.pw) { const pw = prompt("الباسورد الجديد (8 حروف على الأقل):"); if (pw) { const r = await act(id, { action: "password", password: pw }); alert(r.ok ? "اتغير ✓ ابعته للطالب على واتساب." : r.error); } }
+        if (t.dataset.pw) { const pw = await askText("الباسورد الجديد (8 حروف على الأقل):", "password"); if (pw) { const r = await act(id, { action: "password", password: pw }); notify(r.ok ? "اتغير ✓ ابعته للطالب على واتساب." : r.error); } }
         if (t.dataset.savenote) { await act(id, { action: "note", note: $(`[data-note="${id}"]`).value }); t.textContent = "اتحفظ ✓"; } };
       V.onchange = async (e) => { const t = e.target; if (t.dataset.cl) { await act(t.dataset.cl, { action: "level", level: t.value }); } };
     },
@@ -279,7 +294,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     async inbox(uid) {
       const list = await api("messages"); $("#cIn").textContent = list.reduce((a, x) => a + (x.unread || 0), 0) || "";
       V.innerHTML = `<h2>رسايل الطلاب</h2><div class="row2" style="grid-template-columns:280px 1fr"><div class="card" style="padding:8px;max-height:70vh;overflow:auto">${list.map((u) => `<button class="btn soft block" style="justify-content:space-between;margin-bottom:6px" data-u="${u.id}"><span>${esc(u.name)}</span>${u.unread ? `<span class="cnt">${u.unread}</span>` : ""}</button>`).join("") || "<p class='muted'>مفيش رسايل.</p>"}</div><div id="thread" class="card"><p class="muted">اختار طالب.</p></div></div>`;
-      const open = async (id) => { const m = await api("messages?user=" + id); $("#thread").innerHTML = `<div style="max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px" id="tm">${m.map((x) => `<div style="align-self:${x.sender === "student" ? "flex-end" : "flex-start"};background:${x.sender === "student" ? "#fff" : "#1E2A44"};color:${x.sender === "student" ? "inherit" : "#fff"};border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:80%;white-space:pre-wrap">${esc(x.body)}<br><small style="opacity:.7">${dt(x.created)}</small></div>`).join("")}</div><form id="rf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="ri" placeholder="ردّك…"><button class="btn navy">ابعت</button></form>`;
+      const open = async (id) => { const m = await api("messages?user=" + id); $("#thread").innerHTML = `<div style="max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px" id="tm">${m.map((x) => `<div style="align-self:${x.sender === "student" ? "flex-end" : "flex-start"};background:${x.sender === "student" ? "#fff" : "#1E2A44"};color:${x.sender === "student" ? "inherit" : "#fff"};border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:80%;white-space:pre-wrap">${esc(x.body)}<br><small style="opacity:.7">${dt(x.created)}</small></div>`).join("")}</div><form method="post" action="#" id="rf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="ri" placeholder="ردّك…"><button class="btn navy">ابعت</button></form>`;
         $("#tm").scrollTop = 1e6; $("#rf").onsubmit = async (e) => { e.preventDefault(); if (!$("#ri").value.trim()) return; await api("messages", { method: "POST", body: { user: id, body: $("#ri").value } }); open(id); }; };
       V.onclick = (e) => { const b = e.target.closest("[data-u]"); if (b) open(+b.dataset.u); };
       if (uid) open(uid);
@@ -316,7 +331,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         <table class="t" style="margin-top:14px"><tr><th>المستوى</th><th>الملف</th><th>الحجم</th><th>تحميلات</th><th></th></tr>${F.map((f) => `<tr><td class="de">${f.level}</td><td>${esc(f.title)}</td><td>${(f.size / 1048576).toFixed(1)} MB</td><td>${f.dl}</td><td><button class="btn soft sm" data-fdel="${f.id}">حذف</button></td></tr>`).join("") || "<tr><td colspan=5 class='muted'>مفيش ملفات.</td></tr>"}</table>`;
       $("#fu").onclick = async () => { const file = $("#ff").files[0]; if (!file || !$("#ft").value) return ($("#fm").textContent = "اختار ملف واكتب عنوان"); $("#fm").textContent = "بيترفع…";
         const r = await fetch(`/api/admin/files?level=${$("#fl").value}&title=${encodeURIComponent($("#ft").value)}`, { method: "POST", headers: { "Content-Type": "application/pdf" }, body: file }).then((x) => x.json()).catch(() => ({})); $("#fm").textContent = r.ok ? "اترفع ✓" : r.error || "✗"; if (r.ok) setTimeout(() => views.files(), 500); };
-      V.onclick = async (e) => { if (e.target.dataset.fdel && confirm("تحذف الملف؟")) { await fetch("/api/admin/files?id=" + e.target.dataset.fdel, { method: "DELETE" }); views.files(); } };
+      V.onclick = async (e) => { if (e.target.dataset.fdel && await ask("تحذف الملف؟")) { await fetch("/api/admin/files?id=" + e.target.dataset.fdel, { method: "DELETE" }); views.files(); } };
     },
     async trainers() {
       const T = await api("trainers");

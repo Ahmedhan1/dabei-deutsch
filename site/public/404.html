@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الصفحة مش موجودة – dabei Deutsch</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1222">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="/assets/i18n.js"></script><link rel="stylesheet" href="/assets/site.css">
+<style>
+.nf{max-width:640px;margin:0 auto;padding:80px 18px 100px;text-align:center}
+.nf .code{font:800 120px/1 "Inter",sans-serif;color:var(--gold);letter-spacing:-4px}
+.nf h1{margin:18px 0 8px}
+.nf p{color:var(--muted);font-size:18px}
+.nf .ctas{justify-content:center;margin-top:28px}
+</style>
+</head>
+<body>
+<main class="nf">
+  <div class="code">404</div>
+  <h1 id="h"></h1>
+  <p id="p"></p>
+  <div class="ctas"><a class="btn gold" href="/" id="b1"></a><a class="btn soft" href="/test/" id="b2"></a></div>
+</main>
+<script src="/assets/site.js"></script>
+<script>
+(async () => {
+  const X = { ar: ["الصفحة دي مش موجودة", "يمكن اللينك اتكتب غلط أو الصفحة اتنقلت. ابدأ من الصفحة الرئيسية أو اعمل اختبار المستوى المجاني.", "الصفحة الرئيسية", "اختبار المستوى"],
+    en: ["This page doesn't exist", "The link may be mistyped or the page has moved. Start from the home page or take the free placement test.", "Home page", "Placement test"],
+    de: ["Diese Seite gibt es nicht", "Der Link ist vielleicht falsch oder die Seite wurde verschoben. Starte auf der Startseite oder mach den kostenlosen Einstufungstest.", "Startseite", "Einstufungstest"] }[DD.lang] ;
+  ["h", "p", "b1", "b2"].forEach((id, i) => (document.getElementById(id).textContent = X[i]));
+  document.title = X[0] + " – dabei Deutsch";
+  await DD.mount();
+})();
+</script>
+</body>
+</html>

@@ -71,6 +71,12 @@ def patch(js: str) -> str:
         js = js[:j] + TIMING_LOADER + js[j:]
     if js.count("player.seekTo(t, true)") == 1:
         js = js.replace("player.seekTo(t, true)", "player.seekTo(Math.max(0, t - 0.15), true)")
+    # German tab names in links (#k1/grammatik) open the right tab
+    js = js.replace('if (ch) return renderChapter(ch, m[2] || "start"); }', 'if (ch) return renderChapter(ch, ({ grammatik: "grammar", wortschatz: "words", uebungen: "practice", "übungen": "practice", sprechen: "speak", transkript: "video" })[(m[2] || "").toLowerCase()] || m[2] || "start"); }')
+    # unique names for the gap fields (every sentence has its own "Lücke 1")
+    js = js.replace('aria-label="Lücke ${k}"', 'aria-label="Satz ${i + 1}, Lücke ${k}"')
+    # a real space after the article chip, so copied words and screen readers get "die Laune", not "dieLaune"
+    js = js.replace('`<span class="art ${a}">${a}</span>` : ""', '`<span class="art ${a}">${a}</span> ` : ""')
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
 
 

@@ -106,7 +106,7 @@
     $$(".topnav button").forEach(b => b.removeAttribute("aria-current"));
     $("#sidebar").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false");
     stopPlayer();
-    if (m) { const ch = CH.find(c => c.kap == m[1]); if (ch) return renderChapter(ch, m[2] || "start"); }
+    if (m) { const ch = CH.find(c => c.kap == m[1]); if (ch) return renderChapter(ch, ({ grammatik: "grammar", wortschatz: "words", uebungen: "practice", "übungen": "practice", sprechen: "speak", transkript: "video" })[(m[2] || "").toLowerCase()] || m[2] || "start"); }
     const b = $(`.topnav [data-view="${h}"]`); if (b) b.setAttribute("aria-current", "page");
     ({ flash: renderFlash, mywords: renderMyWords, progress: renderProgress }[h] || renderHome)();
     $("#main").focus({ preventScroll: true }); window.scrollTo(0, 0);
@@ -211,7 +211,7 @@
     wireExercises(ch, el);
   }
 
-  const art = a => ["der", "die", "das"].includes(a) ? `<span class="art ${a}">${a}</span>` : "";
+  const art = a => ["der", "die", "das"].includes(a) ? `<span class="art ${a}">${a}</span> ` : "";
   const LVL = { core: "Kern", expression: "Ausdruck", extra: "Extra", recognition: "Verstehen" };
   function cardId(ch, v) { return `${ch.kap}:${v.id}`; }
   function tWords(ch, el) {
@@ -264,7 +264,7 @@
     else if (ex.type === "tf") body = items.map((it, i) => `<div class="item" data-i="${i}"><div>${i + 1}. ${esc(it.q)} ${it.t != null ? `<button class="btn sm sec jumpv" data-t="${it.t}">▶ ${mmss(it.t)}</button>` : ""}</div>
       <div class="opts" role="group"><button class="opt" data-j="1" aria-pressed="false">richtig</button><button class="opt" data-j="0" aria-pressed="false">falsch</button></div><div class="fb" aria-live="polite"></div></div>`).join("");
     else if (ex.type === "gap") body = (ex.wordbank ? `<div class="chips">${ex.wordbank.map(w => `<span class="chip">${esc(w)}</span>`).join("")}</div>` : "") +
-      items.map((it, i) => { let k = 0; const q = esc(it.q).replace(/___/g, () => `<input class="gap" data-k="${k++}" aria-label="Lücke ${k}" autocomplete="off" autocapitalize="off" spellcheck="false">`); return `<div class="item" data-i="${i}">${i + 1}. ${q}<div class="fb" aria-live="polite"></div></div>`; }).join("");
+      items.map((it, i) => { let k = 0; const q = esc(it.q).replace(/___/g, () => `<input class="gap" data-k="${k++}" aria-label="Satz ${i + 1}, Lücke ${k}" autocomplete="off" autocapitalize="off" spellcheck="false">`); return `<div class="item" data-i="${i}">${i + 1}. ${q}<div class="fb" aria-live="polite"></div></div>`; }).join("");
     else if (ex.type === "order") body = items.map((it, i) => { const w = shuffle(it.words.map((x, j) => ({ x, j })), i + 7); return `<div class="item" data-i="${i}">${i + 1}.
       <div class="chips">${w.map(o => `<button class="chip" data-j="${o.j}">${esc(o.x)}</button>`).join("")}</div><div class="built" aria-label="Ihr Satz"></div>
       <button class="btn sm sec undo">↺ zurück</button><div class="fb" aria-live="polite"></div></div>`; }).join("");

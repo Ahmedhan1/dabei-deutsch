@@ -28,14 +28,14 @@
   <div class="grid g3 ct" id="phones" style="margin-bottom:22px"></div>
   <div class="grid g2 ct">
     <div class="card"><h3><svg class="ic"><use href="/assets/icons.svg#i-mail"/></svg><span data-i18n="c_q">ابعت سؤالك</span></h3>
-      <form id="qf"><label class="f" data-i18n="c_name">الاسم</label><input class="f" name="name" required maxlength="80" autocomplete="name">
+      <form method="post" action="#" id="qf"><label class="f" data-i18n="c_name">الاسم</label><input class="f" name="name" required maxlength="80" autocomplete="name">
         <label class="f" data-i18n="c_phone">رقم الموبايل (واتساب)</label><input class="f de" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel">
         <label class="f" data-i18n="c_topic">الموضوع</label><select class="f" name="topic" id="topic"></select>
         <label class="f" data-i18n="c_msg">سؤالك</label><textarea class="f" name="message" rows="5" required maxlength="3000"></textarea>
         <div id="ts1" style="margin-top:10px"></div><button class="btn navy block" style="margin-top:12px" data-i18n="c_send">ابعت</button><div class="msg" id="qm"></div></form></div>
     <div class="card"><h3><svg class="ic"><use href="/assets/icons.svg#i-calendar"/></svg><span data-i18n="c_book">احجز مكالمة تعارف (مجانًا)</span></h3><p class="muted mt0" data-i18n="c_book_lead">نتكلم عن هدفك ومستواك ونقترح الأنسب. المواعيد بتوقيت القاهرة.</p>
       <div id="slotWrap"><p class="muted" data-i18n="c_loading">بنحمّل المواعيد…</p></div>
-      <form id="bf" class="hide"><label class="f" data-i18n="c_name">الاسم</label><input class="f" name="name" required maxlength="80" autocomplete="name">
+      <form method="post" action="#" id="bf" class="hide"><label class="f" data-i18n="c_name">الاسم</label><input class="f" name="name" required maxlength="80" autocomplete="name">
         <label class="f" data-i18n="c_phone">رقم الموبايل (واتساب)</label><input class="f de" name="phone" required inputmode="tel" maxlength="30" autocomplete="tel">
         <label class="f" data-i18n="c_note">عايز تتكلم في إيه؟ (اختياري)</label><input class="f" name="note" maxlength="500">
         <div id="ts2" style="margin-top:10px"></div><button class="btn gold block" style="margin-top:12px" data-i18n="c_book_btn">احجز الميعاد</button><div class="msg" id="bm"></div></form></div>

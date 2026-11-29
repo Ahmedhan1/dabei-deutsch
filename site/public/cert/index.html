@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Zertifikat – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#E3E7EE;font-family:Inter,sans-serif;color:#141B2D}
 .bar{display:flex;justify-content:center;gap:8px;padding:14px;flex-wrap:wrap}.bar button,.bar a{font:600 14px Inter;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:#1E2A44;color:#fff;text-decoration:none}.bar .g{background:#F2B705;color:#0B1222}.bar .on{outline:3px solid #F2B705}
@@ -43,6 +43,7 @@
 .err{max-width:520px;margin:12vh auto;background:#fff;border-radius:16px;padding:28px;text-align:center}
 @media print{body{background:#fff}.bar{display:none}.cp,.cl{box-shadow:none;margin:0}.wrapP{padding:0}}
 @media screen and (max-width:900px){.wrapP{transform-origin:top center}}
+.tsig{display:block;font:400 22pt "Great Vibes","Brush Script MT",cursive;color:#1E2A44;line-height:1.1;margin-bottom:1mm}
 </style>
 <style id="pageSize">@page{size:A4 portrait;margin:0}</style>
 </head>
@@ -55,14 +56,15 @@
   const q = new URLSearchParams(location.search), id = q.get("id") || "";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const r = await fetch("/api/cert?id=" + encodeURIComponent(id)).then((x) => x.json()).catch(() => ({}));
-  const root = document.getElementById("root"), vurl = `${location.origin}/verify/?id=${encodeURIComponent(id)}`;
+  const root = document.getElementById("root"), vurl = `${window.DD_SITE || "https://dabeideutsch.com"}/verify/?id=${encodeURIComponent(id)}`;
   if (!r.ok) { root.innerHTML = `<div class="err"><h2>Zertifikat nicht gefunden · Certificate not found</h2><p>ID: ${esc(id)}</p></div>`; return; }
   const c = r.cert, sig = r.signature || {}, d = c.detail || {}, pts = d.points || null;
   const de = (iso, long) => iso ? new Date(iso).toLocaleDateString("de-DE", long ? { day: "2-digit", month: "long", year: "numeric" } : { day: "2-digit", month: "2-digit", year: "numeric" }) : "—";
   const grade = (s) => s >= 90 ? ["sehr gut", "very good"] : s >= 80 ? ["gut", "good"] : s >= 70 ? ["befriedigend", "satisfactory"] : s >= 60 ? ["ausreichend", "sufficient"] : ["nicht bestanden", "not passed"];
   const num = (v) => (Math.round(v * 100) / 100).toFixed(2).replace(".", ",");
   const first = c.first_name || c.name.split(" ")[0], last = c.last_name || c.name.split(" ").slice(1).join(" ");
-  const sigImg = sig.img ? `<img src="${esc(sig.img)}" alt="">` : "";
+  // no uploaded signature yet: a typed signature, never an empty signature line
+  const sigImg = sig.img ? `<img src="${esc(sig.img)}" alt="">` : `<span class="tsig">${esc(sig.name || "dabei Deutsch")}</span>`;
   const isPl = c.type === "placement";
   const rosette = (lv) => { const n = 64, pts = []; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, r = i % 2 ? 46 : 50; pts.push(`${50 + r * Math.cos(a)},${50 + r * Math.sin(a)}`); }
     return `<svg class="rosette" viewBox="0 0 100 100"><defs><radialGradient id="rg" cx="35%" cy="30%"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".55" stop-color="#F2B705"/><stop offset="1" stop-color="#B98A00"/></radialGradient><path id="cpth" d="M50,50 m-33,0 a33,33 0 1,1 66,0 a33,33 0 1,1 -66,0"/></defs>

@@ -61,9 +61,10 @@ const DEFAULT_SETTINGS = {
   },
   ai: { enabled: true, order: ["groq", "gemini"], groq_model: "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b", gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash", whisper_model: "whisper-large-v3-turbo,whisper-large-v3", daily_cap: 3000, chat: true },
   signature: { img: "", name: "", title: "" },
+  links: { books: "https://easydeutsch.pages.dev/" },
   trial: { hours: 24, book: "A1.2" },
 };
-const PUBLIC_KEYS = ["brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
+const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
 const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature"];
 
 const P = (id, category, name, tagline, price_old, price_new, duration, features, extra = {}) => ({ id, category, name, tagline, price_old, price_new, duration, features, highlight: 0, coming_soon: 0, badge: "", ...extra });
@@ -126,6 +127,7 @@ const M = {
   en: { many: "Too many attempts, please try again later.", ts: "Security check failed – reload and try again.", contact: "Please enter your name and a valid mobile number.", q: "Please enter your question and a valid mobile number.", taken: "That slot was just booked – pick another one.", trialUsed: "This number already used the free chapter.", trial: "Take the placement test first to unlock the free chapter.", ai: "The AI coach is not available right now – try again shortly.", reg: "Enter your name, a valid mobile number and a password of at least 8 characters.", exists: "This number or email already has an account – please log in.", badlogin: "Wrong login details – try again.", empty: "Write or record something first.", late_cancel: "You can't cancel less than 12 hours before the session.", no_sessions: "You have used all sessions in your package.", dl_limit: "Download limit reached for this file." },
   de: { many: "Zu viele Versuche – bitte später erneut.", ts: "Sicherheitsprüfung fehlgeschlagen – Seite neu laden.", contact: "Bitte Name und gültige Handynummer eingeben.", q: "Bitte Frage und gültige Handynummer eingeben.", taken: "Der Termin ist schon vergeben – bitte einen anderen wählen.", trialUsed: "Diese Nummer hat das Gratis-Kapitel schon genutzt.", trial: "Mach zuerst den Einstufungstest, um das Gratis-Kapitel freizuschalten.", ai: "Der KI-Coach ist gerade nicht verfügbar – bitte gleich nochmal.", reg: "Bitte Name, gültige Handynummer und ein Passwort mit mindestens 8 Zeichen eingeben.", exists: "Für diese Nummer oder E-Mail gibt es schon ein Konto – bitte einloggen.", badlogin: "Falsche Zugangsdaten – bitte erneut.", empty: "Bitte zuerst etwas schreiben oder aufnehmen.", late_cancel: "Absagen ist nur bis 12 Stunden vorher möglich.", no_sessions: "Alle Sitzungen deines Pakets sind verbraucht.", dl_limit: "Download-Limit für diese Datei erreicht." },
 };
+const Mfor = (req, b) => M[lang((b && b.lang) || new URL(req.url).searchParams.get("lang") || (req.headers.get("Accept-Language") || "").slice(0, 2))];
 const msg = (req, k) => M[lang(new URL(req.url).searchParams.get("lang") || (req.headers.get("Accept-Language") || "").slice(0, 2))][k];
 
 // ---------- trial pass (24 h, one per phone) ----------
@@ -204,7 +206,8 @@ const SPEAKING_SYS = (L) => `You are a Goethe/telc oral examiner. You get an aut
 Return ONLY JSON: {"cefr":"A1|A2|B1|B2|C1","fluency":0-100,"grammar":0-100,"vocabulary":0-100,"task":0-100,"summary":"2 sentences","tips":["3 concrete tips"],"corrections":[{"original":"...","corrected":"...","explanation":"..."}]}
 Write summary, tips and explanation in ${LANG_NAME[L]}. Max 5 corrections.`;
 const CHAT_SYS = (L) => `You are "dabei Coach", the AI German tutor of dabei Deutsch, for Arabic-speaking learners (levels A1–B2).
-Answer in ${LANG_NAME[L]}; put German examples in German. Be short, clear and friendly; use small examples and tables in plain text.
+Answer in ${LANG_NAME[L]} (this is the language the learner wrote in); put German examples in German. Be short, clear and friendly.
+Format: plain text for a chat bubble. No Markdown tables, no headings (#), no code blocks, no horizontal rules. Use short paragraphs, "•" bullets for lists, and **bold** only for the key German words. At most about 120 words unless the learner asks for more.
 Correct German sentences the learner writes and explain the rule simply. Only help with learning German, studying, exams (Goethe/telc/ÖSD) and life in Germany.
 For prices, payment or subscriptions, tell them to contact the sales team on WhatsApp. Never invent facts about the company; never claim to be human.`;
 function mockAI(system, wantJson) {
@@ -244,7 +247,7 @@ async function api(req, env, ctx, p) {
       const u = await userSession(env, req);
       if (!u) return js(`location.replace("/account/?trial=1&next="+encodeURIComponent(location.pathname));`);
       t = await accountTrial(env, req, u);
-      if (!(t.exp > Date.now())) return js(`alert(${JSON.stringify(msg(req, "trialUsed"))});location.replace("/#packages");`);
+      if (!(t.exp > Date.now())) return js(`location.replace("/app/#home");`);
       extra = { "Set-Cookie": await trialCookie(env, t.exp, t.id) };
     }
     const o = await env.UPLOADS.get("private/trial-book-data.js");
@@ -327,7 +330,9 @@ async function api(req, env, ctx, p) {
         if (await limited(env, "ac:" + ip, 150, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
         const turns = (b.messages || []).slice(-10).map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: str(m.content, 1500) })).filter((m) => m.content);
         if (!turns.length || turns[turns.length - 1].role !== "user") return json({ ok: false }, 400);
-        const r = await llm(env, cfg, CHAT_SYS(L), turns, false);
+        // reply in the language of the learner's question (Arabic script -> Egyptian Arabic), not the UI language
+        const lastQ = turns[turns.length - 1].content, qL = /[\u0600-\u06FF]/.test(lastQ) ? "ar" : L;
+        const r = await llm(env, cfg, CHAT_SYS(qL), turns, false);
         return json({ ok: true, reply: r.text, provider: r.provider });
       }
     } catch (e) { return json({ ok: false, error: msg(req, "ai") }, 502); }
@@ -361,16 +366,21 @@ async function api(req, env, ctx, p) {
   // ----- admin -----
   if (p === "/api/admin/login" && Mth === "POST") {
     if (await limited(env, "al:" + ip, 10, 900)) return json({ ok: false, error: "محاولات كتير، استنى ربع ساعة." }, 429);
-    const b = await body(req, 2000), pw = String(b.password || "");
+    const b = await body(req, 4000), pw = String(b.password || "");
+    if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: "تحقق الأمان فشل، حدّث الصفحة وجرب تاني." }, 403);
+    // across all IPs: at most 60 failed logins an hour, then the login waits (password guessing from many addresses)
+    const failKey = "alf:" + Math.floor(Date.now() / 3600e3), fails = await env.DB.prepare("SELECT n FROM hits WHERE k = ?1").bind(failKey).first();
+    if (fails && fails.n >= 60) return json({ ok: false, error: "تسجيل الدخول متوقف مؤقتًا بسبب محاولات كتير. جرّب بعد ساعة." }, 429);
+    const failed = async () => { await limited(env, "alf", 1e9, 3600); };
     if (b.email) {
       const t = await env.DB.prepare("SELECT * FROM users WHERE role = 'trainer' AND status = 'active' AND email = ?1").bind(normEmail(b.email)).first();
-      if (!t || !(await checkPw(pw, t.pass))) return json({ ok: false, error: "البيانات غلط." }, 403);
+      if (!t || !(await checkPw(pw, t.pass))) { await failed(); return json({ ok: false, error: "البيانات غلط." }, 403); }
       const pl = `${Date.now() + 7 * 864e5}.trainer.${t.id}`;
       return json({ ok: true, role: "trainer" }, 200, { "Set-Cookie": `dda=${pl}.${await hmac(env.SECRET, "admin:" + pl)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}` });
     }
     const h = await adminHash(env);
     const ok = h ? safeEq(await pbkdf2(pw, h.salt), h.hash) : !!env.ADMIN_PASSWORD && safeEq(await hmac(env.SECRET, pw), await hmac(env.SECRET, env.ADMIN_PASSWORD));
-    if (!ok) return json({ ok: false, error: "الباسورد غلط." }, 403);
+    if (!ok) { await failed(); return json({ ok: false, error: "الباسورد غلط." }, 403); }
     const exp = String(Date.now() + 7 * 864e5);
     return json({ ok: true }, 200, { "Set-Cookie": `dda=${exp}.${await hmac(env.SECRET, "admin:" + exp)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}` });
   }
@@ -394,10 +404,11 @@ async function api(req, env, ctx, p) {
       return json({
         leads_total: (await q("SELECT COUNT(*) n FROM leads")).n, leads_24h: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", day)).n,
         leads_7d: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", week)).n, leads_new: (await q("SELECT COUNT(*) n FROM leads WHERE status = 'new'")).n,
-        won: (await q("SELECT COUNT(*) n FROM leads WHERE status = 'won'")).n, trials_active: (await q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now())).n,
+        won: (await q("SELECT COUNT(DISTINCT user_id) n FROM enrollments WHERE status = 'active'")).n, trials_active: (await q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now())).n,
         questions_new: (await q("SELECT COUNT(*) n FROM questions WHERE status = 'new'")).n,
         bookings_next: (await q("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE s.starts_at > ?1 AND b.status = 'booked'", now())).n,
         ai_today: ((await q("SELECT n FROM hits WHERE k = ?1", "ai:" + today)) || { n: 0 }).n,
+        ready: await readiness(env),
         students_active: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active'")).n, students_pending: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'pending'")).n,
         queue: (await q("SELECT COUNT(*) n FROM submissions WHERE status = 'submitted'")).n, placements_pending: (await q("SELECT COUNT(*) n FROM leads WHERE user_id IS NOT NULL AND (review IS NULL OR review NOT IN ('released', 'trial'))")).n, unread: (await q("SELECT COUNT(*) n FROM messages WHERE sender = 'student' AND seen = 0")).n, certs: (await q("SELECT COUNT(*) n FROM certificates")).n,
         ai_ready: { groq: !!env.GROQ_API_KEY, gemini: !!env.GEMINI_API_KEY, mock: !!env.AI_MOCK },
@@ -556,12 +567,36 @@ async function grantBooks(env, u, levels, end) {
   const books = [...new Set(levels.flatMap((l) => BANDS[l] || []))];
   if (u.lic_key) {
     const v = await env.LIC.get("lic:" + u.lic_key); const lic = v ? JSON.parse(v) : null;
-    if (lic && String(lic.note || "").startsWith("dabei:")) { lic.books = [...new Set([...(lic.books || []), ...books])]; lic.expires = end || lic.expires; lic.active = true; await env.LIC.put("lic:" + lic.key, JSON.stringify(lic)); return lic.key; }
+    // the key opens exactly the books of the levels the student has now (never a union of past grants)
+    if (lic && String(lic.note || "").startsWith("dabei:")) { lic.books = books; lic.expires = end || lic.expires; lic.active = true; await env.LIC.put("lic:" + lic.key, JSON.stringify(lic)); return lic.key; }
   }
   let key; for (let i = 0; i < 5; i++) { key = newLicKey(); if (!(await env.LIC.get("lic:" + key))) break; }
   const lic = { key, name: u.name.slice(0, 80), email: (u.email || "").slice(0, 120), note: `dabei:user:${u.id}`, books, maxDevices: 3, expires: end || null, active: true, created: now(), devices: [] };
   await env.LIC.put("lic:" + key, JSON.stringify(lic));
   return key;
+}
+// what must be in place before selling (shown at the top of the admin overview)
+async function readiness(env) {
+  const DB = env.DB, q = async (sql, ...a) => ((await DB.prepare(sql).bind(...a).first()) || {}).n || 0, s = await getSettings(env), nowIso = now(), out = [];
+  const trainers = await q("SELECT COUNT(*) n FROM users WHERE role = 'trainer' AND status = 'active'");
+  if (!trainers) out.push({ level: "bad", text: "مفيش ولا ترينر متسجل. باقات «Pro + Trainer» والسيشنز وتصحيح الترينر بتعتمد عليه: ضيف ترينر من «الترينرز» قبل ما تبيعها." });
+  const noTrainer = await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active' AND trainer_id IS NULL");
+  if (noTrainer) out.push({ level: "warn", text: `${noTrainer} طالب مفعّل من غير ترينر. اختار لهم ترينر من «الطلاب».` });
+  if (!(s.signature || {}).img) out.push({ level: "bad", text: "مفيش توقيع إلكتروني مرفوع. شهادات اختبار المستوى مش هتطلع لحد ما ترفعه من «التوقيع على الشهادات»." });
+  const consult = await q("SELECT COUNT(*) n FROM slots WHERE kind = 'consult' AND starts_at > ?1 AND booked < capacity", nowIso);
+  if (!consult) out.push({ level: "warn", text: "مفيش مواعيد فاضية لمكالمة التعارف المجانية. الزوار بيشوفوا «مفيش مواعيد». ضيف مواعيد من «المواعيد والحجوزات»." });
+  const groups = await q("SELECT COUNT(*) n FROM slots WHERE kind <> 'consult' AND starts_at > ?1", nowIso);
+  if (!groups) out.push({ level: "warn", text: "مفيش سيشنز كلام جاية. الطلاب المشتركين مش هيلاقوا يحجزوا. ضيف سيشنز من «سيشن الكلام»." });
+  if (s.flash && s.flash.active && !s.flash.ends_at) out.push({ level: "info", text: "عرض الافتتاح شغال من غير تاريخ انتهاء، فمفيش عدّاد تنازلي. حط تاريخ من «نصوص وإعدادات الموقع» لو عايز عدّاد." });
+  if (!out.length) out.push({ level: "ok", text: "كل حاجة جاهزة للبيع ✓" });
+  return out;
+}
+// pause/block on the platform locks the book key too (only keys this platform created)
+async function setBooksActive(env, key, active) {
+  if (!env.LIC || !key) return;
+  const v = await env.LIC.get("lic:" + key); const lic = v ? JSON.parse(v) : null;
+  if (!lic || !String(lic.note || "").startsWith("dabei:") || lic.active === active) return;
+  lic.active = active; await env.LIC.put("lic:" + key, JSON.stringify(lic));
 }
 async function examStatus(env, uid, level) {
   const as = await assignmentsFor(env, level);
@@ -575,7 +610,8 @@ function examPublic(level) {
   const E = EXAM[level];
   return { level, grammar: E.g.map(([q, o]) => ({ q, o })), reading: { text: E.r.text, items: E.r.items.map(([q, o]) => ({ q, o })) }, listening: E.h.map((c) => ({ lines: c.lines, items: c.items.map(([q, o]) => ({ q, o })) })), writing: E.w, speaking: E.s };
 }
-function certId(level) { const b = crypto.getRandomValues(new Uint8Array(6)); let s = ""; for (const x of b) s += LIC_ALPHA[x % LIC_ALPHA.length]; return `DD-${level}-${s.slice(0, 4)}-${s.slice(4)}`; }
+// 10 random characters (about 49 bits): certificate links cannot be guessed
+function certId(level) { const b = crypto.getRandomValues(new Uint8Array(10)); let s = ""; for (const x of b) s += LIC_ALPHA[x % LIC_ALPHA.length]; return `DD-${level}-${s.slice(0, 5)}-${s.slice(5)}`; }
 
 async function studentApi(req, env, p, ctx) {
   const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method, DB = env.DB;
@@ -583,6 +619,9 @@ async function studentApi(req, env, p, ctx) {
     const id = (new URL(req.url).searchParams.get("id") || "").toUpperCase().slice(0, 30);
     const c = await DB.prepare("SELECT id, level, name, score, issued, type, detail, first_name, last_name, birth_date, birth_place FROM certificates WHERE id = ?1").bind(id).first();
     if (!c) return json({ ok: false }, 404);
+    // public verification: only what proves the certificate (no birth data, no detail)
+    if (new URL(req.url).searchParams.get("brief")) return json({ ok: true, cert: { id: c.id, level: c.level, name: c.name, score: c.score, issued: c.issued, type: c.type } });
+    if (await limited(env, "cert:" + ip, 120, 3600)) return json({ ok: false }, 429);
     const sg = (await getSettings(env)).signature || {};
     return json({ ok: true, cert: { ...c, detail: c.detail ? JSON.parse(c.detail) : null }, signature: { img: sg.img || "", name: sg.name || "", title: sg.title || "" } });
   }
@@ -592,9 +631,9 @@ async function studentApi(req, env, p, ctx) {
     const b = await body(req, 5000);
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     const pv = profileVals(b), name = str(b.name, 80) || `${pv.first_name} ${pv.last_name}`.trim(), phone = normPhone(b.phone), email = normEmail(b.email), pw = String(b.password || "");
-    if (name.length < 2 || phone.length < 8 || pw.length < 8 || (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) return json({ ok: false, error: M[lang(b.lang)].reg }, 400);
+    if (name.length < 2 || phone.length < 8 || pw.length < 8 || (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) return json({ ok: false, error: Mfor(req, b).reg }, 400);
     const exists = await DB.prepare("SELECT id FROM users WHERE phone = ?1 OR (email <> '' AND email = ?2)").bind(phone, email || "-").first();
-    if (exists) return json({ ok: false, error: M[lang(b.lang)].exists }, 409);
+    if (exists) return json({ ok: false, error: Mfor(req, b).exists }, 409);
     const r = await DB.prepare("INSERT INTO users (created, name, phone, email, pass, lang, first_name, last_name, birth_date, birth_place, country, city) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12) RETURNING id").bind(now(), name, phone, email || null, await hashPw(pw), lang(b.lang), pv.first_name || name.split(" ")[0], pv.last_name || name.split(" ").slice(1).join(" "), pv.birth_date || null, pv.birth_place || null, pv.country || null, pv.city || null).first();
     return json({ ok: true }, 200, { "Set-Cookie": await userCookie(env, r.id) });
   }
@@ -602,14 +641,14 @@ async function studentApi(req, env, p, ctx) {
     if (await limited(env, "login:" + ip, 40, 900)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 3000), id = str(b.login, 120);
     const u = await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone = ?1 OR email = ?2)").bind(normPhone(id), normEmail(id)).first();
-    if (!u || !(await checkPw(String(b.password || ""), u.pass))) return json({ ok: false, error: M[lang(b.lang)].badlogin }, 403);
+    if (!u || !(await checkPw(String(b.password || ""), u.pass))) return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
     return json({ ok: true }, 200, { "Set-Cookie": await userCookie(env, u.id) });
   }
   if (p === "/api/auth/google" && Mth === "POST") {
     if (!env.GOOGLE_CLIENT_ID) return json({ ok: false }, 503);
     const b = await body(req, 5000);
     const t = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(String(b.credential || ""))).then((r) => r.json()).catch(() => ({}));
-    if (t.aud !== env.GOOGLE_CLIENT_ID || !t.sub || String(t.email_verified) !== "true") return json({ ok: false, error: M[lang(b.lang)].badlogin }, 403);
+    if (t.aud !== env.GOOGLE_CLIENT_ID || !t.sub || String(t.email_verified) !== "true") return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
     let u = await DB.prepare("SELECT * FROM users WHERE google_sub = ?1 OR (email <> '' AND email = ?2)").bind(t.sub, normEmail(t.email)).first();
     if (!u) u = await DB.prepare("INSERT INTO users (created, name, email, google_sub, lang, first_name, last_name) VALUES (?1,?2,?3,?4,?5,?6,?7) RETURNING *").bind(now(), str(t.name || t.email, 80), normEmail(t.email), t.sub, lang(b.lang), str(t.given_name, 50) || null, str(t.family_name, 50) || null).first();
     else if (!u.google_sub) await DB.prepare("UPDATE users SET google_sub = ?2 WHERE id = ?1").bind(u.id, t.sub).run();
@@ -700,7 +739,7 @@ async function studentApi(req, env, p, ctx) {
     const b = await body(req, 20000), a = await DB.prepare("SELECT * FROM assignments WHERE id = ?1").bind(int(b.assignment_id)).first();
     if (!a || a.level !== level) return json({ ok: false }, 400);
     const text = str(b.text, 5000), key = new RegExp(`^hw/[\\w.-]+$`).test(b.audio_key || "") ? b.audio_key : null;
-    if (text.length < 10 && !key) return json({ ok: false, error: M[lang(b.lang)].empty }, 400);
+    if (text.length < 10 && !key) return json({ ok: false, error: Mfor(req, b).empty }, 400);
     const due = Date.parse(enr.start) + a.due_days * 864e5, late = Date.now() > due ? 1 : 0;
     const first = !(await DB.prepare("SELECT id FROM submissions WHERE user_id = ?1 AND assignment_id = ?2").bind(u.id, a.id).first());
     let ai = null; const s = await getSettings(env), cfg = s.ai;
@@ -748,10 +787,10 @@ async function studentApi(req, env, p, ctx) {
     if (Mth === "POST") {
       const b = await body(req, 2000), sid = int(b.slot_id);
       if (b.cancel) { const bk = await DB.prepare("SELECT b.id, s.starts_at FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.slot_id = ?1 AND b.user_id = ?2 AND b.status = 'booked'").bind(sid, u.id).first();
-        if (!bk || Date.parse(bk.starts_at) - Date.now() < 12 * 3600e3) return json({ ok: false, error: M[lang(b.lang)].late_cancel }, 400);
+        if (!bk || Date.parse(bk.starts_at) - Date.now() < 12 * 3600e3) return json({ ok: false, error: Mfor(req, b).late_cancel }, 400);
         await DB.batch([DB.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?1").bind(bk.id), DB.prepare("UPDATE slots SET booked = booked - 1 WHERE id = ?1").bind(sid)]); return json({ ok: true }); }
       const used = (await DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2").bind(u.id, enr.start).first()).n;
-      if (used >= enr.sessions_total) return json({ ok: false, error: M[lang(b.lang)].no_sessions }, 400);
+      if (used >= enr.sessions_total) return json({ ok: false, error: Mfor(req, b).no_sessions }, 400);
       if (await DB.prepare("SELECT b.id FROM bookings b WHERE b.slot_id = ?1 AND b.user_id = ?2 AND b.status = 'booked'").bind(sid, u.id).first()) return json({ ok: false }, 409);
       const upd = await DB.prepare("UPDATE slots SET booked = booked + 1 WHERE id = ?1 AND kind = 'session' AND booked < capacity AND starts_at > ?2 AND (level IS NULL OR level = '' OR level = ?3)").bind(sid, now(), level).run();
       if (!upd.meta.changes) return json({ ok: false, error: msg(req, "taken") }, 409);
@@ -797,13 +836,24 @@ async function staffApi(req, env, p, staff) {
       const lvl = LEVELS.includes(b.level) ? b.level : l.level, pts = {};
       for (const k of ["Hören", "Lesen", "Schreiben", "Sprechen"]) pts[k] = Math.max(0, Math.min(25, Math.round(+((b.points || {})[k] || 0) * 100) / 100));
       const total = Math.round(Object.values(pts).reduce((a, c) => a + c, 0));
-      const final = { level: lvl, start: str(b.start, 10), points: pts, total, note: str(b.note, 2000), reviewer: staff.role, reviewed: now() };
-      let cid = l.cert_id;
+      // a certificate only for a complete, passed review signed by the school; otherwise a report without certificate
+      const reportOnly = !!b.report_only;
+      if (!reportOnly) {
+        const NAMES = { Hören: "الاستماع", Lesen: "القراءة", Schreiben: "الكتابة", Sprechen: "الكلام" };
+        const missing = Object.keys(pts).filter((k) => !(pts[k] > 0)).map((k) => NAMES[k]);
+        if (missing.length) return json({ ok: false, code: "missing", error: `مينفعش تطلع شهادة: ${missing.join(" و")} من غير درجة. اطلب من الطالب يعيد الجزء ده، أو اعتمد النتيجة كتقرير بس من غير شهادة.` }, 400);
+        if (total < 60) return json({ ok: false, code: "low", error: `المجموع ${total}/100 أقل من 60، فمينفعش شهادة بمستوى ${lvl}. نزّل المستوى لمستوى الطالب الفعلي، أو اعتمد النتيجة كتقرير بس من غير شهادة.` }, 400);
+        if (!((await getSettings(env)).signature || {}).img) return json({ ok: false, code: "nosig", error: "ارفع التوقيع الإلكتروني الأول (من «التوقيع على الشهادات») قبل إصدار أي شهادة." }, 400);
+      }
+      const final = { level: lvl, start: str(b.start, 10), points: pts, total, note: str(b.note, 2000), reviewer: staff.role, reviewed: now(), report_only: reportOnly };
+      let cid = reportOnly ? null : l.cert_id;
+      if (reportOnly && l.cert_id) await DB.prepare("DELETE FROM certificates WHERE id = ?1 AND type = 'placement'").bind(l.cert_id).run();
       if (l.user_id) {
         const u = await DB.prepare("SELECT * FROM users WHERE id = ?1").bind(l.user_id).first();
-        if (!cid) { cid = certId("PT"); await DB.prepare("INSERT INTO certificates (id, user_id, level, name, score, issued, type, detail, first_name, last_name, birth_date, birth_place) VALUES (?1,?2,?3,?4,?5,?6,'placement',?7,?8,?9,?10,?11)").bind(cid, u.id, lvl, u.name, total, now(), JSON.stringify({ points: pts, exam_date: l.created, place: "Online", start: final.start }), u.first_name || u.name.split(" ")[0], u.last_name || "", u.birth_date || null, u.birth_place || null).run(); }
+        if (reportOnly) { /* report only: no certificate */ }
+        else if (!cid) { cid = certId("PT"); await DB.prepare("INSERT INTO certificates (id, user_id, level, name, score, issued, type, detail, first_name, last_name, birth_date, birth_place) VALUES (?1,?2,?3,?4,?5,?6,'placement',?7,?8,?9,?10,?11)").bind(cid, u.id, lvl, u.name, total, now(), JSON.stringify({ points: pts, exam_date: l.created, place: "Online", start: final.start }), u.first_name || u.name.split(" ")[0], u.last_name || "", u.birth_date || null, u.birth_place || null).run(); }
         else await DB.prepare("UPDATE certificates SET level = ?2, score = ?3, detail = ?4 WHERE id = ?1").bind(cid, lvl, total, JSON.stringify({ points: pts, exam_date: l.created, place: "Online", start: final.start })).run();
-        await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(u.id, now(), `🎯 نتيجة اختبار المستوى جاهزة: ${lvl} (${total}/100). تبدأ من ${final.start || lvl + ".1"}.${final.note ? "\n" + final.note : ""}`).run();
+        await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(u.id, now(), `🎯 نتيجة اختبار المستوى جاهزة: ${lvl} (${total}/100). تبدأ من ${final.start || lvl + ".1"}.${reportOnly ? "\n(تقرير مراجعة بدون شهادة)" : ""}${final.note ? "\n" + final.note : ""}`).run();
       }
       await DB.prepare("UPDATE leads SET review = 'released', final = ?2, level = ?3, cert_id = ?4, reviewed_at = ?5, status = CASE WHEN status = 'new' THEN 'contacted' ELSE status END WHERE id = ?1").bind(l.id, JSON.stringify(final), lvl, cid, now()).run();
       return json({ ok: true, cert_id: cid });
@@ -831,7 +881,7 @@ async function staffApi(req, env, p, staff) {
         await DB.prepare("UPDATE users SET status = 'active', trainer_id = ?2, lic_key = ?3 WHERE id = ?1").bind(u.id, b.trainer_id ? int(b.trainer_id) : null, lic).run();
         return json({ ok: true, lic_key: lic });
       }
-      if (b.action === "status") { await DB.prepare("UPDATE users SET status = ?2 WHERE id = ?1").bind(u.id, ["active", "paused", "blocked", "pending"].includes(b.status) ? b.status : "paused").run(); return json({ ok: true }); }
+      if (b.action === "status") { const st = ["active", "paused", "blocked", "pending"].includes(b.status) ? b.status : "paused"; await DB.prepare("UPDATE users SET status = ?2 WHERE id = ?1").bind(u.id, st).run(); try { await setBooksActive(env, u.lic_key, st === "active"); } catch {} return json({ ok: true }); }
       if (b.action === "trainer") { await DB.prepare("UPDATE users SET trainer_id = ?2 WHERE id = ?1").bind(u.id, b.trainer_id ? int(b.trainer_id) : null).run(); return json({ ok: true }); }
       if (b.action === "level") { const e = await enrollment(env, u.id); if (e && LEVELS.includes(b.level)) await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(e.id, b.level).run(); return json({ ok: true }); }
       if (b.action === "password") { const pw = String(b.password || ""); if (pw.length < 8) return json({ ok: false, error: "8 حروف على الأقل" }, 400); await DB.prepare("UPDATE users SET pass = ?2 WHERE id = ?1").bind(u.id, await hashPw(pw)).run(); return json({ ok: true }); }

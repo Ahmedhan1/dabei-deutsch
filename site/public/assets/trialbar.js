@@ -15,4 +15,7 @@
     }
   };
   const iv = setInterval(tick, 1000); tick();
+  // the bar is sticky: give the lesson header, tabs and side menu its real height so nothing hides under it
+  const fit = () => { const r = document.documentElement.style, tb = bar.offsetHeight, tp = (document.querySelector(".topbar") || {}).offsetHeight || 52; r.setProperty("--tbh", tb + "px"); r.setProperty("--tph", tp + "px"); };
+  fit(); addEventListener("resize", fit); addEventListener("load", fit); setTimeout(fit, 800);
 })();

@@ -1,6 +1,20 @@
 // dabei Deutsch – UI translations (ar / en / de). Content from the admin uses {ar, en, de} objects and DD.L().
+// one official address: copies on *.pages.dev redirect to dabeideutsch.com (same path)
+(() => { const h = location.hostname; if (/(^|\.)dabeideutsch\.pages\.dev$/.test(h)) location.replace("https://dabeideutsch.com" + location.pathname + location.search + location.hash); })();
+window.DD_SITE = "https://dabeideutsch.com";
 (() => {
   const D = {
+    who_l: ["لمين؟", "Who is it for?", "Für wen?"],
+    who_t: ["الكورس ده معمول لمين؟", "Who is dabei Deutsch for?", "Für wen ist dabei Deutsch?"],
+    w1t: ["شغل أو Ausbildung في ألمانيا", "Work or Ausbildung in Germany", "Arbeit oder Ausbildung in Deutschland"],
+    w1: ["محتاج B1 أو B2 بشهادة؟ مسار واضح لحد مستوى الفيزا والشغل.", "Need B1 or B2 with a certificate? A clear path to visa and job level.", "Du brauchst B1 oder B2 mit Zertifikat? Ein klarer Weg bis zum Visums- und Jobniveau."],
+    w2t: ["بتحضّر لامتحان جوته أو telc", "Preparing for Goethe or telc", "Vorbereitung auf Goethe oder telc"],
+    w2: ["امتحانات بنفس الأجزاء والتوقيت، وتصحيح لكتابتك وكلامك.", "Exams with the same parts and timing, plus feedback on writing and speaking.", "Prüfungen mit denselben Teilen und Zeiten, plus Feedback zu Schreiben und Sprechen."],
+    w3t: ["لمّ الشمل وA1 للتأشيرة", "Family reunion & A1 for the visa", "Familiennachzug & A1 fürs Visum"],
+    w3: ["ابدأ من الصفر وخد A1 في شهرين بخطة يومية سهلة.", "Start from zero and reach A1 in two months with an easy daily plan.", "Von null auf A1 in zwei Monaten mit einem einfachen Tagesplan."],
+    w4t: ["بتتعلم من البيت في مصر", "Learning from home in Egypt", "Lernen von zu Hause in Ägypten"],
+    w4: ["أونلاين بالكامل، بأسعار بالجنيه ودفع سهل.", "Fully online, prices in EGP and easy payment.", "Komplett online, Preise in EGP und einfache Zahlung."],
+    more: ["اعرف أكتر", "Learn more", "Mehr erfahren"],
     nav_features: ["المميزات", "Features", "Vorteile"], nav_tour: ["جولة", "Tour", "Rundgang"], nav_levels: ["المستويات", "Levels", "Niveaus"], nav_packages: ["الباقات", "Pricing", "Preise"],
     nav_test: ["اختبار المستوى", "Placement test", "Einstufungstest"], nav_contact: ["تواصل", "Contact", "Kontakt"], cta_trial: ["جرّب مجانًا", "Try for free", "Gratis testen"],
     hero_pill: ["A1 → B2 · مدرّب AI + ترينر حقيقي", "A1 → B2 · AI coach + real trainer", "A1 → B2 · KI-Coach + echter Trainer"],
@@ -83,7 +97,8 @@
     setTimeout(() => root.classList.remove("i18n-wait"), 2500); // never keep a page hidden
   }
   const idx = LANGS.indexOf(cur);
-  const t = (k) => (D[k] ? D[k][idx] ?? D[k][0] : k);
+  const miss = (window.__i18nMiss = window.__i18nMiss || []);
+  const t = (k) => { if (D[k]) return D[k][idx] || D[k][0]; if (!miss.includes(k)) { miss.push(k); try { console.warn("i18n: missing key", k); } catch {} } return k; };
   const has = (x) => x != null && x !== "" && !(Array.isArray(x) && !x.length);
   const L = (v) => (v == null ? "" : typeof v === "object" && !Array.isArray(v) ? [v[cur], v.ar, v.en, v.de].find(has) ?? "" : v);
   function apply(el = document) {

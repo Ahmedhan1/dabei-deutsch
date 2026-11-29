@@ -114,7 +114,17 @@ window.DD = (() => {
         chips: ["Korrigier mich: Ich habe gestern ins Kino gegangen.", "Perfekt mit haben oder sein?", "Erklär mir den Akkusativ einfach", "Wie sage ich „Ich möchte einen Termin buchen“?"] },
     }[lang] || {};
     const SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    const fmtMsg = (s) => esc(s).replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    // safe light formatting for coach replies: tables -> lines, headings -> bold, code fences / rules removed, lists -> bullets
+    const fmtMsg = (raw) => {
+      let t = String(raw || "").replace(/\r/g, "").replace(/```[a-zA-Z]*\n?/g, "").replace(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/gm, "");
+      t = t.split("\n").map((ln) => {
+        if (/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(ln)) return null;            // table separator row
+        if (/^\s*\|.*\|\s*$/.test(ln)) return "• " + ln.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()).filter(Boolean).join(" — ");
+        const h = ln.match(/^\s*#{1,6}\s+(.*)$/); if (h) return "**" + h[1].replace(/\*\*/g, "") + "**";
+        return ln.replace(/^\s*[-*]\s+/, "• ");
+      }).filter((x) => x !== null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+      return esc(t).replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<i>$2</i>").replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    };
     const row = (who, html, cls = "") => who === "a" ? `<div class="row a"><span class="mini">${icon("robot")}</span><div class="m a ${cls}" dir="auto">${html}</div></div>` : `<div class="row u"><div class="m u" dir="auto">${html}</div></div>`;
     let hist = []; try { hist = JSON.parse(sessionStorage.getItem("dd_coach") || "[]"); } catch {}
     document.body.insertAdjacentHTML("beforeend", `<button class="coach-btn" id="coachBtn" type="button"><span class="av">${icon("robot")}</span>${t("tr_coach")}</button>

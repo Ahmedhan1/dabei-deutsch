@@ -12,7 +12,7 @@
       passed: "🎉 مبروك! نجحت", failed: "المرة الجاية هتعدّي 💪", score: "الدرجة", viewCert: "شوف الشهادة", play: "▶ اسمع", left2: "مرتين", left1: "مرة واحدة", left0: "خلصت",
       sessTitle: "سيشن الكلام الأسبوعية", sessUsed: (a, b) => `استخدمت ${a} من ${b} سيشن`, book: "احجز", cancel: "إلغاء", mine: "سيشنز محجوزة", openS: "مواعيد متاحة", join: "ادخل السيشن", attended: "حضرت ✓", seats: (n) => `${n} أماكن`,
       msgPh: "اكتب رسالتك للترينر…", sendM: "ابعت", noMsgs: "ابدأ المحادثة مع الترينر. بيرد عادة خلال يوم.", wTrainer: "كلّم الترينر على واتساب",
-      noFiles: "الملفات هتظهر هنا أول ما تتضاف لمستواك.", dl: "تحميل", dlLeft: (n) => `${n} تحميل متبقي`, noCerts: "شهاداتك هتظهر هنا بعد ما تنجح في امتحان المستوى.", verify: "رابط التحقق", printC: "اطبع / PDF",
+      noFiles: "الملفات هتظهر هنا أول ما تتضاف لمستواك.", dl: "تحميل", dlLeft: (n) => `${n} تحميل متبقي`, noCerts: "شهاداتك هتظهر هنا: شهادة اختبار المستوى بعد ما الترينر يعتمدها، وشهادة كل مستوى بعد ما تنجح في امتحانه.", verify: "رابط التحقق", printC: "اطبع / PDF",
       pl: "نتيجة الاختبار", plNone: "لسه ما عملتش اختبار المستوى. اعمله دلوقتي (حوالي 40 دقيقة) عشان نعرف تبدأ منين، وخد فصل مجاني 24 ساعة.", plStart: "ابدأ اختبار المستوى", plSkip: "بعدين", plPending: "⏳ نتيجتك عند الترينر المعتمد بيراجعها (تسجيلك وكتابتك). هتوصلك هنا وعلى واتساب خلال 24 ساعة.", plLevel: "مستواك المعتمد", plFrom: "تبدأ من", plPts: "النقط", plTotal: "المجموع", plNote: "ملاحظة الترينر", plCert: "شهادة اختبار المستوى",
       cpT: "كمّل بياناتك", cpX: "البيانات دي هتتكتب على شهاداتك بالظبط، ومحتاجينها عشان نتواصل معاك.", first: "الاسم الأول", last: "اسم العائلة", country: "الدولة", city: "المدينة", bdate: "تاريخ الميلاد", bplace: "مكان الميلاد", cpSave: "حفظ ومتابعة",
       lbTitle: "أبطال الشهر", lbX: "النقط: واجب 10 + 5 لو في ميعاده · سيشن 10 · امتحان 50 · واجب ممتاز 10.", phone: "رقم الموبايل", newPw: "باسورد جديد (اختياري)", save: "حفظ", saved: "اتحفظ ✓", ui: "لغة الموقع" },
@@ -26,7 +26,7 @@
       passed: "🎉 Congratulations – you passed!", failed: "You'll make it next time 💪", score: "Score", viewCert: "View certificate", play: "▶ Play", left2: "2 plays", left1: "1 play", left0: "done",
       sessTitle: "Weekly speaking sessions", sessUsed: (a, b) => `Used ${a} of ${b} sessions`, book: "Book", cancel: "Cancel", mine: "Booked sessions", openS: "Available times", join: "Join session", attended: "Attended ✓", seats: (n) => `${n} seats`,
       msgPh: "Write to your trainer…", sendM: "Send", noMsgs: "Start the conversation – your trainer usually replies within a day.", wTrainer: "WhatsApp your trainer",
-      noFiles: "Files appear here once they are added for your level.", dl: "Download", dlLeft: (n) => `${n} downloads left`, noCerts: "Certificates appear here after you pass a level exam.", verify: "Verification link", printC: "Print / PDF",
+      noFiles: "Files appear here once they are added for your level.", dl: "Download", dlLeft: (n) => `${n} downloads left`, noCerts: "Your certificates appear here: the placement certificate once your trainer approves it, and a certificate for each level after you pass its exam.", verify: "Verification link", printC: "Print / PDF",
       pl: "Placement result", plNone: "You haven't taken the placement test yet. Take it now (about 40 min) to know where to start – and get a free chapter for 24 hours.", plStart: "Start the placement test", plSkip: "Later", plPending: "⏳ A certified trainer is reviewing your result (recording and writing). It will appear here and on WhatsApp within 24 hours.", plLevel: "Certified level", plFrom: "Start with", plPts: "Points", plTotal: "Total", plNote: "Trainer note", plCert: "Placement certificate",
       cpT: "Complete your profile", cpX: "These details are printed on your certificates exactly as entered, and we need them to contact you.", first: "First name", last: "Last name", country: "Country", city: "City", bdate: "Date of birth", bplace: "Place of birth", cpSave: "Save & continue",
       lbTitle: "Champions of the month", lbX: "Points: homework 10 + 5 on time · session 10 · exam 50 · excellent homework 10.", phone: "Mobile number", newPw: "New password (optional)", save: "Save", saved: "Saved ✓", ui: "Site language" },
@@ -40,7 +40,7 @@
       passed: "🎉 Glückwunsch – bestanden!", failed: "Beim nächsten Mal klappt's 💪", score: "Ergebnis", viewCert: "Zertifikat ansehen", play: "▶ Abspielen", left2: "2×", left1: "1×", left0: "fertig",
       sessTitle: "Wöchentliche Sprechstunden", sessUsed: (a, b) => `${a} von ${b} Sitzungen genutzt`, book: "Buchen", cancel: "Absagen", mine: "Gebuchte Sitzungen", openS: "Freie Termine", join: "Teilnehmen", attended: "Teilgenommen ✓", seats: (n) => `${n} Plätze`,
       msgPh: "Nachricht an deinen Trainer…", sendM: "Senden", noMsgs: "Starte das Gespräch – meist antwortet dein Trainer innerhalb eines Tages.", wTrainer: "Trainer per WhatsApp",
-      noFiles: "Dateien erscheinen hier, sobald sie für dein Niveau hochgeladen sind.", dl: "Herunterladen", dlLeft: (n) => `noch ${n} Downloads`, noCerts: "Zertifikate erscheinen nach bestandener Niveau-Prüfung.", verify: "Prüf-Link", printC: "Drucken / PDF",
+      noFiles: "Dateien erscheinen hier, sobald sie für dein Niveau hochgeladen sind.", dl: "Herunterladen", dlLeft: (n) => `noch ${n} Downloads`, noCerts: "Hier erscheinen deine Zertifikate: das Einstufungszertifikat nach der Freigabe durch die Trainerin und ein Zertifikat für jedes bestandene Niveau.", verify: "Prüf-Link", printC: "Drucken / PDF",
       pl: "Einstufung", plNone: "Du hast den Einstufungstest noch nicht gemacht. Jetzt starten (ca. 40 Min.) – und ein Gratis-Kapitel für 24 Stunden erhalten.", plStart: "Einstufungstest starten", plSkip: "Später", plPending: "⏳ Eine zertifizierte Trainerin prüft dein Ergebnis (Aufnahme und Text). Es erscheint hier und per WhatsApp innerhalb von 24 Stunden.", plLevel: "Bestätigtes Niveau", plFrom: "Start mit", plPts: "Punkte", plTotal: "Gesamt", plNote: "Hinweis der Trainerin", plCert: "Einstufungszertifikat",
       cpT: "Profil vervollständigen", cpX: "Diese Angaben stehen genau so auf deinen Zertifikaten, und wir brauchen sie für den Kontakt.", first: "Vorname", last: "Nachname", country: "Land", city: "Stadt", bdate: "Geburtsdatum", bplace: "Geburtsort", cpSave: "Speichern & weiter",
       lbTitle: "Champions des Monats", lbX: "Punkte: Hausaufgabe 10 + 5 pünktlich · Sitzung 10 · Prüfung 50 · sehr gute Hausaufgabe 10.", phone: "Handynummer", newPw: "Neues Passwort (optional)", save: "Speichern", saved: "Gespeichert ✓", ui: "Sprache" },
@@ -56,6 +56,12 @@
   let ME = await api("/api/me").catch(() => ({}));
   if (!ME.ok) return location.replace("/account/");
   const C = await DD.config();
+  const BOOKS = (C.links && C.links.books) || "https://easydeutsch.pages.dev/";
+  // WhatsApp text when the student has not picked a package yet: ask sales to recommend one (level only from the trainer-approved result)
+  const subMsg = () => { const pl = ME.placement, lv = pl && pl.level ? pl.level + (pl.final && pl.final.start ? " · " + pl.final.start : "") : "";
+    return { ar: `أهلاً، أنا ${ME.user.name} وعايز أشترك في dabei Deutsch.${lv ? ` نتيجة اختبار المستوى: ${lv}.` : ""} ممكن ترشحلي الباقة المناسبة وطرق الدفع؟`,
+      en: `Hi, I'm ${ME.user.name} and I'd like to subscribe to dabei Deutsch.${lv ? ` My placement result: ${lv}.` : ""} Could you recommend the right package and payment options?`,
+      de: `Hallo, ich bin ${ME.user.name} und möchte bei dabei Deutsch starten.${lv ? ` Mein Einstufungsergebnis: ${lv}.` : ""} Welches Paket passt zu mir und wie kann ich zahlen?` }[lang]; };
   const active = ME.user.status === "active" && ME.enrollment;
   const V = $("#view");
   const tabs = active ? [["home", "chart-line"], ["placement", "school"], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["certs", "certificate"], ["rank", "award"], ["acct", "user-check"]] : [["home", "chart-line"], ["placement", "school"], ["msgs", "message-circle"], ["acct", "user-check"]];
@@ -86,17 +92,17 @@
     async home() {
       if (!active) {
         const num = DD.salesNumber(C);
-        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + plCard() + trialCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, DD.fill(C.wa_buy, { package: "-", price: "-", name: ME.user.name, level: localStorage.getItem("dd_level") || "-" }))}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
+        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + plCard() + trialCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
         return;
       }
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
       const ns = ME.next_session;
-      V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="https://easydeutsch.pages.dev/" target="_blank" rel="noopener">${icon("book-2")} ${X.books}</a>`) +
-        plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>#${ME.rank}</b></div></div>
+      V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="${esc(BOOKS)}" target="_blank" rel="noopener">${icon("book-2")} ${X.books}</a>`) +
+        plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
         <div class="grid g2" style="margin-top:14px"><div class="card" style="display:flex;gap:18px;align-items:center"><div class="lvl-ring" style="--p:${pr}"><div>${pr}%<small>${X.progress}</small></div></div><div><h3 class="mt0">${X.progress} <span class="de">${esc(ME.level)}</span></h3><p class="muted mt0">${X.hwDone(ex.total - ex.open, ex.total)}</p>
           <button class="btn navy sm" data-go="${ex.open ? "hw" : "exam"}">${ex.open ? X.hw : X.exam}</button></div></div>
           <div class="card"><h3 class="mt0">${icon("calendar")} ${X.next}</h3>${ns ? `<p><b>${dt(ns.starts_at)}</b><br><span class="muted">${esc(ns.title || "")}</span></p>` : `<p class="muted">${X.none}</p>`}<p class="muted mt0">${X.sessUsed(e.sessions_used, e.sessions_total)}</p><button class="btn soft sm" data-go="sess">${X.sess}</button></div></div>
-        ${ME.user.lic_key ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("lock")} ${X.key}</h3><div class="keybox"><code class="de" id="lk">${esc(ME.user.lic_key)}</code><button class="btn soft sm" id="cpk">${X.copy}</button><a class="btn navy sm" href="https://easydeutsch.pages.dev/" target="_blank" rel="noopener">${X.openBooks}</a></div><p class="muted" style="font-size:14px;margin-bottom:0">${X.keyHow}</p></div>` : ""}
+        ${ME.user.lic_key ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("lock")} ${X.key}</h3><div class="keybox"><code class="de" id="lk">${esc(ME.user.lic_key)}</code><button class="btn soft sm" id="cpk">${X.copy}</button><a class="btn navy sm" href="${esc(BOOKS)}" target="_blank" rel="noopener">${X.openBooks}</a></div><p class="muted" style="font-size:14px;margin-bottom:0">${X.keyHow}</p></div>` : ""}
         ${ME.certificates.length ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("certificate")} ${X.certs}</h3>${ME.certificates.map((c) => `<a class="pill de" style="margin:4px" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${esc(c.level)} · ${c.score}%</a>`).join("")}</div>` : ""}`;
       $("#cpk")?.addEventListener("click", () => navigator.clipboard.writeText($("#lk").textContent).then(() => ($("#cpk").textContent = X.copied)));
     },
@@ -172,7 +178,7 @@
       const tr = ME.trainer;
       V.innerHTML = top(X.msgs, tr && tr.phone ? `<a class="btn wa sm" target="_blank" rel="noopener" href="${wa(tr.phone, "")}">${icon("brand-whatsapp")} ${X.wTrainer}</a>` : "") +
         `<div class="chat" id="chat">${r.messages.map((m) => `<div class="m ${m.sender === "student" ? "me" : "them"}">${esc(m.body)}<small>${dt(m.created)}</small></div>`).join("") || `<div class="empty">${X.noMsgs}</div>`}</div>
-        <form id="mf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="mi" maxlength="2000" placeholder="${esc(X.msgPh)}" autocomplete="off"><button class="btn navy">${X.sendM}</button></form>`;
+        <form method="post" action="#" id="mf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="mi" maxlength="2000" placeholder="${esc(X.msgPh)}" autocomplete="off"><button class="btn navy">${X.sendM}</button></form>`;
       $("#chat").scrollTop = 1e6;
       $("#mf").onsubmit = async (e) => { e.preventDefault(); const v = $("#mi").value.trim(); if (!v) return; const res = await post("/api/me/messages", { body: v }); if (res.ok) views.msgs(); };
     },
@@ -181,7 +187,7 @@
       V.innerHTML = top(X.files) + (r.files.map((f) => `<div class="slot"><div>${icon("notebook")} <b>${esc(f.title)}</b> <span class="pill de">${f.level}</span><br><small class="muted">${(f.size / 1048576).toFixed(1)} MB · ${X.dlLeft(Math.max(0, r.max - f.used))}</small></div><a class="btn navy sm" href="/api/me/file?id=${f.id}">${X.dl}</a></div>`).join("") || `<div class="card empty">${X.noFiles}</div>`);
     },
     async certs() {
-      V.innerHTML = top(X.certs) + (ME.certificates.map((c) => `<div class="slot"><div>${icon("certificate")} <b class="de">German ${esc(c.level)}</b> · ${c.score}%<br><small class="muted de">${esc(c.id)} · ${dt(c.issued, { day: "numeric", month: "long", year: "numeric" })}</small></div><div style="display:flex;gap:6px"><a class="btn gold sm" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${X.printC}</a><button class="btn soft sm" data-copy="${location.origin}/verify/?id=${encodeURIComponent(c.id)}">${X.verify}</button></div></div>`).join("") || `<div class="card empty">${X.noCerts}</div>`);
+      V.innerHTML = top(X.certs) + (ME.certificates.map((c) => `<div class="slot"><div>${icon("certificate")} <b class="de">${c.type === "placement" ? "Einstufung" : "Zertifikat"} ${esc(c.level)}</b> · ${c.type === "placement" ? c.score + "/100" : c.score + "%"}<br><small class="muted de">${esc(c.id)} · ${dt(c.issued, { day: "numeric", month: "long", year: "numeric" })}</small></div><div style="display:flex;gap:6px"><a class="btn gold sm" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${X.printC}</a><button class="btn soft sm" data-copy="${window.DD_SITE || "https://dabeideutsch.com"}/verify/?id=${encodeURIComponent(c.id)}">${X.verify}</button></div></div>`).join("") || `<div class="card empty">${X.noCerts}</div>`);
       V.onclick = (e) => { const b = e.target.closest("[data-copy]"); if (b) navigator.clipboard.writeText(b.dataset.copy).then(() => (b.textContent = X.copied)); };
     },
     async rank() {
@@ -189,7 +195,7 @@
       V.innerHTML = top(X.lbTitle) + `<div class="card"><ol class="lb" style="list-style:none;padding:0;margin:0">${r.top.map((x, i) => `<li class="${x.me ? "me" : ""}"><b>${i + 1}. ${esc(x.name)}</b><span>${fmt(x.pts)}</span></li>`).join("") || `<li class="muted">—</li>`}</ol><p class="muted" style="font-size:14px">${X.lbX}</p></div>`;
     },
     async acct() {
-      V.innerHTML = top(X.acct) + `<div class="card" style="max-width:520px"><p><b>${esc(ME.user.name)}</b><br><span class="muted de">${esc(ME.user.email || "")}</span></p><form id="pf"><label class="f">${X.phone}</label><input class="f de" name="phone" value="${esc(ME.user.phone || "")}"><label class="f">${X.newPw}</label><input class="f" type="password" name="password" minlength="8" autocomplete="new-password">
+      V.innerHTML = top(X.acct) + `<div class="card" style="max-width:520px"><p><b>${esc(ME.user.name)}</b><br><span class="muted de">${esc(ME.user.email || "")}</span></p><form method="post" action="#" id="pf"><label class="f">${X.phone}</label><input class="f de" name="phone" value="${esc(ME.user.phone || "")}"><label class="f">${X.newPw}</label><input class="f" type="password" name="password" minlength="8" autocomplete="new-password">
         <label class="f">${X.ui}</label><select class="f" name="lang">${[["ar", "العربية"], ["en", "English"], ["de", "Deutsch"]].map(([k, n]) => `<option value="${k}"${lang === k ? " selected" : ""}>${n}</option>`).join("")}</select><button class="btn navy" style="margin-top:12px">${X.save}</button> <span class="msg" id="pm"></span></form></div>`;
       $("#pf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); if (!d.password) delete d.password; const res = await post("/api/me/profile", d); $("#pm").className = "msg " + (res.ok ? "ok" : "err"); $("#pm").textContent = res.ok ? X.saved : res.error; if (res.ok && d.lang !== lang) I18N.set(d.lang); };
     },
@@ -199,7 +205,7 @@
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
   if (!ME.user.complete) {
     const u = ME.user;
-    V.innerHTML = `<div class="card" style="max-width:640px;margin:0 auto"><h2 class="mt0">${icon("user-check")} ${X.cpT}</h2><p class="muted">${X.cpX}</p><form id="cpf"><div class="grid g2" style="gap:0 12px">
+    V.innerHTML = `<div class="card" style="max-width:640px;margin:0 auto"><h2 class="mt0">${icon("user-check")} ${X.cpT}</h2><p class="muted">${X.cpX}</p><form method="post" action="#" id="cpf"><div class="grid g2" style="gap:0 12px">
       <div><label class="f">${X.first}</label><input class="f" name="first_name" required maxlength="50" value="${esc(u.first_name)}"></div><div><label class="f">${X.last}</label><input class="f" name="last_name" required maxlength="50" value="${esc(u.last_name)}"></div>
       <div><label class="f">${X.phone}</label><input class="f de" name="phone" required inputmode="tel" maxlength="30" value="${esc(u.phone || "")}" placeholder="01xxxxxxxxx"></div><div><label class="f">${X.country}</label><input class="f" name="country" required maxlength="60" value="${esc(u.country)}"></div>
       <div><label class="f">${X.city}</label><input class="f" name="city" maxlength="60" value="${esc(u.city)}"></div><div><label class="f">${X.bdate}</label><input class="f" type="date" name="birth_date" required value="${esc(u.birth_date)}" max="${new Date().toISOString().slice(0, 10)}"></div>
