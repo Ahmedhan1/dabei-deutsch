@@ -30,7 +30,7 @@ window.DD = (() => {
     return `<footer><div class="wrap"><div class="cols"><div><img src="/assets/logo-dark.svg" alt="dabei Deutsch"><p>${t("footer_tag")}</p></div>
       <div><h4>${t("f_platform")}</h4><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/#levels">${t("nav_levels")}</a></div>
       <div><h4>${t("g_sales")}</h4>${ph(c.phones?.sales)}<h4 style="margin-top:14px">${t("g_trainer")}</h4>${ph(c.phones?.trainer)}</div>
-      <div><h4>${t("g_support")}</h4>${ph(c.phones?.support)}<h4 style="margin-top:14px">${t("f_help")}</h4><a href="/contact">${t("nav_contact")}</a></div></div>
+      <div><h4>${t("g_support")}</h4>${ph(c.phones?.support)}<h4 style="margin-top:14px">${t("f_help")}</h4><a href="/contact">${t("nav_contact")}</a><a href="/privacy">Privacy · الخصوصية</a></div></div>
       <div class="bottom"><span>© ${new Date().getFullYear()} dabei Deutsch · ${t("rights")}</span><span class="de">Ich bin dabei.</span></div></div></footer>
       <a class="fab" href="${wa(salesNumber(c), L(c.wa_ask))}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("brand-whatsapp")}</a>`;
   }
