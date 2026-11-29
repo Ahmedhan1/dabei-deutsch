@@ -1,0 +1,29 @@
+{
+ "name": "dabei Deutsch",
+ "short_name": "dabei",
+ "description": "اتعلّم ألماني من A1 لـ B2 مع ترينر ومدرّب ذكي",
+ "start_url": "/app/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0B1222",
+ "theme_color": "#0B1222",
+ "lang": "ar",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

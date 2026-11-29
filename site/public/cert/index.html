@@ -1,46 +1,103 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zertifikat – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Zertifikat – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
-@page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;background:#E9ECF2;font-family:Inter,sans-serif;color:#141B2D}
-.bar{display:flex;justify-content:center;gap:10px;padding:14px}.bar button,.bar a{font:600 15px Inter;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:#1E2A44;color:#fff;text-decoration:none}.bar .g{background:#F2B705;color:#0B1222}
-.page{width:297mm;height:210mm;margin:0 auto 30px;background:#fff;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.15)}
-.frame{position:absolute;inset:10mm;border:2.5px solid #F2B705;border-radius:6px}.frame::after{content:"";position:absolute;inset:3mm;border:1px solid #E7D8A0}
-.corner{position:absolute;width:64mm;height:64mm;background:#0B1222;transform:rotate(45deg)}.c1{top:-40mm;left:-40mm}.c2{bottom:-40mm;right:-40mm}.corner::after{content:"";position:absolute;inset:8mm;border:2px solid #F2B705}
-.in{position:absolute;inset:18mm 26mm;display:flex;flex-direction:column;align-items:center;text-align:center}
-.in img{height:16mm;margin-top:2mm}.t{letter-spacing:.42em;font-weight:800;font-size:11pt;color:#D7263D;margin-top:7mm}.z{font:700 34pt "Playfair Display",serif;margin:2mm 0 0}
-.pre{color:#5D6678;margin-top:6mm;font-size:11pt}.nm{font:italic 600 34pt "Playfair Display",serif;color:#1E2A44;margin:3mm 0 1mm;padding:0 14mm 2mm;border-bottom:1.5px solid #E6E9F0;min-width:140mm}
-.txt{font-size:12.5pt;max-width:200mm;line-height:1.6;margin-top:4mm}.txt b{color:#1E2A44}
-.row{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;font-size:9.5pt;color:#5D6678;text-align:left}
-.seal{width:30mm;height:30mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE07A,#F2B705 55%,#C99400);display:grid;place-items:center;font:900 20pt Inter;color:#0B1222;box-shadow:inset 0 0 0 2.2mm #fff,0 0 0 .6mm #F2B705}
-.sig{border-top:1px solid #9AA1B2;padding-top:2mm;width:58mm;text-align:center}.qr{width:24mm;height:24mm}
+*{box-sizing:border-box}body{margin:0;background:#E3E7EE;font-family:Inter,sans-serif;color:#141B2D}
+.bar{display:flex;justify-content:center;gap:8px;padding:14px;flex-wrap:wrap}.bar button,.bar a{font:600 14px Inter;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:#1E2A44;color:#fff;text-decoration:none}.bar .g{background:#F2B705;color:#0B1222}.bar .on{outline:3px solid #F2B705}
+.wrapP{display:flex;justify-content:center;padding-bottom:30px}
+/* ---- exam / placement certificate (A4 portrait) ---- */
+.cp{width:210mm;height:297mm;background:#FBFAF7;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.cp .gl{position:absolute;inset:0;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23C9CFDB' stroke-width='.6'%3E%3Ccircle cx='80' cy='80' r='78'/%3E%3Ccircle cx='80' cy='80' r='64'/%3E%3Ccircle cx='80' cy='80' r='50'/%3E%3Cpath d='M0 80 Q40 20 80 80 T160 80'/%3E%3Cpath d='M0 80 Q40 140 80 80 T160 80'/%3E%3Cpath d='M80 0 Q20 40 80 80 T80 160'/%3E%3Cpath d='M80 0 Q140 40 80 80 T80 160'/%3E%3C/g%3E%3C/svg%3E");background-size:42mm}
+.cp .band{position:absolute;left:0;right:0;top:142mm;height:92mm;background:linear-gradient(180deg,rgba(30,42,68,.045),rgba(30,42,68,.08))}
+.cp .in{position:absolute;inset:16mm 18mm 14mm;display:flex;flex-direction:column}
+.cp .head{display:flex;justify-content:space-between;align-items:flex-start}.cp .head img{height:15mm}
+.cp h1{font:700 23pt/1.12 Oswald,sans-serif;color:#1E2A44;margin:14mm 0 0;letter-spacing:.01em;text-transform:uppercase}.cp h1 small{display:block;font-size:15pt;color:#5B3A8E}
+.cp .scale{display:flex;gap:7mm;margin:7mm 0 0;font:700 13pt Oswald,sans-serif;color:#C3C8D4}.cp .scale b{color:#D7263D}
+.cp .grid{display:grid;grid-template-columns:1fr 1fr;gap:6mm 14mm;margin-top:13mm;font-family:"Source Serif 4",serif}.cp .grid div{font-size:13.5pt}.cp .grid small{display:block;font:500 7.5pt Inter;color:#5D6678;margin-top:1mm;letter-spacing:.02em}
+.cp .res{margin-top:16mm}.cp .res h3{font:700 11pt Oswald,sans-serif;letter-spacing:.04em;margin:0 0 5mm;display:flex;justify-content:space-between}.cp .res h3 span{font:500 7.5pt Inter;color:#5D6678;letter-spacing:0}
+.cp table{width:100%;border-collapse:collapse;font:700 11pt Oswald,sans-serif;letter-spacing:.03em}.cp td{padding:1.6mm 0}.cp td.v{text-align:right;width:40mm;font-variant-numeric:tabular-nums}
+.cp tr.sp td{padding-top:5mm}.cp .pr td.v{font:700 11pt Oswald,sans-serif;width:auto}
+.cp .foot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10mm;align-items:end;font-family:"Source Serif 4",serif}.cp .foot small{display:block;font:500 7.5pt Inter;color:#5D6678}
+.cp .sig{border-top:.3mm solid #8A93A6;padding-top:1.5mm;font:500 8pt Inter;color:#5D6678;position:relative;min-height:16mm;display:flex;flex-direction:column;justify-content:flex-end}.cp .sig img{position:absolute;bottom:6mm;left:0;max-height:20mm;max-width:60mm}
+.cp .bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8mm}.cp .seal{width:27mm;height:27mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE07A,#F2B705 55%,#C99400);display:grid;place-items:center;font:900 17pt Inter;color:#0B1222;box-shadow:inset 0 0 0 2mm #fff,0 0 0 .5mm #F2B705}
+.cp .brand{font:800 15pt Inter;color:#1E2A44;text-align:right;line-height:1.1}.cp .brand span{display:block;font:600 7.5pt Inter;color:#8A93A6;letter-spacing:.2em}
+.cp .side{position:absolute;left:5mm;bottom:22mm;transform:rotate(-90deg);transform-origin:left bottom;font:600 7pt Inter;color:#9AA1B2;letter-spacing:.08em}
+.cp .qr{width:22mm;height:22mm}
+/* ---- course certificate (A4 landscape) ---- */
+.cl{width:297mm;height:210mm;background:#fff;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.cl .frame{position:absolute;inset:10mm;border:2.5px solid #F2B705;border-radius:6px}.cl .frame::after{content:"";position:absolute;inset:3mm;border:1px solid #E7D8A0}
+.cl .corner{position:absolute;width:64mm;height:64mm;background:#0B1222;transform:rotate(45deg)}.cl .c1{top:-40mm;left:-40mm}.cl .c2{bottom:-40mm;right:-40mm}.cl .corner::after{content:"";position:absolute;inset:8mm;border:2px solid #F2B705}
+.cl .in{position:absolute;inset:18mm 26mm;display:flex;flex-direction:column;align-items:center;text-align:center}.cl .in img.logo{height:16mm;margin-top:2mm}
+.cl .t{letter-spacing:.42em;font-weight:800;font-size:11pt;color:#D7263D;margin-top:7mm}.cl .z{font:700 34pt "Playfair Display",serif;margin:2mm 0 0}.cl .pre{color:#5D6678;margin-top:5mm;font-size:11pt}
+.cl .nm{font:italic 600 34pt "Playfair Display",serif;color:#1E2A44;margin:3mm 0 1mm;padding:0 14mm 2mm;border-bottom:1.5px solid #E6E9F0;min-width:140mm}.cl .txt{font-size:12.5pt;max-width:200mm;line-height:1.6;margin-top:4mm}.cl .txt b{color:#1E2A44}
+.cl .row{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;font-size:9.5pt;color:#5D6678;text-align:left}
+.cl .seal{width:30mm;height:30mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE07A,#F2B705 55%,#C99400);display:grid;place-items:center;font:900 20pt Inter;color:#0B1222;box-shadow:inset 0 0 0 2.2mm #fff,0 0 0 .6mm #F2B705}
+.cl .sg{border-top:1px solid #9AA1B2;padding-top:2mm;width:62mm;text-align:center;position:relative}.cl .sg img{position:absolute;bottom:7mm;left:50%;transform:translateX(-50%);max-height:20mm;max-width:58mm}
 .err{max-width:520px;margin:12vh auto;background:#fff;border-radius:16px;padding:28px;text-align:center}
-@media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none}}
-@media screen and (max-width:1150px){.page{transform:scale(calc(100vw / 1180px));transform-origin:top center;margin-bottom:calc(-210mm * (1 - 100vw / 1180px))}}
+@media print{body{background:#fff}.bar{display:none}.cp,.cl{box-shadow:none;margin:0}.wrapP{padding:0}}
+@media screen and (max-width:900px){.wrapP{transform-origin:top center}}
 </style>
+<style id="pageSize">@page{size:A4 portrait;margin:0}</style>
 </head>
 <body>
-<div class="bar"><button class="g" onclick="print()">Print / PDF</button><a href="#" id="ver">Verify</a><a href="/app/#certs">dabei Deutsch</a></div>
-<div id="root"></div>
+<div class="bar" id="bar"></div>
+<div class="wrapP" id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (async () => {
-  const id = new URLSearchParams(location.search).get("id") || "", esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const q = new URLSearchParams(location.search), id = q.get("id") || "";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const r = await fetch("/api/cert?id=" + encodeURIComponent(id)).then((x) => x.json()).catch(() => ({}));
   const root = document.getElementById("root"), vurl = `${location.origin}/verify/?id=${encodeURIComponent(id)}`;
-  document.getElementById("ver").href = vurl;
-  if (!r.ok) { root.innerHTML = `<div class="err"><h2>Certificate not found</h2><p>ID: ${esc(id)}</p></div>`; return; }
-  const c = r.cert, grade = c.score >= 90 ? "sehr gut" : c.score >= 80 ? "gut" : c.score >= 70 ? "befriedigend" : "ausreichend", date = new Date(c.issued).toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" });
-  root.innerHTML = `<div class="page"><div class="corner c1"></div><div class="corner c2"></div><div class="frame"></div><div class="in">
-    <img src="/assets/logo.svg" alt="dabei Deutsch"><div class="t">CERTIFICATE OF COMPLETION</div><div class="z">Zertifikat</div>
-    <div class="pre">Hiermit wird bestätigt, dass · This is to certify that</div><div class="nm">${esc(c.name)}</div>
-    <div class="txt">den Kurs <b>Deutsch ${esc(c.level)}</b> erfolgreich abgeschlossen und die Abschlussprüfung mit dem Prädikat <b>„${grade}“ (${c.score} %)</b> bestanden hat.<br><span style="color:#5D6678;font-size:11pt">has successfully completed <b>German ${esc(c.level)}</b> (CEFR) and passed the final exam with <b>${c.score}%</b>.</span></div>
-    <div class="row"><div><div class="sig">dabei Deutsch · Kursleitung</div><div style="margin-top:3mm">Ausgestellt / Issued: ${date}<br>ID: <b>${esc(c.id)}</b></div></div><div class="seal">${esc(c.level)}</div><div style="text-align:right"><div id="qr" class="qr" style="margin-left:auto"></div><div style="margin-top:2mm">Verify: ${esc(location.host)}/verify</div></div></div>
-  </div></div>`;
-  document.title = `Zertifikat ${c.level} – ${c.name}`;
-  if (window.QRCode) new QRCode(document.getElementById("qr"), { text: vurl, width: 90, height: 90, correctLevel: QRCode.CorrectLevel.M });
+  if (!r.ok) { root.innerHTML = `<div class="err"><h2>Zertifikat nicht gefunden · Certificate not found</h2><p>ID: ${esc(id)}</p></div>`; return; }
+  const c = r.cert, sig = r.signature || {}, d = c.detail || {}, pts = d.points || null;
+  const de = (iso, long) => iso ? new Date(iso).toLocaleDateString("de-DE", long ? { day: "2-digit", month: "long", year: "numeric" } : { day: "2-digit", month: "2-digit", year: "numeric" }) : "—";
+  const grade = (s) => s >= 90 ? ["sehr gut", "very good"] : s >= 80 ? ["gut", "good"] : s >= 70 ? ["befriedigend", "satisfactory"] : s >= 60 ? ["ausreichend", "sufficient"] : ["nicht bestanden", "not passed"];
+  const num = (v) => (Math.round(v * 100) / 100).toFixed(2).replace(".", ",");
+  const first = c.first_name || c.name.split(" ")[0], last = c.last_name || c.name.split(" ").slice(1).join(" ");
+  const sigImg = sig.img ? `<img src="${esc(sig.img)}" alt="">` : "";
+  const isPl = c.type === "placement";
+  const exam = () => {
+    const tot = isPl && pts ? Math.round(Object.values(pts).reduce((a, b) => a + b, 0)) : c.score, g = grade(tot);
+    const rows = [["Grammatik", "SPRACHBAUSTEINE · LANGUAGE ELEMENTS"], ["Hören", "LISTENING"], ["Lesen", "READING"], ["Schreiben", "WRITING"], ["Sprechen", "SPEAKING"]].filter(([k]) => pts && pts[k] != null);
+    return `<div class="cp"><div class="gl"></div><div class="band"></div><div class="side">dabei Deutsch · ${esc(c.id)}</div><div class="in">
+      <div class="head"><img src="/assets/logo.svg" alt="dabei Deutsch"><div id="qr" class="qr"></div></div>
+      <h1>${isPl ? `dabei Deutsch Einstufungstest<small>Placement test · Niveau ${esc(c.level)}</small>` : `dabei Deutsch Zertifikat ${esc(c.level)}<small>Abschlussprüfung · Final exam</small>`}</h1>
+      <div class="scale">${["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => l === c.level ? `<b>${l}</b>` : `<span>${l}</span>`).join("")}</div>
+      <div class="grid"><div>${esc(last || "—")}<small>Name · Surname</small></div><div>${esc(first)}<small>Vorname · First name</small></div>
+        <div>${c.birth_date ? de(c.birth_date) : "—"}<small>Geburtsdatum · Date of birth</small></div><div>${esc(c.birth_place || "—")}<small>Geburtsort · Place of birth</small></div>
+        <div>${de(d.exam_date || c.issued)}<small>Prüfungsdatum · Date of exam</small></div><div>${esc(d.place || "Online")} · dabei Deutsch<small>Prüfungsort · Place of exam</small></div></div>
+      <div class="res"><h3>ERGEBNIS · RESULT <span>erreichte/maximale Punktzahl · attained/maximum score</span></h3>
+        <table>${pts ? rows.map(([k, en]) => `<tr><td>${k === "Grammatik" ? "" : k.toUpperCase() + " · "}${en}</td><td class="v">${num(pts[k])} / 25</td></tr>`).join("") : `<tr><td>GESAMT · SCORE</td><td class="v">${c.score} %</td></tr>`}
+        ${pts ? `<tr class="sp"><td>INSGESAMT · TOTAL</td><td class="v">${tot} / 100</td></tr>` : ""}
+        <tr class="sp pr"><td>${isPl ? "EINSTUFUNG · LEVEL" : "PRÄDIKAT · GRADE"}</td><td class="v">${isPl ? `Niveau ${esc(c.level)}${d.start ? ` · Start ${esc(d.start)}` : ""}` : `${g[0]} · ${g[1]}`}</td></tr></table></div>
+      <div class="foot"><div>Kairo / Online, ${de(c.issued)}<small>Ort, Datum · Place, Date</small></div><div style="text-align:right">${esc(c.id)}<small>Nummer · Number</small></div></div>
+      <div class="bottom"><div class="sig" style="width:70mm">${sigImg}${esc(sig.name || "Prüfungskommission")}${sig.title ? " · " + esc(sig.title) : ""}<small>Prüfungskommission · Examination committee</small></div><div class="seal">${esc(c.level)}</div><div class="brand">dabei Deutsch<span>ICH BIN DABEI</span><small style="font:500 7pt Inter;color:#8A93A6;letter-spacing:0">${esc(location.host)}/verify</small></div></div>
+    </div></div>`;
+  };
+  const course = () => {
+    const g = grade(c.score);
+    return `<div class="cl"><div class="corner c1"></div><div class="corner c2"></div><div class="frame"></div><div class="in">
+      <img class="logo" src="/assets/logo.svg" alt="dabei Deutsch"><div class="t">CERTIFICATE OF COMPLETION</div><div class="z">Zertifikat</div>
+      <div class="pre">Hiermit wird bestätigt, dass · This is to certify that</div><div class="nm">${esc(c.name)}</div>
+      <div class="txt">den Kurs <b>Deutsch ${esc(c.level)}</b> erfolgreich abgeschlossen und die Abschlussprüfung mit dem Prädikat <b>„${g[0]}“ (${c.score} %)</b> bestanden hat.<br><span style="color:#5D6678;font-size:11pt">has successfully completed <b>German ${esc(c.level)}</b> (CEFR) and passed the final exam with <b>${c.score}%</b>.</span></div>
+      <div class="row"><div><div class="sg">${sigImg}${esc(sig.name || "dabei Deutsch · Kursleitung")}${sig.title ? "<br>" + esc(sig.title) : ""}</div><div style="margin-top:3mm">Ausgestellt / Issued: ${de(c.issued, true)}<br>ID: <b>${esc(c.id)}</b></div></div><div class="seal">${esc(c.level)}</div><div style="text-align:right"><div id="qr" style="width:24mm;height:24mm;margin-left:auto"></div><div style="margin-top:2mm">Verify: ${esc(location.host)}/verify</div></div></div>
+    </div></div>`;
+  };
+  let mode = isPl ? "exam" : (q.get("d") === "course" ? "course" : "exam");
+  const draw = () => {
+    root.innerHTML = mode === "course" ? course() : exam();
+    document.getElementById("pageSize").textContent = `@page{size:A4 ${mode === "course" ? "landscape" : "portrait"};margin:0}`;
+    if (window.QRCode) new QRCode(document.getElementById("qr"), { text: vurl, width: 84, height: 84, correctLevel: QRCode.CorrectLevel.M });
+    const w = mode === "course" ? 1123 : 794; const sc = Math.min(1, (innerWidth - 16) / w); root.style.transform = sc < 1 ? `scale(${sc})` : ""; root.style.height = sc < 1 ? `${(mode === "course" ? 794 : 1123) * sc + 30}px` : "";
+    document.getElementById("bar").innerHTML = `<button class="g" onclick="print()">Drucken / PDF · Print</button>${isPl ? "" : `<button class="${mode === "exam" ? "on" : ""}" data-m="exam">Prüfungszertifikat</button><button class="${mode === "course" ? "on" : ""}" data-m="course">Kursabschluss</button>`}<a href="${vurl}">Verify</a><a href="/app/#certs">dabei Deutsch</a>`;
+  };
+  document.getElementById("bar").onclick = (e) => { const b = e.target.closest("[data-m]"); if (b) { mode = b.dataset.m; draw(); } };
+  addEventListener("resize", draw);
+  document.title = `${isPl ? "Einstufung" : "Zertifikat"} ${c.level} – ${c.name}`;
+  draw();
 })();
 </script>
 </body>

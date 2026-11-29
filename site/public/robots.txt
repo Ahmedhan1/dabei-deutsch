@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /app/
+Disallow: /api/
+Disallow: /cert/
+Disallow: /trial/
+
+Sitemap: https://dabeideutsch.com/sitemap.xml

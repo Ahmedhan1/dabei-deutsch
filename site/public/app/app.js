@@ -13,6 +13,8 @@
       sessTitle: "سيشن الكلام الأسبوعية", sessUsed: (a, b) => `استخدمت ${a} من ${b} سيشن`, book: "احجز", cancel: "إلغاء", mine: "سيشنز محجوزة", openS: "مواعيد متاحة", join: "ادخل السيشن", attended: "حضرت ✓", seats: (n) => `${n} أماكن`,
       msgPh: "اكتب رسالتك للترينر…", sendM: "ابعت", noMsgs: "ابدأ المحادثة مع الترينر. بيرد عادة خلال يوم.", wTrainer: "كلّم الترينر على واتساب",
       noFiles: "الملفات هتظهر هنا أول ما تتضاف لمستواك.", dl: "تحميل", dlLeft: (n) => `${n} تحميل متبقي`, noCerts: "شهاداتك هتظهر هنا بعد ما تنجح في امتحان المستوى.", verify: "رابط التحقق", printC: "اطبع / PDF",
+      pl: "نتيجة الاختبار", plNone: "لسه ما عملتش اختبار المستوى. اعمله دلوقتي (حوالي 40 دقيقة) عشان نعرف تبدأ منين، وخد فصل مجاني 24 ساعة.", plStart: "ابدأ اختبار المستوى", plSkip: "بعدين", plPending: "⏳ نتيجتك عند الترينر المعتمد بيراجعها (تسجيلك وكتابتك). هتوصلك هنا وعلى واتساب خلال 24 ساعة.", plLevel: "مستواك المعتمد", plFrom: "تبدأ من", plPts: "النقط", plTotal: "المجموع", plNote: "ملاحظة الترينر", plCert: "شهادة اختبار المستوى",
+      cpT: "كمّل بياناتك", cpX: "البيانات دي هتتكتب على شهاداتك بالظبط، ومحتاجينها عشان نتواصل معاك.", first: "الاسم الأول", last: "اسم العائلة", country: "الدولة", city: "المدينة", bdate: "تاريخ الميلاد", bplace: "مكان الميلاد", cpSave: "حفظ ومتابعة",
       lbTitle: "أبطال الشهر", lbX: "النقط: واجب 10 + 5 لو في ميعاده · سيشن 10 · امتحان 50 · واجب ممتاز 10.", phone: "رقم الموبايل", newPw: "باسورد جديد (اختياري)", save: "حفظ", saved: "اتحفظ ✓", ui: "لغة الموقع" },
     en: { home: "Home", hw: "Homework", exam: "Level exam", sess: "Speaking sessions", msgs: "Trainer", files: "PDF files", certs: "Certificates", rank: "Leaderboard", acct: "Account", out: "Log out", books: "Open my books",
       hi: (n) => `Hi ${n} 👋`, level: "Current level", pts: "Points", streak: "Day streak", rankM: "Your rank this month", next: "Next session", none: "None", progress: "Level progress", hwDone: (a, b) => `${a} of ${b} homework done`,
@@ -25,6 +27,8 @@
       sessTitle: "Weekly speaking sessions", sessUsed: (a, b) => `Used ${a} of ${b} sessions`, book: "Book", cancel: "Cancel", mine: "Booked sessions", openS: "Available times", join: "Join session", attended: "Attended ✓", seats: (n) => `${n} seats`,
       msgPh: "Write to your trainer…", sendM: "Send", noMsgs: "Start the conversation – your trainer usually replies within a day.", wTrainer: "WhatsApp your trainer",
       noFiles: "Files appear here once they are added for your level.", dl: "Download", dlLeft: (n) => `${n} downloads left`, noCerts: "Certificates appear here after you pass a level exam.", verify: "Verification link", printC: "Print / PDF",
+      pl: "Placement result", plNone: "You haven't taken the placement test yet. Take it now (about 40 min) to know where to start – and get a free chapter for 24 hours.", plStart: "Start the placement test", plSkip: "Later", plPending: "⏳ A certified trainer is reviewing your result (recording and writing). It will appear here and on WhatsApp within 24 hours.", plLevel: "Certified level", plFrom: "Start with", plPts: "Points", plTotal: "Total", plNote: "Trainer note", plCert: "Placement certificate",
+      cpT: "Complete your profile", cpX: "These details are printed on your certificates exactly as entered, and we need them to contact you.", first: "First name", last: "Last name", country: "Country", city: "City", bdate: "Date of birth", bplace: "Place of birth", cpSave: "Save & continue",
       lbTitle: "Champions of the month", lbX: "Points: homework 10 + 5 on time · session 10 · exam 50 · excellent homework 10.", phone: "Mobile number", newPw: "New password (optional)", save: "Save", saved: "Saved ✓", ui: "Site language" },
     de: { home: "Start", hw: "Hausaufgaben", exam: "Niveau-Prüfung", sess: "Sprechstunden", msgs: "Trainer", files: "PDF-Dateien", certs: "Zertifikate", rank: "Rangliste", acct: "Konto", out: "Abmelden", books: "Meine Bücher",
       hi: (n) => `Hallo ${n} 👋`, level: "Aktuelles Niveau", pts: "Punkte", streak: "Tage in Folge", rankM: "Dein Rang diesen Monat", next: "Nächste Sitzung", none: "Keine", progress: "Fortschritt im Niveau", hwDone: (a, b) => `${a} von ${b} Hausaufgaben`,
@@ -37,6 +41,8 @@
       sessTitle: "Wöchentliche Sprechstunden", sessUsed: (a, b) => `${a} von ${b} Sitzungen genutzt`, book: "Buchen", cancel: "Absagen", mine: "Gebuchte Sitzungen", openS: "Freie Termine", join: "Teilnehmen", attended: "Teilgenommen ✓", seats: (n) => `${n} Plätze`,
       msgPh: "Nachricht an deinen Trainer…", sendM: "Senden", noMsgs: "Starte das Gespräch – meist antwortet dein Trainer innerhalb eines Tages.", wTrainer: "Trainer per WhatsApp",
       noFiles: "Dateien erscheinen hier, sobald sie für dein Niveau hochgeladen sind.", dl: "Herunterladen", dlLeft: (n) => `noch ${n} Downloads`, noCerts: "Zertifikate erscheinen nach bestandener Niveau-Prüfung.", verify: "Prüf-Link", printC: "Drucken / PDF",
+      pl: "Einstufung", plNone: "Du hast den Einstufungstest noch nicht gemacht. Jetzt starten (ca. 40 Min.) – und ein Gratis-Kapitel für 24 Stunden erhalten.", plStart: "Einstufungstest starten", plSkip: "Später", plPending: "⏳ Eine zertifizierte Trainerin prüft dein Ergebnis (Aufnahme und Text). Es erscheint hier und per WhatsApp innerhalb von 24 Stunden.", plLevel: "Bestätigtes Niveau", plFrom: "Start mit", plPts: "Punkte", plTotal: "Gesamt", plNote: "Hinweis der Trainerin", plCert: "Einstufungszertifikat",
+      cpT: "Profil vervollständigen", cpX: "Diese Angaben stehen genau so auf deinen Zertifikaten, und wir brauchen sie für den Kontakt.", first: "Vorname", last: "Nachname", country: "Land", city: "Stadt", bdate: "Geburtsdatum", bplace: "Geburtsort", cpSave: "Speichern & weiter",
       lbTitle: "Champions des Monats", lbX: "Punkte: Hausaufgabe 10 + 5 pünktlich · Sitzung 10 · Prüfung 50 · sehr gute Hausaufgabe 10.", phone: "Handynummer", newPw: "Neues Passwort (optional)", save: "Speichern", saved: "Gespeichert ✓", ui: "Sprache" },
   }[lang];
   const loc = lang === "ar" ? "ar-EG" : lang === "de" ? "de-DE" : "en-GB";
@@ -47,23 +53,41 @@
   const C = await DD.config();
   const active = ME.user.status === "active" && ME.enrollment;
   const V = $("#view");
-  const tabs = active ? [["home", "chart-line"], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["certs", "certificate"], ["rank", "award"], ["acct", "user-check"]] : [["home", "chart-line"], ["msgs", "message-circle"], ["acct", "user-check"]];
-  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a>${tabs.map(([k, ic]) => `<button data-v="${k}">${icon(ic)} ${X[k]}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}
+  const tabs = active ? [["home", "chart-line"], ["placement", "school"], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["certs", "certificate"], ["rank", "award"], ["acct", "user-check"]] : [["home", "chart-line"], ["placement", "school"], ["msgs", "message-circle"], ["acct", "user-check"]];
+  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a>${tabs.map(([k, ic]) => `<button data-v="${k}">${icon(ic)} ${(k === "placement" ? X.pl : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}
     <div class="foot">${esc(ME.user.name)}<br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>`;
   $("#logout").onclick = async (e) => { e.preventDefault(); await post("/api/auth/logout", {}); location.replace("/"); };
   if (C.ai && active) DD.coach();
   const top = (title, extra = "") => `<div class="topline"><h2>${title}</h2>${extra}</div>`;
+  const plCard = () => {
+    const p = ME.placement;
+    if (p && p.review === "released") return "";
+    let skip = false; try { skip = !p && +localStorage.getItem("dd_test_skip") > Date.now() - 3 * 864e5; } catch {}
+    if (skip) return "";
+    return `<div class="card" style="margin-bottom:14px;border:2px solid ${p ? "var(--line)" : "var(--gold)"}">${p ? X.plPending : `<b>${icon("target")} ${X.plNone}</b><div style="display:flex;gap:8px;margin-top:10px"><a class="btn gold sm" href="/test/">${X.plStart}</a><button class="btn soft sm" id="plSkip">${X.plSkip}</button></div>`}</div>`;
+  };
+  document.addEventListener("click", (e) => { if (e.target.id === "plSkip") { try { localStorage.setItem("dd_test_skip", String(Date.now())); } catch {} e.target.closest(".card").remove(); } });
   const views = {
+    async placement() {
+      const r = await api("/api/me/placement"), p = r.placement;
+      if (!p) { V.innerHTML = top(X.pl) + `<div class="card"><p>${X.plNone}</p><a class="btn gold" href="/test/">${X.plStart}</a></div>`; return; }
+      if (p.review !== "released") { V.innerHTML = top(X.pl) + `<div class="card">${X.plPending}</div><div style="filter:blur(6px);pointer-events:none;user-select:none;margin-top:14px" class="card"><h3 class="de">Einstufungstest · ██</h3><p class="de">Hören ██ / 25 · Lesen ██ / 25 · Schreiben ██ / 25 · Sprechen ██ / 25</p></div>`; return; }
+      const f = p.final || {}, pts = f.points || {};
+      V.innerHTML = top(X.pl, p.cert_id ? `<a class="btn gold" href="/cert/?id=${encodeURIComponent(p.cert_id)}" target="_blank">${icon("certificate")} ${X.plCert}</a>` : "") +
+        `<div class="kp"><div class="card"><small>${X.plLevel}</small><b class="de">${esc(f.level || p.level)}</b></div><div class="card"><small>${X.plFrom}</small><b class="de">${esc(f.start || "")}</b></div><div class="card"><small>${X.plTotal}</small><b>${f.total ?? "-"}/100</b></div><div class="card"><small>${dt(p.created, { day: "numeric", month: "short" })}</small><b>✓</b></div></div>
+        <div class="card" style="margin-top:14px"><h3 class="mt0">${X.plPts}</h3><table class="tb" style="width:100%">${Object.entries(pts).map(([k, v]) => `<tr><td class="de"><b>${k}</b></td><td style="width:60%"><div class="skb" style="height:10px;background:#E9ECF4;border-radius:10px;overflow:hidden"><i style="display:block;height:100%;width:${(v / 25) * 100}%;background:var(--gold)"></i></div></td><td class="de">${String(v).replace(".", ",")} / 25</td></tr>`).join("")}</table>
+        ${f.note ? `<div class="aibox" style="border-color:#BFE6D0;background:#F3FBF6"><div class="h" style="color:var(--ok)">${icon("school")} ${X.plNote}</div>${esc(f.note)}</div>` : ""}${p.ai ? DD.aiWriting(p.ai.writing) + DD.aiSpeaking(p.ai.speaking) : ""}</div>`;
+    },
     async home() {
       if (!active) {
         const num = DD.salesNumber(C);
-        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, DD.fill(C.wa_buy, { package: "-", price: "-", name: ME.user.name, level: localStorage.getItem("dd_level") || "-" }))}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
+        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + plCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, DD.fill(C.wa_buy, { package: "-", price: "-", name: ME.user.name, level: localStorage.getItem("dd_level") || "-" }))}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
         return;
       }
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
       const ns = ME.next_session;
       V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="https://easydeutsch.pages.dev/" target="_blank" rel="noopener">${icon("book-2")} ${X.books}</a>`) +
-        `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>#${ME.rank}</b></div></div>
+        plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>#${ME.rank}</b></div></div>
         <div class="grid g2" style="margin-top:14px"><div class="card" style="display:flex;gap:18px;align-items:center"><div class="lvl-ring" style="--p:${pr}"><div>${pr}%<small>${X.progress}</small></div></div><div><h3 class="mt0">${X.progress} <span class="de">${esc(ME.level)}</span></h3><p class="muted mt0">${X.hwDone(ex.total - ex.open, ex.total)}</p>
           <button class="btn navy sm" data-go="${ex.open ? "hw" : "exam"}">${ex.open ? X.hw : X.exam}</button></div></div>
           <div class="card"><h3 class="mt0">${icon("calendar")} ${X.next}</h3>${ns ? `<p><b>${dt(ns.starts_at)}</b><br><span class="muted">${esc(ns.title || "")}</span></p>` : `<p class="muted">${X.none}</p>`}<p class="muted mt0">${X.sessUsed(e.sessions_used, e.sessions_total)}</p><button class="btn soft sm" data-go="sess">${X.sess}</button></div></div>
@@ -168,5 +192,15 @@
   const go = (v) => { $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); V.onclick = null; history.replaceState(null, "", "#" + v); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
   $("#nav").onclick = (e) => { const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+  if (!ME.user.complete) {
+    const u = ME.user;
+    V.innerHTML = `<div class="card" style="max-width:640px;margin:0 auto"><h2 class="mt0">${icon("user-check")} ${X.cpT}</h2><p class="muted">${X.cpX}</p><form id="cpf"><div class="grid g2" style="gap:0 12px">
+      <div><label class="f">${X.first}</label><input class="f" name="first_name" required maxlength="50" value="${esc(u.first_name)}"></div><div><label class="f">${X.last}</label><input class="f" name="last_name" required maxlength="50" value="${esc(u.last_name)}"></div>
+      <div><label class="f">${X.phone}</label><input class="f de" name="phone" required inputmode="tel" maxlength="30" value="${esc(u.phone || "")}" placeholder="01xxxxxxxxx"></div><div><label class="f">${X.country}</label><input class="f" name="country" required maxlength="60" value="${esc(u.country)}"></div>
+      <div><label class="f">${X.city}</label><input class="f" name="city" maxlength="60" value="${esc(u.city)}"></div><div><label class="f">${X.bdate}</label><input class="f" type="date" name="birth_date" required value="${esc(u.birth_date)}" max="${new Date().toISOString().slice(0, 10)}"></div>
+      <div><label class="f">${X.bplace}</label><input class="f" name="birth_place" maxlength="60" value="${esc(u.birth_place)}"></div></div><button class="btn gold" style="margin-top:14px">${X.cpSave}</button> <span class="msg" id="cpm"></span></form></div>`;
+    $("#cpf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await post("/api/me/profile", { ...d, profile: 1 }); if (!r.ok) { $("#cpm").className = "msg err"; $("#cpm").textContent = r.error || "✗"; return; } location.reload(); };
+    return;
+  }
   const start = location.hash.slice(1); go(views[start] && tabs.some((t) => t[0] === start) ? start : "home");
 })();

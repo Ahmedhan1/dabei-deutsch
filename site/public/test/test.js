@@ -58,7 +58,7 @@
   const val = (name) => { const x = document.querySelector(`input[name="${name}"]:checked`); return x ? +x.value : -1; };
   const nextBtn = (label = TX.next) => `<button class="btn navy block" id="nx">${label} ${icon("arrow-right", "ic flipx")}</button>`;
 
-  function intro() {
+  let intro = function () {
     const icons = ["book-2", "notebook", "headset", "microphone"];
     box.innerHTML = `<div class="card tcard"><div class="eyebrow">${TX.eyebrow}</div><h2 class="mt0">${TX.h}</h2><p class="muted">${TX.intro}</p>
       <div class="grid g4 parts">${[0, 1, 2, 3].map((i) => `<div class="part">${icon(icons[i])}<b>${i === 3 ? TX.parts[3] + " + " + TX.parts[4] : TX.parts[i]}</b><small class="muted">${TX.dur[i]}</small></div>`).join("")}</div>
@@ -162,45 +162,47 @@
     return { overall, label, start: `${startLv}.${startBook}`, byLv, skills: { Grammatik: pct(S.g), Lesen: pct(S.r), Hören: S.hNoAudio ? null : pct(S.h), Schreiben: S.w ? wInd : 0 },
       writing: { words, conns, level: S.wLevel }, weak: Object.entries(weak).sort((a, b) => b[1] - a[1]).map((x) => x[0]), strong, pkg, minutes: Math.round((Date.now() - S.t0) / 60000) };
   }
-  function contact() {
-    clearInterval(timer); S.res = score(); try { localStorage.setItem("dd_level", TX.waLevel(S.res)); } catch {}
-    box.innerHTML = `<div class="card tcard center"><div style="color:var(--gold)">${icon("award", "ic big-ic")}</div><h2 class="mt0">${TX.done}</h2><p class="muted">${TX.prelim}</p><div class="big de">${esc(S.res.overall)}</div><p class="muted">${TX.form}</p>
-      <form id="lf" style="text-align:start;max-width:460px;margin:0 auto"><label class="f">${TX.name}</label><input class="f" name="name" required maxlength="80" autocomplete="name">
-        <label class="f">${TX.phone}</label><input class="f de" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel">
-        <label class="f">${TX.email}</label><input class="f de" name="email" type="email" maxlength="120" autocomplete="email">
-        <div id="ts" style="margin-top:10px"></div><button class="btn gold block" style="margin-top:12px">${icon("gift")} ${TX.show}</button><div class="msg" id="lm"></div></form></div>`;
-    let tsGet = () => ""; DD.turnstile($("#ts")).then((f) => (tsGet = f));
-    $("#lf").onsubmit = async (e) => {
-      e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)), m = $("#lm"); m.className = "msg"; m.textContent = TX.preparing;
-      let key = null;
-      if (S.blob && S.blob.size > 1000) { const u = await fetch("/api/upload", { method: "POST", headers: { "Content-Type": S.blob.type || "audio/webm" }, body: S.blob }).then((r) => r.json()).catch(() => ({})); key = u.key || null; }
-      const R = S.res, r = await post("/api/lead", { ...d, ts: tsGet(), goal: S.goal, level: R.overall, scores: { label: R.label, start: R.start, ...R.skills }, detail: { byLv: R.byLv, weak: R.weak, strong: R.strong, writing: R.writing, minutes: R.minutes }, writing: S.w, speaking_key: key, package: R.pkg });
-      if (!r.ok) { m.className = "msg err"; m.textContent = r.error; return; }
-      S.name = d.name; S.lead = r; report();
-    };
-  }
-  async function report() {
-    const R = S.res, c = await DD.config(), C = cur(c), pk = (c.packages || []).find((p) => p.id === R.pkg) || (c.packages || []).find((p) => p.highlight) || {};
-    const bar = (k, v, note) => `<div class="sk"><div class="skh"><b class="de">${k}</b><span>${v == null ? "—" : v + "%"}</span></div><div class="skb"><i style="width:${v || 0}%"></i></div>${note ? `<small class="muted">${note}</small>` : ""}</div>`;
-    const lvRows = LV.map((lv) => R.byLv[lv] ? `<tr><td class="de"><b>${lv}</b></td><td>${R.byLv[lv].n}</td><td>${R.byLv[lv].p}%</td><td>${R.byLv[lv].p >= 60 ? TX.mast : R.byLv[lv].p >= 40 ? TX.part : TX.notyet}</td></tr>` : "").join("");
-    const msg = fill(c.wa_buy, { package: L(pk.name), price: `${fmt(pk.price_new)} ${C}`, name: S.name, level: TX.waLevel(R) });
-    const trial = S.lead.trial === "active" ? `<div class="trialok"><div><b>${TX.trialOn}</b><br><span class="muted de">A1.2 · „Ich habe gute Laune!“</span></div><a class="btn gold" href="/trial/">${icon("player-play")} ${TX.openTrial}</a></div>` : `<div class="trialok used">${TX.trialUsed}</div>`;
-    box.innerHTML = `<div class="card tcard"><div class="eyebrow">${TX.rep}</div>${trial}
-      <div class="hero2"><div><small class="muted">${TX.now}</small><div class="big de">${esc(R.overall)}</div><b>${esc(R.label)}</b></div><div><small class="muted">${TX.from}</small><div class="big de" style="color:var(--red)">${esc(R.start)}</div><small class="muted">${TX.mins}: ${R.minutes} min</small></div></div>
-      <h3>${TX.skills}</h3>${bar("Grammatik & Wortschatz", R.skills.Grammatik)}${bar("Lesen", R.skills.Lesen)}${bar("Hören", R.skills.Hören, S.hNoAudio ? TX.noAudio : "")}${bar("Schreiben", R.skills.Schreiben, `${TX.wAuto} (${R.writing.words} ${TX.words})`)}
-      <div id="aiOut"><div class="aibox"><div class="h">${icon("sparkles")} <span>${TX.ai}</span></div></div></div>
-      <h3>${TX.byLv}</h3><table class="tb"><tr><th>${TX.lvl}</th><th>${TX.qs}</th><th>${TX.ok}</th><th></th></tr>${lvRows}</table>
-      ${R.weak.length ? `<h3>${TX.focus}</h3><div>${R.weak.slice(0, 6).map((t) => `<span class="pill de" style="background:#FDE7EA;color:var(--red);margin:3px">${esc(t)}</span>`).join("")}</div>` : ""}
-      ${R.strong.length ? `<h3>${TX.strong}</h3><div>${R.strong.slice(0, 6).map((t) => `<span class="pill de" style="background:#E3F5EC;color:var(--ok);margin:3px">${esc(t)}</span>`).join("")}</div>` : ""}
-      <h3>${TX.plan}</h3><ol class="muted">${TX.planL(esc(R.start)).map((x) => `<li>${x}</li>`).join("")}</ol>
-      <div class="card" style="border:2px solid var(--gold);margin-top:18px"><small class="muted">${TX.rec2}</small><h3 class="de" style="margin:4px 0;text-align:start">${esc(L(pk.name))}</h3><div class="muted">${esc(L(pk.tagline))}</div>
-        <div class="price"><span class="new">${fmt(pk.price_new)}</span><span class="cur">${esc(C)}</span>${pk.price_old > pk.price_new ? `<span class="old">${fmt(pk.price_old)}</span>` : ""}</div>
-        <a class="btn wa block" href="${wa(salesNumber(c), msg)}" target="_blank" rel="noopener">${icon("brand-whatsapp")} ${TX.sendWa}</a>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn navy sm" href="/account/#register">${I18N.t("make_acct")}</a><a class="btn soft sm" href="/#packages">${TX.all}</a><button class="btn soft sm" onclick="print()">${TX.print}</button></div></div></div>`;
+  // ---------- after the test: blurred preview → registration → trainer review ----------
+  const RX = {
+    ar: { done: "خلصت الاختبار! 🎉", lead: "نتيجتك وشهادتك جاهزين للمراجعة. <b>الترينر المعتمد</b> هيسمع تسجيلك ويراجع كتابتك، ويبعتلك <b>التقرير التفصيلي والشهادة</b> على حسابك وعلى واتساب خلال 24 ساعة.", why: "سجّل بياناتك عشان نطلّعلك الشهادة باسمك (زي ما هتتكتب عليها بالظبط):",
+      first: "الاسم الأول", last: "اسم العائلة", phone: "رقم واتساب", email: "الإيميل", country: "الدولة", city: "المدينة", bdate: "تاريخ الميلاد", bplace: "مكان الميلاد", pw: "باسورد لحسابك (8 حروف على الأقل)", send: "ابعت للترينر وافتح حسابي", sending: "بنبعت…",
+      logged: (n) => `أهلاً ${n}! اضغط عشان تبعت نتيجتك للترينر المعتمد.`, sendL: "ابعت نتيجتي للترينر", ok: "✅ وصلت للترينر المعتمد", okx: "هيراجع تسجيلك وكتابتك ويبعتلك التقرير والشهادة على حسابك وواتساب.", trial: "🎁 وكمان اتفتحلك فصل كامل مجاني لمدة 24 ساعة.", openTrial: "افتح الفصل المجاني", myAcc: "حسابي", have: "عندك حساب؟ سجّل دخول", prev: "معاينة · تتفتح بعد المراجعة" },
+    en: { done: "Test complete! 🎉", lead: "Your result and certificate are ready for review. A <b>certified trainer</b> listens to your recording, checks your writing and sends you the <b>detailed report and certificate</b> in your account and on WhatsApp within 24 hours.", why: "Register so we can issue the certificate in your name (exactly as it will be printed):",
+      first: "First name", last: "Last name", phone: "WhatsApp number", email: "Email", country: "Country", city: "City", bdate: "Date of birth", bplace: "Place of birth", pw: "Password for your account (min. 8)", send: "Send to trainer & open my account", sending: "Sending…",
+      logged: (n) => `Hi ${n}! Send your result to the certified trainer.`, sendL: "Send my result to the trainer", ok: "✅ Sent to the certified trainer", okx: "They review your recording and writing and send the report and certificate to your account and WhatsApp.", trial: "🎁 A full chapter is also unlocked for you for 24 hours.", openTrial: "Open the free chapter", myAcc: "My account", have: "Already registered? Log in", prev: "Preview · unlocked after review" },
+    de: { done: "Test geschafft! 🎉", lead: "Ergebnis und Zertifikat sind bereit zur Prüfung. Eine <b>zertifizierte Trainerin</b> hört deine Aufnahme, prüft deinen Text und schickt dir <b>Bericht und Zertifikat</b> in dein Konto und per WhatsApp – innerhalb von 24 Stunden.", why: "Registriere dich, damit wir das Zertifikat auf deinen Namen ausstellen (genau so wird es gedruckt):",
+      first: "Vorname", last: "Nachname", phone: "WhatsApp-Nummer", email: "E-Mail", country: "Land", city: "Stadt", bdate: "Geburtsdatum", bplace: "Geburtsort", pw: "Passwort (mind. 8 Zeichen)", send: "An Trainer senden & Konto öffnen", sending: "Wird gesendet…",
+      logged: (n) => `Hallo ${n}! Schick dein Ergebnis an die Trainerin.`, sendL: "Ergebnis an Trainer senden", ok: "✅ An die zertifizierte Trainerin gesendet", okx: "Sie prüft Aufnahme und Text und schickt Bericht und Zertifikat in dein Konto und per WhatsApp.", trial: "🎁 Außerdem ist ein komplettes Kapitel 24 Stunden für dich freigeschaltet.", openTrial: "Gratis-Kapitel öffnen", myAcc: "Mein Konto", have: "Schon registriert? Einloggen", prev: "Vorschau · nach Prüfung freigeschaltet" },
+  }[lang];
+  const preview = (lv) => `<div class="blurwrap"><div class="blurred"><div class="hero2"><div><small class="muted">${TX.now}</small><div class="big de">${esc(lv)}</div></div><div><small class="muted">${TX.from}</small><div class="big de" style="color:var(--red)">${esc(lv)}.1</div></div></div>
+    <div class="mockcert"><img src="/assets/logo.svg" alt="" style="height:30px"><b class="de">Einstufungstest · ${esc(lv)}</b><div class="de">Hören ██,██ / 25 · Lesen ██,██ / 25<br>Schreiben ██,██ / 25 · Sprechen ██,██ / 25</div><div class="de"><b>Gesamt ██ / 100</b></div></div></div><div class="lockb">${icon("lock")} ${RX.prev}</div></div>`;
+  async function contact() {
+    clearInterval(timer); S.res = score(); try { localStorage.setItem("dd_level", TX.waLevel(S.res)); localStorage.setItem("dd_test_done", "1"); } catch {}
+    const me = await fetch("/api/me").then((r) => r.json()).catch(() => ({}));
+    const formHtml = me.ok ? `<p class="center">${RX.logged(esc(me.user.first_name || me.user.name))}</p><button class="btn gold block" id="sendL">${RX.sendL} ${icon("arrow-right", "ic flipx")}</button>`
+      : `<p>${RX.why}</p><form id="rf" class="regf"><div class="g2f"><div><label class="f">${RX.first}</label><input class="f" name="first_name" required maxlength="50" autocomplete="given-name"></div><div><label class="f">${RX.last}</label><input class="f" name="last_name" required maxlength="50" autocomplete="family-name"></div>
+        <div><label class="f">${RX.phone}</label><input class="f de" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel"></div><div><label class="f">${RX.email}</label><input class="f de" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+        <div><label class="f">${RX.country}</label><input class="f" name="country" required maxlength="60" value="${lang === "ar" ? "مصر" : lang === "de" ? "Ägypten" : "Egypt"}" autocomplete="country-name"></div><div><label class="f">${RX.city}</label><input class="f" name="city" required maxlength="60" autocomplete="address-level2"></div>
+        <div><label class="f">${RX.bdate}</label><input class="f" name="birth_date" type="date" required max="${new Date().toISOString().slice(0, 10)}"></div><div><label class="f">${RX.bplace}</label><input class="f" name="birth_place" maxlength="60"></div></div>
+        <label class="f">${RX.pw}</label><input class="f" name="password" type="password" required minlength="8" autocomplete="new-password"><div id="ts" style="margin-top:10px"></div><button class="btn gold block" style="margin-top:12px">${RX.send}</button><p class="muted" style="font-size:14px"><a href="/account/?next=/test/">${RX.have}</a></p></form>`;
+    box.innerHTML = `<div class="card tcard"><div class="center"><h2 class="mt0">${RX.done}</h2><p class="muted">${RX.lead}</p></div>${preview(S.res.overall)}${formHtml}<div class="msg" id="lm"></div></div>`;
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (!c.ai || (!S.w && !S.blob)) { $("#aiOut").innerHTML = (S.w || S.blob) ? `<p class="muted">${TX.aiNo}</p>` : ""; return; }
-    const a = await post("/api/ai/assess", { id: S.lead.id, token: S.lead.token, task: S.wTask, speak_task: S.spTask });
-    $("#aiOut").innerHTML = a.ok && a.ai && (a.ai.writing || a.ai.speaking) ? DD.aiWriting(a.ai.writing) + DD.aiSpeaking(a.ai.speaking) : `<p class="muted">${TX.aiNo}</p>`;
+    const submit = async () => {
+      const m = $("#lm"); m.className = "msg"; m.textContent = RX.sending; let key = null;
+      if (S.blob && S.blob.size > 1000) { const u = await fetch("/api/upload", { method: "POST", headers: { "Content-Type": S.blob.type || "audio/webm" }, body: S.blob }).then((r) => r.json()).catch(() => ({})); key = u.key || null; }
+      const R = S.res, r = await post("/api/placement", { goal: S.goal, level: R.overall, scores: { label: R.label, start: R.start, ...R.skills }, detail: { byLv: R.byLv, weak: R.weak, strong: R.strong, writing: R.writing, minutes: R.minutes }, writing: S.w, speaking_key: key, package: R.pkg, task: S.wTask, speak_task: S.spTask });
+      if (!r.ok) { m.className = "msg err"; m.textContent = r.error || "✗"; return; }
+      box.innerHTML = `<div class="card tcard center"><h2 class="mt0">${RX.ok}</h2><p class="muted">${RX.okx}</p>${r.trial === "active" ? `<div class="trialok"><b>${RX.trial}</b><a class="btn gold" href="/trial/">${icon("player-play")} ${RX.openTrial}</a></div>` : ""}<a class="btn navy" href="/app/#placement">${icon("user-check")} ${RX.myAcc}</a></div>`;
+    };
+    if (me.ok) $("#sendL").onclick = submit;
+    else {
+      let tsGet = () => ""; DD.turnstile($("#ts")).then((f) => (tsGet = f));
+      $("#rf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const m = $("#lm"); m.className = "msg"; m.textContent = RX.sending;
+        const reg = await post("/api/auth/register", { ...d, ts: tsGet() }); if (!reg.ok) { m.className = "msg err"; m.textContent = reg.error; return; } await submit(); };
+    }
   }
+  // skip link on the intro screen
+  const _intro = intro;
+  intro = function () { _intro(); const c = document.querySelector("#go"); if (c) c.insertAdjacentHTML("afterend", `<a class="btn soft block" style="margin-top:8px" href="/" id="skipT">${{ ar: "تخطّى دلوقتي – هعمله بعدين", en: "Skip for now – I'll do it later", de: "Jetzt überspringen – später machen" }[lang]}</a>`); $("#skipT").onclick = () => { try { localStorage.setItem("dd_test_skip", String(Date.now())); } catch {} }; };
   intro();
 })();

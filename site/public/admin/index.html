@@ -1,8 +1,15 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-keep-dir>
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>لوحة التحكم – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<meta charset="utf-8">
+<!--seo-->
+<title>لوحة التحكم – dabei Deutsch</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1222"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!--/seo-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
@@ -24,9 +31,9 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 <div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" style="height:46px"><h3>لوحة التحكم</h3><form id="lf"><label class="f">إيميل الترينر <small class="muted">(سيبه فاضي لو إنت الأدمن)</small></label><input class="f de" type="email" id="em" autocomplete="username"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
 <div id="ui" class="hide">
   <aside class="side"><img src="/assets/logo-dark.svg">
-    <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات PDF</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-admin data-v="leads">🎯 نتايج الاختبار <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
+    <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات PDF</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
     <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
-    <button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 المدرّب الذكي (AI)</button><button data-admin data-v="account">🔐 الحساب</button><button onclick="open('/','_blank')">↗ فتح الموقع</button></aside>
+    <button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 المدرّب الذكي (AI)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button onclick="open('/','_blank')">↗ فتح الموقع</button></aside>
   <main class="mainA" id="view"></main>
 </div>
 <script src="/assets/site.js"></script>
@@ -43,9 +50,24 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   const sL = (v, val) => { const o = v && typeof v === "object" && !Array.isArray(v) ? { ...v } : { ar: v ?? "" }; if (val === "" || (Array.isArray(val) && !val.length)) delete o[CL]; else o[CL] = val; return o; };
   const langbar = (redraw) => { const el = document.createElement("div"); el.className = "langbar"; el.innerHTML = `<span class="small muted">لغة المحتوى:</span>${[["ar", "العربية"], ["en", "English"], ["de", "Deutsch"]].map(([k, n]) => `<button data-cl="${k}" class="${CL === k ? "on" : ""}">${n}</button>`).join("")}`; el.onclick = (e) => { const b = e.target.closest("[data-cl]"); if (b) { redraw(true); CL = b.dataset.cl; redraw(); } }; return el; };
   const V = $("#view");
+  async function exportXlsx(L) {
+    if (!window.XLSX) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const st = { new: "جديد", contacted: "اتكلمنا معاه", won: "اشترك", lost: "مش مهتم" };
+    const rows = L.map((l) => { const sc = l.scores || {}, f = l.final || {}, p = f.points || {};
+      return { "التاريخ": (l.created || "").slice(0, 16).replace("T", " "), "الاسم الأول": l.first_name || "", "اسم العائلة": l.last_name || "", "الاسم": l.name || "", "واتساب": l.phone || "", "لينك واتساب": l.phone ? "https://wa.me/" + String(l.phone).replace(/\D/g, "").replace(/^0/, "20") : "",
+        "الإيميل": l.email || l.uemail || "", "الدولة": l.country || l.ucountry || "", "المدينة": l.city || l.ucity || "", "تاريخ الميلاد": l.birth_date || "", "مكان الميلاد": l.birth_place || "", "الهدف": l.goal || "", "اللغة": (l.lang || "ar").toUpperCase(),
+        "التقدير الآلي": sc.label || l.level || "", "Grammatik %": sc.Grammatik ?? "", "Lesen %": sc.Lesen ?? "", "Hören %": sc["Hören"] ?? "", "Schreiben (AI)": l.ai?.writing?.score ?? "", "Sprechen (AI)": l.ai?.speaking ? Math.round((l.ai.speaking.fluency + l.ai.speaking.grammar + l.ai.speaking.vocabulary + l.ai.speaking.task) / 4) : "",
+        "المستوى المعتمد": f.level || "", "يبدأ من": f.start || sc.start || "", "Hören /25": p["Hören"] ?? "", "Lesen /25": p.Lesen ?? "", "Schreiben /25": p.Schreiben ?? "", "Sprechen /25": p.Sprechen ?? "", "المجموع /100": f.total ?? "",
+        "المراجعة": l.review === "released" ? "اتعتمد" : "مستني", "المتابعة": st[l.status] || l.status || "", "الباقة المقترحة": l.package || "", "رقم الشهادة": l.cert_id || "", "ملاحظات": l.note || "" }; });
+    const ws = XLSX.utils.json_to_sheet(rows); const keys = Object.keys(rows[0] || { a: 1 });
+    ws["!cols"] = keys.map((k) => ({ wch: Math.min(40, Math.max(k.length + 2, ...rows.map((r) => String(r[k] ?? "").length).slice(0, 200).concat([8]))) }));
+    ws["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: rows.length, c: keys.length - 1 } }) };
+    const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] }; XLSX.utils.book_append_sheet(wb, ws, "اختبار المستوى");
+    XLSX.writeFile(wb, `dabei-deutsch-placement-${new Date().toISOString().slice(0, 10)}.xlsx`);
+  }
   const views = {
     async overview() {
-      const o = await api("overview"); $("#cLeads").textContent = o.leads_new || ""; $("#cQ").textContent = o.questions_new || ""; $("#cSt").textContent = o.students_pending || ""; $("#cQu").textContent = o.queue || ""; $("#cIn").textContent = o.unread || "";
+      const o = await api("overview"); $("#cLeads").textContent = o.placements_pending || ""; $("#cQ").textContent = o.questions_new || ""; $("#cSt").textContent = o.students_pending || ""; $("#cQu").textContent = o.queue || ""; $("#cIn").textContent = o.unread || "";
       const k = (n, t) => `<div class="kpi"><b>${n}</b>${t}</div>`;
       V.innerHTML = `<h2>نظرة عامة</h2><div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}${k(o.students_active, "طلاب شغالين")}${k(o.students_pending, "حسابات مستنية تفعيل")}${k(o.queue, "واجبات مستنية تصحيح")}${k(o.unread, "رسايل طلاب جديدة")}${k(o.certs, "شهادات اتصدرت")}</div>
         <h3 style="margin-top:24px">المستويات</h3><div class="kpis">${(o.levels || []).map((l) => k(`<span class="de">${esc(l.level || "؟")}</span>`, l.n + " شخص")).join("") || "<p class='muted'>لسه مفيش.</p>"}</div>
@@ -171,6 +193,55 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         await api("settings", { method: "PUT", body: { ai } }); $("#am").textContent = "اتحفظ ✓"; };
     },
 
+
+    async placements() {
+      const L = await api("placements"), isA = ROLE === "admin";
+      const pend = L.filter((l) => l.review !== "released").length; $("#cLeads").textContent = pend || "";
+      const SK = ["Hören", "Lesen", "Schreiben", "Sprechen"];
+      const auto = (l) => { const sc = l.scores || {}, ai = l.ai || {}; const p = (v) => (v == null ? 0 : Math.round(v * 25) / 100);
+        return { Hören: p(sc["Hören"]), Lesen: p(sc.Lesen), Schreiben: p(ai.writing?.score ?? sc.Schreiben), Sprechen: p(ai.speaking ? (ai.speaking.fluency + ai.speaking.grammar + ai.speaking.vocabulary + ai.speaking.task) / 4 : null) }; };
+      const filt = $("#plf") ? $("#plf").value : "pending";
+      V.innerHTML = `<h2>مراجعة اختبار المستوى</h2><p class="muted">الطالب بيخلّص الاختبار ويسجّل ببياناته، ونتيجته بتفضل مقفولة لحد ما الترينر المعتمد يسمع تسجيله ويراجع كتابته ويعتمدها. أول ما تدوس <b>"اعتماد وإرسال"</b>، الشهادة بتطلع والتقرير بيوصله في حسابه.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><select class="f" id="plf" style="width:auto"><option value="pending">مستني المراجعة (${pend})</option><option value="released">اتعتمد</option><option value="all">الكل (${L.length})</option></select>
+        <input class="f" id="pls" placeholder="بحث بالاسم أو الرقم…" style="max-width:260px">${isA ? `<button class="btn gold sm" id="xls">⬇️ تصدير Excel</button>` : ""}</div>
+        <div id="plList">${L.map((l) => { const a = l.final?.points || auto(l), sc = l.scores || {}, nm = [l.first_name, l.last_name].filter(Boolean).join(" ") || l.name, waMsg = `أهلاً ${l.first_name || l.name} 👋 نتيجة اختبار المستوى في dabei Deutsch جاهزة: ${l.final?.level || l.level}. شوف التقرير والشهادة في حسابك: ${location.origin}/app/#placement`;
+          return `<div class="pkE" data-r="${l.review === "released" ? "released" : "pending"}" data-q="${esc((nm + " " + (l.phone || "") + " " + (l.email || "")).toLowerCase())}">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:17px">${esc(nm)}</b> ${l.review === "released" ? '<span class="pill" style="background:#E3F5EC;color:var(--ok)">✓ اتعتمد</span>' : '<span class="pill" style="background:#FFF1D6;color:#9A6200">⏳ مستني</span>'}
+            <div class="small"><span class="de">${esc(l.phone || "")}</span> · <span class="de">${esc(l.email || l.uemail || "")}</span> · ${esc(l.country || l.ucountry || "")} ${esc(l.city || l.ucity || "")}${l.birth_date ? ` · مواليد ${esc(l.birth_date)} ${esc(l.birth_place || "")}` : ""}</div>
+            <div class="small muted">${dt(l.created)} · ${esc(l.goal || "")} · ${(l.lang || "ar").toUpperCase()} · التقدير الآلي: <b class="de">${esc(sc.label || l.level)}</b> (G ${sc.Grammatik ?? "-"}% · L ${sc.Lesen ?? "-"}% · H ${sc["Hören"] ?? "-"}%)</div></div>
+            <div style="display:flex;gap:6px;align-items:flex-start">${l.phone ? `<a class="btn wa sm" target="_blank" href="${wa(l.phone, waMsg)}">واتساب</a>` : ""}${l.cert_id ? `<a class="btn soft sm" target="_blank" href="/cert/?id=${encodeURIComponent(l.cert_id)}">الشهادة</a>` : ""}</div></div>
+          <div class="row2" style="margin-top:10px"><div>${l.writing ? `<div class="small muted">الكتابة:</div><div class="wtext">${esc(l.writing)}</div>` : "<span class='small muted'>من غير كتابة</span>"}${l.speaking_key ? `<div class="small muted" style="margin-top:6px">التسجيل:</div><audio controls preload="none" style="width:100%" src="/api/admin/file?key=${encodeURIComponent(l.speaking_key)}"></audio>` : "<div class='small muted'>من غير تسجيل</div>"}</div>
+          <div>${l.ai ? `<div class="aimini">🤖 ${l.ai.writing ? `كتابة <b class="de">${esc(l.ai.writing.cefr || "")}</b> ${l.ai.writing.score ?? ""}/100 – ${esc(l.ai.writing.summary || "")}` : ""}${l.ai.speaking ? `<br>كلام <b class="de">${esc(l.ai.speaking.cefr || "")}</b> – <span class="de">„${esc((l.ai.speaking.transcript || "").slice(0, 220))}“</span>` : ""}</div>` : "<div class='small muted'>تقييم الـ AI بيتجهز…</div>"}
+            <div class="row3" style="grid-template-columns:repeat(4,1fr);margin-top:8px">${SK.map((k) => `<div><label class="small de">${k} /25</label><input class="f small" type="number" step="0.25" min="0" max="25" data-p="${l.id}" data-k="${k}" value="${a[k] ?? 0}"></div>`).join("")}</div>
+            <div class="row3" style="grid-template-columns:1fr 1fr;margin-top:6px"><div><label class="small">المستوى المعتمد</label><select class="f small" data-lv="${l.id}">${["A1", "A2", "B1", "B2"].map((x) => `<option${(l.final?.level || l.level) === x ? " selected" : ""}>${x}</option>`).join("")}</select></div><div><label class="small">يبدأ من الكتاب</label><input class="f small de" data-st="${l.id}" value="${esc(l.final?.start || sc.start || "")}"></div></div>
+            <textarea class="f small" rows="2" data-nt="${l.id}" placeholder="ملاحظة الترينر للطالب (بتظهر في تقريره)">${esc(l.final?.note || "")}</textarea>
+            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${l.user_id ? `<button class="btn gold sm" data-rel="${l.id}">${l.review === "released" ? "تحديث النتيجة" : "اعتماد وإرسال"}</button>` : `<span class="small muted">(نتيجة قديمة من غير حساب)</span>`}
+            <select class="f small" data-sts="${l.id}" style="width:auto">${[["new", "جديد"], ["contacted", "اتكلمنا معاه"], ["won", "اشترك ✓"], ["lost", "مش مهتم"]].map(([v, t]) => `<option value="${v}"${l.status === v ? " selected" : ""}>${t}</option>`).join("")}</select></div></div></div></div>`; }).join("") || "<p class='muted'>لسه مفيش نتايج.</p>"}</div>`;
+      $("#plf").value = filt;
+      const applyF = () => { const f2 = $("#plf").value, q = $("#pls").value.toLowerCase(); $$("#plList .pkE").forEach((e) => e.classList.toggle("hide", (f2 !== "all" && e.dataset.r !== f2) || (q && !e.dataset.q.includes(q)))); };
+      $("#plf").onchange = applyF; $("#pls").oninput = applyF; applyF();
+      V.onchange = async (e) => { if (e.target.dataset.sts) await api("placements", { method: "POST", body: { id: e.target.dataset.sts, action: "status", status: e.target.value, note: "" } }); };
+      V.onclick = async (e) => {
+        const id = e.target.dataset.rel;
+        if (id) { const points = {}; $$(`[data-p="${id}"]`).forEach((x) => (points[x.dataset.k] = +x.value)); e.target.disabled = true;
+          const r = await api("placements", { method: "POST", body: { id, action: "release", level: $(`[data-lv="${id}"]`).value, start: $(`[data-st="${id}"]`).value, note: $(`[data-nt="${id}"]`).value, points } });
+          if (r.ok) { e.target.textContent = "اتعتمد ✓"; e.target.closest(".pkE").dataset.r = "released"; } else { alert(r.error || "✗"); e.target.disabled = false; } }
+        if (e.target.id === "xls") exportXlsx(L);
+      };
+    },
+    async signature() {
+      const S = await api("settings"), sg = S.signature || {};
+      V.innerHTML = `<h2>✍️ التوقيع على الشهادات</h2><p class="muted">ارفع صورة توقيعك (PNG بخلفية شفافة أو بيضا). هيظهر على كل الشهادات: شهادة الامتحان، وشهادة اختبار المستوى، وشهادة إتمام الكورس، حتى اللي اتصدرت قبل كده.</p>
+        <div class="card" style="max-width:560px"><div id="sgPrev" style="height:110px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;background:#fff">${sg.img ? `<img src="${esc(sg.img)}" style="max-height:100px;max-width:100%">` : '<span class="muted">مفيش توقيع</span>'}</div>
+          <input class="f" type="file" id="sgF" accept="image/png,image/jpeg" style="margin-top:10px"><label class="f">الاسم تحت التوقيع</label><input class="f" id="sgN" value="${esc(sg.name || "")}" placeholder="مثلاً: Ahmed Han"><label class="f">الصفة</label><input class="f" id="sgT" value="${esc(sg.title || "")}" placeholder="Kursleitung · Prüfungskommission">
+          <div class="save"><button class="btn gold" id="sgS">حفظ</button><button class="btn soft" id="sgD">مسح التوقيع</button><span class="msg ok" id="sgM"></span></div></div>`;
+      let img = sg.img || "";
+      $("#sgF").onchange = () => { const f = $("#sgF").files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const sc = Math.min(1, 700 / im.width, 240 / im.height), c = document.createElement("canvas"); c.width = im.width * sc; c.height = im.height * sc; const x = c.getContext("2d"); x.drawImage(im, 0, 0, c.width, c.height);
+        const d = x.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { if (d.data[i] > 235 && d.data[i + 1] > 235 && d.data[i + 2] > 235) d.data[i + 3] = 0; } x.putImageData(d, 0, 0);
+        img = c.toDataURL("image/png"); $("#sgPrev").innerHTML = `<img src="${img}" style="max-height:100px;max-width:100%">`; }; im.src = rd.result; }; rd.readAsDataURL(f); };
+      $("#sgS").onclick = async () => { if (img.length > 300000) return alert("الصورة كبيرة، جرّب صورة أصغر"); await api("settings", { method: "PUT", body: { signature: { img, name: $("#sgN").value, title: $("#sgT").value } } }); $("#sgM").textContent = "اتحفظ ✓"; };
+      $("#sgD").onclick = async () => { img = ""; await api("settings", { method: "PUT", body: { signature: { img: "", name: $("#sgN").value, title: $("#sgT").value } } }); views.signature(); };
+    },
     async students() {
       const d = await api("students"), T = d.trainers, isA = ROLE === "admin";
       const tsel = (v, id) => `<select class="f small" data-tr="${id}"><option value="">— بدون ترينر —</option>${T.map((t) => `<option value="${t.id}"${+v === t.id ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>`;

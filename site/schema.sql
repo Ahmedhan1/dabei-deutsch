@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS packages2 (id TEXT PRIMARY KEY, sort INTEGER DEFAULT 
 CREATE TABLE IF NOT EXISTS leads (
   id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, name TEXT, phone TEXT, email TEXT,
   goal TEXT, level TEXT, scores TEXT, detail TEXT, writing TEXT, speaking_key TEXT,
-  package TEXT, status TEXT DEFAULT 'new', note TEXT DEFAULT '', ai TEXT, trial_until TEXT, lang TEXT
+  package TEXT, status TEXT DEFAULT 'new', note TEXT DEFAULT '', ai TEXT, trial_until TEXT, lang TEXT,
+  user_id INTEGER, review TEXT DEFAULT 'pending', final TEXT, cert_id TEXT, reviewed_at TEXT, country TEXT, city TEXT
 );
 CREATE INDEX IF NOT EXISTS leads_created ON leads(created);
 CREATE INDEX IF NOT EXISTS leads_phone ON leads(phone);
@@ -33,7 +34,8 @@ CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INT
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'student',
   name TEXT NOT NULL, phone TEXT, email TEXT, pass TEXT, google_sub TEXT, lang TEXT DEFAULT 'ar',
-  status TEXT DEFAULT 'pending', trainer_id INTEGER, lic_key TEXT, note TEXT DEFAULT '', last_seen TEXT
+  status TEXT DEFAULT 'pending', trainer_id INTEGER, lic_key TEXT, note TEXT DEFAULT '', last_seen TEXT,
+  first_name TEXT, last_name TEXT, birth_date TEXT, birth_place TEXT, country TEXT, city TEXT
 );
 CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email) WHERE email IS NOT NULL AND email <> '';
 CREATE UNIQUE INDEX IF NOT EXISTS users_phone ON users(phone) WHERE phone IS NOT NULL AND phone <> '';
@@ -52,7 +54,7 @@ CREATE INDEX IF NOT EXISTS sub_user ON submissions(user_id);
 CREATE INDEX IF NOT EXISTS sub_status ON submissions(status);
 CREATE TABLE IF NOT EXISTS exams (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, created TEXT NOT NULL, score INTEGER, detail TEXT, passed INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS exams_user ON exams(user_id);
-CREATE TABLE IF NOT EXISTS certificates (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, level TEXT NOT NULL, name TEXT NOT NULL, score INTEGER, issued TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS certificates (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, level TEXT NOT NULL, name TEXT NOT NULL, score INTEGER, issued TEXT NOT NULL, type TEXT DEFAULT 'exam', detail TEXT, first_name TEXT, last_name TEXT, birth_date TEXT, birth_place TEXT);
 CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, created TEXT NOT NULL, sender TEXT NOT NULL, body TEXT NOT NULL, seen INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS msg_user ON messages(user_id);
 CREATE TABLE IF NOT EXISTS points (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, created TEXT NOT NULL, pts INTEGER NOT NULL, reason TEXT);
@@ -60,3 +62,4 @@ CREATE INDEX IF NOT EXISTS pts_user ON points(user_id);
 CREATE INDEX IF NOT EXISTS pts_created ON points(created);
 CREATE TABLE IF NOT EXISTS files (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, level TEXT NOT NULL, title TEXT NOT NULL, r2_key TEXT NOT NULL, size INTEGER);
 CREATE TABLE IF NOT EXISTS downloads (user_id INTEGER NOT NULL, file_id INTEGER NOT NULL, n INTEGER DEFAULT 0, last TEXT, PRIMARY KEY (user_id, file_id));
+CREATE INDEX IF NOT EXISTS leads_user ON leads(user_id);
