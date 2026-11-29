@@ -90,20 +90,48 @@ window.DD = (() => {
     return `<div class="aibox"><div class="h">${icon("microphone")} ${AIL.s} · <span class="de">${esc(a.cefr || "")}</span></div>${a.transcript ? `<small class="muted">${AIL.heard}:</small><div class="de" style="text-align:left;font-style:italic">„${esc(a.transcript)}“</div>` : ""}<p>${esc(a.summary || "")}</p>
       <div class="meters">${meter(AIL.fl, a.fluency)}${meter(AIL.g, a.grammar)}${meter(AIL.v, a.vocabulary)}${meter(AIL.tf, a.task)}</div>${(a.tips || []).length ? `<b>${AIL.tips}:</b><ul>${a.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${corrs(a.corrections)}</div>`;
   }
-  // AI coach chat widget
+  // AI coach chat widget (styles in /assets/coach.css, loaded on demand)
   function coach() {
     if ($("#coachBtn")) return;
-    document.body.insertAdjacentHTML("beforeend", `<button class="coach-btn" id="coachBtn">${icon("robot")} ${t("tr_coach")}</button><div class="coach" id="coach"><header><span>${icon("sparkles")} ${t("coach_title")}</span><button id="coachX" aria-label="Close">${icon("x")}</button></header><div class="msgs" id="coachMsgs"><div class="m a">${esc(t("coach_hello"))}</div></div><form id="coachF"><input class="f" id="coachIn" placeholder="${esc(t("coach_ph"))}" autocomplete="off" maxlength="1200"><button class="btn navy sm">${t("coach_send")}</button></form></div>`);
-    const hist = [];
-    $("#coachBtn").onclick = () => $("#coach").classList.toggle("open"); $("#coachX").onclick = () => $("#coach").classList.remove("open");
-    $("#coachF").onsubmit = async (e) => {
-      e.preventDefault(); const v = $("#coachIn").value.trim(); if (!v) return; $("#coachIn").value = "";
-      const box = $("#coachMsgs"); box.insertAdjacentHTML("beforeend", `<div class="m u">${esc(v)}</div><div class="m a" id="typing">…</div>`); box.scrollTop = 1e6;
-      hist.push({ role: "user", content: v });
-      const r = await post("/api/ai/chat", { messages: hist });
-      $("#typing").remove(); const reply = r.ok ? r.reply : r.error || t("coach_off"); if (r.ok) hist.push({ role: "assistant", content: reply });
-      box.insertAdjacentHTML("beforeend", `<div class="m a">${esc(reply)}</div>`); box.scrollTop = 1e6;
+    if (!document.querySelector('link[href="/assets/coach.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="/assets/coach.css">');
+    const CX = {
+      ar: { sub: "أونلاين · بيرد بالعربي والإنجليزي والألماني", foot: "المدرّب الذكي ممكن يغلط أحيانًا – الترينر بتاعك بيراجع معاك.", err: "حصلت مشكلة في الاتصال، جرّب تاني.",
+        chips: ["صحّحلي: Ich habe gestern ins Kino gegangen.", "إيه الفرق بين haben و sein في الماضي؟", "اشرحلي Akkusativ ببساطة", "إزاي أقول «أنا عايز أحجز ميعاد» بالألماني؟"] },
+      en: { sub: "Online · replies in English, Arabic or German", foot: "The AI coach can make mistakes – your trainer reviews with you.", err: "Connection problem – please try again.",
+        chips: ["Correct me: Ich habe gestern ins Kino gegangen.", "haben or sein in the past tense?", "Explain the Akkusativ simply", "How do I say “I'd like to book an appointment”?"] },
+      de: { sub: "Online · antwortet auf Deutsch, Englisch oder Arabisch", foot: "Der KI-Coach kann sich irren – dein Trainer prüft mit dir.", err: "Verbindungsproblem – bitte nochmal.",
+        chips: ["Korrigier mich: Ich habe gestern ins Kino gegangen.", "Perfekt mit haben oder sein?", "Erklär mir den Akkusativ einfach", "Wie sage ich „Ich möchte einen Termin buchen“?"] },
+    }[lang] || {};
+    const SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const fmtMsg = (s) => esc(s).replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    const row = (who, html, cls = "") => who === "a" ? `<div class="row a"><span class="mini">${icon("robot")}</span><div class="m a ${cls}" dir="auto">${html}</div></div>` : `<div class="row u"><div class="m u" dir="auto">${html}</div></div>`;
+    let hist = []; try { hist = JSON.parse(sessionStorage.getItem("dd_coach") || "[]"); } catch {}
+    document.body.insertAdjacentHTML("beforeend", `<button class="coach-btn" id="coachBtn" type="button"><span class="av">${icon("robot")}</span>${t("tr_coach")}</button>
+      <div class="coach${lang === "ar" ? " rtl" : ""}" id="coach" role="dialog" aria-label="${esc(t("coach_title"))}"><header><span class="av">${icon("robot")}</span><div class="tt"><b>${t("coach_title")}</b><small><i></i>${esc(CX.sub || "")}</small></div><button id="coachX" type="button" aria-label="Close">${icon("x")}</button></header>
+      <div class="msgs" id="coachMsgs" aria-live="polite">${row("a", fmtMsg(t("coach_hello")))}<div class="chips" id="coachChips">${(CX.chips || []).map((c) => `<button type="button" dir="auto">${esc(c)}</button>`).join("")}</div>
+      ${hist.map((m) => row(m.role === "user" ? "u" : "a", fmtMsg(m.content))).join("")}</div>
+      <form id="coachF"><textarea id="coachIn" rows="1" dir="auto" placeholder="${esc(t("coach_ph"))}" maxlength="1200" aria-label="${esc(t("coach_ph"))}"></textarea><button type="submit" aria-label="${esc(t("coach_send"))}">${SEND}</button></form><div class="foot">${esc(CX.foot || "")}</div></div>`);
+    const box = $("#coachMsgs"), inp = $("#coachIn"), btn = $("#coachF button"), panel = $("#coach"), fab = $("#coachBtn");
+    if (hist.length) $("#coachChips").remove();
+    const open = (o) => { panel.classList.toggle("open", o); fab.classList.toggle("hide", o); if (o) { box.scrollTop = 1e6; setTimeout(() => inp.focus(), 50); } };
+    fab.onclick = () => open(true); $("#coachX").onclick = () => open(false);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panel.classList.contains("open")) open(false); });
+    const grow = () => { inp.style.height = "auto"; inp.style.height = Math.min(120, inp.scrollHeight) + "px"; };
+    inp.addEventListener("input", grow);
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#coachF").requestSubmit(); } });
+    const send = async (v) => {
+      $("#coachChips")?.remove();
+      box.insertAdjacentHTML("beforeend", row("u", fmtMsg(v)) + `<div class="row a" id="typing"><span class="mini">${icon("robot")}</span><div class="m a typing"><i></i><i></i><i></i></div></div>`); box.scrollTop = 1e6;
+      hist.push({ role: "user", content: v }); btn.disabled = true;
+      const r = await post("/api/ai/chat", { messages: hist.slice(-12) }).catch(() => ({}));
+      $("#typing")?.remove(); btn.disabled = false;
+      if (r.ok) { hist.push({ role: "assistant", content: r.reply }); box.insertAdjacentHTML("beforeend", row("a", fmtMsg(r.reply))); }
+      else { hist.pop(); box.insertAdjacentHTML("beforeend", row("a", esc(r.error || CX.err || t("coach_off")), "err")); }
+      try { sessionStorage.setItem("dd_coach", JSON.stringify(hist.slice(-20))); } catch {}
+      box.scrollTop = 1e6;
     };
+    box.addEventListener("click", (e) => { const b = e.target.closest(".chips button"); if (b && !btn.disabled) send(b.textContent.trim()); });
+    $("#coachF").onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (!v || btn.disabled) return; inp.value = ""; grow(); send(v); };
   }
   return { $, $$, esc, fmt, wa, icon, config, mount, countdown, fill, salesNumber, cur, turnstile, post, aiWriting, aiSpeaking, coach, t, L, lang };
 })();
