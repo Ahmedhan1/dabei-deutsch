@@ -83,9 +83,9 @@ window.DD = (() => {
   }
   // AI feedback rendering (writing / speaking)
   const AIL = {
-    ar: { w: "تقييم المدرّب الذكي للكتابة", s: "تقييم المدرّب الذكي للكلام", score: "الدرجة", tf: "تنفيذ المهمة", g: "القواعد", v: "المفردات", c: "الترابط", fl: "الطلاقة", corr: "التصحيحات", better: "نسخة محسّنة", tips: "نصايح", heard: "سمعناك بتقول", str: "نقاط قوتك", imp: "حسّن في" },
-    en: { w: "AI coach – writing", s: "AI coach – speaking", score: "Score", tf: "Task", g: "Grammar", v: "Vocabulary", c: "Coherence", fl: "Fluency", corr: "Corrections", better: "Improved version", tips: "Tips", heard: "We heard", str: "Strengths", imp: "Work on" },
-    de: { w: "KI-Coach – Schreiben", s: "KI-Coach – Sprechen", score: "Punkte", tf: "Aufgabe", g: "Grammatik", v: "Wortschatz", c: "Kohärenz", fl: "Flüssigkeit", corr: "Korrekturen", better: "Verbesserte Fassung", tips: "Tipps", heard: "Wir haben gehört", str: "Stärken", imp: "Daran arbeiten" },
+    ar: { w: "تقييم الكتابة (تصحيح فوري)", s: "تقييم الكلام (تصحيح فوري)", score: "الدرجة", tf: "تنفيذ المهمة", g: "القواعد", v: "المفردات", c: "الترابط", fl: "الطلاقة", corr: "التصحيحات", better: "نسخة محسّنة", tips: "نصايح", heard: "سمعناك بتقول", str: "نقاط قوتك", imp: "حسّن في" },
+    en: { w: "Instant feedback – writing", s: "Instant feedback – speaking", score: "Score", tf: "Task", g: "Grammar", v: "Vocabulary", c: "Coherence", fl: "Fluency", corr: "Corrections", better: "Improved version", tips: "Tips", heard: "We heard", str: "Strengths", imp: "Work on" },
+    de: { w: "Sofortkorrektur – Schreiben", s: "Sofortkorrektur – Sprechen", score: "Punkte", tf: "Aufgabe", g: "Grammatik", v: "Wortschatz", c: "Kohärenz", fl: "Flüssigkeit", corr: "Korrekturen", better: "Verbesserte Fassung", tips: "Tipps", heard: "Wir haben gehört", str: "Stärken", imp: "Daran arbeiten" },
   }[lang];
   const meter = (k, v) => (v == null ? "" : `<div class="meter"><small>${k} · <b class="de">${v}</b></small><div class="bar"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></div></div>`);
   const corrs = (list) => (list || []).map((c) => `<div class="corr"><span class="de x">${esc(c.original)}</span> → <span class="de v">${esc(c.corrected)}</span><br><small class="muted">${esc(c.explanation)}</small></div>`).join("");
@@ -106,11 +106,11 @@ window.DD = (() => {
     if ($("#coachBtn")) return;
     if (!document.querySelector('link[href="/assets/coach.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="/assets/coach.css">');
     const CX = {
-      ar: { sub: "أونلاين · بيرد بالعربي والإنجليزي والألماني", foot: "المدرّب الذكي ممكن يغلط أحيانًا – الترينر بتاعك بيراجع معاك.", err: "حصلت مشكلة في الاتصال، جرّب تاني.",
+      ar: { sub: "أونلاين · بيرد بالعربي والإنجليزي والألماني", foot: "ردود آلية فورية وممكن تغلط أحيانًا – الترينر بتاعك بيراجع معاك.", err: "حصلت مشكلة في الاتصال، جرّب تاني.",
         chips: ["صحّحلي: Ich habe gestern ins Kino gegangen.", "إيه الفرق بين haben و sein في الماضي؟", "اشرحلي Akkusativ ببساطة", "إزاي أقول «أنا عايز أحجز ميعاد» بالألماني؟"] },
-      en: { sub: "Online · replies in English, Arabic or German", foot: "The AI coach can make mistakes – your trainer reviews with you.", err: "Connection problem – please try again.",
+      en: { sub: "Online · replies in English, Arabic or German", foot: "Automated instant answers can make mistakes – your trainer reviews with you.", err: "Connection problem – please try again.",
         chips: ["Correct me: Ich habe gestern ins Kino gegangen.", "haben or sein in the past tense?", "Explain the Akkusativ simply", "How do I say “I'd like to book an appointment”?"] },
-      de: { sub: "Online · antwortet auf Deutsch, Englisch oder Arabisch", foot: "Der KI-Coach kann sich irren – dein Trainer prüft mit dir.", err: "Verbindungsproblem – bitte nochmal.",
+      de: { sub: "Online · antwortet auf Deutsch, Englisch oder Arabisch", foot: "Automatische Sofortantworten können sich irren – dein Trainer prüft mit dir.", err: "Verbindungsproblem – bitte nochmal.",
         chips: ["Korrigier mich: Ich habe gestern ins Kino gegangen.", "Perfekt mit haben oder sein?", "Erklär mir den Akkusativ einfach", "Wie sage ich „Ich möchte einen Termin buchen“?"] },
     }[lang] || {};
     const SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

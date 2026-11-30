@@ -36,12 +36,12 @@ const DEFAULT_SETTINGS = {
   wa_ask: tri("أهلاً، عندي سؤال عن كورسات dabei Deutsch.", "Hello, I have a question about dabei Deutsch courses.", "Hallo, ich habe eine Frage zu den Kursen von dabei Deutsch."),
   flash: { active: true, label: tri("عرض الافتتاح", "Launch offer", "Eröffnungsangebot"), ends_at: "", note: tri("الأسعار دي لأول 100 مشترك", "These prices are for the first 100 students", "Diese Preise gelten für die ersten 100 Teilnehmenden") },
   hero: { title: tri("اتعلّم ألماني بجد… وكمّل لحد ما توصل", "Learn German for real… and keep going until you make it", "Deutsch lernen – richtig. Und dranbleiben, bis du es schaffst"),
-    sub: tri("دروس مبنية على فيديوهات حقيقية من ألمانيا، ترينر خاص ومدرّب ذكي بيصحّحلك على طول، واجبات، سيشن كلام كل أسبوع، وامتحانات بنظام جوته وtelc وشهادة.", "Lessons built on real videos from Germany, a personal trainer plus an AI coach that corrects you instantly, homework, weekly speaking sessions, Goethe/telc-style exams and a certificate.", "Lektionen mit echten Videos aus Deutschland, persönlicher Trainer und KI-Coach mit Sofort-Korrektur, Hausaufgaben, wöchentliche Sprechstunden, Prüfungen im Goethe-/telc-Format und Zertifikat.") },
-  stats: [{ n: "217", t: tri("درس فيديو تفاعلي", "interactive video lessons", "interaktive Video-Lektionen") }, { n: "23", t: tri("كتاب من A1 لـ B2", "books from A1 to B2", "Bücher von A1 bis B2") }, { n: "12", t: tri("سيشن كلام في الكورس", "speaking sessions per course", "Sprechstunden pro Kurs") }, { n: "24/7", t: tri("مدرّب AI متاح", "AI coach available", "KI-Coach verfügbar") }],
+    sub: tri("دروس مبنية على فيديوهات حقيقية من ألمانيا، ترينرز بيتابعوك 24 ساعة، واجبات بتصحيح فوري، سيشن كلام كل أسبوع، محاكاة مقابلات، وامتحانات بنظام جوته وtelc وشهادة.", "Lessons built on real videos from Germany, trainers who follow you 24/7, homework with instant feedback, weekly speaking sessions, interview simulations, Goethe/telc-style exams and a certificate.", "Lektionen mit echten Videos aus Deutschland, Trainer, die dich rund um die Uhr begleiten, Hausaufgaben mit Sofortkorrektur, wöchentliche Sprechstunden, Interview-Simulationen, Prüfungen im Goethe-/telc-Format und Zertifikat.") },
+  stats: [{ n: "217", t: tri("درس فيديو تفاعلي", "interactive video lessons", "interaktive Video-Lektionen") }, { n: "23", t: tri("كتاب من A1 لـ B2", "books from A1 to B2", "Bücher von A1 bis B2") }, { n: "12", t: tri("سيشن كلام في الكورس", "speaking sessions per course", "Sprechstunden pro Kurs") }, { n: "24/7", t: tri("ترينرز للمشتركين", "trainers for subscribers", "Trainer für Abonnenten") }],
   faqs: [
     { q: tri("أبدأ منين لو مش عارف مستوايا؟", "Where do I start if I don't know my level?", "Wo fange ich an, wenn ich mein Niveau nicht kenne?"), a: tri("اعمل اختبار تحديد المستوى المجاني. هيطلعلك مستواك في كل مهارة، ومنين تبدأ، والباقة المناسبة، وكمان فصل مجاني تجربه 24 ساعة.", "Take the free placement test. You get your level per skill, where to start, the right package – and a free chapter for 24 hours.", "Mach den kostenlosen Einstufungstest. Du bekommst dein Niveau pro Fertigkeit, deinen Startpunkt, das passende Paket – und ein Gratis-Kapitel für 24 Stunden.") },
     { q: tri("الشهادة معتمدة؟", "Is the certificate official?", "Ist das Zertifikat offiziell?"), a: tri("الشهادة صادرة من dabei Deutsch برقم تحقق أونلاين، وبتثبت إنك خلصت المستوى ونجحت في امتحانه. الامتحانات الرسمية (جوته / telc / ÖSD) بتتعمل في مراكزها، وإحنا بنجهزك ليها بنفس الشكل.", "It is issued by dabei Deutsch with an online verification ID and proves you completed and passed the level. Official exams (Goethe / telc / ÖSD) are taken at their centres – we prepare you in exactly that format.", "Es wird von dabei Deutsch mit Online-Prüfnummer ausgestellt und bestätigt Abschluss und bestandene Prüfung. Offizielle Prüfungen (Goethe / telc / ÖSD) legst du in deren Zentren ab – wir bereiten dich im gleichen Format vor.") },
-    { q: tri("مين بيصحح الواجبات؟", "Who corrects my homework?", "Wer korrigiert meine Hausaufgaben?"), a: tri("المدرّب الذكي (AI) بيصحح فورًا ويشرحلك الغلط، والترينر بتاعك بيراجع ويتابع معاك في الباقات اللي فيها ترينر.", "Our AI coach corrects instantly and explains every mistake; in trainer packages your personal trainer reviews and follows up.", "Unser KI-Coach korrigiert sofort und erklärt jeden Fehler; in Trainer-Paketen prüft dein persönlicher Trainer zusätzlich.") },
+    { q: tri("مين بيصحح الواجبات؟", "Who corrects my homework?", "Wer korrigiert meine Hausaufgaben?"), a: tri("الواجب بيتصحح فورًا مع شرح كل غلطة، والترينر بتاعك بيراجع ويتابع معاك.", "Homework is corrected instantly with every mistake explained, and your trainer reviews it and follows up.", "Hausaufgaben werden sofort korrigiert, jeder Fehler wird erklärt, und dein Trainer prüft nach und begleitet dich.") },
     { q: tri("الدفع إزاي؟", "How do I pay?", "Wie bezahle ich?"), a: tri("اختار الباقة أو صمّم باقتك، ودوس اشترك. هيفتح معاك واتساب على فريق المبيعات، ونكمل معاك طرق الدفع المتاحة.", "Pick or build a package and press subscribe – WhatsApp opens with our sales team and we arrange payment.", "Paket wählen oder selbst zusammenstellen, auf Buchen tippen – WhatsApp öffnet sich und wir klären die Zahlung.") },
     { q: tri("فيه C1؟", "Is there C1?", "Gibt es C1?"), a: tri("حاليًا من A1 لـ B2، وC1 جاي قريب. ابعتلنا على واتساب ونبلغك أول ما ينزل.", "Currently A1 to B2; C1 is coming soon – message us and we'll notify you.", "Aktuell A1 bis B2; C1 kommt bald – schreib uns und wir melden uns.") },
   ],
@@ -62,21 +62,22 @@ const DEFAULT_SETTINGS = {
   ai: { enabled: true, order: ["groq", "gemini"], groq_model: "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b", gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash", whisper_model: "whisper-large-v3-turbo,whisper-large-v3", daily_cap: 3000, chat: true },
   signature: { img: "", name: "", title: "" },
   links: { books: "https://easydeutsch.pages.dev/" },
+  alerts: { email: "" },
   trial: { hours: 24, book: "A1.2" },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
-const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature"];
+const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts"];
 
 const P = (id, category, name, tagline, price_old, price_new, duration, features, extra = {}) => ({ id, category, name, tagline, price_old, price_new, duration, features, highlight: 0, coming_soon: 0, badge: "", ...extra });
 const DEFAULT_PACKAGES = [
   P("a1", "level", "A1 · Start", tri("من الصفر لأول جملة", "From zero to your first conversations", "Von null zu den ersten Gesprächen"), 1500, 999, tri("شهرين", "2 months", "2 Monate"),
-    tri(["5 كتب A1 تفاعلية (فيديو + تفريغ + تمارين)", "فلاش كاردز واستوديو شادوينج", "مدرّب AI يصحح واجباتك فورًا", "امتحان A1 بنظام Start Deutsch 1", "شهادة إتمام برقم تحقق"], ["5 interactive A1 books (video, transcript, exercises)", "Flashcards & shadowing studio", "AI coach corrects your homework instantly", "A1 exam in Start Deutsch 1 format", "Completion certificate with verification ID"], ["5 interaktive A1-Bücher (Video, Transkript, Übungen)", "Karteikarten & Shadowing-Studio", "KI-Coach korrigiert sofort", "A1-Prüfung im Format Start Deutsch 1", "Zertifikat mit Prüfnummer"])),
+    tri(["5 كتب A1 تفاعلية (فيديو + تفريغ + تمارين)", "فلاش كاردز واستوديو شادوينج", "واجباتك بتتصحح فورًا", "امتحان A1 بنظام Start Deutsch 1", "شهادة إتمام برقم تحقق"], ["5 interactive A1 books (video, transcript, exercises)", "Flashcards & shadowing studio", "Homework corrected instantly", "A1 exam in Start Deutsch 1 format", "Completion certificate with verification ID"], ["5 interaktive A1-Bücher (Video, Transkript, Übungen)", "Karteikarten & Shadowing-Studio", "Hausaufgaben sofort korrigiert", "A1-Prüfung im Format Start Deutsch 1", "Zertifikat mit Prüfnummer"])),
   P("a2", "level", "A2 · Alltag", tri("تتعامل في الحياة اليومية", "Handle everyday life", "Den Alltag meistern"), 1800, 1199, tri("شهرين ونص", "10 weeks", "10 Wochen"),
-    tri(["6 كتب A2 تفاعلية", "فلاش كاردز واستوديو شادوينج", "واجبات بتصحيح AI فوري", "امتحان A2 بنظام جوته", "شهادة إتمام برقم تحقق"], ["6 interactive A2 books", "Flashcards & shadowing studio", "Homework with instant AI correction", "A2 exam in Goethe format", "Completion certificate"], ["6 interaktive A2-Bücher", "Karteikarten & Shadowing-Studio", "Hausaufgaben mit KI-Korrektur", "A2-Prüfung im Goethe-Format", "Zertifikat"])),
+    tri(["6 كتب A2 تفاعلية", "فلاش كاردز واستوديو شادوينج", "واجبات بتصحيح فوري", "امتحان A2 بنظام جوته", "شهادة إتمام برقم تحقق"], ["6 interactive A2 books", "Flashcards & shadowing studio", "Homework with instant feedback", "A2 exam in Goethe format", "Completion certificate"], ["6 interaktive A2-Bücher", "Karteikarten & Shadowing-Studio", "Hausaufgaben mit Sofortkorrektur", "A2-Prüfung im Goethe-Format", "Zertifikat"])),
   P("b1", "level", "B1 · Selbstständig", tri("المستوى المطلوب للسفر والشغل", "The level for visas and jobs", "Das Niveau für Visum und Job"), 2400, 1599, tri("3 شهور", "3 months", "3 Monate"),
-    tri(["7 كتب B1 تفاعلية", "شادوينج وفلاش كاردز", "تصحيح AI للكتابة والكلام", "امتحان B1 بنظام جوته وtelc", "شهادة إتمام برقم تحقق"], ["7 interactive B1 books", "Shadowing & flashcards", "AI correction of writing and speaking", "B1 exam in Goethe/telc format", "Completion certificate"], ["7 interaktive B1-Bücher", "Shadowing & Karteikarten", "KI-Korrektur für Schreiben und Sprechen", "B1-Prüfung im Goethe-/telc-Format", "Zertifikat"]), { badge: tri("الأكثر طلبًا للسفر", "Top for moving abroad", "Beliebt fürs Ausland") }),
+    tri(["7 كتب B1 تفاعلية", "شادوينج وفلاش كاردز", "تصحيح فوري للكتابة والكلام + مراجعة الترينر", "امتحان B1 بنظام جوته وtelc", "شهادة إتمام برقم تحقق"], ["7 interactive B1 books", "Shadowing & flashcards", "Instant feedback on writing and speaking + trainer review", "B1 exam in Goethe/telc format", "Completion certificate"], ["7 interaktive B1-Bücher", "Shadowing & Karteikarten", "Sofortkorrektur für Schreiben und Sprechen + Trainer", "B1-Prüfung im Goethe-/telc-Format", "Zertifikat"]), { badge: tri("الأكثر طلبًا للسفر", "Top for moving abroad", "Beliebt fürs Ausland") }),
   P("b2", "level", "B2 · Profi", tri("للدراسة والشغل الاحترافي", "For university and professional work", "Für Studium und Beruf"), 2700, 1799, tri("3 شهور", "3 months", "3 Monate"),
-    tri(["5 كتب B2 تفاعلية", "نقاشات ومواضيع متقدمة", "تصحيح AI متقدم للكتابة الرسمية", "امتحان B2 بنظام جوته وtelc", "شهادة إتمام برقم تحقق"], ["5 interactive B2 books", "Advanced discussions and topics", "Advanced AI correction of formal writing", "B2 exam in Goethe/telc format", "Completion certificate"], ["5 interaktive B2-Bücher", "Anspruchsvolle Diskussionen und Themen", "KI-Korrektur für formelle Texte", "B2-Prüfung im Goethe-/telc-Format", "Zertifikat"])),
+    tri(["5 كتب B2 تفاعلية", "نقاشات ومواضيع متقدمة", "تصحيح متقدم للكتابة الرسمية", "امتحان B2 بنظام جوته وtelc", "شهادة إتمام برقم تحقق"], ["5 interactive B2 books", "Advanced discussions and topics", "Advanced correction of formal writing", "B2 exam in Goethe/telc format", "Completion certificate"], ["5 interaktive B2-Bücher", "Anspruchsvolle Diskussionen und Themen", "Korrektur formeller Texte", "B2-Prüfung im Goethe-/telc-Format", "Zertifikat"])),
   P("pro", "bundle", "Pro + Trainer", tri("مستوى كامل مع ترينر خاص ومتابعة", "One full level with a personal trainer", "Ein Niveau mit persönlichem Trainer"), 4500, 2999, tri("3 شهور", "3 months", "3 Monate"),
     tri(["كل مميزات باقة المستوى", "ترينر خاص يتابعك ويصحح بنفسه", "12 سيشن كلام أسبوعية", "شادوينج مع تقييم الترينر", "رسايل مباشرة مع الترينر", "امتحان المستوى + شهادة"], ["Everything in the level package", "Personal trainer who follows up and corrects", "12 weekly speaking sessions", "Shadowing reviewed by your trainer", "Direct messages with your trainer", "Level exam + certificate"], ["Alles aus dem Niveau-Paket", "Persönlicher Trainer mit Korrekturen", "12 wöchentliche Sprechstunden", "Shadowing mit Trainer-Feedback", "Direktnachrichten mit dem Trainer", "Niveau-Prüfung + Zertifikat"]), { highlight: 1, badge: tri("الأكثر طلبًا", "Most popular", "Am beliebtesten") }),
   P("ziel", "bundle", "Ziel Deutschland", tri("من الصفر لـ B1 · امتحان وسفر وشغل", "Zero to B1 · exam, visa and job", "Von null bis B1 · Prüfung, Visum, Job"), 12000, 7999, tri("6–9 شهور", "6–9 months", "6–9 Monate"),
@@ -84,7 +85,7 @@ const DEFAULT_PACKAGES = [
   P("komplett", "bundle", "Komplett A1 → B2", tri("الرحلة كلها لحد B2", "The whole journey to B2", "Die ganze Reise bis B2"), 16000, 9999, tri("12 شهر", "12 months", "12 Monate"),
     tri(["كل المستويات A1 → B2 (23 كتاب)", "ترينر خاص + سيشن كلام أسبوعية", "امتحان وشهادة لكل مستوى", "تحضير امتحان B1 وB2 الرسمي", "دعم الشغل والسفر"], ["All levels A1 → B2 (23 books)", "Personal trainer + weekly speaking", "Exam and certificate for every level", "Official B1 and B2 exam prep", "Job and relocation support"], ["Alle Niveaus A1 → B2 (23 Bücher)", "Trainer + wöchentliche Sprechstunden", "Prüfung und Zertifikat je Niveau", "Vorbereitung B1- und B2-Prüfung", "Job- und Umzugshilfe"]), { badge: tri("أوفر سعر", "Best value", "Bester Preis") }),
   P("exam", "special", "Prüfungstraining", tri("تحضير امتحان B1 أو B2 الرسمي", "Official B1 or B2 exam prep", "Vorbereitung B1- oder B2-Prüfung"), 2500, 1699, tri("6 أسابيع", "6 weeks", "6 Wochen"),
-    tri(["4 امتحانات تجريبية كاملة بوقت", "تصحيح كتابة وكلام (AI + ترينر)", "استراتيجيات كل جزء في الامتحان", "محاكاة الامتحان الشفهي"], ["4 full timed mock exams", "Writing and speaking correction (AI + trainer)", "Strategies for every exam part", "Oral exam simulation"], ["4 komplette Modelltests mit Zeit", "Korrektur Schreiben & Sprechen (KI + Trainer)", "Strategien für jeden Prüfungsteil", "Simulation der mündlichen Prüfung"])),
+    tri(["4 امتحانات تجريبية كاملة بوقت", "تصحيح كتابة وكلام (فوري + ترينر)", "استراتيجيات كل جزء في الامتحان", "محاكاة الامتحان الشفهي"], ["4 full timed mock exams", "Writing and speaking correction (instant + trainer)", "Strategies for every exam part", "Oral exam simulation"], ["4 komplette Modelltests mit Zeit", "Korrektur Schreiben & Sprechen (sofort + Trainer)", "Strategien für jeden Prüfungsteil", "Simulation der mündlichen Prüfung"])),
   P("club", "special", "Speaking Club", tri("اتكلم ألماني كل أسبوع", "Speak German every week", "Jede Woche Deutsch sprechen"), 900, 599, tri("شهريًا", "monthly", "monatlich"),
     tri(["4 سيشن جماعية في الشهر", "مواضيع حسب مستواك", "تصحيح ونصايح بعد كل سيشن"], ["4 group sessions per month", "Topics for your level", "Feedback after every session"], ["4 Gruppensitzungen pro Monat", "Themen nach Niveau", "Feedback nach jeder Sitzung"])),
   P("private", "special", "1:1 Privat", tri("10 حصص خاصة مع ترينر", "10 private lessons", "10 Einzelstunden"), 5000, 3500, tri("على راحتك", "flexible", "flexibel"),
@@ -123,9 +124,9 @@ async function turnstileOk(env, token, ip) {
 }
 async function body(req, max = 200000) { const t = await req.text(); if (t.length > max) throw new Error("too large"); return JSON.parse(t || "{}"); }
 const M = {
-  ar: { many: "محاولات كتير، جرب بعد شوية.", ts: "تحقق الأمان فشل، حدّث الصفحة وجرب تاني.", contact: "اكتب الاسم ورقم موبايل صحيح.", q: "اكتب سؤالك ورقم موبايل صحيح.", taken: "الميعاد ده اتحجز، اختار ميعاد تاني.", trialUsed: "الرقم ده خد الفصل المجاني قبل كده.", trial: "لازم تعمل اختبار المستوى الأول عشان تفتح الفصل المجاني.", ai: "المدرّب الذكي مش متاح دلوقتي، جرب بعد شوية.", reg: "اكتب الاسم، ورقم موبايل صحيح، وباسورد 8 حروف على الأقل.", exists: "الرقم أو الإيميل ده عليه حساب قبل كده. سجّل دخول.", badlogin: "البيانات غلط. جرّب تاني.", empty: "اكتب أو سجّل حاجة الأول.", late_cancel: "مينفعش تلغي قبل الميعاد بأقل من 12 ساعة.", no_sessions: "خلّصت كل السيشنز اللي في باقتك.", dl_limit: "وصلت للحد الأقصى لتحميل الملف ده." },
-  en: { many: "Too many attempts, please try again later.", ts: "Security check failed – reload and try again.", contact: "Please enter your name and a valid mobile number.", q: "Please enter your question and a valid mobile number.", taken: "That slot was just booked – pick another one.", trialUsed: "This number already used the free chapter.", trial: "Take the placement test first to unlock the free chapter.", ai: "The AI coach is not available right now – try again shortly.", reg: "Enter your name, a valid mobile number and a password of at least 8 characters.", exists: "This number or email already has an account – please log in.", badlogin: "Wrong login details – try again.", empty: "Write or record something first.", late_cancel: "You can't cancel less than 12 hours before the session.", no_sessions: "You have used all sessions in your package.", dl_limit: "Download limit reached for this file." },
-  de: { many: "Zu viele Versuche – bitte später erneut.", ts: "Sicherheitsprüfung fehlgeschlagen – Seite neu laden.", contact: "Bitte Name und gültige Handynummer eingeben.", q: "Bitte Frage und gültige Handynummer eingeben.", taken: "Der Termin ist schon vergeben – bitte einen anderen wählen.", trialUsed: "Diese Nummer hat das Gratis-Kapitel schon genutzt.", trial: "Mach zuerst den Einstufungstest, um das Gratis-Kapitel freizuschalten.", ai: "Der KI-Coach ist gerade nicht verfügbar – bitte gleich nochmal.", reg: "Bitte Name, gültige Handynummer und ein Passwort mit mindestens 8 Zeichen eingeben.", exists: "Für diese Nummer oder E-Mail gibt es schon ein Konto – bitte einloggen.", badlogin: "Falsche Zugangsdaten – bitte erneut.", empty: "Bitte zuerst etwas schreiben oder aufnehmen.", late_cancel: "Absagen ist nur bis 12 Stunden vorher möglich.", no_sessions: "Alle Sitzungen deines Pakets sind verbraucht.", dl_limit: "Download-Limit für diese Datei erreicht." },
+  ar: { busy: "الأسئلة السريعة مقفولة النهارده بسبب الضغط. ابعت سؤالك للترينر من «الترينر» في لوحتك وهيرد عليك.", many: "محاولات كتير، جرب بعد شوية.", ts: "تحقق الأمان فشل، حدّث الصفحة وجرب تاني.", contact: "اكتب الاسم ورقم موبايل صحيح.", q: "اكتب سؤالك ورقم موبايل صحيح.", taken: "الميعاد ده اتحجز، اختار ميعاد تاني.", trialUsed: "الرقم ده خد الفصل المجاني قبل كده.", trial: "لازم تعمل اختبار المستوى الأول عشان تفتح الفصل المجاني.", ai: "التصحيح الفوري مش متاح دلوقتي، جرب بعد شوية، والترينر هيراجع معاك.", reg: "اكتب الاسم، ورقم موبايل صحيح، وباسورد 8 حروف على الأقل.", exists: "الرقم أو الإيميل ده عليه حساب قبل كده. سجّل دخول.", badlogin: "البيانات غلط. جرّب تاني.", empty: "اكتب أو سجّل حاجة الأول.", late_cancel: "مينفعش تلغي قبل الميعاد بأقل من 12 ساعة.", no_sessions: "خلّصت كل السيشنز اللي في باقتك.", dl_limit: "وصلت للحد الأقصى لتحميل الملف ده." },
+  en: { busy: "Quick questions are paused for today because of high demand. Send your question to your trainer from “Trainer” in your dashboard.", many: "Too many attempts, please try again later.", ts: "Security check failed – reload and try again.", contact: "Please enter your name and a valid mobile number.", q: "Please enter your question and a valid mobile number.", taken: "That slot was just booked – pick another one.", trialUsed: "This number already used the free chapter.", trial: "Take the placement test first to unlock the free chapter.", ai: "Instant feedback isn't available right now – try again shortly; your trainer will review it.", reg: "Enter your name, a valid mobile number and a password of at least 8 characters.", exists: "This number or email already has an account – please log in.", badlogin: "Wrong login details – try again.", empty: "Write or record something first.", late_cancel: "You can't cancel less than 12 hours before the session.", no_sessions: "You have used all sessions in your package.", dl_limit: "Download limit reached for this file." },
+  de: { busy: "Schnelle Fragen sind heute wegen hoher Nachfrage pausiert. Schick deine Frage über „Trainer“ in deinem Bereich an deinen Trainer.", many: "Zu viele Versuche – bitte später erneut.", ts: "Sicherheitsprüfung fehlgeschlagen – Seite neu laden.", contact: "Bitte Name und gültige Handynummer eingeben.", q: "Bitte Frage und gültige Handynummer eingeben.", taken: "Der Termin ist schon vergeben – bitte einen anderen wählen.", trialUsed: "Diese Nummer hat das Gratis-Kapitel schon genutzt.", trial: "Mach zuerst den Einstufungstest, um das Gratis-Kapitel freizuschalten.", ai: "Die Sofortkorrektur ist gerade nicht verfügbar – bitte gleich nochmal; dein Trainer prüft nach.", reg: "Bitte Name, gültige Handynummer und ein Passwort mit mindestens 8 Zeichen eingeben.", exists: "Für diese Nummer oder E-Mail gibt es schon ein Konto – bitte einloggen.", badlogin: "Falsche Zugangsdaten – bitte erneut.", empty: "Bitte zuerst etwas schreiben oder aufnehmen.", late_cancel: "Absagen ist nur bis 12 Stunden vorher möglich.", no_sessions: "Alle Sitzungen deines Pakets sind verbraucht.", dl_limit: "Download-Limit für diese Datei erreicht." },
 };
 const Mfor = (req, b) => M[lang((b && b.lang) || new URL(req.url).searchParams.get("lang") || (req.headers.get("Accept-Language") || "").slice(0, 2))];
 const msg = (req, k) => M[lang(new URL(req.url).searchParams.get("lang") || (req.headers.get("Accept-Language") || "").slice(0, 2))][k];
@@ -149,6 +150,57 @@ async function accountTrial(env, req, u) {
 async function trialCookie(env, exp, id) { return `ddt=${exp}.${id}.${await hmac(env.SECRET, `trial:${exp}:${id}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${Math.max(0, Math.round((exp - Date.now()) / 1000))}`; }
 
 // ---------- AI (Groq first, Gemini as fallback; both have free tiers) ----------
+// ---------- capacity: daily meters, limits of the free plans, alarms ----------
+const today = () => new Date().toISOString().slice(0, 10);
+async function meter(env, name, n = 1) {
+  await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET n = n + ?2").bind(`m:${name}:${today()}`, n, Math.floor(Date.now() / 1000) + 40 * 86400).run();
+}
+const meterGet = async (env, name, day) => ((await env.DB.prepare("SELECT n FROM hits WHERE k = ?1").bind(`m:${name}:${day || today()}`).first()) || { n: 0 }).n;
+// free-plan limits (Cloudflare Workers/D1/R2, Groq per model, Resend free)
+const LIMITS = { req: 100000, tok_per_model: 200000, mail_day: 100, mail_month: 3000, d1_bytes: 500 * 1024 * 1024, r2_bytes: 10 * 1024 ** 3 };
+async function capacity(env, fresh) {
+  const s = await getSettings(env), models = String(s.ai.groq_model || "").split(",").filter((x) => x.trim()).length || 1, d = today(), month = d.slice(0, 7);
+  const q1 = async (sql, ...a) => ((await env.DB.prepare(sql).bind(...a).first()) || {}).n || 0;
+  const req = (await meterGet(env, "req")) + (await meterGet(env, "req_books"));
+  const tok = await meterGet(env, "tok"), mailD = await q1("SELECT COUNT(*) n FROM mail_log WHERE status = 'sent' AND created >= ?1", d), mailM = await q1("SELECT COUNT(*) n FROM mail_log WHERE status = 'sent' AND created >= ?1", month);
+  let d1 = 0; try { d1 = ((await env.DB.prepare("SELECT 1").run()).meta || {}).size_after || 0; } catch {}
+  let r2 = await meterGet(env, "r2bytes", "cache");
+  if (fresh || !r2) { r2 = 0; try { let cur; for (let i = 0; i < 30; i++) { const l = await env.UPLOADS.list({ limit: 1000, cursor: cur }); for (const o of l.objects) r2 += o.size; if (!l.truncated) break; cur = l.cursor; } } catch {}
+    await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES ('m:r2bytes:cache', ?1, ?2) ON CONFLICT(k) DO UPDATE SET n = ?1, exp = ?2").bind(r2, Math.floor(Date.now() / 1000) + 3600).run(); }
+  const M = (key, label, used, limit, unit, fix) => ({ key, label, used, limit, pct: limit ? Math.round((used / limit) * 1000) / 10 : 0, unit, fix });
+  // own server (12_ops selfhost): no request/database/R2 quotas, the disk is the limit
+  if (env.SELF_HOSTED && env.HOST) {
+    let disk = {}; try { disk = await (await env.HOST.fetch("http://host/disk")).json(); } catch {}
+    return [
+      M("disk", "مساحة السيرفر (قاعدة البيانات + الكتب + التسجيلات)", disk.disk_used || 0, disk.disk_total || 0, "بايت", "امسح النسخ الاحتياطية القديمة من /opt/dabei/backups أو كبّر مساحة السيرفر من لوحة شركة الاستضافة."),
+      M("tok", "التصحيح الفوري النهارده (توكنز)", tok, LIMITS.tok_per_model * models, "توكن", "عند 90% الأسئلة السريعة بتتقفل لوحدها والتصحيح بيكمل للواجبات. دائمًا: فعّل الدفع في Groq أو ضيف حساب Groq تاني."),
+      M("mail_day", "إيميلات النهارده", mailD, LIMITS.mail_day, "إيميل", "عند 95 إيميل الإيميلات التأكيدية بتقف ويفضل استرجاع الباسورد شغال. دائمًا: خطة Resend أعلى."),
+      M("mail_month", "إيميلات الشهر ده", mailM, LIMITS.mail_month, "إيميل", "خطة Resend أعلى أو مزوّد تاني."),
+    ];
+  }
+  return [
+    M("req", "طلبات السيرفر النهارده (الموقع + الكتب، تقديري)", req, LIMITS.req, "طلب", "مؤقتًا: اقفل الأسئلة السريعة من «التصحيح الفوري (إعدادات)». دائمًا: خطة Workers Paid (5$) أو انقل لسيرفر بأداة النقل."),
+    M("tok", "التصحيح الفوري النهارده (توكنز)", tok, LIMITS.tok_per_model * models, "توكن", "عند 90% الأسئلة السريعة بتتقفل لوحدها والتصحيح بيكمل للواجبات. دائمًا: فعّل الدفع في Groq (أقل من دولار لكل 1000 تصحيح) أو ضيف حساب Groq تاني."),
+    M("mail_day", "إيميلات النهارده", mailD, LIMITS.mail_day, "إيميل", "عند 95 إيميل الإيميلات التأكيدية بتقف ويفضل استرجاع الباسورد شغال. دائمًا: خطة Resend أعلى."),
+    M("mail_month", "إيميلات الشهر ده", mailM, LIMITS.mail_month, "إيميل", "خطة Resend أعلى أو مزوّد تاني (المفتاح بيتغيّر من الإعدادات)."),
+    M("d1", "حجم قاعدة البيانات", d1, LIMITS.d1_bytes, "بايت", "امسح السجلات القديمة (hits وmail_log) أو انقل لسيرفر بأداة النقل."),
+    M("r2", "مساحة التسجيلات الصوتية والملفات", r2, LIMITS.r2_bytes, "بايت", "قلّل مدة حفظ تسجيلات الاختبار (حاليًا 60 يوم) أو فعّل الدفع في R2 (سنتات لكل GB)."),
+  ];
+}
+// at most one alarm per metric per day: admin overview banner + email to the alert address
+async function checkAlarms(env, caps) {
+  const s = await getSettings(env), to = (s.alerts || {}).email, hot = caps.filter((c) => c.pct >= 80);
+  for (const c of hot) {
+    const k = `alarm:${c.key}:${today()}`;
+    if (!to || !mailProvider(env)) continue;  // nothing to send yet: try again once an address is set
+    if (await env.DB.prepare("SELECT 1 FROM hits WHERE k = ?1").bind(k).first()) continue;
+    const sent = await sendMail(env, to, "alarm", { subject: `⚠️ dabei Deutsch: ${c.label} وصل ${c.pct}%`, text: `${c.label}: ${c.used} من ${c.limit} (${c.pct}%).\n\nالحل: ${c.fix}\n\nلوحة الإدارة: ${SITE}/admin/`,
+      html: `<div dir="rtl" style="font-family:Tahoma,Arial;line-height:1.7"><h3>⚠️ ${c.label} وصل ${c.pct}%</h3><p>${c.used} من ${c.limit}</p><p><b>الحل:</b> ${c.fix}</p><p><a href="${SITE}/admin/">افتح لوحة الإدارة</a></p></div>` });
+    if (sent) await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO NOTHING").bind(k, Math.floor(Date.now() / 1000) + 2 * 86400).run();
+  }
+  return hot;
+}
+const tokenPct = async (env, cfg) => { const models = String(cfg.groq_model || "").split(",").filter((x) => x.trim()).length || 1; return (await meterGet(env, "tok")) / (LIMITS.tok_per_model * models); };
 async function aiBudget(env, cfg) {
   const day = new Date().toISOString().slice(0, 10);
   const r = await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n").bind("ai:" + day, Math.floor(Date.now() / 1000) + 172800).first();
@@ -163,7 +215,8 @@ async function llm(env, cfg, system, turns, wantJson) {
         const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" },
           body: JSON.stringify({ model: gq, temperature: 0.3, max_tokens: 1800, messages: [{ role: "system", content: system }, ...turns], ...(wantJson ? { response_format: { type: "json_object" } } : {}) }) });
         if (!r.ok) throw new Error("groq " + gq + " " + r.status);
-        const txt = (await r.json()).choices[0].message.content;
+        const jj = await r.json(), txt = jj.choices[0].message.content;
+        if (jj.usage && jj.usage.total_tokens) meter(env, "tok", jj.usage.total_tokens).catch(() => {});
         if (wantJson) { let ok = null; try { ok = parseJson(txt); } catch {} if (!ok) throw new Error("groq " + gq + " bad json"); }
         return { text: txt, provider: "groq:" + gq };
       } catch (e) { errors.push(String(e.message || e)); }
@@ -328,6 +381,7 @@ async function api(req, env, ctx, p) {
       }
       if (p === "/api/ai/chat") {
         if (!cfg.chat) return json({ ok: false, error: msg(req, "ai") }, 503);
+        if ((await tokenPct(env, cfg)) >= 0.9) return json({ ok: false, error: msg(req, "busy") }, 503);
         if (await limited(env, "ac:" + ip, 150, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
         const turns = (b.messages || []).slice(-10).map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: str(m.content, 1500) })).filter((m) => m.content);
         if (!turns.length || turns[turns.length - 1].role !== "user") return json({ ok: false }, 400);
@@ -399,6 +453,7 @@ async function api(req, env, ctx, p) {
       await DB.prepare("INSERT INTO settings (key, value) VALUES ('admin_hash', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify({ salt, hash: await pbkdf2(pw, salt) })).run();
       return json({ ok: true });
     }
+    if (p === "/api/admin/capacity") { const caps = await capacity(env, true); const hot = await checkAlarms(env, caps); return json({ ok: true, caps, hot: hot.map((h) => h.key) }); }
     if (p === "/api/admin/overview") {
       const q = (sql, ...a) => DB.prepare(sql).bind(...a).first();
       const day = new Date(Date.now() - 864e5).toISOString(), week = new Date(Date.now() - 7 * 864e5).toISOString(), today = new Date().toISOString().slice(0, 10);
@@ -595,6 +650,7 @@ async function useToken(env, raw, kind) {
 }
 async function sendVerify(env, u, L) {
   if (!u.email || u.email_verified || !mailProvider(env)) return false;
+  if ((await env.DB.prepare("SELECT COUNT(*) n FROM mail_log WHERE status = 'sent' AND created >= ?1").bind(today()).first()).n >= LIMITS.mail_day - 5) return false;
   const raw = await newToken(env, u.id, "verify", u.email, 3 * 864e5);
   return sendMail(env, u.email, "verify", mailTpl(L || u.lang || "ar", "verify", u.first_name || u.name, `${SITE}/api/auth/verify?t=${raw}`));
 }
@@ -1088,6 +1144,8 @@ export default {
     const p = new URL(req.url).pathname;
     if (!p.startsWith("/api/") && p !== "/trial/book-data.js") return env.ASSETS.fetch(req);
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
+    if (Math.random() < 0.1) ctx.waitUntil(meter(env, "req", 10).catch(() => {}));
+    if (Math.random() < 0.005) ctx.waitUntil(capacity(env).then((c) => checkAlarms(env, c)).catch(() => {}));
     try { return await api(req, env, ctx, p); }
     catch (e) { return json({ ok: false, error: "bad request" }, 400); }
   },

@@ -254,7 +254,9 @@ var LEVELS = {
 };
 var SESS = new WeakMap();
 var worker_default = {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
+    // capacity meter for the platform admin (sampled: 10% of requests count 10)
+    if (env.PDB && ctx && Math.random() < 0.1) ctx.waitUntil(env.PDB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 10, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 10").bind("m:req_books:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), Math.floor(Date.now() / 1e3) + 40 * 86400).run().catch(() => {}));
     const res = await handle(req, env);
     const s = SESS.get(req);
     if (s && s.exp - Date.now() < (SESSION_DAYS - REFRESH_DAYS) * 864e5 && !res.headers.has("Set-Cookie")) {
