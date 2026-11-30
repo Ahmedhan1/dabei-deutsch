@@ -271,6 +271,29 @@ async function handle(req, env) {
   {
     const u = new URL(req.url), p = decodeURIComponent(u.pathname), ip = req.headers.get("CF-Connecting-IP") || "0";
     if (!env.SECRET || env.SECRET.length < 24 || !env.ADMIN_PASSWORD) return new Response("Server not configured: set SECRET and ADMIN_PASSWORD.", { status: 500 });
+    // ---------- progress sync: one copy per licence key and book, newest write wins, merged on the device ----------
+    if (p === "/api/progress") {
+      const s = await readSession(env, req);
+      if (!s) return json({ ok: false, error: "login" }, 401);
+      if (!env.PDB) return json({ ok: false, error: "sync off" }, 503);
+      const band = parseInt(u.searchParams.get("band") || "0", 10);
+      if (!(band >= 1 && band <= 40) || !(s.lic.books || []).includes(band)) return json({ ok: false }, 403);
+      const k = normKey(s.lic.key);
+      if (req.method === "GET") {
+        const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = ?2").bind(k, band).first();
+        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0 }, 200, { "Cache-Control": "no-store" });
+      }
+      if (req.method === "PUT" || req.method === "POST") {
+        const txt = await req.text();
+        if (txt.length > 400000) return json({ ok: false, error: "too large" }, 413);
+        let b; try { b = JSON.parse(txt); } catch (e) { return json({ ok: false }, 400); }
+        if (!b || typeof b.data !== "object" || Array.isArray(b.data)) return json({ ok: false }, 400);
+        const upd = Math.min(Date.now() + 6e4, +b.updated || Date.now());
+        await env.PDB.prepare("INSERT INTO book_progress (lic_key, band, data, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(lic_key, band) DO UPDATE SET data = excluded.data, updated = excluded.updated WHERE excluded.updated >= book_progress.updated").bind(k, band, JSON.stringify(b.data), upd).run();
+        return json({ ok: true, updated: upd });
+      }
+      return json({ ok: false }, 405);
+    }
     if (p === "/api/activate" && req.method === "POST") {
       if (await rateLimited(env, ip)) return json({ ok: false, error: "Zu viele Versuche. Bitte sp\xE4ter erneut versuchen. / Too many attempts." }, 429);
       const b = await req.json().catch(() => ({}));

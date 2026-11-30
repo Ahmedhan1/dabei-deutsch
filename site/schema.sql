@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INT
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'student',
   name TEXT NOT NULL, phone TEXT, email TEXT, pass TEXT, google_sub TEXT, lang TEXT DEFAULT 'ar',
-  status TEXT DEFAULT 'pending', trainer_id INTEGER, lic_key TEXT, note TEXT DEFAULT '', last_seen TEXT,
+  status TEXT DEFAULT 'pending', trainer_id INTEGER, lic_key TEXT, note TEXT DEFAULT '', last_seen TEXT, email_verified INTEGER DEFAULT 0, pw_changed TEXT,
   first_name TEXT, last_name TEXT, birth_date TEXT, birth_place TEXT, country TEXT, city TEXT
 );
 CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email) WHERE email IS NOT NULL AND email <> '';
@@ -63,3 +63,17 @@ CREATE INDEX IF NOT EXISTS pts_created ON points(created);
 CREATE TABLE IF NOT EXISTS files (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, level TEXT NOT NULL, title TEXT NOT NULL, r2_key TEXT NOT NULL, size INTEGER);
 CREATE TABLE IF NOT EXISTS downloads (user_id INTEGER NOT NULL, file_id INTEGER NOT NULL, n INTEGER DEFAULT 0, last TEXT, PRIMARY KEY (user_id, file_id));
 CREATE INDEX IF NOT EXISTS leads_user ON leads(user_id);
+
+-- Progress of the books (Easy German / dabei apps), one row per licence key and book; written by the books Worker.
+CREATE TABLE IF NOT EXISTS book_progress (
+  lic_key TEXT NOT NULL, band INTEGER NOT NULL, data TEXT NOT NULL, updated INTEGER NOT NULL,
+  PRIMARY KEY (lic_key, band)
+);
+
+CREATE TABLE IF NOT EXISTS email_tokens (
+  hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, kind TEXT NOT NULL, email TEXT, created TEXT NOT NULL, expires TEXT NOT NULL, used TEXT
+);
+CREATE INDEX IF NOT EXISTS email_tokens_user ON email_tokens(user_id, kind);
+CREATE TABLE IF NOT EXISTS mail_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, to_addr TEXT, kind TEXT, provider TEXT, status TEXT, error TEXT, body TEXT
+);

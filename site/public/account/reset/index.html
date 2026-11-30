@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>باسورد جديد – dabei Deutsch</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B1222">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="/assets/i18n.js"></script><link rel="stylesheet" href="/assets/site.css">
+<style>.rs{max-width:440px;margin:0 auto;padding:60px 18px 90px}.rs .card{display:grid;gap:4px}</style>
+</head>
+<body>
+<main class="rs">
+  <div class="card">
+    <h1 class="mt0" id="h" style="font-size:26px"></h1>
+    <p class="muted" id="p"></p>
+    <form method="post" action="#" id="f">
+      <label class="f" for="pw1" id="l1"></label><input class="f" type="password" id="pw1" required minlength="8" autocomplete="new-password">
+      <label class="f" for="pw2" id="l2"></label><input class="f" type="password" id="pw2" required minlength="8" autocomplete="new-password">
+      <button class="btn gold block" style="margin-top:14px" id="b"></button>
+    </form>
+    <div class="msg" id="m"></div>
+    <p style="font-size:14px;margin:8px 0 0"><a href="/account/" id="back"></a></p>
+  </div>
+</main>
+<script src="/assets/site.js"></script>
+<script>
+(async () => {
+  const { $, post, lang } = DD;
+  const X = {
+    ar: { h: "اختار باسورد جديد", p: "8 حروف على الأقل. بعد ما تحفظه هتدخل حسابك على طول، وأي جهاز تاني كان داخل بيه هيطلع.", l1: "الباسورد الجديد", l2: "اكتبه تاني", b: "احفظ الباسورد", back: "رجوع لتسجيل الدخول", diff: "الباسوردين مش زي بعض.", short: "الباسورد لازم يبقى 8 حروف على الأقل.", exp: "اللينك ده انتهى أو استُخدم قبل كده. اطلب لينك جديد من «نسيت الباسورد؟».", ok: "اتغيّر الباسورد ✓ بندخّلك حسابك…", none: "اللينك ناقص. افتحه من الإيميل تاني أو اطلب لينك جديد." },
+    en: { h: "Choose a new password", p: "At least 8 characters. After saving you are logged in, and any other device using your account is logged out.", l1: "New password", l2: "Repeat it", b: "Save password", back: "Back to log in", diff: "The passwords don't match.", short: "The password needs at least 8 characters.", exp: "This link has expired or was already used. Ask for a new one under “Forgot your password?”.", ok: "Password changed ✓ Logging you in…", none: "The link is incomplete. Open it from the email again or ask for a new one." },
+    de: { h: "Neues Passwort wählen", p: "Mindestens 8 Zeichen. Danach bist du eingeloggt, und andere Geräte mit deinem Konto werden abgemeldet.", l1: "Neues Passwort", l2: "Wiederholen", b: "Passwort speichern", back: "Zurück zum Login", diff: "Die Passwörter stimmen nicht überein.", short: "Das Passwort braucht mindestens 8 Zeichen.", exp: "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere unter „Passwort vergessen?“ einen neuen an.", ok: "Passwort geändert ✓ Du wirst eingeloggt…", none: "Der Link ist unvollständig. Öffne ihn erneut aus der E-Mail oder fordere einen neuen an." },
+  }[lang];
+  ["h", "p", "l1", "l2", "b", "back"].forEach((k) => ($("#" + k).textContent = X[k])); document.title = X.h + " – dabei Deutsch";
+  const t = new URLSearchParams(location.search).get("t") || "";
+  history.replaceState(null, "", location.pathname + (t ? "?t=…" : ""));  // keep the token out of history and screenshots
+  const say = (txt, ok) => { $("#m").className = "msg " + (ok ? "ok" : "err"); $("#m").textContent = txt; };
+  if (!/^[a-f0-9]{64}$/.test(t)) { $("#f").classList.add("hide"); say(X.none); }
+  $("#f").onsubmit = async (e) => { e.preventDefault(); const a = $("#pw1").value, b = $("#pw2").value;
+    if (a.length < 8) return say(X.short); if (a !== b) return say(X.diff);
+    $("#b").disabled = true; const r = await post("/api/auth/reset", { t, password: a });
+    if (r.ok) { say(X.ok, true); $("#f").classList.add("hide"); setTimeout(() => location.replace("/app/"), 900); }
+    else { $("#b").disabled = false; say(r.code === "expired" ? X.exp : r.error || "…"); if (r.code === "expired") $("#f").classList.add("hide"); } };
+  await DD.mount();
+})();
+</script>
+</body>
+</html>

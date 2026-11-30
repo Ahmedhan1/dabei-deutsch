@@ -58,6 +58,9 @@
   const C = await DD.config();
   const BOOKS = (C.links && C.links.books) || "https://easydeutsch.pages.dev/";
   // WhatsApp text when the student has not picked a package yet: ask sales to recommend one (level only from the trainer-approved result)
+  const VX = {"ar": ["📧 أكّد إيميلك", "بعتنالك لينك تأكيد على {e}. التأكيد بيخليك تقدر تسترجع الباسورد لوحدك لو نسيته.", "ابعت اللينك تاني", "اتبعت ✓ شوف الإيميل (والـ Spam).", "إيميلك اتأكد ✓"], "en": ["📧 Confirm your email", "We sent a confirmation link to {e}. Confirming lets you reset your password yourself if you forget it.", "Send the link again", "Sent ✓ Check your inbox (and spam).", "Your email is confirmed ✓"], "de": ["📧 Bestätige deine E-Mail", "Wir haben einen Bestätigungslink an {e} geschickt. Damit kannst du dein Passwort selbst zurücksetzen.", "Link nochmal senden", "Gesendet ✓ Schau in dein Postfach (und Spam).", "Deine E-Mail ist bestätigt ✓"]}[lang];
+  const emailCard = () => (C.mail && ME.user.email && !ME.user.email_verified) ? `<div class="card" style="margin-bottom:14px;border-color:#C9D3F0;background:#F4F6FD"><h3 class="mt0">${VX[0]}</h3><p class="muted">${esc(VX[1]).replace("{e}", `<b class="de">${esc(ME.user.email)}</b>`)}</p><button class="btn soft sm" id="veR">${VX[2]}</button> <span class="small muted" id="veM"></span></div>` : "";
+  document.addEventListener("click", async (e) => { if (e.target.id !== "veR") return; e.target.disabled = true; const r = await post("/api/me/verify-email", {}); $("#veM").textContent = r.ok ? VX[3] : (r.error || "…"); });
   const subMsg = () => { const pl = ME.placement, lv = pl && pl.level ? pl.level + (pl.final && pl.final.start ? " · " + pl.final.start : "") : "";
     return { ar: `أهلاً، أنا ${ME.user.name} وعايز أشترك في dabei Deutsch.${lv ? ` نتيجة اختبار المستوى: ${lv}.` : ""} ممكن ترشحلي الباقة المناسبة وطرق الدفع؟`,
       en: `Hi, I'm ${ME.user.name} and I'd like to subscribe to dabei Deutsch.${lv ? ` My placement result: ${lv}.` : ""} Could you recommend the right package and payment options?`,
@@ -92,13 +95,13 @@
     async home() {
       if (!active) {
         const num = DD.salesNumber(C);
-        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + plCard() + trialCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
+        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + emailCard() + plCard() + trialCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
         return;
       }
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
       const ns = ME.next_session;
       V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="${esc(BOOKS)}" target="_blank" rel="noopener">${icon("book-2")} ${X.books}</a>`) +
-        plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
+        emailCard() + plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
         <div class="grid g2" style="margin-top:14px"><div class="card" style="display:flex;gap:18px;align-items:center"><div class="lvl-ring" style="--p:${pr}"><div>${pr}%<small>${X.progress}</small></div></div><div><h3 class="mt0">${X.progress} <span class="de">${esc(ME.level)}</span></h3><p class="muted mt0">${X.hwDone(ex.total - ex.open, ex.total)}</p>
           <button class="btn navy sm" data-go="${ex.open ? "hw" : "exam"}">${ex.open ? X.hw : X.exam}</button></div></div>
           <div class="card"><h3 class="mt0">${icon("calendar")} ${X.next}</h3>${ns ? `<p><b>${dt(ns.starts_at)}</b><br><span class="muted">${esc(ns.title || "")}</span></p>` : `<p class="muted">${X.none}</p>`}<p class="muted mt0">${X.sessUsed(e.sessions_used, e.sessions_total)}</p><button class="btn soft sm" data-go="sess">${X.sess}</button></div></div>
@@ -213,5 +216,6 @@
     $("#cpf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await post("/api/me/profile", { ...d, profile: 1 }); if (!r.ok) { $("#cpm").className = "msg err"; $("#cpm").textContent = r.error || "✗"; return; } location.reload(); };
     return;
   }
+  if (new URLSearchParams(location.search).get("verified")) { history.replaceState(null, "", "/app/" + location.hash); setTimeout(() => { const n = document.createElement("div"); n.className = "card"; n.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:999;background:#F1FBF5;border-color:#9ED9B8;font-weight:600"; n.textContent = VX[4]; document.body.appendChild(n); setTimeout(() => n.remove(), 5000); }, 300); }
   const start = location.hash.slice(1); go(views[start] && tabs.some((t) => t[0] === start) ? start : "home");
 })();

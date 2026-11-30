@@ -57,6 +57,41 @@ TIMING_LOADER = r'''
       document.querySelectorAll(".seg[data-i] .ts").forEach(b => { const m = location.hash.match(/^#k(\d+)/), ch = m && CH.find(c => c.kap == m[1]), s = ch && ch.transcript[b.closest(".seg").dataset.i]; if (s) { b.dataset.t = s.t; b.textContent = Math.floor(s.t / 60) + ":" + String(Math.floor(s.t % 60)).padStart(2, "0"); } });
     }).catch(() => {});'''
 
+# Progress sync with the account (server copy per licence key and book), merged on the device.
+SAVE_OLD = 'const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: keep in memory */ } };'
+SAVE_NEW = r"""const save = () => { S._t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: keep in memory */ } if (window.__egSync) window.__egSync(); };
+  // ---------- progress sync: every device of this licence sees the same progress ----------
+  (function () {
+    if (location.protocol === "file:") return;
+    const URL_ = "/api/progress?band=" + B.book.no, MAPS = ["ex", "cards", "notes", "opened", "cando", "done"];
+    let timer = null, dirty = false, ready = false;
+    const merge = (older, newer) => { const o = Object.assign({}, older, newer); MAPS.forEach(k => { o[k] = Object.assign({}, older[k] || {}, newer[k] || {}); }); o._t = Math.max(older._t || 0, newer._t || 0); return o; };
+    const push = (beacon) => {
+      if (!dirty || !ready) return; dirty = false;
+      const body = JSON.stringify({ data: S, updated: S._t || Date.now() });
+      if (beacon && navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([body], { type: "application/json" }))) return;
+      fetch(URL_, { method: "PUT", headers: { "Content-Type": "application/json" }, body, keepalive: body.length < 60000 }).then(r => { if (!r.ok && r.status !== 401 && r.status !== 403) dirty = true; }).catch(() => { dirty = true; });
+    };
+    window.__egSync = () => { dirty = true; clearTimeout(timer); timer = setTimeout(() => push(false), 4000); };
+    addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") push(true); });
+    addEventListener("pagehide", () => push(true));
+    fetch(URL_, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+      ready = true; if (!j || !j.ok) return;
+      const local = S._t || 0, server = j.data;
+      if (server && typeof server === "object") {
+        const m = local >= (j.updated || 0) ? merge(server, S) : merge(S, server);
+        const changedLocal = JSON.stringify(m) !== JSON.stringify(S), changedServer = JSON.stringify(m) !== JSON.stringify(server);
+        Object.keys(S).forEach(k => delete S[k]); Object.assign(S, m);
+        MAPS.forEach(k => { S[k] = S[k] || {}; });
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+        if (changedServer) { dirty = true; push(false); }
+        if (changedLocal && typeof route === "function") try { route(); } catch (e) {}
+      } else if (local) { dirty = true; push(false); }
+    }).catch(() => { ready = true; });
+  })();"""
+NOTICE_OLD = "All progress is saved in this browser only (localStorage). Clearing your browser data deletes it. You can export a backup file and import it on another device."
+NOTICE_NEW = "Your progress is saved in this browser and synced to your licence, so it appears on every device where you open your books. You can also export a backup file."
+
 
 def patch(js: str) -> str:
     n = len(PATTERN.findall(js))
@@ -71,6 +106,11 @@ def patch(js: str) -> str:
         js = js[:j] + TIMING_LOADER + js[j:]
     if js.count("player.seekTo(t, true)") == 1:
         js = js.replace("player.seekTo(t, true)", "player.seekTo(Math.max(0, t - 0.15), true)")
+    if "window.__egSync" not in js:
+        if js.count(SAVE_OLD) != 1:
+            raise SystemExit("app.js sync patch: save() not found exactly once")
+        js = js.replace(SAVE_OLD, SAVE_NEW)
+    js = js.replace(NOTICE_OLD, NOTICE_NEW)
     # German tab names in links (#k1/grammatik) open the right tab
     js = js.replace('if (ch) return renderChapter(ch, m[2] || "start"); }', 'if (ch) return renderChapter(ch, ({ grammatik: "grammar", wortschatz: "words", uebungen: "practice", "übungen": "practice", sprechen: "speak", transkript: "video" })[(m[2] || "").toLowerCase()] || m[2] || "start"); }')
     # unique names for the gap fields (every sentence has its own "Lücke 1")

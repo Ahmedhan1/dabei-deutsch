@@ -263,6 +263,7 @@ async function api(req, env, ctx, p) {
     pub.packages = await getPackages(env);
     pub.turnstile = env.TURNSTILE_SITEKEY || "";
     pub.google = env.GOOGLE_CLIENT_ID || "";
+    pub.mail = !!mailProvider(env);
     pub.ai = !!(s.ai.enabled && (env.GROQ_API_KEY || env.GEMINI_API_KEY || env.AI_MOCK));
     return json(pub, 200, { "Cache-Control": "public, max-age=60" });
   }
@@ -530,19 +531,89 @@ const DEFAULT_ASSIGNMENTS = {
 };
 
 // ---------- user session ----------
+// ---------- email (transactional only): Cloudflare Email Service REST, Resend or Brevo – whichever key is set ----------
+const SITE = "https://dabeideutsch.com";
+const mailProvider = (env) => env.MAIL_MOCK ? "mock" : env.CF_EMAIL_TOKEN ? "cloudflare" : env.RESEND_API_KEY ? "resend" : env.BREVO_API_KEY ? "brevo" : "";
+async function sendMail(env, to, kind, m) {
+  const prov = mailProvider(env), from = env.MAIL_FROM || "no-reply@dabeideutsch.com", fromName = "dabei Deutsch";
+  let status = "sent", error = "";
+  try {
+    if (!prov) throw new Error("no provider");
+    if (prov === "cloudflare") {
+      const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID || "4679bb21f13d7a85e83c68ea96972c34"}/email/sending/send`, { method: "POST", headers: { Authorization: "Bearer " + env.CF_EMAIL_TOKEN, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: `${fromName} <${from}>`, to, subject: m.subject, html: m.html, text: m.text }) });
+      const j = await r.json().catch(() => ({})); if (!r.ok || !j.success) throw new Error(`cloudflare ${r.status} ${((j.errors || [])[0] || {}).message || ""}`);
+    } else if (prov === "resend") {
+      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: `${fromName} <${from}>`, to: [to], subject: m.subject, html: m.html, text: m.text }) });
+      if (!r.ok) throw new Error(`resend ${r.status} ${(await r.text()).slice(0, 160)}`);
+    } else if (prov === "brevo") {
+      const r = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ sender: { email: from, name: fromName }, to: [{ email: to }], subject: m.subject, htmlContent: m.html, textContent: m.text }) });
+      if (!r.ok) throw new Error(`brevo ${r.status} ${(await r.text()).slice(0, 160)}`);
+    }
+  } catch (e) { status = "failed"; error = String(e.message || e).slice(0, 300); }
+  // the log never stores links or tokens, except in local test mode
+  await env.DB.prepare("INSERT INTO mail_log (created, to_addr, kind, provider, status, error, body) VALUES (?1,?2,?3,?4,?5,?6,?7)").bind(now(), to, kind, prov || "none", status, error, prov === "mock" ? m.text : null).run().catch(() => {});
+  return status === "sent";
+}
+const MAILT = {
+  ar: { dir: "rtl", hi: (n) => `أهلاً ${n}،`, vS: "أكّد إيميلك في dabei Deutsch", vB: "دوس على الزرار عشان تأكد إن الإيميل ده بتاعك. اللينك شغال 3 أيام.", vC: "تأكيد الإيميل",
+    rS: "إعادة تعيين الباسورد – dabei Deutsch", rB: "حد طلب تغيير باسورد حسابك. لو ده إنت دوس على الزرار واختار باسورد جديد. اللينك شغال ساعة واحدة ومرة واحدة بس.", rC: "اختار باسورد جديد",
+    no: "لو إنت مطلبتش ده، تجاهل الرسالة وحسابك هيفضل زي ما هو.", link: "لو الزرار مش شغال، انسخ اللينك ده:" },
+  en: { dir: "ltr", hi: (n) => `Hi ${n},`, vS: "Confirm your email – dabei Deutsch", vB: "Please confirm that this email address belongs to you. The link is valid for 3 days.", vC: "Confirm email",
+    rS: "Reset your password – dabei Deutsch", rB: "Someone asked to reset the password of your account. If it was you, choose a new password. The link works once and for one hour.", rC: "Choose a new password",
+    no: "If you didn't ask for this, ignore this email – your account stays unchanged.", link: "If the button doesn't work, copy this link:" },
+  de: { dir: "ltr", hi: (n) => `Hallo ${n},`, vS: "Bestätige deine E-Mail – dabei Deutsch", vB: "Bitte bestätige, dass diese E-Mail-Adresse dir gehört. Der Link gilt 3 Tage.", vC: "E-Mail bestätigen",
+    rS: "Passwort zurücksetzen – dabei Deutsch", rB: "Jemand möchte das Passwort deines Kontos zurücksetzen. Wenn du das warst, wähle ein neues Passwort. Der Link gilt einmal und eine Stunde.", rC: "Neues Passwort wählen",
+    no: "Wenn du das nicht angefordert hast, ignoriere diese E-Mail – dein Konto bleibt unverändert.", link: "Falls der Button nicht funktioniert, kopiere diesen Link:" },
+};
+function mailTpl(L, kind, name, link) {
+  const T = MAILT[L] || MAILT.ar, v = kind === "verify", e = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const subject = v ? T.vS : T.rS, bodyT = v ? T.vB : T.rB, cta = v ? T.vC : T.rC, hi = T.hi(name || "");
+  const html = `<!doctype html><html dir="${T.dir}"><body style="margin:0;background:#F3F5FA;font-family:Tahoma,Arial,sans-serif;color:#141B2D"><div style="max-width:520px;margin:0 auto;padding:28px 16px">
+<div style="background:#16213A;border-radius:14px 14px 0 0;padding:18px 22px;color:#fff;font:700 18px Arial">dabei <span style="color:#F2B705">Deutsch</span></div>
+<div style="background:#fff;border-radius:0 0 14px 14px;padding:24px 22px;line-height:1.7;font-size:15px" dir="${T.dir}"><p style="margin:0 0 10px">${e(hi)}</p><p style="margin:0 0 20px">${e(bodyT)}</p>
+<p style="margin:0 0 22px"><a href="${e(link)}" style="display:inline-block;background:#F2B705;color:#0B1222;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">${e(cta)}</a></p>
+<p style="margin:0 0 6px;color:#5D6678;font-size:13px">${e(T.link)}</p><p style="margin:0 0 18px;font-size:12px;word-break:break-all" dir="ltr"><a href="${e(link)}" style="color:#3D2FA8">${e(link)}</a></p>
+<p style="margin:0;color:#5D6678;font-size:13px">${e(T.no)}</p></div><p style="text-align:center;color:#8A93A6;font-size:12px;margin-top:14px">dabeideutsch.com</p></div></body></html>`;
+  const text = `${hi}\n\n${bodyT}\n\n${cta}: ${link}\n\n${T.no}\n\ndabei Deutsch · dabeideutsch.com`;
+  return { subject, html, text };
+}
+const sha256hex = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+async function newToken(env, uid, kind, email, ttlMs) {
+  const raw = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  await env.DB.prepare("UPDATE email_tokens SET used = ?3 WHERE user_id = ?1 AND kind = ?2 AND used IS NULL").bind(uid, kind, now()).run();
+  await env.DB.prepare("INSERT INTO email_tokens (hash, user_id, kind, email, created, expires) VALUES (?1,?2,?3,?4,?5,?6)").bind(await sha256hex(raw), uid, kind, email || "", now(), new Date(Date.now() + ttlMs).toISOString()).run();
+  return raw;
+}
+async function useToken(env, raw, kind) {
+  if (!/^[a-f0-9]{64}$/.test(String(raw || ""))) return null;
+  const t = await env.DB.prepare("SELECT * FROM email_tokens WHERE hash = ?1 AND kind = ?2").bind(await sha256hex(raw), kind).first();
+  if (!t || t.used || Date.parse(t.expires) < Date.now()) return null;
+  return t;
+}
+async function sendVerify(env, u, L) {
+  if (!u.email || u.email_verified || !mailProvider(env)) return false;
+  const raw = await newToken(env, u.id, "verify", u.email, 3 * 864e5);
+  return sendMail(env, u.email, "verify", mailTpl(L || u.lang || "ar", "verify", u.first_name || u.name, `${SITE}/api/auth/verify?t=${raw}`));
+}
 async function userSession(env, req) {
   const c = cookies(req).dds; if (!c) return null;
   const [exp, uid, s] = c.split(".");
   if (!exp || !s || !safeEq(await hmac(env.SECRET, `user:${exp}:${uid}`), s) || +exp < Date.now()) return null;
   const u = await env.DB.prepare("SELECT * FROM users WHERE id = ?1").bind(+uid).first();
-  return u && u.status !== "blocked" ? u : null;
+  if (!u || u.status === "blocked") return null;
+  // a session started before the last password change is no longer valid (issued = exp - 180 days)
+  if (u.pw_changed && +exp - 180 * 864e5 < Date.parse(u.pw_changed) - 2000) return null;
+  return u;
 }
 async function userCookie(env, uid) {
   const exp = Date.now() + 180 * 864e5;
   return `dds=${exp}.${uid}.${await hmac(env.SECRET, `user:${exp}:${uid}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${180 * 86400}`;
 }
 const PROFILE = ["first_name", "last_name", "birth_date", "birth_place", "country", "city"];
-const pub = (u) => ({ id: u.id, name: u.name, email: u.email, phone: u.phone, status: u.status, role: u.role, lang: u.lang, lic_key: u.status === "active" ? u.lic_key : null, ...Object.fromEntries(PROFILE.map((k) => [k, u[k] || ""])), complete: !!(u.phone && u.first_name && u.last_name && u.birth_date && u.country) });
+const pub = (u) => ({ id: u.id, name: u.name, email: u.email, email_verified: !!u.email_verified, phone: u.phone, status: u.status, role: u.role, lang: u.lang, lic_key: u.status === "active" ? u.lic_key : null, ...Object.fromEntries(PROFILE.map((k) => [k, u[k] || ""])), complete: !!(u.phone && u.first_name && u.last_name && u.birth_date && u.country) });
 const cleanDate = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : "");
 const profileVals = (b) => ({ first_name: str(b.first_name, 50), last_name: str(b.last_name, 50), birth_date: cleanDate(b.birth_date), birth_place: str(b.birth_place, 60), country: str(b.country, 60), city: str(b.city, 60) });
 async function hashPw(pw) { const salt = crypto.randomUUID(); return salt + ":" + (await pbkdf2(pw, salt)); }
@@ -588,6 +659,8 @@ async function readiness(env) {
   const groups = await q("SELECT COUNT(*) n FROM slots WHERE kind <> 'consult' AND starts_at > ?1", nowIso);
   if (!groups) out.push({ level: "warn", text: "مفيش سيشنز كلام جاية. الطلاب المشتركين مش هيلاقوا يحجزوا. ضيف سيشنز من «سيشن الكلام»." });
   if (s.flash && s.flash.active && !s.flash.ends_at) out.push({ level: "info", text: "عرض الافتتاح شغال من غير تاريخ انتهاء، فمفيش عدّاد تنازلي. حط تاريخ من «نصوص وإعدادات الموقع» لو عايز عدّاد." });
+  if (!mailProvider(env)) out.push({ level: "info", text: "الإيميلات مش متفعّلة: تأكيد الإيميل واسترجاع الباسورد الأوتوماتيك مستنيين مفتاح خدمة الإيميل. لحد ما يتفعّل، استرجاع الباسورد بيتم من الدعم على واتساب." });
+  else { const f = await q("SELECT COUNT(*) n FROM mail_log WHERE status = 'failed' AND created > ?1", new Date(Date.now() - 864e5).toISOString()); if (f) out.push({ level: "warn", text: `${f} إيميل فشل إرساله آخر 24 ساعة. راجع إعدادات خدمة الإيميل.` }); }
   if (!out.length) out.push({ level: "ok", text: "كل حاجة جاهزة للبيع ✓" });
   return out;
 }
@@ -635,7 +708,40 @@ async function studentApi(req, env, p, ctx) {
     const exists = await DB.prepare("SELECT id FROM users WHERE phone = ?1 OR (email <> '' AND email = ?2)").bind(phone, email || "-").first();
     if (exists) return json({ ok: false, error: Mfor(req, b).exists }, 409);
     const r = await DB.prepare("INSERT INTO users (created, name, phone, email, pass, lang, first_name, last_name, birth_date, birth_place, country, city) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12) RETURNING id").bind(now(), name, phone, email || null, await hashPw(pw), lang(b.lang), pv.first_name || name.split(" ")[0], pv.last_name || name.split(" ").slice(1).join(" "), pv.birth_date || null, pv.birth_place || null, pv.country || null, pv.city || null).first();
+    if (email) ctx.waitUntil(sendVerify(env, { id: r.id, email, email_verified: 0, first_name: pv.first_name, name, lang: lang(b.lang) }, lang(b.lang)).catch(() => {}));
     return json({ ok: true }, 200, { "Set-Cookie": await userCookie(env, r.id) });
+  }
+  // ----- email: confirm address, forgot / reset password -----
+  if (p === "/api/auth/verify" && Mth === "GET") {
+    const t = await useToken(env, new URL(req.url).searchParams.get("t"), "verify");
+    if (!t) return Response.redirect(SITE + "/account/?verify=failed", 302);
+    await DB.prepare("UPDATE email_tokens SET used = ?2 WHERE hash = ?1").bind(t.hash, now()).run();
+    await DB.prepare("UPDATE users SET email_verified = 1 WHERE id = ?1 AND email = ?2").bind(t.user_id, t.email).run();
+    return Response.redirect(SITE + "/app/?verified=1", 302);
+  }
+  if (p === "/api/auth/forgot" && Mth === "POST") {
+    if (await limited(env, "fg:" + ip, 10, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const b = await body(req, 2000), id = str(b.login, 120);
+    if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
+    if (!mailProvider(env)) return json({ ok: false, code: "nomail" }, 503);
+    const u = id ? await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone = ?1 OR email = ?2)").bind(normPhone(id), normEmail(id)).first() : null;
+    // same answer whether or not the account exists (nobody can probe for accounts)
+    if (u && u.email && !(await limited(env, "fgu:" + u.id, 3, 3600))) {
+      const raw = await newToken(env, u.id, "reset", u.email, 36e5);
+      ctx.waitUntil(sendMail(env, u.email, "reset", mailTpl(lang(b.lang) || u.lang, "reset", u.first_name || u.name, `${SITE}/account/reset/?t=${raw}`)));
+    }
+    return json({ ok: true });
+  }
+  if (p === "/api/auth/reset" && Mth === "POST") {
+    if (await limited(env, "rs:" + ip, 20, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const b = await body(req, 2000), pw = String(b.password || "");
+    if (pw.length < 8) return json({ ok: false, error: Mfor(req, b).reg }, 400);
+    const t = await useToken(env, b.t, "reset");
+    if (!t) return json({ ok: false, code: "expired" }, 400);
+    await DB.prepare("UPDATE email_tokens SET used = ?2 WHERE user_id = ?1 AND kind = 'reset' AND used IS NULL").bind(t.user_id, now()).run();
+    const changed = now();
+    await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3, email_verified = CASE WHEN email = ?4 THEN 1 ELSE email_verified END WHERE id = ?1").bind(t.user_id, await hashPw(pw), changed, t.email).run();
+    return json({ ok: true }, 200, { "Set-Cookie": await userCookie(env, t.user_id) });
   }
   if (p === "/api/auth/login" && Mth === "POST") {
     if (await limited(env, "login:" + ip, 40, 900)) return json({ ok: false, error: msg(req, "many") }, 429);
@@ -652,6 +758,7 @@ async function studentApi(req, env, p, ctx) {
     let u = await DB.prepare("SELECT * FROM users WHERE google_sub = ?1 OR (email <> '' AND email = ?2)").bind(t.sub, normEmail(t.email)).first();
     if (!u) u = await DB.prepare("INSERT INTO users (created, name, email, google_sub, lang, first_name, last_name) VALUES (?1,?2,?3,?4,?5,?6,?7) RETURNING *").bind(now(), str(t.name || t.email, 80), normEmail(t.email), t.sub, lang(b.lang), str(t.given_name, 50) || null, str(t.family_name, 50) || null).first();
     else if (!u.google_sub) await DB.prepare("UPDATE users SET google_sub = ?2 WHERE id = ?1").bind(u.id, t.sub).run();
+    await DB.prepare("UPDATE users SET email_verified = 1 WHERE id = ?1 AND email = ?2").bind(u.id, normEmail(t.email)).run();  // Google already verified it
     return json({ ok: true, needPhone: !u.phone }, 200, { "Set-Cookie": await userCookie(env, u.id) });
   }
   if (p === "/api/auth/logout") return json({ ok: true }, 200, { "Set-Cookie": "dds=; Path=/; Max-Age=0" });
@@ -705,12 +812,19 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/me/profile" && Mth === "POST") {
     const b = await body(req, 3000), phone = normPhone(b.phone);
-    if (b.password) { if (String(b.password).length < 8) return json({ ok: false, error: M[u.lang || "ar"].reg }, 400); await DB.prepare("UPDATE users SET pass = ?2 WHERE id = ?1").bind(u.id, await hashPw(String(b.password))).run(); }
+    let newCookie = null;
+    if (b.password) { if (String(b.password).length < 8) return json({ ok: false, error: M[u.lang || "ar"].reg }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(String(b.password)), now()).run(); newCookie = await userCookie(env, u.id); }
     if (phone && phone.length >= 8 && phone !== u.phone) { const ex = await DB.prepare("SELECT id FROM users WHERE phone = ?1 AND id <> ?2").bind(phone, u.id).first(); if (ex) return json({ ok: false, error: M[u.lang || "ar"].exists }, 409); await DB.prepare("UPDATE users SET phone = ?2 WHERE id = ?1").bind(u.id, phone).run(); }
     if (b.lang) await DB.prepare("UPDATE users SET lang = ?2 WHERE id = ?1").bind(u.id, lang(b.lang)).run();
     if (b.profile) { const pv = profileVals(b); if (!pv.first_name || !pv.last_name) return json({ ok: false, error: M[u.lang || "ar"].reg }, 400);
       await DB.prepare("UPDATE users SET first_name = ?2, last_name = ?3, birth_date = ?4, birth_place = ?5, country = ?6, city = ?7, name = ?8 WHERE id = ?1").bind(u.id, pv.first_name, pv.last_name, pv.birth_date || null, pv.birth_place || null, pv.country || null, pv.city || null, `${pv.first_name} ${pv.last_name}`).run(); }
-    return json({ ok: true });
+    return json({ ok: true }, 200, newCookie ? { "Set-Cookie": newCookie } : {});
+  }
+  if (p === "/api/me/verify-email" && Mth === "POST") {
+    if (!u.email || u.email_verified) return json({ ok: true, already: true });
+    if (!mailProvider(env)) return json({ ok: false, code: "nomail" }, 503);
+    if (await limited(env, "ve:" + u.id, 3, 3600)) return json({ ok: false, error: M[u.lang || "ar"].many }, 429);
+    return json({ ok: await sendVerify(env, u, u.lang) });
   }
   if (p === "/api/me/leaderboard") {
     const month = new Date().toISOString().slice(0, 7);

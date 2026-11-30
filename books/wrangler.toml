@@ -11,6 +11,11 @@ routes = [
 
 rules = [ { type = "Text", globs = ["**/*.html"], fallthrough = false } ]
 
+# progress sync of the books (table book_progress in the dabei database)
+d1_databases = [
+  { binding = "PDB", database_name = "dabei", database_id = "efae6fd4-0a6c-4c20-abb7-06e98e42455d" },
+]
+
 kv_namespaces = [
   { binding = "BOOKS", id = "300c649da8424f6e86522549cb0b89f4" },
   { binding = "LIC",   id = "17a4d70090de4f6ebdebd0bcf622b5d2" },
