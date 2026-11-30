@@ -394,10 +394,31 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     async trainers() {
       const T = await api("trainers");
       V.innerHTML = `<h2>الترينرز</h2><p class="muted">الترينر بيدخل من نفس صفحة الأدمن بالإيميل والباسورد، وبيشوف طلابه بس: طابور التصحيح، والرسايل، والسيشنز.</p>
-        <table class="t"><tr><th>الاسم</th><th>الإيميل</th><th>الرقم</th><th>طلاب</th><th></th></tr>${T.map((t) => `<tr><td>${esc(t.name)}</td><td class="de">${esc(t.email)}</td><td class="de">${esc(t.phone || "")}</td><td>${t.students}</td><td>${t.status === "active" ? `<button class="btn soft sm" data-tdel="${t.id}">إيقاف</button>` : "⛔"}</td></tr>`).join("") || "<tr><td colspan=5 class='muted'>مفيش ترينرز.</td></tr>"}</table>
-        <div class="card" style="margin-top:14px"><b>+ ترينر جديد</b><div class="row2"><input class="f" id="tn" placeholder="الاسم"><input class="f de" id="tp" placeholder="رقم الموبايل"><input class="f de" id="te" placeholder="الإيميل"><input class="f" id="tpw" placeholder="باسورد (10 حروف على الأقل)"></div><button class="btn navy" id="tadd" style="margin-top:10px">أضف</button> <span class="msg" id="tm"></span></div>`;
-      $("#tadd").onclick = async () => { const r = await api("trainers", { method: "POST", body: { name: $("#tn").value, phone: $("#tp").value, email: $("#te").value, password: $("#tpw").value } }); $("#tm").textContent = r.ok ? "اتضاف ✓" : r.error; if (r.ok) setTimeout(() => views.trainers(), 500); };
-      V.onclick = async (e) => { if (e.target.dataset.tdel) { await api("trainers", { method: "POST", body: { delete: e.target.dataset.tdel } }); views.trainers(); } };
+        <table class="t"><tr><th>الاسم</th><th>الإيميل</th><th>الرقم</th><th>طلاب</th><th>الحالة</th><th></th></tr>${T.map((t) => `<tr><td>${esc(t.name)}</td><td class="de">${esc(t.email)}</td><td class="de">${esc(t.phone || "")}</td><td>${t.students}</td><td>${t.status === "active" ? "✅ شغال" : "⛔ موقوف"}</td><td style="white-space:nowrap"><button class="btn soft sm" data-tedit="${t.id}">تعديل</button> ${t.status === "active" ? `<button class="btn soft sm" data-tdel="${t.id}">إيقاف</button>` : `<button class="btn navy sm" data-ton="${t.id}">تشغيل</button>`}</td></tr>`).join("") || "<tr><td colspan=6 class='muted'>مفيش ترينرز.</td></tr>"}</table>
+        <div class="card" style="margin-top:14px" id="tcard"><b id="ttl">+ ترينر جديد</b><div class="row2"><input class="f" id="tn" placeholder="الاسم"><input class="f de" id="tp" placeholder="رقم الموبايل"><input class="f de" id="te" placeholder="الإيميل"><input class="f" id="tpw" placeholder="باسورد (10 حروف على الأقل)"></div><button class="btn navy" id="tadd" style="margin-top:10px">أضف</button> <button class="btn soft hide" id="tcan" style="margin-top:10px">رجوع لإضافة ترينر جديد</button> <span class="msg" id="tm"></span> <button class="btn soft sm hide" id="tpro" style="margin-top:8px"></button></div>`;
+      let editId = 0, clash = null;
+      const form = () => ({ name: $("#tn").value, phone: $("#tp").value, email: $("#te").value, password: $("#tpw").value });
+      const setEdit = (t) => { editId = t ? t.id : 0; clash = null; $("#tpro").classList.add("hide"); $("#tm").textContent = "";
+        $("#ttl").textContent = t ? "✏️ تعديل الترينر: " + t.name : "+ ترينر جديد"; $("#tadd").textContent = t ? "احفظ التعديل" : "أضف"; $("#tcan").classList.toggle("hide", !t);
+        $("#tn").value = t ? t.name || "" : ""; $("#tp").value = t ? t.phone || "" : ""; $("#te").value = t ? t.email || "" : ""; $("#tpw").value = "";
+        $("#tpw").placeholder = t ? "باسورد جديد (سيبه فاضي لو مش عاوز تغيّره)" : "باسورد (10 حروف على الأقل)"; if (t) { $("#tcard").scrollIntoView({ behavior: "smooth" }); $("#tn").focus(); } };
+      $("#tcan").onclick = () => setEdit(null);
+      $("#tadd").onclick = async () => {
+        const r = await api("trainers", { method: "POST", body: { ...form(), ...(editId ? { edit: editId } : {}) } }).catch((e) => ({ ok: false, error: e.message }));
+        $("#tm").textContent = r.ok ? (editId ? "اتحفظ ✓" : "اتضاف ✓") : r.error || "حصلت مشكلة";
+        clash = !r.ok && r.clash && r.clash.role === "student" ? r.clash : null;
+        $("#tpro").classList.toggle("hide", !clash); if (clash) $("#tpro").textContent = `حوّل حساب «${clash.name || "الطالب"}» لترينر بالبيانات دي`;
+        if (r.ok) setTimeout(() => views.trainers(), 500);
+      };
+      $("#tpro").onclick = async () => {
+        if (!clash || !(await ask(`حساب «${clash.name || "الطالب"}» هيبقى ترينر ومش هيقدر يدخل كطالب تاني. موافق؟`))) return;
+        const r = await api("trainers", { method: "POST", body: { ...form(), promote: clash.id } }).catch((e) => ({ ok: false, error: e.message }));
+        $("#tm").textContent = r.ok ? "بقى ترينر ✓" : r.error || "حصلت مشكلة"; if (r.ok) setTimeout(() => views.trainers(), 500);
+      };
+      V.onclick = async (e) => { const d = e.target.dataset;
+        if (d.tedit) setEdit(T.find((t) => t.id == d.tedit));
+        else if (d.tdel) { if (await ask("توقف الترينر ده؟ مش هيقدر يدخل لحد ما تشغّله تاني.")) { await api("trainers", { method: "POST", body: { delete: d.tdel } }); views.trainers(); } }
+        else if (d.ton) { await api("trainers", { method: "POST", body: { activate: d.ton } }); views.trainers(); } };
     },
     async account() {
       V.innerHTML = `<h2>الحساب</h2><div class="card" style="max-width:480px"><b>تغيير الباسورد</b><label class="f">الباسورد الجديد (10 حروف على الأقل)</label><input class="f" type="password" id="np" autocomplete="new-password"><button class="btn navy" id="cp" style="margin-top:10px">غيّر</button> <span class="msg" id="cm"></span><hr style="margin:18px 0;border:0;border-top:1px solid var(--line)"><button class="btn soft" id="lo">تسجيل خروج</button></div>`;

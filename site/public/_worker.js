@@ -1171,9 +1171,33 @@ async function staffApi(req, env, p, staff) {
     if (Mth === "GET") return json((await DB.prepare("SELECT id, name, phone, email, status, (SELECT COUNT(*) FROM users s WHERE s.trainer_id = users.id) students FROM users WHERE role = 'trainer'").all()).results);
     const b = await body(req, 4000);
     if (b.delete) { await DB.prepare("UPDATE users SET status = 'blocked' WHERE id = ?1 AND role = 'trainer'").bind(int(b.delete)).run(); return json({ ok: true }); }
-    const email = normEmail(b.email), pw = String(b.password || "");
-    if (str(b.name, 80).length < 2 || !email || pw.length < 10) return json({ ok: false, error: "الاسم والإيميل والباسورد (10 حروف) مطلوبين" }, 400);
-    try { await DB.prepare("INSERT INTO users (created, role, name, phone, email, pass, status) VALUES (?1,'trainer',?2,?3,?4,?5,'active')").bind(now(), str(b.name, 80), normPhone(b.phone) || null, email, await hashPw(pw)).run(); }
+    if (b.activate) { await DB.prepare("UPDATE users SET status = 'active' WHERE id = ?1 AND role = 'trainer'").bind(int(b.activate)).run(); return json({ ok: true }); }
+    const email = normEmail(b.email), pw = String(b.password || ""), name = str(b.name, 80), phone = normPhone(b.phone) || null;
+    const editId = int(b.edit || b.promote || 0);
+    // who else already uses this email or number (the unique index would refuse it)
+    const clash = await DB.prepare("SELECT id, role, name, status FROM users WHERE id <> ?3 AND ((?1 <> '' AND email = ?1) OR (?2 IS NOT NULL AND phone = ?2)) LIMIT 1").bind(email || "", phone, editId).first();
+    const who = (c) => `${c.role === "trainer" ? "ترينر" : c.role === "admin" ? "أدمن" : "طالب"} اسمه «${c.name || "بدون اسم"}»${c.status === "blocked" ? " (موقوف)" : ""}`;
+    if (b.edit) {
+      const t = await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer'").bind(editId).first();
+      if (!t) return json({ ok: false, error: "الترينر ده مش موجود" }, 404);
+      if (name.length < 2 || !email) return json({ ok: false, error: "الاسم والإيميل مطلوبين" }, 400);
+      if (pw && pw.length < 10) return json({ ok: false, error: "الباسورد الجديد لازم 10 حروف على الأقل (أو سيبه فاضي)" }, 400);
+      if (clash) return json({ ok: false, error: `الإيميل أو الرقم ده مستخدم في حساب ${who(clash)}` }, 409);
+      await DB.prepare("UPDATE users SET name = ?2, phone = ?3, email = ?4 WHERE id = ?1").bind(editId, name, phone, email).run();
+      if (pw) await DB.prepare("UPDATE users SET pass = ?2 WHERE id = ?1").bind(editId, await hashPw(pw)).run();
+      return json({ ok: true });
+    }
+    if (name.length < 2 || !email || pw.length < 10) return json({ ok: false, error: "الاسم والإيميل والباسورد (10 حروف) مطلوبين" }, 400);
+    if (b.promote) {
+      // turn an existing student account into a trainer (the owner confirmed it in the panel)
+      const u = await DB.prepare("SELECT id, role FROM users WHERE id = ?1 AND role = 'student'").bind(editId).first();
+      if (!u) return json({ ok: false, error: "الحساب ده مش حساب طالب" }, 400);
+      if (clash) return json({ ok: false, error: `الإيميل أو الرقم ده مستخدم كمان في حساب ${who(clash)}` }, 409);
+      await DB.prepare("UPDATE users SET role = 'trainer', status = 'active', trainer_id = NULL, name = ?2, phone = ?3, email = ?4, pass = ?5 WHERE id = ?1").bind(editId, name, phone, email, await hashPw(pw)).run();
+      return json({ ok: true });
+    }
+    if (clash) return json({ ok: false, error: `الإيميل أو الرقم ده مستخدم في حساب ${who(clash)}.` + (clash.role === "trainer" ? " عدّله من زرار «تعديل» في الجدول" + (clash.status === "blocked" ? " أو رجّعه بزرار «تشغيل»." : ".") : ""), clash: { id: clash.id, role: clash.role, name: clash.name } }, 409);
+    try { await DB.prepare("INSERT INTO users (created, role, name, phone, email, pass, status) VALUES (?1,'trainer',?2,?3,?4,?5,'active')").bind(now(), name, phone, email, await hashPw(pw)).run(); }
     catch { return json({ ok: false, error: "الإيميل أو الرقم مستخدم قبل كده" }, 409); }
     return json({ ok: true });
   }
