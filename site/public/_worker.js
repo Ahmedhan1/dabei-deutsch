@@ -59,7 +59,7 @@ const DEFAULT_SETTINGS = {
     ],
     discounts: { 2: 10, 3: 15, 4: 20 },
   },
-  ai: { enabled: true, order: ["groq", "gemini"], groq_model: "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b", gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash", whisper_model: "whisper-large-v3-turbo,whisper-large-v3", daily_cap: 3000, chat: true },
+  ai: { enabled: true, order: ["groq", "openrouter", "gemini"], openrouter_model: "", groq_model: "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b", gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash", whisper_model: "whisper-large-v3-turbo,whisper-large-v3", daily_cap: 3000, chat: true },
   signature: { img: "", name: "", title: "" },
   links: { books: "https://books.dabeideutsch.com/" },
   alerts: { email: "" },
@@ -97,7 +97,7 @@ const DEFAULT_PACKAGES = [
 async function getSettings(env) {
   const rows = (await env.DB.prepare("SELECT key, value FROM settings").all()).results || [];
   const s = structuredClone(DEFAULT_SETTINGS);
-  for (const r of rows) { try { s[r.key] = JSON.parse(r.value); } catch {} }
+  for (const r of rows) { if (r.key === "ai_keys") continue; try { s[r.key] = JSON.parse(r.value); } catch {} }  // API keys never leave the server
   if (s.ai.groq_model === "openai/gpt-oss-120b") s.ai.groq_model = DEFAULT_SETTINGS.ai.groq_model;
   if (s.ai.whisper_model === "whisper-large-v3-turbo") s.ai.whisper_model = DEFAULT_SETTINGS.ai.whisper_model;
   if (/llama-3\.3|^gemini-2\.5-flash$/.test(String(s.ai.groq_model) + "|" + String(s.ai.gemini_model))) { s.ai.groq_model = DEFAULT_SETTINGS.ai.groq_model; s.ai.gemini_model = DEFAULT_SETTINGS.ai.gemini_model; }
@@ -173,14 +173,14 @@ async function capacity(env, fresh) {
     let disk = {}; try { disk = await (await env.HOST.fetch("http://host/disk")).json(); } catch {}
     return [
       M("disk", "مساحة السيرفر (قاعدة البيانات + الكتب + التسجيلات)", disk.disk_used || 0, disk.disk_total || 0, "بايت", "امسح النسخ الاحتياطية القديمة من /opt/dabei/backups أو كبّر مساحة السيرفر من لوحة شركة الاستضافة."),
-      M("tok", "التصحيح الفوري النهارده (توكنز)", tok, LIMITS.tok_per_model * models, "توكن", "عند 90% الأسئلة السريعة بتتقفل لوحدها والتصحيح بيكمل للواجبات. دائمًا: فعّل الدفع في Groq أو ضيف حساب Groq تاني."),
+      M("tok", "التصحيح الفوري النهارده (توكنز، Groq)", tok, await tokCap(env, s.ai), "توكن", "عند 90% الأسئلة السريعة بتتقفل لوحدها والتصحيح بيكمل للواجبات. دائمًا: ضيف مفتاح Groq تاني من «التصحيح الفوري (إعدادات)» أو فعّل الدفع في Groq."),
       M("mail_day", "إيميلات النهارده", mailD, LIMITS.mail_day, "إيميل", "عند 95 إيميل الإيميلات التأكيدية بتقف ويفضل استرجاع الباسورد شغال. دائمًا: خطة Resend أعلى."),
       M("mail_month", "إيميلات الشهر ده", mailM, LIMITS.mail_month, "إيميل", "خطة Resend أعلى أو مزوّد تاني."),
     ];
   }
   return [
     M("req", "طلبات السيرفر النهارده (الموقع + الكتب، تقديري)", req, LIMITS.req, "طلب", "مؤقتًا: اقفل الأسئلة السريعة من «التصحيح الفوري (إعدادات)». دائمًا: خطة Workers Paid (5$) أو انقل لسيرفر بأداة النقل."),
-    M("tok", "التصحيح الفوري النهارده (توكنز)", tok, LIMITS.tok_per_model * models, "توكن", "عند 90% الأسئلة السريعة بتتقفل لوحدها والتصحيح بيكمل للواجبات. دائمًا: فعّل الدفع في Groq (أقل من دولار لكل 1000 تصحيح) أو ضيف حساب Groq تاني."),
+    M("tok", "التصحيح الفوري النهارده (توكنز، Groq)", tok, await tokCap(env, s.ai), "توكن", "عند 90% الأسئلة السريعة بتتقفل لوحدها والتصحيح بيكمل للواجبات، ولو فيه OpenRouter أو Gemini بيكملوا بعد Groq. دائمًا: ضيف مفتاح Groq تاني من «التصحيح الفوري (إعدادات)» أو فعّل الدفع في Groq."),
     M("mail_day", "إيميلات النهارده", mailD, LIMITS.mail_day, "إيميل", "عند 95 إيميل الإيميلات التأكيدية بتقف ويفضل استرجاع الباسورد شغال. دائمًا: خطة Resend أعلى."),
     M("mail_month", "إيميلات الشهر ده", mailM, LIMITS.mail_month, "إيميل", "خطة Resend أعلى أو مزوّد تاني (المفتاح بيتغيّر من الإعدادات)."),
     M("d1", "حجم قاعدة البيانات", d1, LIMITS.d1_bytes, "بايت", "امسح السجلات القديمة (hits وmail_log) أو انقل لسيرفر بأداة النقل."),
@@ -200,52 +200,107 @@ async function checkAlarms(env, caps) {
   }
   return hot;
 }
-const tokenPct = async (env, cfg) => { const models = String(cfg.groq_model || "").split(",").filter((x) => x.trim()).length || 1; return (await meterGet(env, "tok")) / (LIMITS.tok_per_model * models); };
+const tokCap = async (env, cfg) => (String(cfg.groq_model || "").split(",").filter((x) => x.trim()).length || 1) * Math.max(1, (await aiKeys(env)).groq.length) * LIMITS.tok_per_model;
+const tokenPct = async (env, cfg) => (await meterGet(env, "tok")) / (await tokCap(env, cfg));
 async function aiBudget(env, cfg) {
   const day = new Date().toISOString().slice(0, 10);
   const r = await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n").bind("ai:" + day, Math.floor(Date.now() / 1000) + 172800).first();
   return r.n <= (cfg.daily_cap || 3000);
 }
+// ---------- API keys: several per provider (Cloudflare secrets + keys added in the admin panel) ----------
+// Secrets: GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY (each may hold several keys separated by commas),
+// plus GROQ_API_KEY_2 … _9 etc. Admin keys live in settings row "ai_keys" and are never sent to the browser.
+const PROVIDERS = ["groq", "openrouter", "gemini"];
+const ENV_NAME = { groq: "GROQ_API_KEY", gemini: "GEMINI_API_KEY", openrouter: "OPENROUTER_API_KEY" };
+let KEYC = { at: 0, v: null };
+async function adminKeys(env) {
+  const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'ai_keys'").first().catch(() => null);
+  let v = {}; try { v = r ? JSON.parse(r.value) : {}; } catch {}
+  for (const pv of PROVIDERS) v[pv] = Array.isArray(v[pv]) ? v[pv] : [];
+  return v;
+}
+async function aiKeys(env) {
+  if (KEYC.v && Date.now() - KEYC.at < 30000) return KEYC.v;
+  const db = await adminKeys(env), out = {};
+  for (const pv of PROVIDERS) {
+    const envKeys = [];
+    for (const n of [ENV_NAME[pv], ...[2, 3, 4, 5, 6, 7, 8, 9].map((i) => ENV_NAME[pv] + "_" + i)]) String(env[n] || "").split(",").map((x) => x.trim()).filter(Boolean).forEach((k) => envKeys.push(k));
+    out[pv] = [...new Set([...envKeys, ...db[pv].filter((k) => k.on !== false).map((k) => k.key)])];
+  }
+  KEYC = { at: Date.now(), v: out };
+  return out;
+}
+const aiReady = async (env) => { if (env.AI_MOCK) return true; const k = await aiKeys(env); return PROVIDERS.some((p) => k[p].length); };
+// a key that hit its limit (429) rests a minute, a rejected key (401/403) an hour – in this isolate
+const REST = new Map();
+const restKey = (k, ms) => REST.set(k, Date.now() + ms);
+function keyOrder(keys) {
+  const free = keys.filter((k) => (REST.get(k) || 0) < Date.now()), busy = keys.filter((k) => !free.includes(k));
+  const off = free.length ? Math.floor(Math.random() * free.length) : 0;   // spread the load over the keys
+  return [...free.slice(off), ...free.slice(0, off), ...busy];
+}
+async function tryKeys(keys, label, errors, call) {
+  for (const k of keyOrder(keys)) {
+    const r = await call(k);
+    if (r.ok) return r;
+    if (r.status === 429) restKey(k, 60000); else if (r.status === 401 || r.status === 403) restKey(k, 3600000);
+    errors.push(`${label} …${k.slice(-4)} ${r.status}`);
+    if (r.status !== 429 && r.status !== 401 && r.status !== 403 && r.status < 500) break;  // other errors: the next key would fail the same way
+  }
+  return null;
+}
+const openAiBody = (model, system, turns, wantJson, extra = {}) => JSON.stringify({ model, temperature: 0.3, max_tokens: 1800, messages: [{ role: "system", content: system }, ...turns], ...(wantJson ? { response_format: { type: "json_object" } } : {}), ...extra });
+
 async function llm(env, cfg, system, turns, wantJson) {
   if (env.AI_MOCK) return mockAI(system, wantJson);
-  const errors = [];
-  for (const prov of cfg.order || ["groq", "gemini"]) {
+  const errors = [], K = await aiKeys(env);
+  const models = (v) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const order = [...new Set([...(cfg.order || PROVIDERS), ...PROVIDERS])];
+  for (const prov of order) {
     try {
-      if (prov === "groq" && env.GROQ_API_KEY) for (const gq of String(cfg.groq_model || "").split(",").map((x) => x.trim()).filter(Boolean)) try {
-        const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({ model: gq, temperature: 0.3, max_tokens: 1800, messages: [{ role: "system", content: system }, ...turns], ...(wantJson ? { response_format: { type: "json_object" } } : {}) }) });
-        if (!r.ok) throw new Error("groq " + gq + " " + r.status);
+      if (prov === "groq" && K.groq.length) for (const gq of models(cfg.groq_model)) {
+        const r = await tryKeys(K.groq, "groq " + gq, errors, (k) => fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" }, body: openAiBody(gq, system, turns, wantJson) }));
+        if (!r) continue;
         const jj = await r.json(), txt = jj.choices[0].message.content;
         if (jj.usage && jj.usage.total_tokens) meter(env, "tok", jj.usage.total_tokens).catch(() => {});
-        if (wantJson) { let ok = null; try { ok = parseJson(txt); } catch {} if (!ok) throw new Error("groq " + gq + " bad json"); }
+        if (wantJson) { let ok = null; try { ok = parseJson(txt); } catch {} if (!ok) { errors.push("groq " + gq + " bad json"); continue; } }
         return { text: txt, provider: "groq:" + gq };
-      } catch (e) { errors.push(String(e.message || e)); }
-      if (prov === "gemini" && env.GEMINI_API_KEY) for (const gm of String(cfg.gemini_model || "").split(",").map((x) => x.trim()).filter(Boolean)) try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent`, { method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "Content-Type": "application/json" },
+      }
+      if (prov === "openrouter" && K.openrouter.length) for (const om of models(cfg.openrouter_model)) {
+        const r = await tryKeys(K.openrouter, "openrouter " + om, errors, (k) => fetch("https://openrouter.ai/api/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json", "HTTP-Referer": SITE, "X-Title": "dabei Deutsch" }, body: openAiBody(om, system, turns, wantJson) }));
+        if (!r) continue;
+        const jj = await r.json(), txt = jj.choices && jj.choices[0] && jj.choices[0].message && jj.choices[0].message.content;
+        if (!txt) { errors.push("openrouter " + om + " empty"); continue; }
+        if (wantJson) { let ok = null; try { ok = parseJson(txt); } catch {} if (!ok) { errors.push("openrouter " + om + " bad json"); continue; } }
+        return { text: txt, provider: "openrouter:" + om };
+      }
+      if (prov === "gemini" && K.gemini.length) for (const gm of models(cfg.gemini_model)) {
+        const r = await tryKeys(K.gemini, "gemini " + gm, errors, (k) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent`, { method: "POST", headers: { "x-goog-api-key": k, "Content-Type": "application/json" },
           body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: turns.map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.content }] })),
-            generationConfig: { temperature: 0.3, maxOutputTokens: 1800, ...(wantJson ? { responseMimeType: "application/json" } : {}) } }) });
-        if (!r.ok) throw new Error("gemini " + gm + " " + r.status);
+            generationConfig: { temperature: 0.3, maxOutputTokens: 1800, ...(wantJson ? { responseMimeType: "application/json" } : {}) } }) }));
+        if (!r) continue;
         const j = await r.json();
         return { text: j.candidates[0].content.parts.map((p) => p.text || "").join(""), provider: "gemini:" + gm };
-      } catch (e) { errors.push(String(e.message || e)); }
+      }
     } catch (e) { errors.push(String(e.message || e)); }
   }
   throw new Error("no AI provider: " + errors.join("; "));
 }
 async function stt(env, cfg, blob, type) {
   if (env.AI_MOCK) return "Ich heiße Sara und ich komme aus Kairo. Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.";
-  if (env.GROQ_API_KEY) {
+  const K = await aiKeys(env), errors = [];
+  if (K.groq.length) {
     for (const wm of String(cfg.whisper_model || "whisper-large-v3-turbo").split(",").map((x) => x.trim()).filter(Boolean)) {
-    const fd = new FormData(); fd.append("file", new File([blob], "audio." + (type.split("/")[1] || "webm"), { type })); fd.append("model", wm); fd.append("language", "de"); fd.append("response_format", "json");
-    const r = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY }, body: fd });
-    if (r.ok) return (await r.json()).text || "";
+    const r = await tryKeys(K.groq, "whisper " + wm, errors, (k) => { const fd = new FormData(); fd.append("file", new File([blob], "audio." + (type.split("/")[1] || "webm"), { type })); fd.append("model", wm); fd.append("language", "de"); fd.append("response_format", "json");
+      return fetch("https://api.groq.com/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + k }, body: fd }); });
+    if (r) return (await r.json()).text || "";
     }
   }
-  if (env.GEMINI_API_KEY) {
+  if (K.gemini.length) {
     const b = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${String(cfg.gemini_model).split(",")[0].trim()}:generateContent`, { method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ role: "user", parts: [{ inline_data: { mime_type: type, data: btoa(s) } }, { text: "Transcribe this German speech exactly. Output only the transcript." }] }] }) });
-    if (r.ok) { const j = await r.json(); return j.candidates[0].content.parts.map((p) => p.text || "").join("").trim(); }
+    const r = await tryKeys(K.gemini, "gemini stt", errors, (k) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${String(cfg.gemini_model).split(",")[0].trim()}:generateContent`, { method: "POST", headers: { "x-goog-api-key": k, "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ inline_data: { mime_type: type, data: btoa(s) } }, { text: "Transcribe this German speech exactly. Output only the transcript." }] }] }) }));
+    if (r) { const j = await r.json(); return j.candidates[0].content.parts.map((p) => p.text || "").join("").trim(); }
   }
   throw new Error("no speech-to-text provider");
 }
@@ -317,7 +372,7 @@ async function api(req, env, ctx, p) {
     pub.turnstile = env.TURNSTILE_SITEKEY || "";
     pub.google = env.GOOGLE_CLIENT_ID || "";
     pub.mail = !!mailProvider(env);
-    pub.ai = !!(s.ai.enabled && (env.GROQ_API_KEY || env.GEMINI_API_KEY || env.AI_MOCK));
+    pub.ai = !!(s.ai.enabled && (await aiReady(env)));
     return json(pub, 200, { "Cache-Control": "public, max-age=60" });
   }
 
@@ -355,7 +410,7 @@ async function api(req, env, ctx, p) {
   // ----- AI -----
   if (p.startsWith("/api/ai/") && Mth === "POST") {
     const s = await getSettings(env), cfg = s.ai || DEFAULT_SETTINGS.ai, b = await body(req, 60000), L = lang(b.lang);
-    if (!cfg.enabled || !(env.GROQ_API_KEY || env.GEMINI_API_KEY || env.AI_MOCK)) return json({ ok: false, error: msg(req, "ai") }, 503);
+    if (!cfg.enabled || !(await aiReady(env))) return json({ ok: false, error: msg(req, "ai") }, 503);
     try {
       if (p === "/api/ai/assess") {
         if (!b.id || !safeEq(String(b.token || ""), await hmac(env.SECRET, "lead:" + int(b.id)))) return json({ ok: false }, 403);
@@ -467,7 +522,7 @@ async function api(req, env, ctx, p) {
         ready: await readiness(env),
         students_active: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active'")).n, students_pending: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'pending'")).n,
         queue: (await q("SELECT COUNT(*) n FROM submissions WHERE status = 'submitted'")).n, placements_pending: (await q("SELECT COUNT(*) n FROM leads WHERE user_id IS NOT NULL AND (review IS NULL OR review NOT IN ('released', 'trial'))")).n, unread: (await q("SELECT COUNT(*) n FROM messages WHERE sender = 'student' AND seen = 0")).n, certs: (await q("SELECT COUNT(*) n FROM certificates")).n,
-        ai_ready: { groq: !!env.GROQ_API_KEY, gemini: !!env.GEMINI_API_KEY, mock: !!env.AI_MOCK },
+        ai_ready: await (async () => { const k = await aiKeys(env); return { groq: k.groq.length, openrouter: k.openrouter.length, gemini: k.gemini.length, mock: !!env.AI_MOCK }; })(),
         levels: (await DB.prepare("SELECT level, COUNT(*) n FROM leads GROUP BY level ORDER BY level").all()).results,
         goals: (await DB.prepare("SELECT goal, COUNT(*) n FROM leads GROUP BY goal ORDER BY n DESC LIMIT 6").all()).results,
       });
@@ -510,6 +565,42 @@ async function api(req, env, ctx, p) {
         if (list.length) await DB.batch(list.map((x) => DB.prepare("INSERT INTO slots (starts_at, minutes, capacity) VALUES (?1, ?2, 1)").bind(new Date(x).toISOString(), int(b.minutes, 20))));
         return json({ ok: true, added: list.length });
       }
+    }
+    if (p === "/api/admin/ai-keys") {
+      const mask = (k) => k.slice(0, 4) + "…" + k.slice(-4);
+      const save = async (v) => { await DB.prepare("INSERT INTO settings (key, value) VALUES ('ai_keys', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(v)).run(); KEYC = { at: 0, v: null }; };
+      if (Mth === "GET") {
+        const db = await adminKeys(env), envCount = {};
+        for (const pv of PROVIDERS) { let n = 0; for (const nm of [ENV_NAME[pv], ...[2, 3, 4, 5, 6, 7, 8, 9].map((i) => ENV_NAME[pv] + "_" + i)]) n += String(env[nm] || "").split(",").filter((x) => x.trim()).length; envCount[pv] = n; }
+        return json({ ok: true, env: envCount, keys: Object.fromEntries(PROVIDERS.map((pv) => [pv, db[pv].map((k) => ({ id: k.id, label: k.label || "", masked: mask(k.key), on: k.on !== false, added: k.added, resting: (REST.get(k.key) || 0) > Date.now() }))])) });
+      }
+      const b = await body(req, 4000), pv = String(b.provider || "");
+      if (!PROVIDERS.includes(pv)) return json({ ok: false, error: "provider" }, 400);
+      const db = await adminKeys(env);
+      if (Mth === "POST") {
+        const key = String(b.key || "").trim();
+        if (!/^[\w.-]{20,200}$/.test(key)) return json({ ok: false, error: "شكل المفتاح مش مظبوط. انسخه كامل من غير مسافات." }, 400);
+        if (db[pv].some((k) => k.key === key)) return json({ ok: false, error: "المفتاح ده متضاف قبل كده." }, 400);
+        if (db[pv].length >= 20) return json({ ok: false, error: "أقصى حاجة 20 مفتاح لكل مزوّد." }, 400);
+        // check the key with the provider before saving it
+        const test = pv === "groq" ? await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: "Bearer " + key } }).catch(() => null)
+          : pv === "openrouter" ? await fetch("https://openrouter.ai/api/v1/key", { headers: { Authorization: "Bearer " + key } }).catch(() => null)
+          : await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": key } }).catch(() => null);
+        if (!test || !test.ok) return json({ ok: false, error: `المفتاح اترفض من ${pv} (${test ? test.status : "مفيش اتصال"}). اتأكد إنك نسخته صح.` }, 400);
+        db[pv].push({ id: crypto.randomUUID().slice(0, 8), key, label: str(b.label, 40), on: true, added: now() });
+        await save(db); return json({ ok: true });
+      }
+      if (Mth === "PATCH") { const k = db[pv].find((x) => x.id === b.id); if (!k) return json({ ok: false }, 404); k.on = !!b.on; await save(db); return json({ ok: true }); }
+      if (Mth === "DELETE") { db[pv] = db[pv].filter((x) => x.id !== b.id); await save(db); return json({ ok: true }); }
+    }
+    if (p === "/api/admin/openrouter-free" && Mth === "GET") {
+      // models that cost nothing on OpenRouter right now (list changes often)
+      const r = await fetch("https://openrouter.ai/api/v1/models").catch(() => null);
+      if (!r || !r.ok) return json({ ok: false, error: "OpenRouter مش بيرد دلوقتي" });
+      const j = await r.json();
+      const free = (j.data || []).filter((m) => m.pricing && +m.pricing.prompt === 0 && +m.pricing.completion === 0 && /:free$/.test(m.id))
+        .map((m) => ({ id: m.id, name: m.name, ctx: m.context_length })).sort((a, b) => (b.ctx || 0) - (a.ctx || 0)).slice(0, 40);
+      return json({ ok: true, models: free });
     }
     if (p === "/api/admin/ai-test" && Mth === "POST") {
       const s = await getSettings(env);
@@ -852,7 +943,7 @@ async function studentApi(req, env, p, ctx) {
         str(b.writing, 4000), /^tests\/[\w.-]+$/.test(b.speaking_key || "") ? b.speaking_key : null, str(b.package, 40), new Date(until).toISOString(), lang(b.lang), u.id, u.country, u.city).first();
     // AI pre-assessment for the reviewing trainer (runs after the response)
     const cfg = s0.ai;
-    if (cfg.enabled && (env.GROQ_API_KEY || env.GEMINI_API_KEY || env.AI_MOCK) && ctx) ctx.waitUntil((async () => {
+    if (cfg.enabled && (await aiReady(env)) && ctx) ctx.waitUntil((async () => {
       const lead = await DB.prepare("SELECT * FROM leads WHERE id = ?1").bind(r.id).first(), out = {}, lv = lead.level || "A2";
       try { if (lead.writing && lead.writing.length > 10) out.writing = await assessWriting(env, cfg, "ar", str(b.task, 600), lv, lead.writing); } catch {}
       try { if (lead.speaking_key) { const o = await env.UPLOADS.get(lead.speaking_key); if (o) out.speaking = await assessSpeaking(env, cfg, "ar", str(b.speak_task, 400), lv, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
@@ -913,7 +1004,7 @@ async function studentApi(req, env, p, ctx) {
     const due = Date.parse(enr.start) + a.due_days * 864e5, late = Date.now() > due ? 1 : 0;
     const first = !(await DB.prepare("SELECT id FROM submissions WHERE user_id = ?1 AND assignment_id = ?2").bind(u.id, a.id).first());
     let ai = null; const s = await getSettings(env), cfg = s.ai;
-    if (cfg.enabled && (env.GROQ_API_KEY || env.GEMINI_API_KEY || env.AI_MOCK) && (await aiBudget(env, cfg))) {
+    if (cfg.enabled && (await aiReady(env)) && (await aiBudget(env, cfg))) {
       ai = {};
       try { if (text.length >= 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), a.task, level, text); } catch {}
       try { if (key) { const o = await env.UPLOADS.get(key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), a.task, level, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
@@ -933,7 +1024,7 @@ async function studentApi(req, env, p, ctx) {
     const pct = (x) => Math.round((x[0] / x[1]) * 100);
     const detail = { Grammatik: pct(parts.Grammatik), Lesen: pct(parts.Lesen), Hören: pct(parts.Hören) };
     const s = await getSettings(env), cfg = s.ai; let ai = {};
-    if (cfg.enabled && (env.GROQ_API_KEY || env.GEMINI_API_KEY || env.AI_MOCK)) {
+    if (cfg.enabled && (await aiReady(env))) {
       try { if (str(b.writing, 6000).length > 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), E.w, lv, str(b.writing, 6000)); } catch {}
       try { if (/^hw\/[\w.-]+$/.test(b.audio_key || "")) { const o = await env.UPLOADS.get(b.audio_key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), E.s, lv, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
     }

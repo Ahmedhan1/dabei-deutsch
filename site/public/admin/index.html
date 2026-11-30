@@ -83,7 +83,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       V.innerHTML = `<h2>نظرة عامة</h2><div id="capBox"><h3 style="margin:6px 0 10px">سعة المنصة النهارده</h3><p class="small muted">بيتحمّل…</p></div>${ready ? `<h3 style="margin:16px 0 10px">جاهزية البيع</h3>${ready}` : ""}<div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}${k(o.students_active, "طلاب شغالين")}${k(o.students_pending, "حسابات مستنية تفعيل")}${k(o.queue, "واجبات مستنية تصحيح")}${k(o.unread, "رسايل طلاب جديدة")}${k(o.certs, "شهادات اتصدرت")}</div>
         <h3 style="margin-top:24px">المستويات</h3><div class="kpis">${(o.levels || []).map((l) => k(`<span class="de">${esc(l.level || "؟")}</span>`, l.n + " شخص")).join("") || "<p class='muted'>لسه مفيش.</p>"}</div>
         <h3 style="margin-top:24px">الأهداف</h3><div class="kpis">${(o.goals || []).map((g) => k(g.n, esc(g.goal || "—"))).join("")}</div>
-        <p class="muted" style="margin-top:24px">المدرّب الذكي: <span class="ok-dot ${o.ai_ready.groq ? "on" : ""}"></span>Groq · <span class="ok-dot ${o.ai_ready.gemini ? "on" : ""}"></span>Gemini ${o.ai_ready.mock ? "· (وضع تجربة)" : ""}</p>`;
+        <p class="muted" style="margin-top:24px">المدرّب الذكي: <span class="ok-dot ${o.ai_ready.groq ? "on" : ""}"></span>Groq (${o.ai_ready.groq}) · <span class="ok-dot ${o.ai_ready.openrouter ? "on" : ""}"></span>OpenRouter (${o.ai_ready.openrouter}) · <span class="ok-dot ${o.ai_ready.gemini ? "on" : ""}"></span>Gemini (${o.ai_ready.gemini}) ${o.ai_ready.mock ? "· (وضع تجربة)" : ""}</p>`;
       api("capacity").then((c) => {
         const fmtN = (v, u) => u === "بايت" ? (v >= 1024 ** 3 ? (v / 1024 ** 3).toFixed(2) + " GB" : (v / 1024 ** 2).toFixed(1) + " MB") : Number(v).toLocaleString("en-US");
         const rows = (c.caps || []).map((m) => { const col = m.pct >= 85 ? "#C81F37" : m.pct >= 60 ? "#D99A00" : "#14774A", w = Math.min(100, m.pct);
@@ -200,17 +200,48 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     },
     async ai() {
       const [S, o] = await Promise.all([api("settings"), api("overview")]); const A = S.ai;
-      V.innerHTML = `<h2>🤖 التصحيح الفوري (إعدادات)</h2><p class="muted">بيصحح كتابة وكلام اختبار المستوى والواجبات، وبيرد على أسئلة الطلاب في الشات. بيستخدم <b>Groq</b> الأول (مجاني وسريع جدًا)، ولو وقف بيستخدم <b>Google Gemini</b> (مجاني).</p>
-        <div class="card"><b>حالة المفاتيح</b><p><span class="ok-dot ${o.ai_ready.groq ? "on" : ""}"></span>Groq ${o.ai_ready.groq ? "متوصل ✓" : "مش متوصل"} &nbsp; <span class="ok-dot ${o.ai_ready.gemini ? "on" : ""}"></span>Gemini ${o.ai_ready.gemini ? "متوصل ✓" : "مش متوصل"}</p>
-          <p class="muted small mt0">المفاتيح بتتحط في Cloudflare بس (مش هنا) عشان الأمان: Workers &amp; Pages ← dabeideutsch ← Settings ← Variables and Secrets ← Add ← Secret: <b class="de">GROQ_API_KEY</b> و <b class="de">GEMINI_API_KEY</b>.</p>
-          <button class="btn navy sm" id="aiTest">جرّب المدرّب دلوقتي</button> <span id="aiT" class="small"></span></div>
-        <div class="card" style="margin-top:12px"><b>الإعدادات</b><div class="row2"><label><input type="checkbox" id="aEn"${A.enabled ? " checked" : ""}> المدرّب الذكي شغال</label><label><input type="checkbox" id="aCh"${A.chat ? " checked" : ""}> الشات مع الطلاب شغال</label>
-          <div><label class="f">الترتيب</label><select class="f" id="aOrd"><option value="groq,gemini"${A.order.join() === "groq,gemini" ? " selected" : ""}>Groq ثم Gemini</option><option value="gemini,groq"${A.order.join() === "gemini,groq" ? " selected" : ""}>Gemini ثم Groq</option></select></div>
+      const PV = { groq: { n: "Groq", url: "https://console.groq.com/keys", hint: "مجاني وسريع جدًا. كل حساب Groq ليه حصة يومية، فكل مفتاح من حساب مختلف بيزوّد الحصة." },
+        openrouter: { n: "OpenRouter", url: "https://openrouter.ai/settings/keys", hint: "بوابة لموديلات كتير، منها موديلات مجانية (آخرها :free). مفيد كاحتياطي لما Groq يخلص." },
+        gemini: { n: "Google Gemini", url: "https://aistudio.google.com/apikey", hint: "مجاني باحتياطي كويس." } };
+      const perms = [["groq", "openrouter", "gemini"], ["groq", "gemini", "openrouter"], ["openrouter", "groq", "gemini"], ["openrouter", "gemini", "groq"], ["gemini", "groq", "openrouter"], ["gemini", "openrouter", "groq"]];
+      const ord = [...new Set([...(A.order || []), "groq", "openrouter", "gemini"])].join();
+      V.innerHTML = `<h2>🤖 التصحيح الفوري (إعدادات)</h2><p class="muted">بيصحح كتابة وكلام اختبار المستوى والواجبات، وبيرد على أسئلة الطلاب السريعة. لو مفتاح خلص حصته بينتقل للمفتاح اللي بعده، ولو المزوّد كله وقف بينتقل للمزوّد اللي بعده.</p>
+        <div class="card"><b>المفاتيح</b> <span class="muted small">(بتتحفظ على السيرفر بس، ومش بتظهر كاملة تاني)</span><div id="kList" class="small">…</div>
+          <div class="row2" style="margin-top:10px"><div><label class="f">المزوّد</label><select class="f" id="kPv">${Object.entries(PV).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("")}</select></div>
+            <div><label class="f">اسم للتذكير (اختياري)</label><input class="f" id="kLb" placeholder="مثلًا: حساب أحمد 2"></div></div>
+          <label class="f">المفتاح</label><input class="f de" id="kKey" autocomplete="off" placeholder="gsk_… / sk-or-v1-… / AIza…">
+          <p class="muted small mt0" id="kHint"></p>
+          <button class="btn gold sm" id="kAdd">أضف المفتاح</button> <span class="msg" id="kMsg"></span>
+          <p class="muted small">ممكن كمان تحطهم في Cloudflare كـ Secrets: <b class="de">GROQ_API_KEY</b> و <b class="de">OPENROUTER_API_KEY</b> و <b class="de">GEMINI_API_KEY</b> (أكتر من مفتاح مفصولين بفاصلة، أو <b class="de">GROQ_API_KEY_2</b> … <b class="de">_9</b>).</p>
+          <button class="btn navy sm" id="aiTest">جرّب دلوقتي</button> <span id="aiT" class="small"></span></div>
+        <div class="card" style="margin-top:12px"><b>الإعدادات</b><div class="row2"><label><input type="checkbox" id="aEn"${A.enabled ? " checked" : ""}> التصحيح الفوري شغال</label><label><input type="checkbox" id="aCh"${A.chat ? " checked" : ""}> الأسئلة السريعة للطلاب شغالة</label>
+          <div><label class="f">ترتيب المزوّدين</label><select class="f" id="aOrd">${perms.map((x) => `<option value="${x.join()}"${x.join() === ord ? " selected" : ""}>${x.map((k) => PV[k].n).join(" ← ")}</option>`).join("")}</select></div>
           <div><label class="f">حد أقصى للطلبات في اليوم (حماية من الاستهلاك)</label><input class="f" type="number" id="aCap" value="${A.daily_cap}"></div>
-          <div><label class="f">موديلات Groq (بالترتيب، مفصولة بفاصلة – لو واحد خلص حصته اليومية بينتقل للي بعده)</label><input class="f de" id="aGq" value="${esc(A.groq_model)}"></div><div><label class="f">موديل Gemini</label><input class="f de" id="aGm" value="${esc(A.gemini_model)}"></div><div><label class="f">موديل تحويل الصوت لكتابة (Groq)</label><input class="f de" id="aW" value="${esc(A.whisper_model)}"></div></div>
+          <div><label class="f">موديلات Groq (بالترتيب، مفصولة بفاصلة)</label><input class="f de" id="aGq" value="${esc(A.groq_model)}"></div>
+          <div><label class="f">موديلات OpenRouter (بالترتيب، مفصولة بفاصلة)</label><input class="f de" id="aOr" value="${esc(A.openrouter_model || "")}" placeholder="اختار من «الموديلات المجانية»"><button class="btn navy sm" id="orFree" style="margin-top:6px">اعرض الموديلات المجانية</button><div id="orList" class="small"></div></div>
+          <div><label class="f">موديلات Gemini</label><input class="f de" id="aGm" value="${esc(A.gemini_model)}"></div><div><label class="f">موديل تحويل الصوت لكتابة (Groq)</label><input class="f de" id="aW" value="${esc(A.whisper_model)}"></div></div>
           <div class="save"><button class="btn gold" id="saveA">حفظ</button><span class="msg ok" id="am"></span></div></div>`;
+      const hint = () => { const v = PV[$("#kPv").value]; $("#kHint").innerHTML = `${v.hint} <a href="${v.url}" target="_blank" rel="noopener">هات مفتاح من هنا</a>`; }; $("#kPv").onchange = hint; hint();
+      const loadKeys = async () => {
+        const r = await api("ai-keys"); if (!r.ok) return ($("#kList").textContent = "—");
+        $("#kList").innerHTML = Object.entries(PV).map(([pv, v]) => { const ks = r.keys[pv] || [], total = ks.filter((k) => k.on).length + (r.env[pv] || 0);
+          return `<div style="margin-top:8px"><span class="ok-dot ${total ? "on" : ""}"></span><b>${v.n}</b>: ${total} مفتاح شغال${r.env[pv] ? ` <span class="muted">(${r.env[pv]} من Cloudflare)</span>` : ""}
+            ${ks.map((k) => `<div style="margin:4px 18px 0 0"><span class="de">${esc(k.masked)}</span> ${esc(k.label)} ${k.resting ? '<span class="muted">(مستريح شوية)</span>' : ""}
+              <button class="btn sm ${k.on ? "navy" : "gold"}" data-tg="${pv}:${k.id}:${k.on ? 0 : 1}">${k.on ? "إيقاف" : "تشغيل"}</button> <button class="btn sm" data-del="${pv}:${k.id}">مسح</button></div>`).join("")}</div>`; }).join("");
+        V.querySelectorAll("[data-tg]").forEach((b) => b.onclick = async () => { const [provider, id, on] = b.dataset.tg.split(":"); await api("ai-keys", { method: "PATCH", body: { provider, id, on: on === "1" } }); loadKeys(); });
+        V.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => { if (!(await ask("تمسح المفتاح ده؟"))) return; const [provider, id] = b.dataset.del.split(":"); await api("ai-keys", { method: "DELETE", body: { provider, id } }); loadKeys(); });
+      };
+      loadKeys();
+      $("#kAdd").onclick = async () => { $("#kMsg").className = "msg"; $("#kMsg").textContent = "بيتأكد من المفتاح…"; $("#kAdd").disabled = true;
+        const r = await api("ai-keys", { method: "POST", body: { provider: $("#kPv").value, key: $("#kKey").value.trim(), label: $("#kLb").value.trim() } }); $("#kAdd").disabled = false;
+        $("#kMsg").className = "msg " + (r.ok ? "ok" : "err"); $("#kMsg").textContent = r.ok ? "اتضاف ✓" : (r.error || "حصلت مشكلة");
+        if (r.ok) { $("#kKey").value = ""; $("#kLb").value = ""; loadKeys(); if ($("#kPv").value === "openrouter" && !$("#aOr").value.trim()) $("#orFree").click(); } };
+      $("#orFree").onclick = async () => { $("#orList").textContent = "…"; const r = await api("openrouter-free");
+        if (!r.ok) return ($("#orList").textContent = r.error || "—");
+        $("#orList").innerHTML = '<p class="muted mt0">دوس على موديل يتضاف للقايمة (القايمة دي بتتغير من OpenRouter):</p>' + r.models.map((m) => `<button class="btn sm" style="margin:2px" data-om="${esc(m.id)}"><span class="de">${esc(m.id)}</span></button>`).join("");
+        V.querySelectorAll("[data-om]").forEach((b) => b.onclick = () => { const cur = $("#aOr").value.split(",").map((x) => x.trim()).filter(Boolean); if (!cur.includes(b.dataset.om)) cur.push(b.dataset.om); $("#aOr").value = cur.join(","); }); };
       $("#aiTest").onclick = async () => { $("#aiT").textContent = "…"; const r = await api("ai-test", { method: "POST" }); $("#aiT").innerHTML = r.ok ? `✓ <b>${esc(r.provider)}</b>: <span class="de">${esc(r.text)}</span>` : `✗ ${esc(r.error)}`; };
-      $("#saveA").onclick = async () => { const ai = { ...A, enabled: $("#aEn").checked, chat: $("#aCh").checked, order: $("#aOrd").value.split(","), daily_cap: +$("#aCap").value || 3000, groq_model: $("#aGq").value.trim(), gemini_model: $("#aGm").value.trim(), whisper_model: $("#aW").value.trim() };
+      $("#saveA").onclick = async () => { const ai = { ...A, enabled: $("#aEn").checked, chat: $("#aCh").checked, order: $("#aOrd").value.split(","), daily_cap: +$("#aCap").value || 3000, groq_model: $("#aGq").value.trim(), openrouter_model: $("#aOr").value.trim(), gemini_model: $("#aGm").value.trim(), whisper_model: $("#aW").value.trim() };
         await api("settings", { method: "PUT", body: { ai } }); $("#am").textContent = "اتحفظ ✓"; };
     },
 
