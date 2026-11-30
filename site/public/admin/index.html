@@ -170,7 +170,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         ["sales", "support", "trainer"].forEach((k) => S.phones[k] = $$("#ph_" + k + " .phr").map((r) => { const i = r.querySelectorAll("input"); return { label: i[0].value, number: i[1].value.trim(), whatsapp: i[2].checked }; }).filter((p) => p.number));
         S.flash.active = $("#fA").checked; S.flash.label = sL(S.flash.label, $("#fL").value); S.flash.note = sL(S.flash.note, $("#fN").value); S.flash.ends_at = $("#fE").value ? new Date($("#fE").value + ":00+02:00").toISOString() : "";
         S.alerts = { email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#alE").value.trim()) ? $("#alE").value.trim() : "" };
-        S.links = { ...(S.links || {}), books: /^https:\/\/[\w.-]+(\/.*)?$/.test($("#lkB").value.trim()) ? $("#lkB").value.trim() : ((S.links || {}).books || "https://easydeutsch.pages.dev/") };
+        S.links = { ...(S.links || {}), books: /^https:\/\/[\w.-]+(\/.*)?$/.test($("#lkB").value.trim()) ? $("#lkB").value.trim() : ((S.links || {}).books || "https://books.dabeideutsch.com/") };
         S.currency = sL(S.currency, $("#cur").value); S.wa_buy = sL(S.wa_buy, $("#waB").value); S.wa_ask = sL(S.wa_ask, $("#waA").value);
         S.hero = { title: sL(S.hero.title, $("#hT").value), sub: sL(S.hero.sub, $("#hS").value) };
         const st = $("#st").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]); S.stats = st.map(([n, t], i) => ({ n, t: sL((S.stats[i] || {}).t, t || "") }));

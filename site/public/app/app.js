@@ -56,7 +56,7 @@
   let ME = await api("/api/me").catch(() => ({}));
   if (!ME.ok) return location.replace("/account/");
   const C = await DD.config();
-  const BOOKS = (C.links && C.links.books) || "https://easydeutsch.pages.dev/";
+  const BOOKS = (C.links && C.links.books) || "https://books.dabeideutsch.com/";
   // WhatsApp text when the student has not picked a package yet: ask sales to recommend one (level only from the trainer-approved result)
   const VX = {"ar": ["📧 أكّد إيميلك", "بعتنالك لينك تأكيد على {e}. التأكيد بيخليك تقدر تسترجع الباسورد لوحدك لو نسيته.", "ابعت اللينك تاني", "اتبعت ✓ شوف الإيميل (والـ Spam).", "إيميلك اتأكد ✓"], "en": ["📧 Confirm your email", "We sent a confirmation link to {e}. Confirming lets you reset your password yourself if you forget it.", "Send the link again", "Sent ✓ Check your inbox (and spam).", "Your email is confirmed ✓"], "de": ["📧 Bestätige deine E-Mail", "Wir haben einen Bestätigungslink an {e} geschickt. Damit kannst du dein Passwort selbst zurücksetzen.", "Link nochmal senden", "Gesendet ✓ Schau in dein Postfach (und Spam).", "Deine E-Mail ist bestätigt ✓"]}[lang];
   const emailCard = () => (C.mail && ME.user.email && !ME.user.email_verified) ? `<div class="card" style="margin-bottom:14px;border-color:#C9D3F0;background:#F4F6FD"><h3 class="mt0">${VX[0]}</h3><p class="muted">${esc(VX[1]).replace("{e}", `<b class="de">${esc(ME.user.email)}</b>`)}</p><button class="btn soft sm" id="veR">${VX[2]}</button> <span class="small muted" id="veM"></span></div>` : "";

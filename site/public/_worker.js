@@ -61,7 +61,7 @@ const DEFAULT_SETTINGS = {
   },
   ai: { enabled: true, order: ["groq", "gemini"], groq_model: "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b", gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash", whisper_model: "whisper-large-v3-turbo,whisper-large-v3", daily_cap: 3000, chat: true },
   signature: { img: "", name: "", title: "" },
-  links: { books: "https://easydeutsch.pages.dev/" },
+  links: { books: "https://books.dabeideutsch.com/" },
   alerts: { email: "" },
   trial: { hours: 24, book: "A1.2" },
 };
