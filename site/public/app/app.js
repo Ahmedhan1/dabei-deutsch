@@ -52,7 +52,7 @@
     return `<div class="card" style="margin-bottom:14px;border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${u ? TRX[3] : TRX[0]}</h3><p class="muted">${u ? `${TRX[4]}: <b class="de">${left}h</b>` : TRX[1]}</p><a class="btn gold" href="/trial/">${icon("player-play")} ${u ? TRX[5] : TRX[2]}</a></div>`; };
   const loc = lang === "ar" ? "ar-EG" : lang === "de" ? "de-DE" : "en-GB";
   const dt = (s, o = { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) => new Date(s).toLocaleString(loc, { timeZone: "Africa/Cairo", ...o });
-  const api = (p) => fetch(p).then((r) => r.json());
+  const api = (p) => fetch(p).then((r) => (r.status === 401 ? (location.replace("/account/"), {}) : r.json())).catch((e) => { throw new Error(lang === "ar" ? "مفيش اتصال، جرّب تاني." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."); });
   let ME = await api("/api/me").catch(() => ({}));
   if (!ME.ok) return location.replace("/account/");
   const C = await DD.config();
@@ -68,7 +68,7 @@
   const active = ME.user.status === "active" && ME.enrollment;
   const V = $("#view");
   const tabs = active ? [["home", "chart-line"], ["placement", "school"], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["certs", "certificate"], ["rank", "award"], ["acct", "user-check"]] : [["home", "chart-line"], ["placement", "school"], ["msgs", "message-circle"], ["acct", "user-check"]];
-  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a>${tabs.map(([k, ic]) => `<button data-v="${k}">${icon(ic)} ${(k === "placement" ? X.pl : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}
+  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div>${tabs.map(([k, ic]) => `<button data-v="${k}">${icon(ic)} ${(k === "placement" ? X.pl : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}
     <div class="foot">${esc(ME.user.name)}<br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>`;
   $("#logout").onclick = async (e) => { e.preventDefault(); await post("/api/auth/logout", {}); location.replace("/"); };
   if (C.ai && active) DD.coach();
@@ -107,7 +107,7 @@
           <div class="card"><h3 class="mt0">${icon("calendar")} ${X.next}</h3>${ns ? `<p><b>${dt(ns.starts_at)}</b><br><span class="muted">${esc(ns.title || "")}</span></p>` : `<p class="muted">${X.none}</p>`}<p class="muted mt0">${X.sessUsed(e.sessions_used, e.sessions_total)}</p><button class="btn soft sm" data-go="sess">${X.sess}</button></div></div>
         ${ME.user.lic_key ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("lock")} ${X.key}</h3><div class="keybox"><code class="de" id="lk">${esc(ME.user.lic_key)}</code><button class="btn soft sm" id="cpk">${X.copy}</button><a class="btn navy sm" href="${esc(BOOKS)}" target="_blank" rel="noopener">${X.openBooks}</a></div><p class="muted" style="font-size:14px;margin-bottom:0">${X.keyHow}</p></div>` : ""}
         ${ME.certificates.length ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("certificate")} ${X.certs}</h3>${ME.certificates.map((c) => `<a class="pill de" style="margin:4px" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${esc(c.level)} · ${c.score}%</a>`).join("")}</div>` : ""}`;
-      $("#cpk")?.addEventListener("click", () => navigator.clipboard.writeText($("#lk").textContent).then(() => ($("#cpk").textContent = X.copied)));
+      $("#cpk")?.addEventListener("click", () => DD.copy($("#lk").textContent.trim(), $("#cpk")));
     },
     async hw() {
       const r = await api("/api/me/assignments"); const late = r.items.filter((x) => x.status === "late").length;
@@ -123,10 +123,10 @@
       const recs = {};
       V.onclick = async (e) => {
         const t = e.target.closest("button"); if (!t) return;
-        if (t.dataset.rec) { const id = t.dataset.rec; recs[id] = recs[id] || DRec((st, s, url) => { $(`[data-rs="${id}"]`).textContent = st === "rec" ? `${s}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { const a = $(`[data-pb="${id}"]`); a.src = url; a.classList.remove("hide"); } }); try { await recs[id].toggle(); } catch { $(`[data-rs="${id}"]`).textContent = "🎙️ ✗"; } }
+        if (t.dataset.rec) { const id = t.dataset.rec; recs[id] = recs[id] || DRec((st, s, url) => { $(`[data-rs="${id}"]`).textContent = st === "rec" ? `${s}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { const a = $(`[data-pb="${id}"]`); a.src = url; a.classList.remove("hide"); } }); try { await recs[id].toggle(); } catch (err) { recs[id] = null; $(`[data-rs="${id}"]`).textContent = { ar: "🎙️ المايك مش شغال: اسمح للمتصفح يستخدم المايك (علامة القفل جنب العنوان) وجرّب تاني.", en: "🎙️ Microphone blocked: allow it in the browser (lock icon next to the address) and try again.", de: "🎙️ Mikrofon blockiert: im Browser erlauben (Schloss neben der Adresse) und erneut versuchen." }[lang]; } }
         if (t.dataset.send) {
           const id = t.dataset.send, m = $(`[data-m="${id}"]`); t.disabled = true; m.className = "msg"; m.textContent = X.sending;
-          const audio_key = recs[id] ? await recs[id].upload() : null;
+          let audio_key = null; try { audio_key = recs[id] ? await recs[id].upload() : null; } catch (err) { m.className = "msg err"; m.textContent = { ar: "التسجيل مترفعش، جرّب تاني.", en: "The recording did not upload, please try again.", de: "Die Aufnahme wurde nicht hochgeladen, bitte erneut versuchen." }[lang]; t.disabled = false; return; }
           const res = await post("/api/me/submit", { assignment_id: +id, text: $(`[data-t="${id}"]`).value, audio_key });
           if (!res.ok) { m.className = "msg err"; m.textContent = res.error || "✗"; t.disabled = false; return; }
           if (res.points) m.textContent = X.gotPts(res.points);
@@ -191,7 +191,7 @@
     },
     async certs() {
       V.innerHTML = top(X.certs) + (ME.certificates.map((c) => `<div class="slot"><div>${icon("certificate")} <b class="de">${c.type === "placement" ? "Einstufung" : "Zertifikat"} ${esc(c.level)}</b> · ${c.type === "placement" ? c.score + "/100" : c.score + "%"}<br><small class="muted de">${esc(c.id)} · ${dt(c.issued, { day: "numeric", month: "long", year: "numeric" })}</small></div><div style="display:flex;gap:6px"><a class="btn gold sm" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${X.printC}</a><button class="btn soft sm" data-copy="${window.DD_SITE || "https://dabeideutsch.com"}/verify/?id=${encodeURIComponent(c.id)}">${X.verify}</button></div></div>`).join("") || `<div class="card empty">${X.noCerts}</div>`);
-      V.onclick = (e) => { const b = e.target.closest("[data-copy]"); if (b) navigator.clipboard.writeText(b.dataset.copy).then(() => (b.textContent = X.copied)); };
+      V.onclick = (e) => { const b = e.target.closest("[data-copy]"); if (b) DD.copy(b.dataset.copy, b); };
     },
     async rank() {
       const r = await api("/api/me/leaderboard");
@@ -203,8 +203,12 @@
       $("#pf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); if (!d.password) delete d.password; const res = await post("/api/me/profile", d); $("#pm").className = "msg " + (res.ok ? "ok" : "err"); $("#pm").textContent = res.ok ? X.saved : res.error; if (res.ok && d.lang !== lang) I18N.set(d.lang); };
     },
   };
+  // one page at a time: views load in order and only the last one asked for is shown, so a slow page can
+  // never paint over the page you opened after it (that used to leave buttons without a click handler)
+  { let q = Promise.resolve(), last = 0;
+    for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
   const go = (v) => { $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); V.onclick = null; history.replaceState(null, "", "#" + v); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
-  $("#nav").onclick = (e) => { const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); };
+  $("#nav").onclick = (e) => { const l = e.target.closest("button[data-l]"); if (l) { if (l.dataset.l !== lang) { fetch("/api/me/profile", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: l.dataset.l }) }).catch(() => {}); I18N.set(l.dataset.l); } return; } const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
   if (!ME.user.complete) {
     const u = ME.user;

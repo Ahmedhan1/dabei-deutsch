@@ -1,4 +1,25 @@
 // Shared site code: config, header/footer, language switcher, WhatsApp, countdown, forms, AI rendering, coach widget.
+// Errors never fail silently: the visitor sees a short note, and the error is reported to the server
+// (admin panel → overview → "أخطاء عند المستخدمين"), so problems on someone's own browser can be fixed.
+(() => {
+  let sent = 0, shown = 0;
+  const L = (document.documentElement.lang || "ar").slice(0, 2);
+  const TXT = { ar: "حصلت مشكلة صغيرة. جرّب تاني، ولو اتكررت حدّث الصفحة.", en: "Something went wrong. Please try again, or reload the page.", de: "Etwas ist schiefgelaufen. Bitte erneut versuchen oder die Seite neu laden." };
+  const show = () => {
+    if (Date.now() - shown < 4000) return; shown = Date.now();
+    const el = document.createElement("div"); el.setAttribute("role", "alert");
+    el.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#B42318;color:#fff;padding:10px 16px;border-radius:10px;font:600 14px 'IBM Plex Sans Arabic',Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center";
+    el.textContent = TXT[L] || TXT.ar; document.body && document.body.appendChild(el); setTimeout(() => el.remove(), 6000);
+  };
+  const report = (msg) => {
+    if (sent++ >= 5) return;
+    try { navigator.sendBeacon("/api/client-error", new Blob([JSON.stringify({ path: location.pathname + location.hash, msg: String(msg).slice(0, 600), ua: navigator.userAgent.slice(0, 200) })], { type: "application/json" })); } catch (e) {}
+  };
+  const ignore = (m) => !m || /ResizeObserver|^Script error|AbortError|^login$|turnstile|challenges\.cloudflare|googleusercontent|accounts\.google|extension:\/\/|Load failed|NetworkError|Failed to fetch/i.test(m);
+  window.DDERR = (m, quiet) => { m = String(m && (m.message || m) || ""); if (ignore(m)) return; report(m); if (!quiet) show(); };
+  addEventListener("error", (e) => { if (!e.filename || e.filename.startsWith(location.origin)) window.DDERR((e.message || "") + " @" + String(e.filename || "").split("/").pop() + ":" + e.lineno + (e.error && e.error.stack ? " | " + String(e.error.stack).split("\n").slice(1, 3).join(" ") : "")); });
+  addEventListener("unhandledrejection", (e) => { const r = e.reason; window.DDERR(r && r.stack ? r.message + " | " + String(r.stack).split("\n").slice(1, 3).join(" ") : r); });
+})();
 window.DD = (() => {
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const { t, L, lang } = window.I18N;
@@ -154,5 +175,15 @@ window.DD = (() => {
     box.addEventListener("click", (e) => { const b = e.target.closest(".chips button"); if (b && !btn.disabled) send(b.textContent.trim()); });
     $("#coachF").onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (!v || btn.disabled) return; inp.value = ""; grow(); send(v); };
   }
-  return { $, $$, esc, fmt, wa, icon, config, mount, countdown, fill, salesNumber, cur, turnstile, post, aiWriting, aiSpeaking, coach, t, L, lang };
+  // copy that always works: Clipboard API, then the old way, then select the text so the user can copy it
+  async function copy(text, btn) {
+    const done = { ar: "اتنسخ ✓", en: "Copied ✓", de: "Kopiert ✓" }[lang] || "✓";
+    let ok = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
+    if (!ok) try { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch (e) {}
+    if (btn) { const old = btn.dataset.label || btn.textContent; btn.dataset.label = old; btn.textContent = ok ? done : text; setTimeout(() => { btn.textContent = old; }, ok ? 2000 : 8000); }
+    if (!ok) window.prompt({ ar: "انسخ من هنا:", en: "Copy from here:", de: "Hier kopieren:" }[lang] || "", text);
+    return ok;
+  }
+  return { $, $$, esc, fmt, wa, icon, config, mount, countdown, fill, salesNumber, cur, turnstile, post, aiWriting, aiSpeaking, coach, t, L, lang, copy };
 })();

@@ -48,7 +48,16 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     const done = (v) => { $("#dlg").classList.add("hide"); $("#dlgY").onclick = $("#dlgN").onclick = i.onkeydown = null; res(v); };
     $("#dlgY").onclick = () => done(input ? i.value : true); $("#dlgN").onclick = () => done(input ? null : false); i.onkeydown = (e) => { if (e.key === "Enter") done(i.value); if (e.key === "Escape") done(null); }; });
   const ask = (msg) => dialog(msg, false), askText = (msg, type) => dialog(msg, type || "text");
-  const api = async (p, opt = {}) => { const r = await fetch("/api/admin/" + p, { headers: { "Content-Type": "application/json" }, ...opt, body: opt.body ? JSON.stringify(opt.body) : undefined }); if (r.status === 401) { showLogin(); throw new Error("login"); } return r.json(); };
+  // every call: no internet → clear message; 401 → login; server error or refused without a reason → visible message
+  const api = async (p, opt = {}) => {
+    let r; try { r = await fetch("/api/admin/" + p, { headers: { "Content-Type": "application/json" }, ...opt, body: opt.body ? JSON.stringify(opt.body) : undefined }); }
+    catch (e) { notify("✗ مفيش اتصال بالنت. اتأكد من النت وجرّب تاني.", false); throw new Error("offline"); }
+    if (r.status === 401) { showLogin(); throw new Error("login"); }
+    const j = await r.json().catch(() => null);
+    if (j === null) { const m = `✗ السيرفر رد رد غير متوقع (${r.status}) على ${p.split("?")[0]}`; notify(m, false); window.DDERR && DDERR(m, true); throw new Error("bad response"); }
+    if (!r.ok && !(j && j.error)) { const m = `✗ العملية اترفضت (${r.status}) على ${p.split("?")[0]}`; notify(m, false); window.DDERR && DDERR(m, true); throw new Error("refused"); }
+    return j;
+  };
   const showLogin = () => { $("#ui").classList.add("hide"); $("#login").classList.remove("hide"); showLoginTs(); };
   let lts = null; const showLoginTs = async () => { if (!lts) lts = await DD.turnstile($("#lts")); };
   $("#lf").onsubmit = async (e) => { e.preventDefault(); await showLoginTs(); const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value, email: $("#em").value.trim() || undefined, ts: lts ? lts() : "" }) }).then((x) => x.json()); if (r.ok) { $("#login").classList.add("hide"); start(); } else { $("#lm").textContent = r.error; if (window.turnstile) try { turnstile.reset(); } catch {} } };
@@ -80,11 +89,16 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       const k = (n, t) => `<div class="kpi"><b>${n}</b>${t}</div>`;
       const RC = { bad: ["#FFF5F6", "#F5C2C9", "⛔"], warn: ["#FFF9E6", "#F2D98A", "⚠️"], info: ["#F3F5FB", "#DCE1EE", "ℹ️"], ok: ["#F1FBF5", "#9ED9B8", "✅"] };
       const ready = (o.ready || []).map((r) => { const c = RC[r.level] || RC.info; return `<div style="background:${c[0]};border:1px solid ${c[1]};border-radius:12px;padding:10px 14px;margin-bottom:8px">${c[2]} ${esc(r.text)}</div>`; }).join("");
-      V.innerHTML = `<h2>نظرة عامة</h2><div id="capBox"><h3 style="margin:6px 0 10px">سعة المنصة النهارده</h3><p class="small muted">بيتحمّل…</p></div>${ready ? `<h3 style="margin:16px 0 10px">جاهزية البيع</h3>${ready}` : ""}<div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}${k(o.students_active, "طلاب شغالين")}${k(o.students_pending, "حسابات مستنية تفعيل")}${k(o.queue, "واجبات مستنية تصحيح")}${k(o.unread, "رسايل طلاب جديدة")}${k(o.certs, "شهادات اتصدرت")}</div>
+      V.innerHTML = `<h2>نظرة عامة</h2><div id="capBox"><h3 style="margin:6px 0 10px">سعة المنصة النهارده</h3><p class="small muted">بيتحمّل…</p></div><div id="ceBox"></div>${ready ? `<h3 style="margin:16px 0 10px">جاهزية البيع</h3>${ready}` : ""}<div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}${k(o.students_active, "طلاب شغالين")}${k(o.students_pending, "حسابات مستنية تفعيل")}${k(o.queue, "واجبات مستنية تصحيح")}${k(o.unread, "رسايل طلاب جديدة")}${k(o.certs, "شهادات اتصدرت")}</div>
         <h3 style="margin-top:24px">المستويات</h3><div class="kpis">${(o.levels || []).map((l) => k(`<span class="de">${esc(l.level || "؟")}</span>`, l.n + " شخص")).join("") || "<p class='muted'>لسه مفيش.</p>"}</div>
         <h3 style="margin-top:24px">الأهداف</h3><div class="kpis">${(o.goals || []).map((g) => k(g.n, esc(g.goal || "—"))).join("")}</div>
         <p class="muted" style="margin-top:24px">المدرّب الذكي: <span class="ok-dot ${o.ai_ready.groq ? "on" : ""}"></span>Groq (${o.ai_ready.groq}) · <span class="ok-dot ${o.ai_ready.openrouter ? "on" : ""}"></span>OpenRouter (${o.ai_ready.openrouter}) · <span class="ok-dot ${o.ai_ready.gemini ? "on" : ""}"></span>Gemini (${o.ai_ready.gemini}) ${o.ai_ready.mock ? "· (وضع تجربة)" : ""}</p>`;
-      api("capacity").then((c) => {
+      api("client-errors").then((c) => { if (!c.ok || !c.items.length || !$("#ceBox")) return;
+        $("#ceBox").innerHTML = `<div class="card" style="margin:12px 0;border-color:#F5C2C9"><b>⚠️ أخطاء ظهرت عند المستخدمين (${c.items.length})</b> <span class="small muted">بتتسجل لوحدها من متصفحات الزوار والطلاب وإنت، علشان تتصلّح. ابعتها للمطوّر.</span>
+          <div style="max-height:220px;overflow:auto;margin-top:8px">${c.items.slice(0, 30).map((e) => `<div class="small" style="padding:5px 0;border-bottom:1px dashed var(--line)"><b>${dt(e.at)}</b> · <span class="de">${esc(e.path)}</span><br><span class="de">${esc(e.msg)}</span><br><span class="muted de">${esc(e.ua)}</span></div>`).join("")}</div>
+          <button class="btn soft sm" id="ceClr" style="margin-top:8px">امسح القايمة</button></div>`;
+        $("#ceClr").onclick = async () => { await api("client-errors", { method: "DELETE" }); $("#ceBox").innerHTML = ""; }; }).catch(() => {});
+      api("capacity").then((c) => { if (!$("#capBox")) return;
         const fmtN = (v, u) => u === "بايت" ? (v >= 1024 ** 3 ? (v / 1024 ** 3).toFixed(2) + " GB" : (v / 1024 ** 2).toFixed(1) + " MB") : Number(v).toLocaleString("en-US");
         const rows = (c.caps || []).map((m) => { const col = m.pct >= 85 ? "#C81F37" : m.pct >= 60 ? "#D99A00" : "#14774A", w = Math.min(100, m.pct);
           return `<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(m.label)}</b><span class="de" style="color:${col};font-weight:700">${fmtN(m.used, m.unit)} / ${fmtN(m.limit, m.unit)} · ${m.pct}%</span></div>
@@ -137,7 +151,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
           <div><label class="f">شارة (اختياري)</label><input class="f" data-i="${i}" data-k="badge" value="${esc(gL(p.badge))}" placeholder="مثلاً: أوفر سعر"></div><div><label class="f">الكود</label><input class="f de" data-i="${i}" data-k="id" value="${esc(p.id)}"></div><div></div></div>
           <label class="f">المميزات (كل ميزة في سطر)</label><textarea class="f" rows="5" data-i="${i}" data-k="features">${esc((Array.isArray(feats) ? feats : []).join("\n"))}</textarea>
           <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px"><label><input type="checkbox" data-i="${i}" data-k="highlight"${p.highlight ? " checked" : ""}> ⭐ مميزة</label><label><input type="checkbox" data-i="${i}" data-k="coming_soon"${p.coming_soon ? " checked" : ""}> 🔒 قريبًا (من غير سعر)</label><label><input type="checkbox" data-i="${i}" data-k="active"${p.active !== 0 ? " checked" : ""}> ظاهرة على الموقع</label>
-          <button class="btn soft sm" data-up="${i}">↑ لفوق</button><button class="btn soft sm" data-rm="${i}">حذف</button></div></div>`; }).join("") + `<div class="save"><button class="btn soft" id="addP">+ باقة جديدة</button><button class="btn gold" id="saveP">حفظ الباقات</button><span class="msg ok" id="pm"></span></div>`;
+          <button class="btn soft sm" data-up="${i}"${i === 0 ? " disabled" : ""}>↑ لفوق</button><button class="btn soft sm" data-rm="${i}">حذف</button></div></div>`; }).join("") + `<div class="save"><button class="btn soft" id="addP">+ باقة جديدة</button><button class="btn gold" id="saveP">حفظ الباقات</button><span class="msg ok" id="pm"></span></div>`;
         $("#lb").replaceWith(langbar(draw)); };
       draw();
       V.onclick = async (e) => { const t = e.target;
@@ -334,7 +348,11 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     async inbox(uid) {
       const list = await api("messages"); $("#cIn").textContent = list.reduce((a, x) => a + (x.unread || 0), 0) || "";
       V.innerHTML = `<h2>رسايل الطلاب</h2><div class="row2" style="grid-template-columns:280px 1fr"><div class="card" style="padding:8px;max-height:70vh;overflow:auto">${list.map((u) => `<button class="btn soft block" style="justify-content:space-between;margin-bottom:6px" data-u="${u.id}"><span>${esc(u.name)}</span>${u.unread ? `<span class="cnt">${u.unread}</span>` : ""}</button>`).join("") || "<p class='muted'>مفيش رسايل.</p>"}</div><div id="thread" class="card"><p class="muted">اختار طالب.</p></div></div>`;
-      const open = async (id) => { const m = await api("messages?user=" + id); $("#thread").innerHTML = `<div style="max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px" id="tm">${m.map((x) => `<div style="align-self:${x.sender === "student" ? "flex-end" : "flex-start"};background:${x.sender === "student" ? "#fff" : "#1E2A44"};color:${x.sender === "student" ? "inherit" : "#fff"};border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:80%;white-space:pre-wrap">${esc(x.body)}<br><small style="opacity:.7">${dt(x.created)}</small></div>`).join("")}</div><form method="post" action="#" id="rf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="ri" placeholder="ردّك…"><button class="btn navy">ابعت</button></form>`;
+      const open = async (id) => { $("#thread").innerHTML = '<p class="muted">بيحمّل الرسايل…</p>'; V.querySelectorAll("[data-u]").forEach((b) => b.classList.toggle("on", +b.dataset.u === id));
+        let m; try { m = await api("messages?user=" + id); } catch (e) { $("#thread").innerHTML = '<p class="msg err">✗ الرسايل محمّلتش. جرّب تاني.</p>'; return; }
+        if (!Array.isArray(m)) { $("#thread").innerHTML = `<p class="msg err">✗ ${esc((m && m.error) || "مش مسموح تشوف رسايل الطالب ده.")}</p>`; return; }
+        const cnt = V.querySelector(`[data-u="${id}"] .cnt`); if (cnt) cnt.remove();
+        $("#thread").innerHTML = `<div style="max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px" id="tm">${m.map((x) => `<div style="align-self:${x.sender === "student" ? "flex-end" : "flex-start"};background:${x.sender === "student" ? "#fff" : "#1E2A44"};color:${x.sender === "student" ? "inherit" : "#fff"};border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:80%;white-space:pre-wrap">${esc(x.body)}<br><small style="opacity:.7">${dt(x.created)}</small></div>`).join("")}</div><form method="post" action="#" id="rf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="ri" placeholder="ردّك…"><button class="btn navy">ابعت</button></form>`;
         $("#tm").scrollTop = 1e6; $("#rf").onsubmit = async (e) => { e.preventDefault(); if (!$("#ri").value.trim()) return; await api("messages", { method: "POST", body: { user: id, body: $("#ri").value } }); open(id); }; };
       V.onclick = (e) => { const b = e.target.closest("[data-u]"); if (b) open(+b.dataset.u); };
       if (uid) open(uid);
@@ -394,7 +412,11 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     if (ROLE !== "admin") { $$(".side [data-admin]").forEach((b) => b.remove()); $$(".side button").forEach((b) => b.classList.remove("on")); $(".side button[data-v=queue]").classList.add("on"); return views.queue().catch(() => {}); }
     views.overview().catch(() => {});
   }
-  $$(".side button[data-v]").forEach((b) => b.onclick = () => { $$(".side button").forEach((x) => x.classList.toggle("on", x === b)); V.onclick = null; views[b.dataset.v]().catch(() => {}); });
+  // one page at a time: views load in order and only the last one asked for is shown, so a slow page can
+  // never paint over the page you opened after it (that used to leave buttons without a click handler)
+  { let q = Promise.resolve(), last = 0;
+    for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
+  $$(".side button[data-v]").forEach((b) => b.onclick = () => { $$(".side button").forEach((x) => x.classList.toggle("on", x === b)); V.onclick = null; V.innerHTML = '<p class="muted">بيحمّل…</p>'; views[b.dataset.v]().catch((e) => { if (!/^(login|offline|refused|bad response)$/.test(e.message)) { notify("✗ الصفحة دي محمّلتش: " + e.message, false); window.DDERR && DDERR("admin view " + b.dataset.v + ": " + e.message, true); } }); });
   api("whoami").then((w) => { if (w && w.ok) start(); }).catch(() => {});
 })();
 </script>

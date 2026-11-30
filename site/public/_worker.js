@@ -97,7 +97,7 @@ const DEFAULT_PACKAGES = [
 async function getSettings(env) {
   const rows = (await env.DB.prepare("SELECT key, value FROM settings").all()).results || [];
   const s = structuredClone(DEFAULT_SETTINGS);
-  for (const r of rows) { if (r.key === "ai_keys") continue; try { s[r.key] = JSON.parse(r.value); } catch {} }  // API keys never leave the server
+  for (const r of rows) { if (r.key === "ai_keys" || r.key === "client_errors") continue; try { s[r.key] = JSON.parse(r.value); } catch {} }  // API keys never leave the server
   if (s.ai.groq_model === "openai/gpt-oss-120b") s.ai.groq_model = DEFAULT_SETTINGS.ai.groq_model;
   if (s.ai.whisper_model === "whisper-large-v3-turbo") s.ai.whisper_model = DEFAULT_SETTINGS.ai.whisper_model;
   if (/llama-3\.3|^gemini-2\.5-flash$/.test(String(s.ai.groq_model) + "|" + String(s.ai.gemini_model))) { s.ai.groq_model = DEFAULT_SETTINGS.ai.groq_model; s.ai.gemini_model = DEFAULT_SETTINGS.ai.gemini_model; }
@@ -365,6 +365,18 @@ async function api(req, env, ctx, p) {
 
   if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, env, p, ctx);
 
+  // errors seen in visitors' browsers (site.js reports them); kept: the last 100
+  if (p === "/api/client-error" && Mth === "POST") {
+    if (await limited(env, "ce:" + ip, 20, 3600)) return new Response(null, { status: 204 });
+    const b = await body(req, 3000);
+    const e = { at: now(), path: str(b.path, 200), msg: str(b.msg, 600), ua: str(b.ua || req.headers.get("User-Agent"), 200) };
+    if (!e.msg) return new Response(null, { status: 204 });
+    const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'client_errors'").first();
+    let list = []; try { list = r ? JSON.parse(r.value) : []; } catch {}
+    list.unshift(e); list = list.slice(0, 100);
+    await env.DB.prepare("INSERT INTO settings (key, value) VALUES ('client_errors', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(list)).run();
+    return new Response(null, { status: 204 });
+  }
   if (p === "/api/config" && Mth === "GET") {
     const s = await getSettings(env), pub = {};
     PUBLIC_KEYS.forEach((k) => (pub[k] = s[k]));
@@ -565,6 +577,12 @@ async function api(req, env, ctx, p) {
         if (list.length) await DB.batch(list.map((x) => DB.prepare("INSERT INTO slots (starts_at, minutes, capacity) VALUES (?1, ?2, 1)").bind(new Date(x).toISOString(), int(b.minutes, 20))));
         return json({ ok: true, added: list.length });
       }
+    }
+    if (p === "/api/admin/client-errors") {
+      if (Mth === "DELETE") { await DB.prepare("DELETE FROM settings WHERE key = 'client_errors'").run(); return json({ ok: true }); }
+      const r = await DB.prepare("SELECT value FROM settings WHERE key = 'client_errors'").first();
+      let list = []; try { list = r ? JSON.parse(r.value) : []; } catch {}
+      return json({ ok: true, items: list });
     }
     if (p === "/api/admin/ai-keys") {
       const mask = (k) => k.slice(0, 4) + "…" + k.slice(-4);
