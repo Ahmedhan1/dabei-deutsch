@@ -27,6 +27,10 @@ MAX_DEVICES = "3"
 E2_BUCKET = "easy-german"
 E2_HOST = "s3.us-west-4.idrivee2.com"
 E2_REGION = "us-west-4"
+# one books address: pages opened on easydeutsch.pages.dev / workers.dev move here (signed in when they were)
+CANONICAL_HOST = "books.dabeideutsch.com"
+# the main site (back link, "sign in with your dabei Deutsch account")
+MAIN_URL = "https://dabeideutsch.com"
 
 # Images, fonts, app.js, app.css of every band (built by stage_from_kv.py).
 # index.html and book-data.js are never put here: they stay behind the licence.

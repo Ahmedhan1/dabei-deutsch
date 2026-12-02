@@ -4,7 +4,7 @@
   const X = {
     ar: { home: "الرئيسية", hw: "الواجبات", exam: "امتحان المستوى", sess: "سيشن الكلام", msgs: "الترينر", files: "ملفات PDF", certs: "شهاداتي", rank: "الترتيب", acct: "حسابي", out: "خروج", books: "افتح كتبي",
       hi: (n) => `أهلاً ${n} 👋`, level: "مستواك الحالي", pts: "نقطك", streak: "أيام متتالية", rankM: "ترتيبك الشهر ده", next: "السيشن الجاية", none: "مفيش", progress: "تقدّم المستوى", hwDone: (a, b) => `${a} من ${b} واجبات`,
-      key: "كود كتبك", keyHow: "افتح موقع الكتب وادخل الكود ده مرة واحدة على كل جهاز.", openBooks: "افتح الكتب", copy: "نسخ", copied: "اتنسخ ✓",
+      key: "كود كتبك", keyHow: "زرار «افتح الكتب» بيدخّلك على طول من غير كود. الكود ده محتاجه بس لو فتحت موقع الكتب من برّه حسابك (حد أقصى 3 أجهزة).", openBooks: "افتح الكتب", copy: "نسخ", copied: "اتنسخ ✓",
       pending: "حسابك اتعمل ✓ ومستني التفعيل", pendingX: "أول ما تشترك، فريقنا بيفعّل حسابك ويفتحلك كتبك وواجباتك وترينرك. لو لسه ما اشتركتش، اختار باقتك أو كلمنا.", buy: "اشترك على واتساب", seePk: "شوف الباقات", test: "اعمل اختبار المستوى",
       due: "التسليم", status: { open: "مطلوب", late: "متأخر", submitted: "اتسلّم – مستني الترينر", reviewed: "اتصحح ✓" }, write: "اكتب إجابتك بالألماني…", rec: "🎙️ سجّل", stop: "⏹ وقف", again: "🎙️ سجّل تاني", send: "سلّم واطلب التصحيح", sending: "بيتصحح…", resend: "سلّم تاني", trainerSays: "تصحيح الترينر", grade: "الدرجة", gotPts: (n) => `+${n} نقطة 🎉`,
       lateWarn: (n) => `⚠️ عندك ${n} واجب متأخر. خلّصهم عشان تقدر تدخل امتحان المستوى.`,
@@ -18,7 +18,7 @@
       lbTitle: "أبطال الشهر", lbX: "النقط: واجب 10 + 5 لو في ميعاده · سيشن 10 · امتحان 50 · واجب ممتاز 10.", phone: "رقم الموبايل", newPw: "باسورد جديد (اختياري)", save: "حفظ", saved: "اتحفظ ✓", ui: "لغة الموقع" },
     en: { home: "Home", hw: "Homework", exam: "Level exam", sess: "Speaking sessions", msgs: "Trainer", files: "PDF files", certs: "Certificates", rank: "Leaderboard", acct: "Account", out: "Log out", books: "Open my books",
       hi: (n) => `Hi ${n} 👋`, level: "Current level", pts: "Points", streak: "Day streak", rankM: "Your rank this month", next: "Next session", none: "None", progress: "Level progress", hwDone: (a, b) => `${a} of ${b} homework done`,
-      key: "Your book key", keyHow: "Open the book site and enter this key once on each device.", openBooks: "Open books", copy: "Copy", copied: "Copied ✓",
+      key: "Your book key", keyHow: "The «Open books» button signs you in directly, no key needed. You only need this key if you open the book site outside your account (up to 3 devices).", openBooks: "Open books", copy: "Copy", copied: "Copied ✓",
       pending: "Your account is created ✓ and waiting for activation", pendingX: "As soon as you subscribe, our team activates your books, homework and trainer. Not subscribed yet? Pick a package or message us.", buy: "Subscribe on WhatsApp", seePk: "See packages", test: "Take the placement test",
       due: "Due", status: { open: "To do", late: "Late", submitted: "Submitted – awaiting trainer", reviewed: "Reviewed ✓" }, write: "Write your answer in German…", rec: "🎙️ Record", stop: "⏹ Stop", again: "🎙️ Record again", send: "Submit & get feedback", sending: "Correcting…", resend: "Submit again", trainerSays: "Trainer feedback", grade: "Grade", gotPts: (n) => `+${n} points 🎉`,
       lateWarn: (n) => `⚠️ You have ${n} late homework. Finish it to unlock the level exam.`,
@@ -32,7 +32,7 @@
       lbTitle: "Champions of the month", lbX: "Points: homework 10 + 5 on time · session 10 · exam 50 · excellent homework 10.", phone: "Mobile number", newPw: "New password (optional)", save: "Save", saved: "Saved ✓", ui: "Site language" },
     de: { home: "Start", hw: "Hausaufgaben", exam: "Niveau-Prüfung", sess: "Sprechstunden", msgs: "Trainer", files: "PDF-Dateien", certs: "Zertifikate", rank: "Rangliste", acct: "Konto", out: "Abmelden", books: "Meine Bücher",
       hi: (n) => `Hallo ${n} 👋`, level: "Aktuelles Niveau", pts: "Punkte", streak: "Tage in Folge", rankM: "Dein Rang diesen Monat", next: "Nächste Sitzung", none: "Keine", progress: "Fortschritt im Niveau", hwDone: (a, b) => `${a} von ${b} Hausaufgaben`,
-      key: "Dein Bücher-Schlüssel", keyHow: "Öffne die Bücherseite und gib den Schlüssel einmal pro Gerät ein.", openBooks: "Bücher öffnen", copy: "Kopieren", copied: "Kopiert ✓",
+      key: "Dein Bücher-Schlüssel", keyHow: "Der Button «Bücher öffnen» meldet dich direkt an, ohne Schlüssel. Den Schlüssel brauchst du nur, wenn du die Bücherseite außerhalb deines Kontos öffnest (bis zu 3 Geräte).", openBooks: "Bücher öffnen", copy: "Kopieren", copied: "Kopiert ✓",
       pending: "Konto erstellt ✓ – wartet auf Freischaltung", pendingX: "Sobald du gebucht hast, schaltet unser Team Bücher, Hausaufgaben und Trainer frei. Noch nicht gebucht? Paket wählen oder schreib uns.", buy: "Per WhatsApp buchen", seePk: "Pakete ansehen", test: "Einstufungstest machen",
       due: "Abgabe", status: { open: "Offen", late: "Verspätet", submitted: "Abgegeben – Trainer prüft", reviewed: "Korrigiert ✓" }, write: "Schreib deine Antwort auf Deutsch…", rec: "🎙️ Aufnehmen", stop: "⏹ Stopp", again: "🎙️ Neu aufnehmen", send: "Abgeben & Feedback", sending: "Wird korrigiert…", resend: "Erneut abgeben", trainerSays: "Feedback vom Trainer", grade: "Note", gotPts: (n) => `+${n} Punkte 🎉`,
       lateWarn: (n) => `⚠️ ${n} Hausaufgaben sind überfällig. Erledige sie, um die Prüfung freizuschalten.`,
@@ -57,6 +57,8 @@
   if (!ME.ok) return location.replace("/account/");
   const C = await DD.config();
   const BOOKS = (C.links && C.links.books) || "https://books.dabeideutsch.com/";
+  // a subscriber opens the books with one click (signed link, no key typing); others go to the books site itself
+  const BOOKS_GO = ME.user.lic_key ? "/api/me/books" : BOOKS;
   // WhatsApp text when the student has not picked a package yet: ask sales to recommend one (level only from the trainer-approved result)
   const VX = {"ar": ["📧 أكّد إيميلك", "بعتنالك لينك تأكيد على {e}. التأكيد بيخليك تقدر تسترجع الباسورد لوحدك لو نسيته.", "ابعت اللينك تاني", "اتبعت ✓ شوف الإيميل (والـ Spam).", "إيميلك اتأكد ✓"], "en": ["📧 Confirm your email", "We sent a confirmation link to {e}. Confirming lets you reset your password yourself if you forget it.", "Send the link again", "Sent ✓ Check your inbox (and spam).", "Your email is confirmed ✓"], "de": ["📧 Bestätige deine E-Mail", "Wir haben einen Bestätigungslink an {e} geschickt. Damit kannst du dein Passwort selbst zurücksetzen.", "Link nochmal senden", "Gesendet ✓ Schau in dein Postfach (und Spam).", "Deine E-Mail ist bestätigt ✓"]}[lang];
   const emailCard = () => (C.mail && ME.user.email && !ME.user.email_verified) ? `<div class="card" style="margin-bottom:14px;border-color:#C9D3F0;background:#F4F6FD"><h3 class="mt0">${VX[0]}</h3><p class="muted">${esc(VX[1]).replace("{e}", `<b class="de">${esc(ME.user.email)}</b>`)}</p><button class="btn soft sm" id="veR">${VX[2]}</button> <span class="small muted" id="veM"></span></div>` : "";
@@ -109,12 +111,12 @@
       }
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
       const ns = ME.next_session;
-      V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="${esc(BOOKS)}" target="_blank" rel="noopener">${icon("book-2")} ${X.books}</a>`) +
+      V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="${esc(BOOKS_GO)}" target="_blank" rel="noopener">${icon("book-2")} ${X.books}</a>`) +
         emailCard() + plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
         <div class="grid g2" style="margin-top:14px"><div class="card" style="display:flex;gap:18px;align-items:center"><div class="lvl-ring" style="--p:${pr}"><div>${pr}%<small>${X.progress}</small></div></div><div><h3 class="mt0">${X.progress} <span class="de">${esc(ME.level)}</span></h3><p class="muted mt0">${X.hwDone(ex.total - ex.open, ex.total)}</p>
           <button class="btn navy sm" data-go="${ex.open ? "hw" : "exam"}">${ex.open ? X.hw : X.exam}</button></div></div>
           <div class="card"><h3 class="mt0">${icon("calendar")} ${X.next}</h3>${ns ? `<p><b>${dt(ns.starts_at)}</b><br><span class="muted">${esc(ns.title || "")}</span></p>` : `<p class="muted">${X.none}</p>`}<p class="muted mt0">${X.sessUsed(e.sessions_used, e.sessions_total)}</p><button class="btn soft sm" data-go="sess">${X.sess}</button></div></div>
-        ${ME.user.lic_key ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("lock")} ${X.key}</h3><div class="keybox"><code class="de" id="lk">${esc(ME.user.lic_key)}</code><button class="btn soft sm" id="cpk">${X.copy}</button><a class="btn navy sm" href="${esc(BOOKS)}" target="_blank" rel="noopener">${X.openBooks}</a></div><p class="muted" style="font-size:14px;margin-bottom:0">${X.keyHow}</p></div>` : ""}
+        ${ME.user.lic_key ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("lock")} ${X.key}</h3><div class="keybox"><code class="de" id="lk">${esc(ME.user.lic_key)}</code><button class="btn soft sm" id="cpk">${X.copy}</button><a class="btn navy sm" href="${esc(BOOKS_GO)}" target="_blank" rel="noopener">${X.openBooks}</a></div><p class="muted" style="font-size:14px;margin-bottom:0">${X.keyHow}</p></div>` : ""}
         ${ME.certificates.length ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("certificate")} ${X.certs}</h3>${ME.certificates.map((c) => `<a class="pill de" style="margin:4px" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${esc(c.level)} · ${c.score}%</a>`).join("")}</div>` : ""}`;
       $("#cpk")?.addEventListener("click", () => DD.copy($("#lk").textContent.trim(), $("#cpk")));
     },
