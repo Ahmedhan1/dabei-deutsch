@@ -148,7 +148,7 @@ window.DD = (() => {
     };
     const row = (who, html, cls = "") => who === "a" ? `<div class="row a"><span class="mini">${icon("robot")}</span><div class="m a ${cls}" dir="auto">${html}</div></div>` : `<div class="row u"><div class="m u" dir="auto">${html}</div></div>`;
     let hist = []; try { hist = JSON.parse(sessionStorage.getItem("dd_coach") || "[]"); } catch {}
-    document.body.insertAdjacentHTML("beforeend", `<button class="coach-btn" id="coachBtn" type="button"><span class="av">${icon("robot")}</span>${t("tr_coach")}</button>
+    document.body.insertAdjacentHTML("beforeend", `<button class="coach-btn" id="coachBtn" type="button"><span class="av">${icon("robot")}</span><span class="lbl">${t("tr_coach")}</span></button>
       <div class="coach${lang === "ar" ? " rtl" : ""}" id="coach" role="dialog" aria-label="${esc(t("coach_title"))}"><header><span class="av">${icon("robot")}</span><div class="tt"><b>${t("coach_title")}</b><small><i></i>${esc(CX.sub || "")}</small></div><button id="coachX" type="button" aria-label="Close">${icon("x")}</button></header>
       <div class="msgs" id="coachMsgs" aria-live="polite">${row("a", fmtMsg(t("coach_hello")))}<div class="chips" id="coachChips">${(CX.chips || []).map((c) => `<button type="button" dir="auto">${esc(c)}</button>`).join("")}</div>
       ${hist.map((m) => row(m.role === "user" ? "u" : "a", fmtMsg(m.content))).join("")}</div>

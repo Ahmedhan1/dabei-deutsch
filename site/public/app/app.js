@@ -67,14 +67,23 @@
       de: `Hallo, ich bin ${ME.user.name} und möchte bei dabei Deutsch starten.${lv ? ` Mein Einstufungsergebnis: ${lv}.` : ""} Welches Paket passt zu mir und wie kann ich zahlen?` }[lang]; };
   const active = ME.user.status === "active" && ME.enrollment;
   const V = $("#view");
+  // «عرض المنصة» from the admin panel: a hidden account subscribed to everything
+  if (ME.user.role === "preview") {
+    const cur = ME.enrollment && ME.enrollment.current_level;
+    const W = document.createElement("div"); V.before(W); W.append(V);   // keep the page in its grid column
+    W.insertAdjacentHTML("afterbegin", `<div class="card" id="pvBar" style="margin:16px clamp(14px,2vw,26px) 0;max-width:1098px;border:2px dashed var(--gold);background:#FFFBEA;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <span>👀 <b>وضع المعاينة</b>: إنت شايف المنصة زي طالب مشترك في كل المستويات والكتب. اللي بتعمله هنا مش بيظهر للترينرز ولا في الإحصائيات، ومفيش شهادات ولا حجز حقيقي.</span>
+      <span style="display:flex;gap:8px;align-items:center"><label class="small">المستوى</label><select class="f small" id="pvLv" style="width:auto">${["A1", "A2", "B1", "B2"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/">↩ لوحة التحكم</a></span></div>`);
+    $("#pvLv").onchange = async (e) => { e.target.disabled = true; const r = await post("/api/me/preview-level", { level: e.target.value }); if (r.ok) location.reload(); else { e.target.disabled = false; alert("المستوى متغيرش، جرّب تاني."); } };
+  }
   const tabs = active ? [["home", "chart-line"], ["placement", "school"], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["certs", "certificate"], ["rank", "award"], ["acct", "user-check"]] : [["home", "chart-line"], ["placement", "school"], ["msgs", "message-circle"], ["acct", "user-check"]];
-  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div>${tabs.map(([k, ic]) => `<button data-v="${k}">${icon(ic)} ${(k === "placement" ? X.pl : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}
+  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs">${tabs.map(([k, ic]) => `<button data-v="${k}">${icon(ic)} ${(k === "placement" ? X.pl : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}</div>
     <div class="foot">${esc(ME.user.name)}<br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>`;
   $("#logout").onclick = async (e) => { e.preventDefault(); await post("/api/auth/logout", {}); location.replace("/"); };
   if (C.ai && active) DD.coach();
   const top = (title, extra = "") => `<div class="topline"><h2>${title}</h2>${extra}</div>`;
   const plCard = () => {
-    const p = ME.placement;
+    const p = ME.placement; if (ME.user.role === "preview") return "";
     if (p && p.review === "released") return "";
     let skip = false; try { skip = !p && +localStorage.getItem("dd_test_skip") > Date.now() - 3 * 864e5; } catch {}
     if (skip) return "";
@@ -161,6 +170,7 @@
             let audio_key = null; try { audio_key = rec ? await rec.upload() : null; } catch { $("#exM").className = "msg err"; $("#exM").textContent = X.recFail; t.disabled = false; return; }
             const res = await post("/api/me/exam", { answers, writing: $("#exW").value, audio_key }).catch((e) => ({ ok: false, error: e.message }));
             if (!res.ok) { $("#exM").className = "msg err"; $("#exM").textContent = res.error || "✗"; t.disabled = false; return; }
+            if (res.pending && res.preview) { V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>👀 وضع المعاينة</h2><p class="muted">الطالب الحقيقي هنا بيشوف «امتحانك اتسلّم، الترينر بيصحح الكتابة والكلام». في المعاينة مفيش حاجة بتتسجل ولا بتروح للترينر.</p></div>`; return; }
             if (res.pending) { ME = await api("/api/me"); V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>${X.exPending}</h2></div>`; return; }
             ME = await api("/api/me");
             V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>${res.passed ? X.passed : X.failed}</h2><div style="font:900 64px var(--fl);color:${res.passed ? "var(--ok)" : "var(--red)"}">${res.score}%</div>
@@ -209,7 +219,7 @@
   // never paint over the page you opened after it (that used to leave buttons without a click handler)
   { let q = Promise.resolve(), last = 0;
     for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
-  const go = (v) => { $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); V.onclick = null; history.replaceState(null, "", "#" + v); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
+  const go = (v) => { $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; history.replaceState(null, "", "#" + v); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
   $("#nav").onclick = (e) => { const l = e.target.closest("button[data-l]"); if (l) { if (l.dataset.l !== lang) { fetch("/api/me/profile", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: l.dataset.l }) }).catch(() => {}); I18N.set(l.dataset.l); } return; } const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
   if (!ME.user.complete) {

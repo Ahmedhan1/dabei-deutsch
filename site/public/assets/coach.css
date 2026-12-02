@@ -55,5 +55,5 @@ html[dir=rtl] .coach-btn{padding:10px 10px 10px 20px}
 
 @media (max-width:520px){
   .coach{inset:0;width:100%;height:100%;height:100dvh;border-radius:0}
-  .coach-btn{bottom:14px;inset-inline-end:14px}
+  .coach-btn,html[dir=rtl] .coach-btn{bottom:14px;inset-inline-end:14px;padding:6px}.coach-btn .lbl{display:none}
 }
