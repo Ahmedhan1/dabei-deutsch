@@ -318,7 +318,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       V.innerHTML = `<h2>الطلاب</h2><p class="muted">الطالب بيعمل حساب من الموقع، وإنت بتفعّله هنا بعد الدفع: تختار المستويات والترينر والمدة، و<b>كود الكتب بيتعمل لوحده</b>.</p>
         <input class="f" id="flt" placeholder="بحث بالاسم أو الرقم…" style="max-width:320px;margin-bottom:10px">
         <table class="t" id="stT"><tr><th>الطالب</th><th>الحالة</th><th>الاشتراك</th><th>نشاط</th><th>${isA ? "تفعيل / تعديل" : ""}</th></tr>${d.students.map((u) => `<tr data-q="${esc((u.name + " " + (u.phone || "") + " " + (u.email || "")).toLowerCase())}"><td><b>${esc(u.name)}</b><br><span class="de small">${esc(u.phone || "")}</span><br><span class="de small muted">${esc(u.email || "")}${u.email ? (u.email_verified ? ' <span title="الإيميل متأكد" style="color:var(--ok)">✓</span>' : ' <span class="small muted">(مش متأكد)</span>') : ""}</span>${u.phone ? `<br><a class="btn wa sm" target="_blank" href="${wa(u.phone, "")}">واتساب</a>` : ""}</td>
-          <td>${stl[u.status] || u.status}${u.lic_key ? `<br><small class="de">🔑 ${esc(u.lic_key)}</small>` : ""}</td>
+          <td>${stl[u.status] || u.status}<br><small>${u.trainer_name ? "🧑‍🏫 " + esc(u.trainer_name) : '<span style="color:var(--red)">⚠️ بدون ترينر</span>'}</small>${u.lic_key ? `<br><small class="de">🔑 ${esc(u.lic_key)}</small>` : ""}</td>
           <td>${u.levels ? `<b class="de">${JSON.parse(u.levels).join(" → ")}</b><br>الحالي: <b class="de">${esc(u.current_level || "")}</b><br><small>${dt(u.start)} → ${dt(u.end)}</small><br><small>${esc(u.package || "")} · ${u.sessions_total} سيشن</small>` : "—"}</td>
           <td class="small">⭐ ${u.pts} نقطة<br>📝 ${u.subs} واجب<br>${u.unread ? `💬 ${u.unread} رسالة جديدة<br>` : ""}آخر دخول: ${u.last_seen ? dt(u.last_seen) : "—"}</td>
           <td>${isA ? `<details><summary class="btn soft sm">${u.status === "active" ? "تعديل" : "تفعيل"}</summary><div style="margin-top:8px;min-width:260px">
@@ -335,7 +335,11 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         if (t.dataset.st) { await act(id, { action: "status", status: t.dataset.v2 }); views.students(); }
         if (t.dataset.pw) { const pw = await askText("الباسورد الجديد (8 حروف على الأقل):", "password"); if (pw) { const r = await act(id, { action: "password", password: pw }); notify(r.ok ? "اتغير ✓ ابعته للطالب على واتساب." : r.error); } }
         if (t.dataset.savenote) { await act(id, { action: "note", note: $(`[data-note="${id}"]`).value }); t.textContent = "اتحفظ ✓"; } };
-      V.onchange = async (e) => { const t = e.target; if (t.dataset.cl) { await act(t.dataset.cl, { action: "level", level: t.value }); } };
+      V.onchange = async (e) => { const t = e.target;
+        if (t.dataset.cl) { const r = await act(t.dataset.cl, { action: "level", level: t.value }); notify(r.ok ? "✓ المستوى الحالي اتغير" : "✗ " + (r.error || "متحفظش"), !!r.ok); }
+        // changing the trainer of an active student saves right away (no new subscription)
+        if (t.dataset.tr) { const u = d.students.find((x) => x.id == t.dataset.tr); if (!u || u.status !== "active") return;
+          const r = await act(u.id, { action: "trainer", trainer_id: t.value }); notify(r.ok ? (t.value ? "✓ الترينر اتغير" : "⚠️ الطالب بقى من غير ترينر") : "✗ " + (r.error || "متحفظش"), !!r.ok); if (r.ok) views.students(); } };
     },
     async queue() {
       const d = await api("queue"); $("#cQu").textContent = d.items.length || "";
@@ -343,7 +347,28 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       V.innerHTML = `<h2>طابور التصحيح</h2>${d.overdue.length ? `<div class="card" style="margin-bottom:14px;border-color:#F5C2C9"><b>⚠️ طلاب متأخرين في الواجبات (${d.overdue.length})</b>${d.overdue.map((o) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);gap:8px"><span><b>${esc(o.name)}</b> <span class="de small">${esc(o.current_level)}</span><br><small class="de">${o.overdue.map(esc).join(" · ")}</small></span>${o.phone ? `<a class="btn wa sm" target="_blank" href="${wa(o.phone, `أهلاً ${o.name} 👋 تذكير من dabei Deutsch: عندك واجبات متأخرة (${o.overdue.join("، ")}). خلّصهم النهارده عشان تكمّل وتدخل امتحان المستوى 💪`)}">ذكّره</a>` : ""}</div>`).join("")}</div>` : ""}
         ${d.items.map((s) => `<div class="pkE"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(s.name)} · <span class="de">${esc(s.level)} – ${esc(s.title)}</span></b><span class="small muted">${dt(s.created)}${s.late ? " · ⚠️ متأخر" : ""}</span></div><div class="wtext" style="margin-top:6px">${esc(s.text || "")}</div>${s.audio_key ? `<audio controls preload="none" style="width:100%;margin-top:6px" src="/api/admin/hwfile?key=${encodeURIComponent(s.audio_key)}"></audio>` : ""}${ai(s.ai)}
           <div class="row2" style="grid-template-columns:120px 1fr auto;align-items:center;margin-top:8px"><input class="f" type="number" min="0" max="100" data-g="${s.id}" placeholder="الدرجة" value="${s.ai?.writing?.score ?? ""}"><input class="f" data-fb="${s.id}" placeholder="ملاحظاتك للطالب (بتوصله كرسالة)"><button class="btn navy sm" data-rv="${s.id}">تم التصحيح</button></div></div>`).join("") || "<p class='muted'>مفيش واجبات مستنية تصحيح 🎉</p>"}`;
-      V.onclick = async (e) => { const id = e.target.dataset.rv; if (!id) return; await api("queue", { method: "POST", body: { id, grade: +$(`[data-g="${id}"]`).value, feedback: $(`[data-fb="${id}"]`).value } }); e.target.closest(".pkE").remove(); };
+      let X = []; try { X = await api("exams"); } catch {}
+      const pend = X.filter((x) => x.passed === 2), done = X.filter((x) => x.passed !== 2).slice(0, 20);
+      const exCard = (x) => { const D = x.detail || {}, d = D.detail || {}, A = D.ai || {};
+        return `<div class="pkE"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(x.name)} · امتحان <span class="de">${esc(x.level)}</span></b><span class="small muted">${dt(x.created)}</span></div>
+          <div class="small" style="margin:6px 0">${Object.entries(d).map(([k, v]) => `<span class="pill de">${k}: ${v}%</span>`).join(" ")}</div>
+          ${D.writing ? `<div class="small muted">الكتابة:</div><div class="wtext">${esc(D.writing)}</div>` : "<div class='small muted'>من غير كتابة</div>"}
+          ${D.audio_key ? `<div class="small muted" style="margin-top:6px">التسجيل:</div><audio controls preload="none" style="width:100%" src="/api/admin/file?key=${encodeURIComponent(D.audio_key)}"></audio>` : "<div class='small muted'>من غير تسجيل</div>"}${ai(A)}
+          ${x.passed === 2 ? `<div class="row2" style="grid-template-columns:110px 110px 1fr auto;align-items:center;margin-top:8px"><input class="f" type="number" min="0" max="100" data-xs="${x.id}" placeholder="الكتابة %" value="${d.Schreiben ?? ""}"><input class="f" type="number" min="0" max="100" data-xp="${x.id}" placeholder="الكلام %" value="${d.Sprechen ?? ""}"><input class="f" data-xn="${x.id}" placeholder="ملاحظة للطالب (اختياري)"><button class="btn navy sm" data-xr="${x.id}">اعتمد النتيجة</button></div>` : `<div class="small">${x.passed ? "✅ نجح" : "❌ معدّاش"} · ${x.score}%</div>`}</div>`; };
+      V.insertAdjacentHTML("beforeend", `<h2 style="margin-top:22px">امتحانات المستوى ${pend.length ? `<span class="cnt" style="background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:13px">${pend.length} مستني تصحيح</span>` : ""}</h2>
+        ${pend.map(exCard).join("") || "<p class='muted'>مفيش امتحانات مستنية تصحيح.</p>"}${done.length ? `<details style="margin-top:8px"><summary class="btn soft sm">آخر الامتحانات اللي اتصححت (${done.length})</summary>${done.map(exCard).join("")}</details>` : ""}`);
+      V.onclick = async (e) => { const t = e.target;
+        if (t.dataset.rv) { const id = t.dataset.rv, g = $(`[data-g="${id}"]`).value.trim();
+          if (g === "" || isNaN(+g) || +g < 0 || +g > 100) return notify("✗ اكتب الدرجة من 0 لـ 100 الأول", false);
+          t.disabled = true; const r = await api("queue", { method: "POST", body: { id, grade: +g, feedback: $(`[data-fb="${id}"]`).value } }).catch(() => null); t.disabled = false;
+          if (!r || !r.ok) return r && notify("✗ " + (r.error || "متحفظش"), false);
+          t.closest(".pkE").remove(); notify("✓ اتصحح ووصل للطالب", true); const c = $("#cQu"); if (c && +c.textContent > 1) c.textContent = +c.textContent - 1; else if (c) c.textContent = ""; }
+        if (t.dataset.xr) { const id = t.dataset.xr, sw = $(`[data-xs="${id}"]`).value.trim(), sp = $(`[data-xp="${id}"]`).value.trim();
+          if ([sw, sp].some((v) => v === "" || isNaN(+v) || +v < 0 || +v > 100)) return notify("✗ اكتب درجة الكتابة والكلام من 0 لـ 100 (لو الطالب مسلّمش جزء اكتب 0)", false);
+          if (!(await ask(`تعتمد النتيجة؟ الكتابة ${sw}% · الكلام ${sp}%. لو نجح الشهادة هتطلع على طول.`))) return;
+          t.disabled = true; const r = await api("exams", { method: "POST", body: { id, Schreiben: +sw, Sprechen: +sp, note: $(`[data-xn="${id}"]`).value } }).catch(() => null); t.disabled = false;
+          if (!r || !r.ok) return r && notify("✗ " + (r.error || "متحفظش"), false);
+          notify(r.passed ? `✓ نجح (${r.score}%) والشهادة طلعت` : `✓ اتسجلت النتيجة (${r.score}%)، معدّاش`, true); views.queue(); } };
     },
     async inbox(uid) {
       const list = await api("messages"); $("#cIn").textContent = list.reduce((a, x) => a + (x.unread || 0), 0) || "";
@@ -379,8 +404,8 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         <div class="pkE"><b>+ واجب جديد لـ <span class="de">${lv}</span></b><input class="f de" id="nt" placeholder="Titel"><textarea class="f de" rows="3" id="nk" placeholder="Aufgabe…"></textarea><input class="f" type="number" id="nd" value="7" style="max-width:120px"> يوم <button class="btn gold sm" id="nadd">أضف</button></div>`;
       V.onclick = async (e) => { const t = e.target;
         if (t.dataset.al) views.assign(t.dataset.al);
-        if (t.dataset.asv) { const id = t.dataset.asv; await api("assignments", { method: "POST", body: { id, title: $(`[data-at="${id}"]`).value, task: $(`[data-ak="${id}"]`).value, due_days: +$(`[data-ad="${id}"]`).value, sort: +$(`[data-as="${id}"]`).value, active: $(`[data-aa="${id}"]`).checked } }); t.textContent = "اتحفظ ✓"; }
-        if (t.id === "nadd") { await api("assignments", { method: "POST", body: { level: lv, title: $("#nt").value, task: $("#nk").value, due_days: +$("#nd").value } }); views.assign(lv); } };
+        if (t.dataset.asv) { const id = t.dataset.asv; const r = await api("assignments", { method: "POST", body: { id, title: $(`[data-at="${id}"]`).value, task: $(`[data-ak="${id}"]`).value, due_days: +$(`[data-ad="${id}"]`).value, sort: +$(`[data-as="${id}"]`).value, active: $(`[data-aa="${id}"]`).checked } }); if (!r.ok) return notify("✗ " + (r.error || "متحفظش"), false); t.textContent = "اتحفظ ✓"; }
+        if (t.id === "nadd") { if ($("#nt").value.trim().length < 2 || $("#nk").value.trim().length < 5) return notify("✗ اكتب عنوان الواجب والمطلوب فيه الأول", false); const r = await api("assignments", { method: "POST", body: { level: lv, title: $("#nt").value, task: $("#nk").value, due_days: +$("#nd").value } }); if (!r.ok) return notify("✗ " + (r.error || "متحفظش"), false); views.assign(lv); } };
     },
     async files() {
       const F = await api("files");
@@ -417,7 +442,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       };
       V.onclick = async (e) => { const d = e.target.dataset;
         if (d.tedit) setEdit(T.find((t) => t.id == d.tedit));
-        else if (d.tdel) { if (await ask("توقف الترينر ده؟ مش هيقدر يدخل لحد ما تشغّله تاني.")) { await api("trainers", { method: "POST", body: { delete: d.tdel } }); views.trainers(); } }
+        else if (d.tdel) { const n = (T.find((t) => t.id == d.tdel) || {}).students || 0; if (await ask("توقف الترينر ده؟ مش هيقدر يدخل لحد ما تشغّله تاني." + (n ? `\nعنده ${n} طالب: واجباتهم ورسايلهم هتظهر لباقي الترينرز ولحد ما تختارلهم ترينر جديد من «الطلاب».` : ""))) { await api("trainers", { method: "POST", body: { delete: d.tdel } }); views.trainers(); } }
         else if (d.ton) { await api("trainers", { method: "POST", body: { activate: d.ton } }); views.trainers(); } };
     },
     async account() {
