@@ -1,0 +1,22 @@
+/* dabei Deutsch reader layer (see reader.js) */
+.dabei-lang{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:6px;overflow:hidden;flex:0 0 auto}
+.dabei-lang button{background:transparent;color:#fff;border:0;padding:6px 10px;font-size:14px;cursor:pointer;min-width:38px}
+.dabei-lang button[aria-pressed="true"]{background:#2F6B26;font-weight:700}
+.dabei-lang button:disabled{opacity:.45;cursor:not-allowed}
+/* Arabic text inside the German page: every paragraph takes its own direction */
+.dabei-ar .gbox p,.dabei-ar .gbox .pit,.dabei-ar .gbox h3 small,.dabei-ar .vcard .en,.dabei-ar .goals i,.dabei-ar .hero .sub,.dabei-ar #chapterList .s,.dabei-ar .chapter-cards span,.dabei-ar .fc .back,.dabei-ar td{unicode-bidi:plaintext;text-align:start}
+.dabei-ar .gbox p,.dabei-ar .gbox .pit,.dabei-ar .vcard .en{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.85}
+.dabei-ar .hero .sub{text-transform:none;letter-spacing:0}
+.dabei-next{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 8px;padding:14px 0;border-top:2px solid var(--rule,#ddd)}
+.dabei-next .btn{text-decoration:none;max-width:100%;white-space:normal;text-align:center}
+.dabei-dots{display:flex;gap:6px}.dabei-dots i{width:9px;height:9px;border-radius:50%;background:var(--rule,#ccc);display:block}.dabei-dots i.past{background:var(--green-light,#9c9)}.dabei-dots i.on{background:var(--green,#2F6B26)}
+.dabei-kp{display:inline-block;margin-top:12px;font-weight:600;color:var(--green,#2F6B26)}
+.dabei-yg{text-decoration:none}
+/* header on phones: logo, library button and menus never overlap */
+.topbar{flex-wrap:wrap;row-gap:6px}
+.brand{flex:0 1 auto;min-width:0}
+.topnav{min-width:0;max-width:100%}
+.libbtn{white-space:nowrap}
+.gbox>h3 small{float:none;display:block;white-space:normal;overflow-wrap:anywhere;margin-top:4px;font-size:14px}
+.hero h1{overflow-wrap:anywhere}
+@media (max-width:600px){.dabei-next{flex-direction:column;align-items:stretch}.dabei-dots{justify-content:center;order:-1}.licensee{font-size:11px;opacity:.75;pointer-events:none}}

@@ -67,6 +67,10 @@ for n in nos:
     f = os.path.join(TIM, f"band{n}.json")
     if os.path.exists(f) and os.path.isdir(os.path.join(OUT, f"band{n}")):
         shutil.copy(f, os.path.join(OUT, f"band{n}", "timing.json")); print("timing", n)
+# dabei reader layer (code only: no book content), added to every book page by the Worker
+RD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reader")
+os.makedirs(os.path.join(OUT, "_dabei"), exist_ok=True)
+for f in ("reader.js", "reader.css"): shutil.copy(os.path.join(RD, f), os.path.join(OUT, "_dabei", f))
 leaks = [r for r, _, fs in os.walk(OUT) for f in fs if f in SECRET]
 assert not leaks, leaks
 print("files", n_files, "bands", nos)

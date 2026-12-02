@@ -265,7 +265,7 @@ async function ssoMake(env, key, name) {
   return b64u(iv) + "." + b64u(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 12e4 }))));
 }
 __name(ssoMake, "ssoMake");
-var SSO_TO = /^\/(a1|a2|b1|b2|band\d{1,2}\/)?$/;
+var SSO_TO = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,2}\/(#k\d{1,3})?)?$/;
 var LOGIN_BOX = /* @__PURE__ */ __name((max) => `<div class="card"><h2>Deine B\xFCcher \xB7 Your books</h2>
 <p dir="rtl" style="margin:.2em 0">\u0645\u0634\u062A\u0631\u0643\u061F \u0627\u0641\u062A\u062D \u0643\u062A\u0628\u0643 \u0628\u0636\u063A\u0637\u0629 \u0645\u0646 \u062D\u0633\u0627\u0628\u0643 \u0639\u0644\u0649 dabei Deutsch.</p>
 <p class="muted" style="margin:.2em 0">Subscriber? Open your books with one click from your account.</p>
@@ -299,6 +299,41 @@ var LEVELS = {
   B2: { name: "B2", de: "Selbstst\xE4ndige Sprachverwendung", en: "Upper intermediate", ar: "\u0641\u0648\u0642 \u0627\u0644\u0645\u062A\u0648\u0633\u0637", color: "#8E2B2B", dark: "#3E0D10" }
 };
 var SESS = new WeakMap();
+// ---------- dabei layer on top of the book pages (book content in KV stays untouched) ----------
+// index.html of every book: our brand, the right privacy text (progress is synced), and the reader layer (/_dabei/reader.js)
+function bookPage(h) {
+  return String(h)
+    .replace(/<span class="logo">EASY<br>GERMAN<\/span>/, '<span class="logo">DABEI<br>DEUTSCH</span>')
+    .replace(/<title>Easy German /, "<title>dabei Deutsch \xB7 Easy German ")
+    .replace(/Your progress, notes and recordings are stored only in this browser on this device\. Nothing is uploaded\./, "Your progress and notes are saved with your licence and appear on all your devices. Recordings stay on this device.")
+    .replace('<link rel="stylesheet" href="app.css">', '<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="/_dabei/reader.css">')
+    .replace('<script src="app.js"></script>', '<script src="/_dabei/reader.js"></script><script src="app.js"></script>');
+}
+var KOMPASS_T = {
+  en: { h: "Grammar Compass", sub: "All the grammar of this level in the order of the exam syllabus. Each topic: a short explanation, a table, examples and the chapters of your books where you meet it.", inbooks: "In your books", locked: "not in your licence", step: "Step", ex: "Examples", back: "\u2190 Library", q: "Check yourself", show: "Show answer", isnew: "New" },
+  ar: { h: "\u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u0642\u0648\u0627\u0639\u062F", sub: "\u0643\u0644 \u0642\u0648\u0627\u0639\u062F \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u062F\u0647 \u0628\u062A\u0631\u062A\u064A\u0628 \u0645\u0646\u0647\u062C \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646. \u0643\u0644 \u0645\u0648\u0636\u0648\u0639: \u0634\u0631\u062D \u0642\u0635\u064A\u0631 \u0648\u062C\u062F\u0648\u0644 \u0648\u0623\u0645\u062B\u0644\u0629 \u0648\u0627\u0644\u0641\u0635\u0648\u0644 \u0627\u0644\u0644\u064A \u0647\u062A\u0642\u0627\u0628\u0644\u0647 \u0641\u064A\u0647\u0627 \u0641\u064A \u0643\u062A\u0628\u0643.", inbooks: "\u0641\u064A \u0643\u062A\u0628\u0643", locked: "\u0645\u0634 \u0641\u064A \u0627\u0634\u062A\u0631\u0627\u0643\u0643", step: "\u062E\u0637\u0648\u0629", ex: "\u0623\u0645\u062B\u0644\u0629", back: "\u0627\u0644\u0645\u0643\u062A\u0628\u0629 \u2192", q: "\u0627\u062E\u062A\u0628\u0631 \u0646\u0641\u0633\u0643", show: "\u0627\u0644\u0625\u062C\u0627\u0628\u0629", isnew: "\u062C\u062F\u064A\u062F" }
+};
+function kompassPage(K, L, lic, lang) {
+  const T = KOMPASS_T[lang] || KOMPASS_T.en, ar = lang === "ar";
+  const tbl = (t) => t && t.head ? `<table><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "";
+  const topics = (K.topics || []).map((x, i) => {
+    const own = (x.ch || []).filter((c) => lic.books.includes(c.b)), other = (x.ch || []).length - own.length;
+    return `<section class="tp" id="${esc(x.id)}"><div class="n">${T.step} ${i + 1}${x.note_en ? ` \xB7 <span class="new">${T.isnew}</span>` : ""}</div><h2 lang="de">${esc(x.de)}</h2><p class="t2" dir="auto">${esc(ar ? x.ar || x.en : x.en)}</p>
+      <p dir="auto">${esc(ar ? x.x_ar || x.x_en : x.x_en)}</p>${tbl(x.table)}
+      ${x.ex && x.ex.length ? `<p class="lab">${T.ex}</p><ul lang="de">${x.ex.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+      ${x.tip_en ? `<p class="pit" dir="auto">\u26A0 ${esc(ar ? x.tip_ar || x.tip_en : x.tip_en)}</p>` : ""}
+      ${x.q && x.q.length ? `<p class="lab">${T.q}</p>${x.q.map((q) => `<details class="qz"><summary lang="de">${esc(q.q)}</summary><p lang="de"><b>${T.show}:</b> ${esc(q.a)}</p></details>`).join("")}` : ""}
+      ${x.note_en ? `<p class="nw" dir="auto">\u2728 ${esc(ar ? x.note_ar || x.note_en : x.note_en)}</p>` : ""}
+      ${(x.ch || []).length ? `<p class="lab">${T.inbooks}</p><div class="chs">${own.slice(0, 12).map((c) => `<a href="/band${c.b}/#k${c.k}/grammar" lang="de">${esc(c.code)} \xB7 Kap. ${c.k}: ${esc(c.t)}</a>`).join("")}${other ? `<span class="muted">+${other} ${T.locked}</span>` : ""}</div>` : ""}</section>`;
+  }).join("");
+  const toc = (K.topics || []).map((x, i) => `<li><a href="#${esc(x.id)}"><b>${i + 1}.</b> <span lang="de">${esc(x.de)}</span>${x.note_en ? " \u2728" : ""}</a></li>`).join("");
+  return `<style>.kp{max-width:860px;margin:0 auto}.tp{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.07);scroll-margin-top:12px}.tp .n{font-size:13px;font-weight:700;color:${L.color};text-transform:uppercase;letter-spacing:.06em}.tp h2{margin:2px 0 0;color:${L.dark}}.tp .t2{margin:2px 0 10px;color:#555;font-weight:600}
+    .tp table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;display:block;overflow-x:auto}.tp th,.tp td{border:1px solid #DDE2E8;padding:6px 9px;text-align:start}.tp th{background:#F1F4F8}.lab{font-weight:700;margin:12px 0 4px;font-size:14px;color:#444}.pit{background:#FFF6E5;border-radius:8px;padding:8px 12px}.nw{background:#EAF7EE;border-radius:8px;padding:8px 12px}.new{background:#1E8E3E;color:#fff;border-radius:10px;padding:1px 8px}.qz{border:1px solid #DDE2E8;border-radius:8px;padding:6px 10px;margin:6px 0}.qz summary{cursor:pointer}
+    .chs{display:flex;flex-wrap:wrap;gap:6px}.chs a{background:#EEF3FA;border-radius:20px;padding:4px 12px;text-decoration:none;color:${L.dark};font-size:14px}.toc{columns:2 240px;padding-inline-start:0;list-style:none}.toc a{text-decoration:none;color:inherit}.sw a{margin-inline-start:8px}
+    [dir=auto]{unicode-bidi:plaintext;text-align:start}${ar ? "body{font-family:'Noto Naskh Arabic',Tahoma,system-ui,sans-serif}" : ""}</style>
+    <div class="kp"><p><a href="/${L.name.toLowerCase()}">${T.back}</a> <span class="sw" style="float:inline-end">${T.h}: <a href="?lang=en">EN</a><a href="?lang=ar">\u0639</a></span></p>
+    <h2 style="font-size:30px">${L.name} \xB7 ${T.h}</h2><p dir="auto">${T.sub}</p><div class="tp"><ol class="toc">${toc}</ol></div>${topics}</div>`;
+}
 var worker_default = {
   async fetch(req, env, ctx) {
     // capacity meter for the platform admin (sampled: 10% of requests count 10)
@@ -470,11 +505,20 @@ async function handle(req, env) {
     if (lv) {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
       const L = LEVELS[lv[1].toUpperCase()], bs = (await books(env, req)).filter((b) => b.level === L.name);
+      const hasK = !!(await env.BOOKS.get("dabei:kompass:" + L.name, { cacheTtl: 300 }));
       const list = bs.map((b) => {
         const ok = s.lic.books.includes(b.no);
         return `<a class="bk${ok ? "" : " lock"}" href="${ok ? `/band${b.no}/` : "#"}"><img src="/band${b.no}/img/cover.jpg" alt="" onerror="this.style.visibility='hidden'"><b>${esc(b.label)} \xB7 ${esc(b.code)}<br><span class="muted">${esc(b.subtitle)}</span></b></a>`;
       }).join("");
-      return html(page(`dabei Deutsch ${L.name} \u2013 Bibliothek`, `<p><a href="/">\u2190 Niveau w\xE4hlen</a> \xB7 Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 <a href="/logout">Abmelden</a></p><h2>${L.name} <span class="muted">\xB7 ${L.de}</span></h2><div class="grid">${list || "<p>Noch keine B\xE4nde.</p>"}</div>`, L.dark));
+      return html(page(`dabei Deutsch ${L.name} \u2013 Bibliothek`, `<p><a href="/">\u2190 Niveau w\xE4hlen</a> \xB7 Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 <a href="/logout">Abmelden</a></p><h2>${L.name} <span class="muted">\xB7 ${L.de}</span></h2>${hasK ? `<a class="kpl" href="/kompass/${lv[1]}" style="display:block;background:#fff;border-radius:12px;padding:14px 18px;margin:0 0 16px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(0,0,0,.07);border-inline-start:6px solid ${L.color}"><b style="font-size:18px">\u{1F9ED} Grammatik-Kompass ${L.name}</b><br><span class="muted">Die ganze Grammatik in Pr\xFCfungsreihenfolge \xB7 All grammar step by step \xB7 <bdi dir="rtl">\u0643\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062F \u062E\u0637\u0648\u0629 \u0628\u062E\u0637\u0648\u0629</bdi></span></a>` : ""}<div class="grid">${list || "<p>Noch keine B\xE4nde.</p>"}</div>`, L.dark));
+    }
+    const kp = p.match(/^\/kompass\/(a1|a2|b1|b2)\/?$/);
+    if (kp) {
+      if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
+      const L = LEVELS[kp[1].toUpperCase()], K = await env.BOOKS.get("dabei:kompass:" + L.name, { type: "json", cacheTtl: 300 });
+      if (!K) return new Response(null, { status: 302, headers: { Location: "/" + kp[1] } });
+      const lg = u.searchParams.get("lang") === "ar" || (!u.searchParams.get("lang") && /^ar/i.test(req.headers.get("Accept-Language") || "")) ? "ar" : "en";
+      return html(page(`dabei Deutsch ${L.name} \u2013 Grammatik-Kompass`, kompassPage(K, L, s.lic, lg)));
     }
     const m = p.match(/^\/band(\d+)(\/.*)?$/);
     if (m) {
@@ -483,6 +527,15 @@ async function handle(req, env) {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
       if (!s.lic.books.includes(n)) return new Response("Dieses Buch ist nicht in deiner Lizenz enthalten. / This book is not part of your licence.", { status: 403 });
       if (rest === "/") rest = "/index.html";
+      if (rest === "/dabei.json") {
+        const x = await env.BOOKS.get("dabei:/band" + n, { cacheTtl: 300 });
+        return new Response(x || "{}", { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, max-age=300", ...H } });
+      }
+      if (rest === "/index.html") {
+        const h = await assetText(env, `/band${n}/index.html`);
+        if (!h) return new Response("Not found", { status: 404 });
+        return new Response(bookPage(h), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, max-age=300", ...H } });
+      }
       if (rest === "/book-data.js") {
         const js = await assetText(env, `/band${n}/book-data.js`);
         if (!js) return new Response("Not found", { status: 404 });
