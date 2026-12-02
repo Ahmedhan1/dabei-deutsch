@@ -2,6 +2,7 @@
    Data: window.BOOK (book-data.js, generated from 02_content). Storage: localStorage only (this device). */
 (function () {
   "use strict";
+  if (!window.BOOK || !window.BOOK.chapters) return;   // chapter data not loaded (expired, missing): book-data.js already sends the visitor on
   const B = window.BOOK, CH = B.chapters, KEY = "eg-a1-band" + B.book.no;
   if (!CH.some(ch => (ch.transcript || []).some(s => s.e != null)))
     fetch("/band" + B.book.no + "/timing.json").then(r => r.ok ? r.json() : null).then(j => {

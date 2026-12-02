@@ -379,7 +379,8 @@ async function api(req, env, ctx, p) {
       extra = { "Set-Cookie": await trialCookie(env, t.exp, t.id) };
     }
     const o = await env.UPLOADS.get("private/trial-book-data.js");
-    if (!o) return new Response("/* missing */", { status: 404 });
+    // the chapter file is missing in R2 (see the readiness checklist): back to the dashboard instead of a broken page
+    if (!o) return js(`window.BOOK_MISSING=1;location.replace("/app/#home");`, { ...H, ...extra });
     return js(await o.text() + `\nwindow.TRIAL_UNTIL=${t.exp};\n`, { ...H, ...extra });
   }
 
@@ -814,6 +815,7 @@ async function readiness(env) {
   if (s.flash && s.flash.active && !s.flash.ends_at) out.push({ level: "info", text: "عرض الافتتاح شغال من غير تاريخ انتهاء، فمفيش عدّاد تنازلي. حط تاريخ من «نصوص وإعدادات الموقع» لو عايز عدّاد." });
   if (!mailProvider(env)) out.push({ level: "info", text: "الإيميلات مش متفعّلة: تأكيد الإيميل واسترجاع الباسورد الأوتوماتيك مستنيين مفتاح خدمة الإيميل. لحد ما يتفعّل، استرجاع الباسورد بيتم من الدعم على واتساب." });
   else { const f = await q("SELECT COUNT(*) n FROM mail_log WHERE status = 'failed' AND created > ?1", new Date(Date.now() - 864e5).toISOString()); if (f) out.push({ level: "warn", text: `${f} إيميل فشل إرساله آخر 24 ساعة. راجع إعدادات خدمة الإيميل.` }); }
+  if (env.UPLOADS && !(await env.UPLOADS.head("private/trial-book-data.js"))) out.push({ level: "bad", text: "ملف الفصل المجاني (private/trial-book-data.js) مش موجود في R2، فالفصل المجاني مش هيفتح. اعمله بـ tools/build_trial.py وارفعه." });
   if (!out.length) out.push({ level: "ok", text: "كل حاجة جاهزة للبيع ✓" });
   return out;
 }
