@@ -166,8 +166,11 @@ async function recentLog(env) {
   return Promise.all(keys.map(async (k) => JSON.parse(await env.LIC.get(k.name) || "{}")));
 }
 __name(recentLog, "recentLog");
-async function makeSession(env, key, dev) {
-  const p = b64uStr(JSON.stringify({ k: key, d: dev, e: Date.now() + SESSION_DAYS * 864e5 }));
+// i = issued at, n = device name: for the first minutes after a sign-in the signed cookie is enough on its own,
+// because the licence with the new device can take up to ~60 s to reach every Cloudflare location (KV is eventually consistent)
+var FRESH_MS = 10 * 6e4;
+async function makeSession(env, key, dev, name) {
+  const p = b64uStr(JSON.stringify({ k: key, d: dev, e: Date.now() + SESSION_DAYS * 864e5, i: Date.now(), n: String(name || "").slice(0, 60) }));
   return p + "." + await hmac(env, p);
 }
 __name(makeSession, "makeSession");
@@ -188,7 +191,8 @@ async function readSession(env, req) {
   }
   if (!lic || !lic.active) return null;
   if (lic.expires && Date.parse(lic.expires) < Date.now()) return null;
-  const dev = lic.devices.find((d) => d.id === o.d);
+  let dev = lic.devices.find((d) => d.id === o.d);
+  if (!dev && o.i && Date.now() - o.i < FRESH_MS && o.i <= Date.now() + 6e4) dev = { id: o.d, name: o.n || "Ger\xE4t", fresh: true };
   if (!dev) return null;
   return { lic, dev, exp: o.e };
 }
@@ -305,7 +309,7 @@ var worker_default = {
       const lic = await getLic(env, s.lic.key), d = lic && lic.devices.find((x) => x.id === s.dev.id);
       if (d) { d.last = (/* @__PURE__ */ new Date()).toISOString(); await putLic(env, lic); }
       const r = new Response(res.body, res);
-      r.headers.append("Set-Cookie", `egs=${await makeSession(env, s.lic.key, s.dev.id)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`);
+      r.headers.append("Set-Cookie", `egs=${await makeSession(env, s.lic.key, s.dev.id, s.dev.name)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`);
       return r;
     }
     return res;
@@ -378,7 +382,7 @@ async function handle(req, env) {
       d.last = (/* @__PURE__ */ new Date()).toISOString();
       await putLic(env, lic);
       await log(env, added ? "device_added" : "device_login", { ip, key: lic.key, name: lic.name, device: d.name });
-      return json({ ok: true }, 200, { "Set-Cookie": `egs=${await makeSession(env, lic.key, d.id)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}` });
+      return json({ ok: true }, 200, { "Set-Cookie": `egs=${await makeSession(env, lic.key, d.id, d.name)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}` });
     }
     if (p === "/logout") return new Response(null, { status: 302, headers: { Location: "/", "Set-Cookie": "egs=; Path=/; Max-Age=0" } });
     if (p.startsWith("/admin")) {
