@@ -428,7 +428,8 @@ async function api(req, env, ctx, p) {
 
   if (p === "/api/upload" && Mth === "POST") {
     const kind = new URL(req.url).searchParams.get("kind") === "hw" ? "hw" : "tests";
-    if (kind === "hw" && !(await trialPass(env, req)) && !(await userSession(env, req))) return json({ ok: false, error: msg(req, "trial") }, 403);
+    // only signed-in visitors (the placement test registers before it uploads) or a free-chapter pass: no anonymous R2 filling
+    if (!(await userSession(env, req)) && !(kind === "hw" && (await trialPass(env, req)))) return json({ ok: false, error: msg(req, "trial") }, 403);
     if (await limited(env, "up:" + ip, 60, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
     const type = (req.headers.get("Content-Type") || "").split(";")[0];
     if (!/^audio\/(webm|ogg|mp4|mpeg|wav|x-m4a|aac)$/.test(type)) return json({ ok: false, error: "unsupported" }, 415);
@@ -816,6 +817,22 @@ async function readiness(env) {
   if (!out.length) out.push({ level: "ok", text: "كل حاجة جاهزة للبيع ✓" });
   return out;
 }
+// Single sign-on into the books (books.dabeideutsch.com): both Workers share the LIC store, where one random signing key
+// lives under "sso:secret" (a new key, created once by this site; the books Worker only reads it).
+let SSO_K = null;
+async function ssoSecret(env) {
+  if (SSO_K && SSO_K.t > Date.now() - 6e5) return SSO_K.v;
+  let v = await env.LIC.get("sso:secret");
+  if (!v) { v = b64u(crypto.getRandomValues(new Uint8Array(32))); await env.LIC.put("sso:secret", v); }
+  SSO_K = { t: Date.now(), v }; return v;
+}
+// the token is encrypted (AES-GCM, key derived from the shared secret): an old link never shows the licence key
+async function ssoToken(env, key, name) {
+  const k = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", enc.encode("sso-aes:" + await ssoSecret(env))), "AES-GCM", false, ["encrypt"]);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 120e3 })));
+  return b64u(iv) + "." + b64u(ct);
+}
 // pause/block on the platform locks the book key too (only keys this platform created)
 async function setBooksActive(env, key, active) {
   if (!env.LIC || !key) return;
@@ -926,6 +943,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/auth/logout") return json({ ok: true }, 200, { "Set-Cookie": "dds=; Path=/; Max-Age=0" });
 
   const u = await userSession(env, req);
+  if (!u && p === "/api/me/books") return new Response(null, { status: 302, headers: { Location: "/account/?next=/api/me/books", "Cache-Control": "no-store" } });
   if (!u) return json({ ok: false, error: "login" }, 401);
   if (!u.last_seen || Date.parse(u.last_seen) < Date.now() - 36e5) await DB.prepare("UPDATE users SET last_seen = ?2 WHERE id = ?1").bind(u.id, now()).run();
   const enr = await enrollment(env, u.id);
@@ -939,6 +957,14 @@ async function studentApi(req, env, p, ctx) {
     await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(enr.id, lv).run(); return json({ ok: true });
   }
 
+  // one click from the student area into the books: a signed 2-minute link, the books site registers the device itself
+  if (p === "/api/me/books" && Mth === "GET") {
+    const base = String(((await getSettings(env)).links || {}).books || "https://books.dabeideutsch.com/").replace(/\/?$/, "/");
+    const to = /^\/(a1|a2|b1|b2|band\d{1,2}\/)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
+    const go = (loc) => new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
+    if (!u.lic_key || u.status !== "active" || !env.LIC) return go(base.replace(/\/$/, "") + to);
+    return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to));
+  }
   if (p === "/api/me" && Mth === "GET") {
     const q = (sql, ...a) => DB.prepare(sql).bind(...a).first();
     const pts = (await q("SELECT COALESCE(SUM(pts),0) n FROM points WHERE user_id = ?1", u.id)).n;
