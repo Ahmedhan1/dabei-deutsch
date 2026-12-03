@@ -117,6 +117,13 @@ def patch(js: str) -> str:
     js = js.replace('aria-label="Lücke ${k}"', 'aria-label="Satz ${i + 1}, Lücke ${k}"')
     # a real space after the article chip, so copied words and screen readers get "die Laune", not "dieLaune"
     js = js.replace('`<span class="art ${a}">${a}</span>` : ""', '`<span class="art ${a}">${a}</span> ` : ""')
+    # the reader layer (/_dabei/reader.js) draws the page again after switching the explanation language
+    if "window.__eg = " not in js:
+        if js.count("updateDue(); route();") != 1:
+            raise SystemExit("app.js hook patch: 'updateDue(); route();' not found exactly once")
+        js = js.replace("updateDue(); route();", "window.__eg = { B, CH, get S() { return S; }, save, route, nav }; updateDue(); route();")
+    # every book of every level said "der A1-Playlist"
+    js = js.replace("der A1-Playlist", "der ${String(B.book.code).slice(0, 2)}-Playlist")
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
 
 

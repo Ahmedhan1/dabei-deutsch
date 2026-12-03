@@ -33,7 +33,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   <aside class="side"><img src="/assets/logo-dark.svg">
     <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات PDF</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
     <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
-    <button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
+    <button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
 <script src="/assets/site.js"></script>
@@ -305,6 +305,36 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
           else if (!r.ok) notify(r.error || "✗");
           if (r.ok) { e.target.textContent = r.cert_id ? "اتعتمد ✓ + شهادة" : "اتعتمد ✓ (تقرير بدون شهادة)"; e.target.closest(".pkE").dataset.r = "released"; } else e.target.disabled = false; }
         if (e.target.id === "xls") exportXlsx(L);
+      };
+    },
+    // native-speaker videos per grammar topic: shown in every book (under the grammar boxes), in the Grammar Compass
+    // and in the student app. Default list comes with the books; here the admin changes, orders, adds or removes them.
+    async videos(lv) {
+      const D = await api("videos"), LV = ["A1", "A2", "B1", "B2"]; lv = lv || views._vlv || "A1"; views._vlv = lv;
+      const T = D.topics.filter((t) => t.level === lv);
+      const row = (t, v, i) => `<div style="display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap"><img src="https://i.ytimg.com/vi/${esc(v.id)}/default.jpg" alt="" width="80" height="60" style="border-radius:6px;object-fit:cover">
+        <div style="flex:1;min-width:180px"><a class="de" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t || v.id)}</a><br><span class="muted">${esc(v.c)}${v.d ? " · " + esc(v.d) : ""}</span></div>
+        <button class="btn soft" data-mv="${esc(t.id)}" data-i="${i}" data-d="-1" ${i ? "" : "disabled"} title="لفوق">↑</button><button class="btn soft" data-mv="${esc(t.id)}" data-i="${i}" data-d="1" ${i < t.vids.length - 1 ? "" : "disabled"} title="لتحت">↓</button><button class="btn soft" data-rm="${esc(t.id)}" data-i="${i}">✕ شيل</button></div>`;
+      V.innerHTML = `<h2>🎬 فيديوهات القواعد (مدرسين ألمان)</h2><p class="muted">الفيديوهات دي بتظهر تحت كل قاعدة في الكتب، وفي بوصلة القواعد، وفي «اتفرّج واتعلّم» عند الطالب. الطالب بيشغّلها جوه الصفحة بترجمة ألماني، وتبطيء، وتكرار جملة، وتسجيل صوته ومقارنته. أي فيديو بتضيفه بيتراجع الأول إنه شغال وينفع يتعرض جوه المواقع.</p>
+        <div class="card" style="display:flex;gap:6px;flex-wrap:wrap">${LV.map((l) => `<button class="btn ${l === lv ? "gold" : "soft"}" data-lv="${l}">${l}</button>`).join("")}<span class="muted" style="align-self:center">${D.topics.filter((t) => t.custom).length} موضوع متعدّل · ${D.topics.reduce((a, t) => a + t.vids.length, 0)} فيديو</span></div>
+        ${T.map((t, n) => `<div class="card" id="vt-${esc(t.id)}"><b>${n + 1}. <span class="de">${esc(t.de)}</span></b> <span class="muted">· ${esc(t.ar)}</span> ${t.custom ? '<span class="cnt">متعدّل</span>' : ""}
+          ${t.vids.length ? t.vids.map((v, i) => row(t, v, i)).join("") : '<p class="muted">مفيش فيديو للموضوع ده.</p>'}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><input class="f" data-add="${esc(t.id)}" placeholder="لينك فيديو يوتيوب" style="flex:1;min-width:200px;margin:0" dir="ltr"><button class="btn" data-addb="${esc(t.id)}">+ ضيف</button>${t.custom ? `<button class="btn soft" data-reset="${esc(t.id)}">↺ رجّع الأصلي</button>` : ""}</div></div>`).join("")}`;
+      const save = async (tid, vids, keep) => { const r = await api("videos", { method: "PUT", body: { topic: tid, vids } }); if (!r.ok) return notify("✗ " + r.error, false); notify("اتحفظ ✓ (بيظهر في الكتب خلال دقيقتين)"); await views.videos(lv); const el = $("#vt-" + CSS.escape(tid)); if (el && keep) el.scrollIntoView({ block: "center" }); };
+      V.onclick = async (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.lv) return views.videos(b.dataset.lv);
+        const tid = b.dataset.mv || b.dataset.rm || b.dataset.addb || b.dataset.reset, t = T.find((x) => x.id === tid); if (!t) return;
+        const l = t.vids.slice();
+        if (b.dataset.mv) { const i = +b.dataset.i, j = i + +b.dataset.d; [l[i], l[j]] = [l[j], l[i]]; return save(tid, l, 1); }
+        if (b.dataset.rm) { if (!confirm("تشيل الفيديو ده من الموضوع؟")) return; l.splice(+b.dataset.i, 1); return save(tid, l, 1); }
+        if (b.dataset.reset) return save(tid, null, 1);
+        const inp = V.querySelector(`input[data-add="${CSS.escape(tid)}"]`), u = inp.value.trim(); if (!u) return inp.focus();
+        if (l.length >= 6) return notify("✗ أقصى حاجة 6 فيديوهات للموضوع.", false);
+        b.disabled = true; const r = await api("videos/check?u=" + encodeURIComponent(u)).finally(() => { b.disabled = false; });
+        if (!r.ok) return notify("✗ " + r.error, false);
+        if (l.some((x) => x.id === r.v.id)) return notify("✗ الفيديو ده موجود بالفعل.", false);
+        l.push(r.v); return save(tid, l, 1);
       };
     },
     async signature() {

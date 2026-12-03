@@ -1,0 +1,69 @@
+/* dabei Deutsch reader layer (see reader.js) */
+.dabei-lang{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:6px;overflow:hidden;flex:0 0 auto}
+.dabei-lang button{background:transparent;color:#fff;border:0;padding:6px 10px;font-size:14px;cursor:pointer;min-width:38px}
+.dabei-lang button[aria-pressed="true"]{background:#2F6B26;font-weight:700}
+/* Arabic text inside the German page: every paragraph takes its own direction */
+.dabei-ar .gbox p,.dabei-ar .gbox .pit,.dabei-ar .gbox h3 small,.dabei-ar .vcard .en,.dabei-ar .goals i,.dabei-ar .hero .sub,.dabei-ar #chapterList .s,.dabei-ar .chapter-cards span,.dabei-ar .fc .back,.dabei-ar td{unicode-bidi:plaintext;text-align:start}
+.dabei-ar .gbox p,.dabei-ar .gbox .pit,.dabei-ar .vcard .en{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.85}
+.dabei-ar .hero .sub{text-transform:none;letter-spacing:0}
+.dabei-next{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 8px;padding:14px 0;border-top:2px solid var(--rule,#ddd)}
+.dabei-next .btn{text-decoration:none;max-width:100%;white-space:normal;text-align:center}
+.dabei-dots{display:flex;gap:6px}.dabei-dots i{width:9px;height:9px;border-radius:50%;background:var(--rule,#ccc);display:block}.dabei-dots i.past{background:var(--green-light,#9c9)}.dabei-dots i.on{background:var(--green,#2F6B26)}
+.dabei-kp{display:inline-block;margin-top:12px;font-weight:600;color:var(--green,#2F6B26)}
+.dabei-yg{text-decoration:none}
+/* header on phones: logo, library button and menus never overlap */
+.topbar{flex-wrap:wrap;row-gap:6px}
+.brand{flex:0 1 auto;min-width:0}
+.topnav{min-width:0;max-width:100%}
+.libbtn{white-space:nowrap}
+.gbox>h3 small{float:none;display:block;white-space:normal;overflow-wrap:anywhere;margin-top:4px;font-size:14px}
+.hero h1{overflow-wrap:anywhere}
+@media (max-width:600px){.dabei-next{flex-direction:column;align-items:stretch}.dabei-dots{justify-content:center;order:-1}.licensee{font-size:11px;opacity:.75;pointer-events:none}}
+/* short topic explanation used when a grammar point has no own translation yet */
+.dabei-fb{font-size:13px;color:#5a6470;margin:0 0 6px}
+/* native-speaker videos inside every grammar box */
+.dabei-vid{margin:16px 0 4px;border:1px solid var(--rule,#dde2e8);border-radius:12px;padding:12px;background:#fafbfc}
+.dv-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.dv-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.dv-tabs button,.dv-tools button{border:1px solid var(--rule,#cfd6de);background:#fff;border-radius:16px;padding:4px 10px;font-size:13px;cursor:pointer;color:inherit;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.dv-tabs button[aria-selected=true],.dv-tools button[aria-pressed=true]{background:var(--green,#2F6B26);border-color:var(--green,#2F6B26);color:#fff}
+.dv-tools button:disabled{opacity:.45;cursor:not-allowed}
+.dv-tools button.on{background:#b3261e;border-color:#b3261e;color:#fff}
+.dv-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111}
+.dv-frame,.dv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dv-poster{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111 center/cover no-repeat;cursor:pointer;color:#fff;padding:0}
+.dv-poster span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(200,30,30,.92);font-size:28px;line-height:64px;text-align:center}
+.dv-poster em{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-style:normal;font-weight:600;text-align:start;font-size:14px}
+.dv-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.dv-sp{display:inline-flex;gap:4px;margin-inline-end:6px}
+.dv-st{font-size:13px;color:#444;min-width:0}
+.dv-help,.dv-cc{font-size:12px;color:#5a6470;margin:8px 0 0;flex-basis:100%}
+.dabei-vsame{font-size:13px;color:#5a6470;margin-top:10px}
+.dabei-ar .dabei-vid,.dabei-ar .dabei-fb,.dabei-ar .dabei-vsame{unicode-bidi:plaintext;text-align:start}
+/* my word bank: save button, chapter bar, review dialog */
+.dabei-rev{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:6px 10px;font-size:14px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.dabei-rev b{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#E8A317;color:#1b1b1b;font-size:12px;line-height:20px;text-align:center}
+@media (max-width:600px){.dabei-rev span{display:none}}
+.dabei-save[aria-pressed=true]{background:#FFF4D6;border-color:#E8A317}
+.dabei-wbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dabei-rv{position:fixed;inset:0;z-index:9999;background:rgba(15,20,30,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.rv-box{background:#fff;color:#1b1b1b;border-radius:14px;width:min(560px,100%);max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.rv-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #e6e9ee}
+.rv-stat{font-size:12px;color:#5a6470;flex:1}
+.rv-x{border:0;background:transparent;font-size:20px;cursor:pointer;line-height:1;padding:4px 8px}
+.rv-body{padding:18px 16px;min-height:180px}
+.rv-src{font-size:12px;color:#5a6470;margin:0 0 6px}
+.rv-de{font-size:30px;font-weight:700;margin:0 0 10px;overflow-wrap:anywhere}.rv-de small{font-size:15px;font-weight:400;color:#5a6470}
+.rv-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rv-tools button,.rv-tools a{border:1px solid #cfd6de;background:#fff;border-radius:16px;padding:5px 12px;font-size:14px;cursor:pointer;color:inherit;text-decoration:none}
+.rv-said{font-size:14px;min-height:20px;margin:8px 0}
+.rv-back{border-top:1px dashed #cfd6de;padding-top:10px}
+.rv-m{font-size:19px;margin:0 0 6px;unicode-bidi:plaintext}
+.rv-m[lang=ar]{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.8}
+.rv-ex{font-style:italic;color:#38424d;margin:0}
+.rv-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.rv-act .btn{flex:1 1 120px;cursor:pointer}
+.rv-del{margin-top:16px;border:0;background:transparent;color:#8a3b3b;font-size:13px;cursor:pointer;padding:0}
+.rv-empty{font-size:16px;text-align:center;padding:30px 6px}
+.rv-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid #e6e9ee}
+.rv-f small{color:#5a6470}.rv-anki{border:1px solid #cfd6de;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer}
+.dabei-ar .rv-empty,.dabei-ar .rv-f small{unicode-bidi:plaintext}
