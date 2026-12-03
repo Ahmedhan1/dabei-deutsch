@@ -2,7 +2,6 @@
 .dabei-lang{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:6px;overflow:hidden;flex:0 0 auto}
 .dabei-lang button{background:transparent;color:#fff;border:0;padding:6px 10px;font-size:14px;cursor:pointer;min-width:38px}
 .dabei-lang button[aria-pressed="true"]{background:#2F6B26;font-weight:700}
-.dabei-lang button:disabled{opacity:.45;cursor:not-allowed}
 /* Arabic text inside the German page: every paragraph takes its own direction */
 .dabei-ar .gbox p,.dabei-ar .gbox .pit,.dabei-ar .gbox h3 small,.dabei-ar .vcard .en,.dabei-ar .goals i,.dabei-ar .hero .sub,.dabei-ar #chapterList .s,.dabei-ar .chapter-cards span,.dabei-ar .fc .back,.dabei-ar td{unicode-bidi:plaintext;text-align:start}
 .dabei-ar .gbox p,.dabei-ar .gbox .pit,.dabei-ar .vcard .en{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.85}
@@ -20,3 +19,24 @@
 .gbox>h3 small{float:none;display:block;white-space:normal;overflow-wrap:anywhere;margin-top:4px;font-size:14px}
 .hero h1{overflow-wrap:anywhere}
 @media (max-width:600px){.dabei-next{flex-direction:column;align-items:stretch}.dabei-dots{justify-content:center;order:-1}.licensee{font-size:11px;opacity:.75;pointer-events:none}}
+/* short topic explanation used when a grammar point has no own translation yet */
+.dabei-fb{font-size:13px;color:#5a6470;margin:0 0 6px}
+/* native-speaker videos inside every grammar box */
+.dabei-vid{margin:16px 0 4px;border:1px solid var(--rule,#dde2e8);border-radius:12px;padding:12px;background:#fafbfc}
+.dv-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.dv-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.dv-tabs button,.dv-tools button{border:1px solid var(--rule,#cfd6de);background:#fff;border-radius:16px;padding:4px 10px;font-size:13px;cursor:pointer;color:inherit;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.dv-tabs button[aria-selected=true],.dv-tools button[aria-pressed=true]{background:var(--green,#2F6B26);border-color:var(--green,#2F6B26);color:#fff}
+.dv-tools button:disabled{opacity:.45;cursor:not-allowed}
+.dv-tools button.on{background:#b3261e;border-color:#b3261e;color:#fff}
+.dv-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111}
+.dv-frame,.dv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dv-poster{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111 center/cover no-repeat;cursor:pointer;color:#fff;padding:0}
+.dv-poster span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(200,30,30,.92);font-size:28px;line-height:64px;text-align:center}
+.dv-poster em{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-style:normal;font-weight:600;text-align:start;font-size:14px}
+.dv-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.dv-sp{display:inline-flex;gap:4px;margin-inline-end:6px}
+.dv-st{font-size:13px;color:#444;min-width:0}
+.dv-help,.dv-cc{font-size:12px;color:#5a6470;margin:8px 0 0;flex-basis:100%}
+.dabei-vsame{font-size:13px;color:#5a6470;margin-top:10px}
+.dabei-ar .dabei-vid,.dabei-ar .dabei-fb,.dabei-ar .dabei-vsame{unicode-bidi:plaintext;text-align:start}

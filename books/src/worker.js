@@ -309,30 +309,52 @@ function bookPage(h) {
     .replace('<link rel="stylesheet" href="app.css">', '<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="/_dabei/reader.css">')
     .replace('<script src="app.js"></script>', '<script src="/_dabei/reader.js"></script><script src="app.js"></script>');
 }
+// videos per grammar topic: defaults from KV (dabei:videos, built from i18n/videos.txt), changed by the admin in the
+// platform (D1 settings "videos": {topic: [{id, c, t, d}]} – a topic listed there replaces the default list, [] = no video)
+var VID_CACHE = null;
+async function videoOverrides(env) {
+  if (VID_CACHE && Date.now() - VID_CACHE.t < 6e4) return VID_CACHE.v;
+  let v = {};
+  try { const r = env.PDB && await env.PDB.prepare("SELECT value FROM settings WHERE key = 'videos'").first(); if (r) v = JSON.parse(r.value) || {}; } catch (e) {}
+  VID_CACHE = { t: Date.now(), v };
+  return v;
+}
+__name(videoOverrides, "videoOverrides");
+function withVideos(list, ov) {
+  const o = {};
+  for (const k of Object.keys(list || {})) o[k] = list[k];
+  for (const k of Object.keys(ov || {})) if (Array.isArray(ov[k]) && (k in o || ov[k].length)) o[k] = ov[k].filter((x) => x && /^[\w-]{11}$/.test(x.id)).map((x) => ({ id: x.id, c: String(x.c || "").slice(0, 80), t: String(x.t || "").slice(0, 160), d: String(x.d || "").slice(0, 8) }));
+  return o;
+}
+__name(withVideos, "withVideos");
 var KOMPASS_T = {
-  en: { h: "Grammar Compass", sub: "All the grammar of this level in the order of the exam syllabus. Each topic: a short explanation, a table, examples and the chapters of your books where you meet it.", inbooks: "In your books", locked: "not in your licence", step: "Step", ex: "Examples", back: "\u2190 Library", q: "Check yourself", show: "Show answer", isnew: "New" },
-  ar: { h: "\u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u0642\u0648\u0627\u0639\u062F", sub: "\u0643\u0644 \u0642\u0648\u0627\u0639\u062F \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u062F\u0647 \u0628\u062A\u0631\u062A\u064A\u0628 \u0645\u0646\u0647\u062C \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646. \u0643\u0644 \u0645\u0648\u0636\u0648\u0639: \u0634\u0631\u062D \u0642\u0635\u064A\u0631 \u0648\u062C\u062F\u0648\u0644 \u0648\u0623\u0645\u062B\u0644\u0629 \u0648\u0627\u0644\u0641\u0635\u0648\u0644 \u0627\u0644\u0644\u064A \u0647\u062A\u0642\u0627\u0628\u0644\u0647 \u0641\u064A\u0647\u0627 \u0641\u064A \u0643\u062A\u0628\u0643.", inbooks: "\u0641\u064A \u0643\u062A\u0628\u0643", locked: "\u0645\u0634 \u0641\u064A \u0627\u0634\u062A\u0631\u0627\u0643\u0643", step: "\u062E\u0637\u0648\u0629", ex: "\u0623\u0645\u062B\u0644\u0629", back: "\u0627\u0644\u0645\u0643\u062A\u0628\u0629 \u2192", q: "\u0627\u062E\u062A\u0628\u0631 \u0646\u0641\u0633\u0643", show: "\u0627\u0644\u0625\u062C\u0627\u0628\u0629", isnew: "\u062C\u062F\u064A\u062F" }
+  en: { h: "Grammar Compass", sub: "All the grammar of this level in the order of the exam syllabus. Each topic: a short explanation, a table, examples, videos by native German teachers and the chapters of your books where you meet it.", inbooks: "In your books", locked: "not in your licence", step: "Step", ex: "Examples", back: "\u2190 Library", q: "Check yourself", show: "Show answer", isnew: "New", vids: "Native speakers explain it" },
+  de: { h: "Grammatik-Kompass", sub: "Die ganze Grammatik dieses Niveaus in der Reihenfolge der Pr\xFCfung. Zu jedem Thema: eine kurze Erkl\xE4rung, eine Tabelle, Beispiele, Videos von deutschen Lehrerinnen und Lehrern und die Kapitel deiner B\xFCcher, in denen es vorkommt.", inbooks: "In deinen B\xFCchern", locked: "nicht in deiner Lizenz", step: "Schritt", ex: "Beispiele", back: "\u2190 Bibliothek", q: "Teste dich", show: "L\xF6sung", isnew: "Neu", vids: "Muttersprachler erkl\xE4ren es" },
+  ar: { h: "\u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u0642\u0648\u0627\u0639\u062F", sub: "\u0643\u0644 \u0642\u0648\u0627\u0639\u062F \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u062F\u0647 \u0628\u062A\u0631\u062A\u064A\u0628 \u0645\u0646\u0647\u062C \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646. \u0643\u0644 \u0645\u0648\u0636\u0648\u0639: \u0634\u0631\u062D \u0642\u0635\u064A\u0631 \u0648\u062C\u062F\u0648\u0644 \u0648\u0623\u0645\u062B\u0644\u0629 \u0648\u0627\u0644\u0641\u0635\u0648\u0644 \u0627\u0644\u0644\u064A \u0647\u062A\u0642\u0627\u0628\u0644\u0647 \u0641\u064A\u0647\u0627 \u0641\u064A \u0643\u062A\u0628\u0643.", inbooks: "\u0641\u064A \u0643\u062A\u0628\u0643", locked: "\u0645\u0634 \u0641\u064A \u0627\u0634\u062A\u0631\u0627\u0643\u0643", step: "\u062E\u0637\u0648\u0629", ex: "\u0623\u0645\u062B\u0644\u0629", back: "\u0627\u0644\u0645\u0643\u062A\u0628\u0629 \u2192", q: "\u0627\u062E\u062A\u0628\u0631 \u0646\u0641\u0633\u0643", show: "\u0627\u0644\u0625\u062C\u0627\u0628\u0629", isnew: "\u062C\u062F\u064A\u062F", vids: "\u0645\u062F\u0631\u0633\u064A\u0646 \u0623\u0644\u0645\u0627\u0646 \u0628\u064A\u0634\u0631\u062D\u0648\u0647\u0627" }
 };
-function kompassPage(K, L, lic, lang) {
-  const T = KOMPASS_T[lang] || KOMPASS_T.en, ar = lang === "ar";
+function kompassPage(K, L, lic, lang, vids) {
+  const T = KOMPASS_T[lang] || KOMPASS_T.en, ar = lang === "ar", tx = (x, f) => x[f + "_" + lang] || x[f + "_en"];
+  const vid = (x) => { const l = (vids || {})[x.id] || []; return l.length ? `<p class="lab">\u{1F3AC} ${T.vids}</p><div class="vids">${l.map((v) => `<div class="vd"><button type="button" class="vp" data-id="${esc(v.id)}" style="background-image:url(https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg)" aria-label="\u25B6 ${esc(v.t)}"><span aria-hidden="true">\u25B6</span></button><p lang="de"><b>${esc(v.t)}</b><br><span class="muted">${esc(v.c)}${v.d ? " \xB7 " + esc(v.d) : ""}</span></p></div>`).join("")}</div>` : ""; };
   const tbl = (t) => t && t.head ? `<table><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "";
   const topics = (K.topics || []).map((x, i) => {
     const own = (x.ch || []).filter((c) => lic.books.includes(c.b)), other = (x.ch || []).length - own.length;
-    return `<section class="tp" id="${esc(x.id)}"><div class="n">${T.step} ${i + 1}${x.note_en ? ` \xB7 <span class="new">${T.isnew}</span>` : ""}</div><h2 lang="de">${esc(x.de)}</h2><p class="t2" dir="auto">${esc(ar ? x.ar || x.en : x.en)}</p>
-      <p dir="auto">${esc(ar ? x.x_ar || x.x_en : x.x_en)}</p>${tbl(x.table)}
+    return `<section class="tp" id="${esc(x.id)}"><div class="n">${T.step} ${i + 1}${x.note_en ? ` \xB7 <span class="new">${T.isnew}</span>` : ""}</div><h2 lang="de">${esc(x.de)}</h2>${lang === "de" ? "" : `<p class="t2" dir="auto">${esc(ar ? x.ar || x.en : x.en)}</p>`}
+      <p dir="auto">${esc(tx(x, "x"))}</p>${tbl(x.table)}
       ${x.ex && x.ex.length ? `<p class="lab">${T.ex}</p><ul lang="de">${x.ex.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
-      ${x.tip_en ? `<p class="pit" dir="auto">\u26A0 ${esc(ar ? x.tip_ar || x.tip_en : x.tip_en)}</p>` : ""}
+      ${x.tip_en ? `<p class="pit" dir="auto">\u26A0 ${esc(tx(x, "tip"))}</p>` : ""}${vid(x)}
       ${x.q && x.q.length ? `<p class="lab">${T.q}</p>${x.q.map((q) => `<details class="qz"><summary lang="de">${esc(q.q)}</summary><p lang="de"><b>${T.show}:</b> ${esc(q.a)}</p></details>`).join("")}` : ""}
-      ${x.note_en ? `<p class="nw" dir="auto">\u2728 ${esc(ar ? x.note_ar || x.note_en : x.note_en)}</p>` : ""}
+      ${x.note_en ? `<p class="nw" dir="auto">\u2728 ${esc(tx(x, "note"))}</p>` : ""}
       ${(x.ch || []).length ? `<p class="lab">${T.inbooks}</p><div class="chs">${own.slice(0, 12).map((c) => `<a href="/band${c.b}/#k${c.k}/grammar" lang="de">${esc(c.code)} \xB7 Kap. ${c.k}: ${esc(c.t)}</a>`).join("")}${other ? `<span class="muted">+${other} ${T.locked}</span>` : ""}</div>` : ""}</section>`;
   }).join("");
   const toc = (K.topics || []).map((x, i) => `<li><a href="#${esc(x.id)}"><b>${i + 1}.</b> <span lang="de">${esc(x.de)}</span>${x.note_en ? " \u2728" : ""}</a></li>`).join("");
   return `<style>.kp{max-width:860px;margin:0 auto}.tp{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.07);scroll-margin-top:12px}.tp .n{font-size:13px;font-weight:700;color:${L.color};text-transform:uppercase;letter-spacing:.06em}.tp h2{margin:2px 0 0;color:${L.dark}}.tp .t2{margin:2px 0 10px;color:#555;font-weight:600}
     .tp table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;display:block;overflow-x:auto}.tp th,.tp td{border:1px solid #DDE2E8;padding:6px 9px;text-align:start}.tp th{background:#F1F4F8}.lab{font-weight:700;margin:12px 0 4px;font-size:14px;color:#444}.pit{background:#FFF6E5;border-radius:8px;padding:8px 12px}.nw{background:#EAF7EE;border-radius:8px;padding:8px 12px}.new{background:#1E8E3E;color:#fff;border-radius:10px;padding:1px 8px}.qz{border:1px solid #DDE2E8;border-radius:8px;padding:6px 10px;margin:6px 0}.qz summary{cursor:pointer}
-    .chs{display:flex;flex-wrap:wrap;gap:6px}.chs a{background:#EEF3FA;border-radius:20px;padding:4px 12px;text-decoration:none;color:${L.dark};font-size:14px}.toc{columns:2 240px;padding-inline-start:0;list-style:none}.toc a{text-decoration:none;color:inherit}.sw a{margin-inline-start:8px}
+    .chs{display:flex;flex-wrap:wrap;gap:6px}.chs a{background:#EEF3FA;border-radius:20px;padding:4px 12px;text-decoration:none;color:${L.dark};font-size:14px}.toc{columns:2 240px;padding-inline-start:0;list-style:none}.toc a{text-decoration:none;color:inherit}.sw a{margin-inline-start:8px}.sw a[aria-current]{font-weight:700;text-decoration:none}
+    .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.vd p{margin:6px 0 0;font-size:14px}.vp,.vd iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#111 center/cover no-repeat;cursor:pointer;position:relative}.vp span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(200,30,30,.92);color:#fff;font-size:22px;line-height:52px;text-align:center}
     [dir=auto]{unicode-bidi:plaintext;text-align:start}${ar ? "body{font-family:'Noto Naskh Arabic',Tahoma,system-ui,sans-serif}" : ""}</style>
-    <div class="kp"><p><a href="/${L.name.toLowerCase()}">${T.back}</a> <span class="sw" style="float:inline-end">${T.h}: <a href="?lang=en">EN</a><a href="?lang=ar">\u0639</a></span></p>
-    <h2 style="font-size:30px">${L.name} \xB7 ${T.h}</h2><p dir="auto">${T.sub}</p><div class="tp"><ol class="toc">${toc}</ol></div>${topics}</div>`;
+    <div class="kp"><p><a href="/${L.name.toLowerCase()}">${T.back}</a> <span class="sw" style="float:inline-end">${T.h}: ${[["en", "EN"], ["ar", "\u0639"], ["de", "DE"]].map(([l, n]) => `<a href="?lang=${l}"${l === lang ? ' aria-current="true"' : ""}>${n}</a>`).join("")}</span></p>
+    <h2 style="font-size:30px">${L.name} \xB7 ${T.h}</h2><p dir="auto">${T.sub}</p><div class="tp"><ol class="toc">${toc}</ol></div>${topics}</div>
+    <script>document.addEventListener("click",function(e){var b=e.target.closest(".vp");if(!b)return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.replaceWith(f)});</script>`;
 }
 var worker_default = {
   async fetch(req, env, ctx) {
@@ -517,8 +539,9 @@ async function handle(req, env) {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
       const L = LEVELS[kp[1].toUpperCase()], K = await env.BOOKS.get("dabei:kompass:" + L.name, { type: "json", cacheTtl: 300 });
       if (!K) return new Response(null, { status: 302, headers: { Location: "/" + kp[1] } });
-      const lg = u.searchParams.get("lang") === "ar" || (!u.searchParams.get("lang") && /^ar/i.test(req.headers.get("Accept-Language") || "")) ? "ar" : "en";
-      return html(page(`dabei Deutsch ${L.name} \u2013 Grammatik-Kompass`, kompassPage(K, L, s.lic, lg)));
+      const lg = ["en", "ar", "de"].includes(u.searchParams.get("lang")) ? u.searchParams.get("lang") : "en";
+      const V = withVideos(Object.fromEntries((K.topics || []).map((x) => [x.id, x.vids || []])), await videoOverrides(env));
+      return html(page(`dabei Deutsch ${L.name} \u2013 Grammatik-Kompass`, kompassPage(K, L, s.lic, lg, V)));
     }
     const m = p.match(/^\/band(\d+)(\/.*)?$/);
     if (m) {
@@ -528,8 +551,13 @@ async function handle(req, env) {
       if (!s.lic.books.includes(n)) return new Response("Dieses Buch ist nicht in deiner Lizenz enthalten. / This book is not part of your licence.", { status: 403 });
       if (rest === "/") rest = "/index.html";
       if (rest === "/dabei.json") {
-        const x = await env.BOOKS.get("dabei:/band" + n, { cacheTtl: 300 });
-        return new Response(x || "{}", { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, max-age=300", ...H } });
+        const x = await env.BOOKS.get("dabei:/band" + n, { type: "json", cacheTtl: 300 }) || {};
+        if (x.k) {
+          const ov = await videoOverrides(env), used = new Set(Object.values(x.k)), own = {};
+          for (const k of Object.keys(ov)) if (used.has(k)) own[k] = ov[k];
+          x.vids = withVideos(x.vids, own);
+        }
+        return new Response(JSON.stringify(x), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, max-age=120", ...H } });
       }
       if (rest === "/index.html") {
         const h = await assetText(env, `/band${n}/index.html`);

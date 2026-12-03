@@ -94,6 +94,17 @@ const DEFAULT_PACKAGES = [
     tri(["محتوى أكاديمي ومهني متقدم", "تحضير امتحان C1", "سجّل اهتمامك ونبلغك أول ما ينزل"], ["Advanced academic and professional content", "C1 exam preparation", "Register your interest and we'll notify you"], ["Fortgeschrittene Inhalte für Studium und Beruf", "Vorbereitung auf C1", "Interesse melden – wir benachrichtigen dich"]), { coming_soon: 1 }),
 ];
 
+// native-speaker videos per grammar topic: default list /app/videos.json (built with the books' Grammar Compass),
+// the admin's changes in settings "videos" ({topic: [{id, c, t, d}]}; a topic listed there replaces the default, [] = none).
+// The books site reads the same settings row, so a change shows in the Compass, the books and the student app.
+async function videoList(env, req) {
+  const base = await env.ASSETS.fetch(new Request(new URL("/app/videos.json", req.url))).then((r) => (r.ok ? r.json() : { topics: [] })).catch(() => ({ topics: [] }));
+  const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'videos'").first().catch(() => null);
+  let ov = {}; try { ov = r ? JSON.parse(r.value) || {} : {}; } catch {}
+  for (const t of base.topics || []) { t.def = t.vids; if (Array.isArray(ov[t.id])) { t.vids = ov[t.id]; t.custom = true; } }
+  return { topics: base.topics || [], ov };
+}
+const cleanVid = (x) => ({ id: String(x.id || ""), c: String(x.c || "").slice(0, 80), t: String(x.t || "").slice(0, 160), d: String(x.d || "").slice(0, 8) });
 async function getSettings(env) {
   const rows = (await env.DB.prepare("SELECT key, value FROM settings").all()).results || [];
   const s = structuredClone(DEFAULT_SETTINGS);
@@ -562,6 +573,33 @@ async function api(req, env, ctx, p) {
         goals: (await DB.prepare("SELECT goal, COUNT(*) n FROM leads GROUP BY goal ORDER BY n DESC LIMIT 6").all()).results,
       });
     }
+    if (p === "/api/admin/videos") {
+      if (Mth === "GET") return json({ ok: true, ...(await videoList(env, req)) });
+      if (Mth === "PUT") {
+        const b = await body(req, 60000), tid = String(b.topic || "");
+        const { topics, ov } = await videoList(env, req);
+        if (!topics.some((t) => t.id === tid)) return json({ ok: false, error: "الموضوع ده مش موجود." }, 400);
+        if (b.vids === null) delete ov[tid];
+        else {
+          if (!Array.isArray(b.vids) || b.vids.length > 6) return json({ ok: false, error: "من 0 لـ 6 فيديوهات للموضوع." }, 400);
+          const l = b.vids.map(cleanVid);
+          if (l.some((x) => !/^[\w-]{11}$/.test(x.id))) return json({ ok: false, error: "رقم فيديو يوتيوب غلط." }, 400);
+          ov[tid] = l;
+        }
+        await DB.prepare("INSERT INTO settings (key, value) VALUES ('videos', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(ov)).run();
+        return json({ ok: true });
+      }
+    }
+    // check a YouTube link before adding it: it must exist and allow embedding (YouTube's oEmbed answers 401/404 otherwise)
+    if (p === "/api/admin/videos/check" && Mth === "GET") {
+      const raw = String(new URL(req.url).searchParams.get("u") || "").trim();
+      const m = raw.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || raw.match(/^([\w-]{11})$/);
+      if (!m) return json({ ok: false, error: "ده مش لينك يوتيوب." }, 400);
+      const r = await fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + m[1])).catch(() => null);
+      if (!r || !r.ok) return json({ ok: false, error: r && (r.status === 401 || r.status === 403) ? "صاحب الفيديو مانع تشغيله جوه المواقع." : "الفيديو مش موجود أو خاص." }, 400);
+      const j = await r.json().catch(() => ({}));
+      return json({ ok: true, v: cleanVid({ id: m[1], c: j.author_name, t: j.title }) });
+    }
     if (p === "/api/admin/settings") {
       if (Mth === "GET") { const s = await getSettings(env); delete s.admin_hash; return json(s); }
       if (Mth === "PUT") {
@@ -968,6 +1006,10 @@ async function studentApi(req, env, p, ctx) {
     return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to));
   }
   // «continue where you left off»: the books save their progress per licence key (table book_progress, written by the books site)
+  if (p === "/api/me/videos" && Mth === "GET") {
+    const { topics } = await videoList(env, req);
+    return json({ ok: true, topics: topics.map(({ def, ...t }) => t) }, 200, { "Cache-Control": "private, max-age=120" });
+  }
   if (p === "/api/me/continue" && Mth === "GET") {
     if (!u.lic_key || u.status !== "active") return json({ ok: true, items: [] });
     const k = String(u.lic_key).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
