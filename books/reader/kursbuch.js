@@ -6,9 +6,9 @@
   var N = +document.body.dataset.band, KEY = "dabei-kb-" + N, root = document.getElementById("kb");
   var LG = (function () { try { var l = localStorage.getItem("dabei-explain"); return ["en", "ar", "de"].indexOf(l) >= 0 ? l : "en"; } catch (e) { return "en"; } })();
   var T = {
-    en: { book: "Back to the book", unit: "Unit", page: "Page", orig: "Original page", hide: "Hide original", ex: "Exercise", listen: "Listen", answers: "My answers", done: "Done", prev: "Previous", next: "Next", cd: "Audio", nocd: "audio coming soon", kap: "Chapter", teil: "Part", front: "Extras", save: "Save to My words", saved: "Saved", look: "Dictionary", of: "of", empty: "No course book pages for this band yet.", sync: "Your answers are saved and synced to your licence.", lang: "Language", progress: "done" },
-    ar: { book: "رجوع للكتاب", unit: "الوحدة", page: "صفحة", orig: "الصفحة الأصلية", hide: "إخفاء الأصل", ex: "تمرين", listen: "اسمع", answers: "إجاباتي", done: "خلّصته", prev: "السابق", next: "التالي", cd: "الصوت", nocd: "الصوت قريبًا", kap: "الفصل", teil: "الجزء", front: "إضافات", save: "احفظ في كلماتي", saved: "اتحفظت", look: "القاموس", of: "من", empty: "لسه مفيش صفحات كتاب للمستوى ده.", sync: "إجاباتك بتتحفظ وبتتزامن مع رخصتك.", lang: "اللغة", progress: "خلصت" },
-    de: { book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", progress: "erledigt" }
+    en: { book: "Back to the book", unit: "Unit", page: "Page", orig: "Original page", hide: "Hide original", ex: "Exercise", listen: "Listen", answers: "My answers", done: "Done", prev: "Previous", next: "Next", cd: "Audio", nocd: "audio coming soon", kap: "Chapter", teil: "Part", front: "Extras", save: "Save to My words", saved: "Saved", look: "Dictionary", of: "of", empty: "No course book pages for this band yet.", sync: "Your answers are saved and synced to your licence.", lang: "Language", more: "More listening for this unit", trk: "Track", key: "Solution", keyhint: "Try it yourself first, then compare.", web: "Extra practice online for Chapter", ws: "worksheet (PDF)", progress: "done" },
+    ar: { book: "رجوع للكتاب", unit: "الوحدة", page: "صفحة", orig: "الصفحة الأصلية", hide: "إخفاء الأصل", ex: "تمرين", listen: "اسمع", answers: "إجاباتي", done: "خلّصته", prev: "السابق", next: "التالي", cd: "الصوت", nocd: "الصوت قريبًا", kap: "الفصل", teil: "الجزء", front: "إضافات", save: "احفظ في كلماتي", saved: "اتحفظت", look: "القاموس", of: "من", empty: "لسه مفيش صفحات كتاب للمستوى ده.", sync: "إجاباتك بتتحفظ وبتتزامن مع رخصتك.", lang: "اللغة", more: "صوتيات تانية للوحدة دي", trk: "تراك", key: "الحل", keyhint: "حل الأول بنفسك، وبعدين قارن.", web: "تمارين إضافية أونلاين للفصل", ws: "ورقة عمل (PDF)", progress: "خلصت" },
+    de: { book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", more: "Weitere Hörtexte dieser Einheit", trk: "Track", key: "Lösung", keyhint: "Erst selbst lösen, dann vergleichen.", web: "Online-Übungen zu Kapitel", ws: "Arbeitsblatt (PDF)", progress: "erledigt" }
   };
   var t = function (k) { return (T[LG] || T.en)[k] || T.en[k]; };
   var D = null, S = load(), UNIT = null;
@@ -113,13 +113,29 @@
     var ins = el("div", "kb-ins"); ins.appendChild(el("span", "", e.instr || t("ex")));
     if (LG !== "de" && tr && tr[LG]) { var x = el("small", "kb-tr", tr[LG]); if (LG === "ar") x.dir = "rtl"; ins.appendChild(x); }
     h.appendChild(ins);
-    if (e.track) { var cd = el("span", "kb-cd", "🎧 " + e.track); cd.title = t("cd") + " " + e.track + " – " + t("nocd"); h.appendChild(cd); }
+    if (e.track && !e.aud) { var cd = el("span", "kb-cd", "🎧 " + e.track); cd.title = t("cd") + " " + e.track; h.appendChild(cd); }
+    box.appendChild(h);
+    if (e.aud) box.appendChild(player(e.aud, "🎧 " + t("trk") + " " + e.aud));
+    if (e.key) {   // the publisher's answer key (with the Hörtext of listening exercises), folded so nobody peeks by accident
+      var kd = el("details", "kb-key"), ks = el("summary", "", "✔ " + t("key"));
+      ks.title = t("keyhint"); kd.appendChild(ks);
+      var kt = el("div", "kb-key-t", e.key); kt.setAttribute("lang", "de"); kd.appendChild(kt);
+      box._key = kd;
+    }
     var dn = el("label", "kb-done"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!S.d[id];
     cb.onchange = function () { if (cb.checked) S.d[id] = 1; else delete S.d[id]; box.classList.toggle("ok", cb.checked); save(); };
     dn.appendChild(cb); dn.appendChild(document.createTextNode(" " + t("done"))); h.appendChild(dn);
     box.classList.toggle("ok", !!S.d[id]);
-    box.appendChild(h);
     return box;
+  }
+  function player(tr, label) {
+    // the publisher's recording of this exercise (served only to this band's licence); speed for slow listening
+    var w = el("div", "kb-aud"), lb = el("span", "kb-aud-l", label), a = el("audio"); a.controls = true; a.preload = "none";
+    a.src = "/band" + N + "/kba/" + (UNIT ? UNIT.book : "") + "/" + tr + ".mp3";
+    var sp = el("button", "kb-aud-s", "1×"); sp.type = "button"; sp.title = "Speed";
+    sp.onclick = function () { var r = a.playbackRate === 1 ? 0.8 : a.playbackRate === 0.8 ? 0.65 : 1; a.playbackRate = r; sp.textContent = (r === 1 ? "1" : String(r)) + "×"; };
+    w.appendChild(lb); w.appendChild(a); w.appendChild(sp);
+    return w;
   }
   function notes(id) {
     var d = el("details", "kb-notes"), s = el("summary", "", "✍ " + t("answers")), ta = el("textarea");
@@ -142,7 +158,7 @@
     var cur = null, curId = null, li = 0;
     (pg.els || []).forEach(function (e) {
       if (e.t === "ex") {
-        if (cur) cur.appendChild(notes(curId));
+        if (cur) { cur.appendChild(notes(curId)); if (cur._key) cur.appendChild(cur._key); }
         curId = u.id + ":" + pg.n + ":" + e.no; cur = exercise(e, curId, e.tr); cur.dataset.w = WRITE.test(e.instr || "") ? "1" : ""; dig.appendChild(cur); li = 0; return;
       }
       var host = cur || dig, wr = cur && cur.dataset.w === "1", id = curId || (u.id + ":" + pg.n + ":_");
@@ -156,7 +172,7 @@
         var p = el("div", "kb-p"); (e.lines || []).forEach(function (l) { p.appendChild(lineNode(l, id, li++, wr)); }); host.appendChild(p);
       } else if (e.t === "h") host.appendChild(el("h3", "kb-h", e.text));
     });
-    if (cur) cur.appendChild(notes(curId));
+    if (cur) { cur.appendChild(notes(curId)); if (cur._key) cur.appendChild(cur._key); }
     wrap.appendChild(img); wrap.appendChild(dig); sec.appendChild(wrap);
     return sec;
   }
@@ -173,6 +189,26 @@
     var main = document.getElementById("kbMain"); main.innerHTML = "";
     var h = el("header", "kb-uh"); h.appendChild(el("small", "", u.bt)); h.appendChild(el("h1", "", unitLabel(u))); var st = el("div", "kb-stat"); st.id = "kbStat"; h.appendChild(st);
     main.appendChild(h);
+    if (u.aud && u.aud.length) {
+      var mo = el("details", "kb-more"); mo.appendChild(el("summary", "", "🎧 " + t("more") + " (" + u.aud.length + ")"));
+      u.aud.forEach(function (a) { mo.appendChild(player(a.tr, a.label + " · " + t("trk") + " " + a.tr)); });
+      main.appendChild(mo);
+    }
+    if (u.web && u.web.length) {   // the publisher's free online exercises and worksheets of this Kapitel
+      var wb = el("details", "kb-more kb-web"); wb.appendChild(el("summary", "", "🌐 " + t("web") + " " + u.k + " (" + u.web.length + ")"));
+      var ul = el("ul");
+      u.web.forEach(function (w) {
+        var li = el("li"), a = el("a", "", w.t); a.href = w.u; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("lang", "de");
+        li.appendChild(a); if (w.f === "pdf") li.appendChild(el("span", "kb-web-k", " · " + t("ws")));
+        if (w.d && w.f !== "pdf") { var dd = el("small", "", w.d); dd.setAttribute("lang", "de"); li.appendChild(dd); }
+        ul.appendChild(li);
+      });
+      wb.appendChild(ul); main.appendChild(wb);
+    }
+    if (u.key) {   // the solutions (and Hörtexte) of the practice test
+      var tk = el("details", "kb-key kb-ukey"); tk.appendChild(el("summary", "", "✔ " + t("key") + " – " + u.title));
+      var tt = el("div", "kb-key-t", u.key); tt.setAttribute("lang", "de"); tk.appendChild(tt); main.appendChild(tk);
+    }
     u.pages.forEach(function (pg) { var a = renderPage(u, pg); a.id = "p" + pg.n; main.appendChild(a); });
     var nav = el("nav", "kb-nav");
     if (i > 0) { var pv = el("a", "", "← " + t("prev")); pv.href = "#u=" + us[i - 1].id; nav.appendChild(pv); } else nav.appendChild(el("span"));

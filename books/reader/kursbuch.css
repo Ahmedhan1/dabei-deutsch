@@ -53,3 +53,23 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-pop[hidden] { display: none; }
 .kb-pop button, .kb-pop a { border: 1px solid var(--kb-line); background: #fff; border-radius: 6px; padding: 3px 8px; font: inherit; cursor: pointer; color: var(--kb-acc); text-decoration: none; }
 @media (max-width: 600px) { .kb-top { padding: 8px; gap: 6px; } .kb-back { font-size: .9rem; } #kbSel { order: 3; flex-basis: 100%; } .kb-lg button { padding: 3px 7px; } .kb-row { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important; } main { padding: 8px; } .kb-dig { padding: 8px 10px 14px; } }
+
+/* publisher audio */
+.kb-aud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; padding: 6px 10px; background: var(--kb-soft, #f3f7f7); border-radius: 10px; }
+.kb-aud-l { font-size: .85rem; color: var(--kb-mut); white-space: nowrap; }
+.kb-aud audio { height: 34px; flex: 1 1 220px; min-width: 0; max-width: 100%; }
+.kb-aud-s { border: 1px solid var(--kb-line); background: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; font: inherit; font-size: .85rem; }
+.kb-more { margin: 0 0 14px; padding: 8px 12px; border: 1px solid var(--kb-line); border-radius: 10px; background: #fff; }
+.kb-more summary { cursor: pointer; font-weight: 600; }
+.kb-more .kb-aud { margin-top: 8px; }
+
+/* publisher answer key */
+.kb-key { margin: 8px 0 2px; border-top: 1px dashed var(--kb-line); padding-top: 6px; }
+.kb-key summary { cursor: pointer; color: var(--kb-mut); font-size: .9rem; }
+.kb-key[open] summary { color: inherit; font-weight: 600; }
+.kb-key-t { white-space: pre-line; margin-top: 6px; padding: 8px 10px; background: #f7faf5; border-radius: 8px; font-size: .92rem; line-height: 1.55; overflow-wrap: anywhere; }
+.kb-ukey { margin: 0 0 14px; padding: 8px 12px; border: 1px solid var(--kb-line); border-radius: 10px; background: #fff; }
+.kb-web ul { margin: 8px 0 0; padding-inline-start: 20px; columns: 2 260px; column-gap: 24px; }
+.kb-web li { break-inside: avoid; margin: 0 0 8px; }
+.kb-web li small { display: block; color: var(--kb-mut); font-size: .82rem; }
+.kb-web-k { color: var(--kb-mut); font-size: .82rem; }
