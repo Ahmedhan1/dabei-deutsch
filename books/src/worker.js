@@ -265,7 +265,7 @@ async function ssoMake(env, key, name) {
   return b64u(iv) + "." + b64u(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 12e4 }))));
 }
 __name(ssoMake, "ssoMake");
-var SSO_TO = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,2}\/(#k\d{1,3})?)?$/;
+var SSO_TO = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,2}\/(#k\d{1,3}|\?review=1)?)?$/;
 var LOGIN_BOX = /* @__PURE__ */ __name((max) => `<div class="card"><h2>Deine B\xFCcher \xB7 Your books</h2>
 <p dir="rtl" style="margin:.2em 0">\u0645\u0634\u062A\u0631\u0643\u061F \u0627\u0641\u062A\u062D \u0643\u062A\u0628\u0643 \u0628\u0636\u063A\u0637\u0629 \u0645\u0646 \u062D\u0633\u0627\u0628\u0643 \u0639\u0644\u0649 dabei Deutsch.</p>
 <p class="muted" style="margin:.2em 0">Subscriber? Open your books with one click from your account.</p>
@@ -396,6 +396,28 @@ async function handle(req, env) {
         if (!b || typeof b.data !== "object" || Array.isArray(b.data)) return json({ ok: false }, 400);
         const upd = Math.min(Date.now() + 6e4, +b.updated || Date.now());
         await env.PDB.prepare("INSERT INTO book_progress (lic_key, band, data, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(lic_key, band) DO UPDATE SET data = excluded.data, updated = excluded.updated WHERE excluded.updated >= book_progress.updated").bind(k, band, JSON.stringify(b.data), upd).run();
+        return json({ ok: true, updated: upd });
+      }
+      return json({ ok: false }, 405);
+    }
+    // ---------- word bank (saved words of all books, with their review schedule): one copy per licence key,
+    // stored as band 0 in book_progress; the device merges word by word (newest change of each word wins) ----------
+    if (p === "/api/words") {
+      const s = await readSession(env, req);
+      if (!s) return json({ ok: false, error: "login" }, 401);
+      if (!env.PDB) return json({ ok: false, error: "sync off" }, 503);
+      const k = normKey(s.lic.key);
+      if (req.method === "GET") {
+        const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = 0").bind(k).first();
+        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0 }, 200, { "Cache-Control": "no-store" });
+      }
+      if (req.method === "PUT" || req.method === "POST") {
+        const txt = await req.text();
+        if (txt.length > 600000) return json({ ok: false, error: "too large" }, 413);
+        let b; try { b = JSON.parse(txt); } catch (e) { return json({ ok: false }, 400); }
+        if (!b || !b.data || typeof b.data.w !== "object" || Array.isArray(b.data.w) || Object.keys(b.data.w).length > 5000) return json({ ok: false }, 400);
+        const upd = Math.min(Date.now() + 6e4, +b.updated || Date.now());
+        await env.PDB.prepare("INSERT INTO book_progress (lic_key, band, data, updated) VALUES (?1, 0, ?2, ?3) ON CONFLICT(lic_key, band) DO UPDATE SET data = excluded.data, updated = excluded.updated").bind(k, JSON.stringify({ w: b.data.w }), upd).run();
         return json({ ok: true, updated: upd });
       }
       return json({ ok: false }, 405);

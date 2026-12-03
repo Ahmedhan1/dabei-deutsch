@@ -1000,7 +1000,7 @@ async function studentApi(req, env, p, ctx) {
   // one click from the student area into the books: a signed 2-minute link, the books site registers the device itself
   if (p === "/api/me/books" && Mth === "GET") {
     const base = String(((await getSettings(env)).links || {}).books || "https://books.dabeideutsch.com/").replace(/\/?$/, "/");
-    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,2}\/(#k\d{1,3})?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
+    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,2}\/(#k\d{1,3}|\?review=1)?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
     const go = (loc) => new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
     if (!u.lic_key || u.status !== "active" || !env.LIC) return go(base.replace(/\/$/, "") + to);
     return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to));
@@ -1013,13 +1013,23 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/continue" && Mth === "GET") {
     if (!u.lic_key || u.status !== "active") return json({ ok: true, items: [] });
     const k = String(u.lic_key).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
-    const rows = (await DB.prepare("SELECT band, data, updated FROM book_progress WHERE lic_key = ?1 ORDER BY updated DESC LIMIT 4").bind(k).all().catch(() => ({ results: [] }))).results || [];
+    const rows = (await DB.prepare("SELECT band, data, updated FROM book_progress WHERE lic_key = ?1 AND band > 0 ORDER BY updated DESC LIMIT 4").bind(k).all().catch(() => ({ results: [] }))).results || [];
     const items = rows.map((r) => { let d = {}; try { d = JSON.parse(r.data) || {}; } catch {}
       const op = d.opened || {}, done = d.done || {}, kaps = Object.keys(op).sort((a, b) => op[b] - op[a]);
       const kap = kaps.find((x) => !done[x]) || kaps[0] || null;
       return { band: r.band, kap: kap ? +kap : null, done: Object.keys(done).filter((x) => done[x]).length, opened: kaps.length, updated: r.updated };
     }).filter((x) => x.kap);
     return json({ ok: true, items }, 200, { "Cache-Control": "no-store" });
+  }
+  // my word bank (saved in the books, band 0 of book_progress): how many words, how many due for review now
+  if (p === "/api/me/words" && Mth === "GET") {
+    if (!u.lic_key || u.status !== "active") return json({ ok: true, total: 0, due: 0, learned: 0 });
+    const k = String(u.lic_key).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
+    const r = await DB.prepare("SELECT data FROM book_progress WHERE lic_key = ?1 AND band = 0").bind(k).first().catch(() => null);
+    let w = {}; try { w = (r && JSON.parse(r.data).w) || {}; } catch {}
+    const live = Object.values(w).filter((o) => o && !o.x && o.de), n = Date.now();
+    const last = live.reduce((m, o) => ((o.u || 0) > (m.u || 0) ? o : m), {});
+    return json({ ok: true, total: live.length, due: live.filter((o) => (o.due || 0) <= n).length, learned: live.filter((o) => (o.box || 0) >= 5).length, band: last.b || null }, 200, { "Cache-Control": "no-store" });
   }
   if (p === "/api/me" && Mth === "GET") {
     const q = (sql, ...a) => DB.prepare(sql).bind(...a).first();

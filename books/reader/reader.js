@@ -8,6 +8,8 @@
    - Weiter / Zurück bar under every chapter tab: next tab, next chapter, next book
    - YouGlish link on every word (opens youglish.com in a new tab: real people saying the word)
    - Grammatik-Kompass link on every grammar box (the level's grammar in exam order, with every chapter that uses it)
+   - my word bank: ☆ on every word, 🧠 review with spaced repetition (listen, speak, YouGlish, DWDS), export for Anki;
+     synced per licence across all books and devices (/api/words)
    Everything is optional: if the extra file is missing the book works exactly as before. */
 (function () {
   "use strict";
@@ -58,7 +60,7 @@
     });
   }
   function redraw() { stopVideo(); apply(); if (window.__eg && window.__eg.route) try { window.__eg.route(); } catch (e) {} }
-  function setLang(l) { lang = l; try { localStorage.setItem(LKEY, l); } catch (e) {} redraw(); }
+  function setLang(l) { lang = l; try { localStorage.setItem(LKEY, l); } catch (e) {} redraw(); wBadge(); }
   fetch("/band" + NO + "/dabei.json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     X = j || {}; apply(); switcher(); if (lang !== "en") redraw(); else decorate();
   }).catch(function () { X = {}; switcher(); });
@@ -184,7 +186,8 @@
     if (!h || !body) return;
     var ch = h.ch, i = B.chapters.indexOf(ch), ti = TABS.indexOf(h.tab);
     if (cur && !document.body.contains(cur.box)) stopVideo();
-    // words: YouGlish
+    // words: save to my word bank, YouGlish
+    if (h.tab === "words") wDecorate(ch, body);
     if (h.tab === "words") $$(".vcard", body).forEach(function (c, j) {
       var v = ch.vocabulary[j]; if (!v || $(".dabei-yg", c)) return;
       var a = document.createElement("a"); a.className = "btn sm sec dabei-yg"; a.target = "_blank"; a.rel = "noopener"; a.title = t("yg"); a.setAttribute("aria-label", t("yg") + ": " + v.de);
@@ -226,7 +229,149 @@
       $$("a", bar).forEach(function (a) { if (a.getAttribute("href").charAt(0) === "#") a.addEventListener("click", function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); }); });
     }
   }
+  // ---------- my word bank: save words from every book, review them with spaced repetition ----------
+  // Saved per licence (all books together, /api/words) and in this browser. Each word: German, English and Arabic
+  // meaning, example, book and chapter, Leitner box and next review date. Export for Anki as a tab-separated file.
+  var WT = {
+    en: { save: "Save word", saved: "Saved", saveAll: "Save all words of this chapter", review: "Review", due: "due", none: "No words due. Save words in the Words tab (☆) – they come back here at the right time.", show: "Show meaning", again: "Again", good: "Good", easy: "Easy", say: "Say it", heard: "Heard", ok: "Correct!", notQuite: "Not quite – listen and try again.", total: "words", learned: "learned", anki: "Export for Anki", remove: "Remove", close: "Close", title: "My words", allDone: "All done for now – great!", keys: "Keys: Space = show, 1 = again, 2 = good, 3 = easy", dict: "Dictionary (DWDS)", from: "from" },
+    ar: { save: "احفظ الكلمة", saved: "محفوظة", saveAll: "احفظ كل كلمات الفصل ده", review: "راجع", due: "عليك", none: "مفيش كلمات عليك دلوقتي. احفظ كلمات من تبويب الكلمات (☆) – وهترجعلك هنا في الوقت المناسب.", show: "وريني المعنى", again: "تاني", good: "كويس", easy: "سهلة", say: "قولها", heard: "سمعت", ok: "صح!", notQuite: "لسه – اسمع وجرب تاني.", total: "كلمة", learned: "اتحفظت", anki: "صدّر لـ Anki", remove: "شيلها", close: "اقفل", title: "كلماتي", allDone: "خلّصت المراجعة – برافو!", keys: "الكيبورد: مسافة = المعنى، 1 = تاني، 2 = كويس، 3 = سهلة", dict: "القاموس (DWDS)", from: "من" },
+    de: { save: "Wort merken", saved: "Gemerkt", saveAll: "Alle Wörter dieses Kapitels merken", review: "Wiederholen", due: "fällig", none: "Keine Wörter fällig. Merke dir Wörter im Tab Wortschatz (☆) – sie kommen hier zur richtigen Zeit wieder.", show: "Bedeutung zeigen", again: "Nochmal", good: "Gut", easy: "Leicht", say: "Sprich es", heard: "Gehört", ok: "Richtig!", notQuite: "Noch nicht – hör zu und versuch es nochmal.", total: "Wörter", learned: "gelernt", anki: "Für Anki exportieren", remove: "Entfernen", close: "Schließen", title: "Meine Wörter", allDone: "Alles wiederholt – super!", keys: "Tasten: Leertaste = zeigen, 1 = nochmal, 2 = gut, 3 = leicht", dict: "Wörterbuch (DWDS)", from: "aus" }
+  };
+  var wt = function (k) { return (WT[lang] || WT.en)[k]; };
+  var LBL = { 1: "A1.1", 2: "A1.2", 3: "A1.3", 4: "A1.4", 5: "A1.5", 6: "A2.1", 7: "A2.2", 8: "A2.3", 9: "A2.4", 10: "A2.5", 11: "A2.6", 21: "B1.1", 22: "B1.2", 23: "B1.3", 24: "B1.4", 25: "B1.5", 26: "B1.6", 27: "B1.7", 12: "B2.1", 13: "B2.2", 14: "B2.3", 15: "B2.4", 16: "B2.5" };
+  var WK = "dabei-words", W = {}, IV = [0, 1, 2, 4, 8, 16, 32, 64], DAY = 864e5, wPush = 0;
+  try { W = JSON.parse(localStorage.getItem(WK) || "{}") || {}; } catch (e) { W = {}; }
+  var live = function () { return Object.keys(W).filter(function (id) { return !W[id].x; }); };
+  var dueList = function () { var n = Date.now(); return live().filter(function (id) { return (W[id].due || 0) <= n; }).sort(function (a, b) { return (W[a].due || 0) - (W[b].due || 0); }); };
+  function wStore(push) {
+    try { localStorage.setItem(WK, JSON.stringify(W)); } catch (e) {}
+    wBadge();
+    if (push) { clearTimeout(wPush); wPush = setTimeout(wSync, 1500); }
+  }
+  function wMerge(remote) { var ch = false; Object.keys(remote || {}).forEach(function (id) { var r = remote[id]; if (r && (!W[id] || (r.u || 0) > (W[id].u || 0))) { W[id] = r; ch = true; } }); return ch; }
+  function wSync() {
+    return fetch("/api/words", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.ok) return;
+      var rw = (j.data && j.data.w) || {}, mine = Object.keys(W).some(function (id) { return !rw[id] || (W[id].u || 0) > (rw[id].u || 0); });
+      if (wMerge(rw)) wStore(false);
+      if (mine) return fetch("/api/words", { method: "PUT", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: { w: W }, updated: Date.now() }) });
+    }).catch(function () {});
+  }
+  function wid(ch, v) { return NO + ":" + ch.kap + ":" + v.id; }
+  function arOf(ch, v) { var A = X && X.ar && X.ar.v; return (A && (A[ch.kap + ":" + v.id] || A[v.de + "|" + (v._en || v.en)])) || ""; }
+  function wAdd(ch, v) {
+    var id = wid(ch, v), o = W[id];
+    if (o && !o.x) return;
+    W[id] = { de: v.de, art: v.article || "", pl: v.plural || "", en: v._en || v.en || "", ar: arOf(ch, v), ex: v.example_new || (v.example_video && v.example_video.text) || "", b: NO, k: ch.kap, box: 0, due: Date.now(), u: Date.now() };
+  }
+  function wDel(id) { if (W[id]) { W[id] = { x: 1, u: Date.now() }; } }
+  function wShown(o) { return (o.art ? o.art + " " : "") + o.de; }
+  function wBadge() {
+    var b = $("#dabeiRev"); if (!b) return;
+    var n = dueList().length; b.innerHTML = "🧠 <span>" + esc(wt("review")) + "</span>" + (n ? " <b>" + n + "</b>" : "");
+    b.title = wt("title") + " · " + live().length + " " + wt("total") + (n ? " · " + n + " " + wt("due") : "");
+  }
+  function wButton() {
+    var nav = $(".topnav"); if (!nav || $("#dabeiRev")) return;
+    var b = document.createElement("button"); b.type = "button"; b.id = "dabeiRev"; b.className = "dabei-rev"; b.onclick = review;
+    nav.insertBefore(b, $("#dabeiLang") || null); wBadge();
+  }
+  function speak(txt) {
+    try { var s = window.speechSynthesis; if (!s) return; s.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = "de-DE"; u.rate = 0.9;
+      var de = (s.getVoices() || []).filter(function (x) { return /^de(-|_|$)/i.test(x.lang); })[0]; if (de) u.voice = de; s.speak(u); } catch (e) {}
+  }
+  var norm = function (s) { return String(s || "").toLowerCase().replace(/^(sich|der|die|das)\s+/, "").replace(/[^a-zäöüß ]/g, " ").replace(/\s+/g, " ").trim(); };
+  function listen(o, out) {
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
+    var r = new R(); r.lang = "de-DE"; r.maxAlternatives = 5; r.interimResults = false;
+    out.textContent = "🎙 …";
+    r.onresult = function (e) {
+      var alts = Array.prototype.slice.call(e.results[0]).map(function (a) { return a.transcript; }), want = norm(o.de).split(/[ ,/(]/)[0];
+      var hit = alts.some(function (a) { return norm(a).split(" ").indexOf(want) >= 0 || norm(a) === norm(o.de); });
+      out.textContent = (hit ? "✅ " + wt("ok") : "🔁 " + wt("notQuite")) + " · " + wt("heard") + ": „" + alts[0] + "“";
+      if (!hit) speak(o.de);
+    };
+    r.onerror = function () { out.textContent = ""; };
+    try { r.start(); } catch (e) {}
+  }
+  function grade(id, g) {
+    var o = W[id]; if (!o) return;
+    if (g === 0) { o.box = 0; o.due = Date.now() + 10 * 6e4; }
+    else { o.box = Math.min(IV.length - 1, (o.box || 0) + g); o.due = Date.now() + IV[o.box] * DAY; }
+    o.u = Date.now(); wStore(true);
+  }
+  function anki() {
+    var rows = live().map(function (id) { var o = W[id], m = lang === "ar" && o.ar ? o.ar + " — " + o.en : o.en;
+      return [wShown(o) + (o.pl ? " (Pl. " + o.pl + ")" : ""), m, o.ex, "dabei-deutsch Band" + o.b + " Kap" + o.k].map(function (x) { return String(x || "").replace(/[\t\r\n]+/g, " "); }).join("\t"); });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["#separator:tab\n#html:false\n#tags column:4\n" + rows.join("\n") + "\n"], { type: "text/tab-separated-values;charset=utf-8" }));
+    a.download = "dabei-woerter.txt"; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function review() {
+    if ($("#dabeiReview")) return;
+    var d = document.createElement("div"); d.id = "dabeiReview"; d.className = "dabei-rv"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", wt("title"));
+    d.innerHTML = '<div class="rv-box"><div class="rv-h"><b>🧠 ' + esc(wt("title")) + '</b><span class="rv-stat"></span><button type="button" class="rv-x" aria-label="' + esc(wt("close")) + '">✕</button></div><div class="rv-body"></div>' +
+      '<div class="rv-f"><button type="button" class="rv-anki">⬇ ' + esc(wt("anki")) + '</button><small>' + esc(wt("keys")) + "</small></div></div>";
+    document.body.appendChild(d);
+    var body = $(".rv-body", d), q = dueList(), cur2 = null, shown = false, prevFocus = document.activeElement;
+    var close = function () { document.removeEventListener("keydown", key); d.remove(); try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (prevFocus && prevFocus.focus) prevFocus.focus(); };
+    var stat = function () { var l = live(); $(".rv-stat", d).textContent = l.length + " " + wt("total") + " · " + l.filter(function (id) { return (W[id].box || 0) >= 5; }).length + " " + wt("learned") + " · " + q.length + " " + wt("due"); };
+    function next() {
+      shown = false; stat();
+      if (!q.length) { body.innerHTML = '<p class="rv-empty">' + esc(live().length ? wt("allDone") : wt("none")) + "</p>"; cur2 = null; return; }
+      cur2 = q[0]; var o = W[cur2], word = o.de.replace(/^(sich|der|die|das)\s+/i, "").split(/[ ,/(]/)[0];
+      var mean = lang === "ar" ? (o.ar || o.en) : o.en;
+      body.innerHTML = '<div class="rv-card"><p class="rv-src">' + esc(wt("from")) + " " + esc(LBL[o.b] || "Band " + o.b) + " · Kap. " + esc(o.k) + "</p>" +
+        '<p class="rv-de" lang="de">' + esc(wShown(o)) + (o.pl ? ' <small>(Pl. ' + esc(o.pl) + ")</small>" : "") + "</p>" +
+        '<div class="rv-tools"><button type="button" data-a="hear">🔊</button>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" data-a="say">🎙 ' + esc(wt("say")) + "</button>" : "") +
+        '<a href="https://youglish.com/pronounce/' + encodeURIComponent(word) + '/german" target="_blank" rel="noopener">🎧 YouGlish</a><a href="https://www.dwds.de/wb/' + encodeURIComponent(word) + '" target="_blank" rel="noopener">📖 ' + esc(wt("dict")) + "</a></div>" +
+        '<p class="rv-said" role="status" aria-live="polite"></p>' +
+        '<div class="rv-back" hidden><p class="rv-m"' + (lang === "ar" && o.ar ? ' dir="rtl" lang="ar"' : "") + ">" + esc(mean) + "</p>" + (o.ex ? '<p class="rv-ex" lang="de">„' + esc(o.ex) + "“</p>" : "") + "</div>" +
+        '<div class="rv-act"><button type="button" class="btn rv-show">' + esc(wt("show")) + "</button></div>" +
+        '<div class="rv-act rv-grade" hidden><button type="button" class="btn sec" data-g="0">1 · ' + esc(wt("again")) + '</button><button type="button" class="btn" data-g="1">2 · ' + esc(wt("good")) + '</button><button type="button" class="btn sec" data-g="2">3 · ' + esc(wt("easy")) + "</button></div>" +
+        '<button type="button" class="rv-del">🗑 ' + esc(wt("remove")) + "</button></div>";
+      $("[data-a=hear]", body).onclick = function () { speak(o.de); };
+      var sb = $("[data-a=say]", body); if (sb) sb.onclick = function () { listen(o, $(".rv-said", body)); };
+      $(".rv-show", body).onclick = reveal;
+      $$(".rv-grade button", body).forEach(function (b) { b.onclick = function () { rate(+b.dataset.g); }; });
+      $(".rv-del", body).onclick = function () { wDel(cur2); wStore(true); q.shift(); decorate(); next(); };
+      $(".rv-show", body).focus();
+    }
+    function reveal() { if (!cur2 || shown) return; shown = true; $(".rv-back", body).hidden = false; $(".rv-show", body).parentNode.hidden = true; $(".rv-grade", body).hidden = false; speak(W[cur2].de); $(".rv-grade [data-g='1']", body).focus(); }
+    function rate(g) { if (!cur2) return; grade(cur2, g); q.shift(); if (g === 0) q.push(cur2); next(); }
+    function key(e) {
+      if (e.key === "Escape") return close();
+      if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if ((e.key === " " || e.key === "Enter") && !shown && cur2) { e.preventDefault(); reveal(); }
+      else if (shown && /^[123]$/.test(e.key)) rate(+e.key - 1);
+    }
+    document.addEventListener("keydown", key);
+    $(".rv-x", d).onclick = close; d.onclick = function (e) { if (e.target === d) close(); };
+    $(".rv-anki", d).onclick = anki;
+    next();
+    wSync().then(function () { if (!cur2 && $("#dabeiReview")) { q = dueList(); next(); } });
+  }
+  function wDecorate(ch, body) {
+    $$(".vcard", body).forEach(function (c, j) {
+      var v = ch.vocabulary[j]; if (!v) return;
+      var id = wid(ch, v), on = W[id] && !W[id].x, b = $(".dabei-save", c);
+      if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "btn sm sec dabei-save";
+        b.onclick = function () { if (W[id] && !W[id].x) wDel(id); else wAdd(ch, v); wStore(true); wDecorate(ch, body); };
+        var acts = $(".acts", c); (acts || c).appendChild(b); }
+      var lbl = (on ? "★ " + wt("saved") : "☆ " + wt("save"));
+      if (b.textContent !== lbl) { b.textContent = lbl; b.setAttribute("aria-pressed", String(!!on)); }
+    });
+    if (!$(".dabei-wbar", body) && ch.vocabulary && ch.vocabulary.length) {
+      var bar = document.createElement("div"); bar.className = "dabei-wbar";
+      bar.innerHTML = '<button type="button" class="btn sm sec" data-a="all">★ ' + esc(wt("saveAll")) + '</button><button type="button" class="btn sm" data-a="rev">🧠 ' + esc(wt("review")) + "</button>";
+      $("[data-a=all]", bar).onclick = function () { ch.vocabulary.forEach(function (v) { wAdd(ch, v); }); wStore(true); wDecorate(ch, body); };
+      $("[data-a=rev]", bar).onclick = review;
+      var first = $(".vcard", body); if (first && first.parentNode) first.parentNode.insertBefore(bar, first); else body.insertBefore(bar, body.firstChild);
+    }
+  }
+  wSync().then(wBadge);
+  if (qs.get("review") === "1") setTimeout(function () { wButton(); review(); }, 600);
+
   var pend = 0;
-  new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { decorate(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { wButton(); decorate(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("hashchange", function () { stopVideo(); });
 })();
