@@ -78,8 +78,13 @@
       <span style="display:flex;gap:8px;align-items:center"><label class="small">المستوى</label><select class="f small" id="pvLv" style="width:auto">${["A1", "A2", "B1", "B2"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/">↩ لوحة التحكم</a></span></div>`);
     $("#pvLv").onchange = async (e) => { e.target.disabled = true; const r = await post("/api/me/preview-level", { level: e.target.value }); if (r.ok) location.reload(); else { e.target.disabled = false; alert("المستوى متغيرش، جرّب تاني."); } };
   }
-  const tabs = active ? [["home", "chart-line"], ["placement", "school"], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["certs", "certificate"], ["rank", "award"], ["germany", "plane"], ["watch", "movie"], ["acct", "user-check"]] : [["home", "chart-line"], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["watch", "movie"], ["acct", "user-check"]];
-  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs">${tabs.map(([k, ic]) => `<button data-v="${k}">${icon(ic)} ${(k === "placement" ? X.pl : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}</div>
+  // the learning area (learn.js): path, reading, writing, exam training, videos – static content, open to every student
+  const DL = window.DDLearn({ V, lang, esc, icon, api, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, booksTo: (to) => "/api/me/books?to=" + encodeURIComponent(to), C, level: ME.level || (ME.placement && ME.placement.level) || "" });
+  const GL = { ar: ["اتعلّم", "الكورس", "أكتر"], en: ["Learn", "Course", "More"], de: ["Lernen", "Kurs", "Mehr"] }[lang];
+  // tabs in three groups (a "-" entry starts a group): learning first, then the course with the trainer, then the rest
+  const tabs = active ? [["-", GL[0]], ["home", "chart-line"], ["learn", "rocket"], ["read", "cards"], ["write", "notebook"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["-", GL[1]], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["-", GL[2]], ["certs", "certificate"], ["rank", "award"], ["germany", "plane"], ["placement", "school"], ["acct", "user-check"]]
+    : [["-", GL[0]], ["home", "chart-line"], ["learn", "rocket"], ["read", "cards"], ["write", "notebook"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["-", GL[2]], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["acct", "user-check"]];
+  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs">${tabs.map(([k, ic]) => k === "-" ? `<div class="ng">${ic}</div>` : `<button data-v="${k}">${icon(ic)} ${(k === "placement" ? X.pl : ["learn", "read", "write", "prep", "fun"].includes(k) ? DL.labels[k] : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}</div>
     <div class="foot">${esc(ME.user.name)}<br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>`;
   $("#logout").onclick = async (e) => { e.preventDefault(); await post("/api/auth/logout", {}); location.replace("/"); };
   if (C.ai && active) DD.coach();
@@ -157,9 +162,12 @@
       };
     },
     async home() {
+      // «today»: the next step of the learning path, under the first row of the page
+      const todayCard = () => DL.todayCard().then((h) => { if ($("#todayC")) return; const a = V.querySelector(".kp") || V.querySelector(".card:last-of-type"); if (a && a.isConnected) a.insertAdjacentHTML("afterend", `<div style="margin-top:14px">${h}</div>`); }).catch(() => {});
       if (!active) {
         const num = DD.salesNumber(C);
         V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + emailCard() + plCard() + trialCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
+        todayCard();
         return;
       }
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
@@ -173,10 +181,12 @@
         ${ME.certificates.length ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("certificate")} ${X.certs}</h3>${ME.certificates.map((c) => `<a class="pill de" style="margin:4px" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${esc(c.level)} · ${c.score}%</a>`).join("")}</div>` : ""}`;
       $("#cpk")?.addEventListener("click", () => DD.copy($("#lk").textContent.trim(), $("#cpk")));
       if (ME.user.lic_key) contCard(String(ME.level || "").slice(0, 2).toUpperCase());
+      todayCard();
     },
     async hw() {
       const r = await api("/api/me/assignments"); const late = r.items.filter((x) => x.status === "late").length;
-      V.innerHTML = top(`${X.hw} · <span class="de">${esc(r.level)}</span>`) + (late ? `<div class="card" style="border-color:#F5C2C9;background:#FFF5F6;margin-bottom:12px">${X.lateWarn(late)}</div>` : "") + r.items.map((a) => {
+      const HWT = { ar: ["✍️ عايز تتمرّن أكتر على الكتابة؟", "مواضيع بنفس شكل امتحان جوته و telc، بتعبيرات جاهزة ونموذج إجابة.", "تمرين الكتابة"], en: ["✍️ Want more writing practice?", "Tasks in the Goethe/telc exam format, with ready phrases and a model answer.", "Writing practice"], de: ["✍️ Mehr Schreibtraining?", "Aufgaben im Format von Goethe und telc, mit Redemitteln und Musterlösung.", "Schreibtraining"] }[lang];
+      V.innerHTML = top(`${X.hw} · <span class="de">${esc(r.level)}</span>`, `<button type="button" class="btn soft sm" data-go="write" title="${HWT[1]}">${icon("notebook")} ${HWT[2]}</button>`) + (late ? `<div class="card" style="border-color:#F5C2C9;background:#FFF5F6;margin-bottom:12px">${X.lateWarn(late)}</div>` : "") + r.items.map((a) => {
         const s = a.submission, ai = s && s.ai;
         return `<div class="hw" id="a${a.id}"><div class="hd"><h3 class="mt0 de" style="text-align:start">${esc(a.title)}</h3><span class="st ${a.status}">${X.status[a.status]}</span></div><small class="muted">${X.due}: ${dt(a.due, { day: "numeric", month: "long" })}</small><div class="task">${esc(a.task)}</div>
           ${s && s.status === "reviewed" ? `<div class="aibox" style="border-color:#BFE6D0;background:#F3FBF6"><div class="h" style="color:var(--ok)">${icon("school")} ${X.trainerSays} · ${X.grade} ${s.grade}/100</div>${esc(s.feedback || "")}</div>` : ""}
@@ -271,13 +281,16 @@
       $("#pf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); if (!d.password) delete d.password; const res = await post("/api/me/profile", d); $("#pm").className = "msg " + (res.ok ? "ok" : "err"); $("#pm").textContent = res.ok ? X.saved : res.error; if (res.ok && d.lang !== lang) I18N.set(d.lang); };
     },
   };
+  Object.assign(views, DL.views);
   // one page at a time: views load in order and only the last one asked for is shown, so a slow page can
   // never paint over the page you opened after it (that used to leave buttons without a click handler)
   { let q = Promise.resolve(), last = 0;
     for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
-  const go = (v) => { $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; history.replaceState(null, "", "#" + v); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
+  const go = (v) => { const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws); $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; history.replaceState(null, "", "#" + v); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
   $("#nav").onclick = (e) => { const l = e.target.closest("button[data-l]"); if (l) { if (l.dataset.l !== lang) { fetch("/api/me/profile", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: l.dataset.l }) }).catch(() => {}); I18N.set(l.dataset.l); } return; } const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-lgo]"); if (!b) return; const [v, lv, id] = JSON.parse(b.dataset.lgo);
+    $$("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === v)); V.onclick = null; history.replaceState(null, "", "#" + v); views[v](lv, id).catch((er) => (V.innerHTML = `<div class="card">✗ ${esc(er.message)}</div>`)); window.scrollTo(0, 0); });
   if (!ME.user.complete) {
     const u = ME.user;
     V.innerHTML = `<div class="card" style="max-width:640px;margin:0 auto"><h2 class="mt0">${icon("user-check")} ${X.cpT}</h2><p class="muted">${X.cpX}</p><form method="post" action="#" id="cpf"><div class="grid g2" style="gap:0 12px">
