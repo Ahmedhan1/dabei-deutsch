@@ -1,22 +1,45 @@
 // Learning area of the student app: learning path, long reading texts (tap a word), exam-style writing,
 // Goethe/telc exam training with periodic tests, and series/cartoons with words and questions.
 // All content is static (public/learn/*.json, written by hand, built by tools/learn_build.py).
-// Progress is kept in this browser (localStorage "dd_learn").
+// Progress is kept in this browser (localStorage "dd_learn") and on the server (/api/me/learn), so it follows
+// the student to every device and the trainer sees a summary. Also: vocabulary trainer, dictation, daily goal and streak.
 window.DDLearn = (ctx) => {
   const { V, lang, esc, icon, api, top, booksTo, C } = ctx;
   const LV = ["A1", "A2", "B1", "B2"];
   const L = {
-    ar: { learn: "مسار التعلّم", read: "القراءة", write: "الكتابة", prep: "تدريب الامتحان", fun: "مسلسلات وكرتون", learnX: "كل اللي تعمله في المستوى ده بالترتيب – ابدأ من أول خطوة مش خالصة.", today: "النهارده", todayX: "الخطوة الجاية في مسارك", go: "ابدأ", done: "خلصان", open: "افتح", min: "دقيقة", words: "كلمة", qs: "سؤال", back: "رجوع", tap: "دوس على أي كلمة تشوف معناها وتصريفها.", listen: "اسمع النص", slow: "أبطأ", stop: "وقف", check: "صحّح", again: "حاول تاني", result: (a, b) => `${a} من ${b} صح`, questions: "أسئلة على النص", save: "☆ احفظ الكلمة", saved: "★ اتحفظت", myWords: "كلماتي من القراءة", none: "مفيش", say: "انطق", step: "خطوة", books: "الكتاب والفصل", booksX: "كمّل من الكتاب التفاعلي (Kursbuch) بالصوت والحلول.", kompass: "بوصلة القواعد", kompassX: "اتعلّم القاعدة اللي عليها الدور بفيديو وشرح.", readX: "نصوص طويلة بصور: دوس على كلمة تشوف ترجمتها، وبعدين جاوب على الأسئلة.", writeX: "مواضيع زي الامتحان بالظبط، مع تعبيرات جاهزة، قائمة مراجعة، ونموذج إجابة.", funX: "مسلسلات وكرتون وفيديوهات ألماني جوه المنصة، مع أهم الكلمات وأسئلة.", testX: "اختبار قصير كل فترة يوريك وصلت لفين.", prepX: "شكل امتحان جوته و telc، نصايح لكل جزء، ونماذج امتحانات رسمية.", tests: "اختبارات دورية", task: "المطلوب", points: "لازم تكتب عن", red: "تعبيرات تساعدك (دوس عشان تضيفها)", checklist: "قبل ما تبعت", model: "نموذج إجابة", showModel: "اعرض نموذج الإجابة", send: "ابعت للتصحيح", sending: "بيتصحح…", wc: "كلمة", target: "المطلوب", timer: "تايمر", ownText: "اكتب هنا…", noAi: "التصحيح مش متاح دلوقتي – قارن بنموذج الإجابة أو ابعته للترينر في الواجبات.", steps: "الطريقة", exam: "الامتحان", parts: "أجزاء الامتحان", official: "نماذج امتحانات رسمية (ببلاش)", kb: "امتحان تجريبي في الكتاب (بالصوت والحل)", tips: "نصايح عامة", telc: "telc", start: "ابدأ الاختبار", watchT: "وانت بتتفرج", wordsT: "أهم الكلمات والجمل", qT: "أسئلة", all: "الكل", more: "المزيد من المصدر", how: "إزاي تستفيد", lvl: "مستوى", progress: "التقدّم في المستوى", mark: "علّم إنك خلصته" },
-    en: { learn: "Learning path", read: "Reading", write: "Writing", prep: "Exam training", fun: "Series & cartoons", learnX: "Everything for this level in order – start with the first step that isn't done.", today: "Today", todayX: "Your next step", go: "Start", done: "Done", open: "Open", min: "min", words: "words", qs: "questions", back: "Back", tap: "Tap any word to see its meaning and forms.", listen: "Listen to the text", slow: "Slower", stop: "Stop", check: "Check", again: "Try again", result: (a, b) => `${a} of ${b} correct`, questions: "Questions on the text", save: "☆ Save word", saved: "★ Saved", myWords: "My words from reading", none: "none", say: "Say it", step: "Step", books: "Book & chapter", booksX: "Continue in the interactive Kursbuch with audio and answer keys.", kompass: "Grammar Compass", kompassX: "Learn the next grammar topic with a video and explanation.", readX: "Long texts with pictures: tap a word for its translation, then answer the questions.", writeX: "Exactly like the exam, with ready phrases, a checklist and a model answer.", funX: "Series, cartoons and German videos inside the platform, with key words and questions.", testX: "A short test every few weeks shows how far you've come.", prepX: "Goethe and telc exam formats, tips for every part and official model tests.", tests: "Periodic tests", task: "Task", points: "Write about", red: "Useful phrases (tap to add)", checklist: "Before you send", model: "Model answer", showModel: "Show model answer", send: "Send for correction", sending: "Correcting…", wc: "words", target: "target", timer: "Timer", ownText: "Write here…", noAi: "Correction is not available right now – compare with the model answer or send it to your trainer as homework.", steps: "How it works", exam: "Exam", parts: "Exam parts", official: "Official model tests (free)", kb: "Practice test in the book (with audio and key)", tips: "General tips", telc: "telc", start: "Start the test", watchT: "While watching", wordsT: "Key words and phrases", qT: "Questions", all: "All", more: "More from the source", how: "How to use it", lvl: "Level", progress: "Progress in this level", mark: "Mark as done" },
-    de: { learn: "Mein Lernweg", read: "Lesen", write: "Schreiben", prep: "Prüfungstraining", fun: "Serien & Cartoons", learnX: "Alles für dein Niveau in der richtigen Reihenfolge – fang mit dem ersten offenen Schritt an.", today: "Heute", todayX: "Dein nächster Schritt", go: "Los", done: "Erledigt", open: "Öffnen", min: "Min.", words: "Wörter", qs: "Fragen", back: "Zurück", tap: "Tippe auf ein Wort: Bedeutung und Formen.", listen: "Text anhören", slow: "Langsamer", stop: "Stopp", check: "Prüfen", again: "Nochmal", result: (a, b) => `${a} von ${b} richtig`, questions: "Fragen zum Text", save: "☆ Wort merken", saved: "★ Gemerkt", myWords: "Meine Wörter aus den Texten", none: "keine", say: "Aussprechen", step: "Schritt", books: "Buch & Kapitel", booksX: "Weiter im interaktiven Kursbuch mit Audio und Lösungen.", kompass: "Grammatik-Kompass", kompassX: "Das nächste Grammatikthema mit Video und Erklärung.", readX: "Lange Texte mit Bildern: Wort antippen, Übersetzung sehen, dann Fragen beantworten.", writeX: "Wie in der Prüfung, mit Redemitteln, Checkliste und Musterlösung.", funX: "Serien, Cartoons und Videos auf Deutsch direkt hier, mit Wörtern und Fragen.", testX: "Alle paar Wochen ein kurzer Test: Wo stehst du?", prepX: "Prüfungsformate von Goethe und telc, Tipps zu jedem Teil und offizielle Modellsätze.", tests: "Zwischentests", task: "Aufgabe", points: "Inhaltspunkte", red: "Redemittel (antippen zum Einfügen)", checklist: "Vor dem Abschicken", model: "Musterlösung", showModel: "Musterlösung zeigen", send: "Korrigieren lassen", sending: "Wird korrigiert…", wc: "Wörter", target: "Ziel", timer: "Timer", ownText: "Hier schreiben…", noAi: "Die Korrektur ist gerade nicht verfügbar – vergleiche mit der Musterlösung oder schick den Text als Hausaufgabe an deinen Trainer.", steps: "So geht's", exam: "Prüfung", parts: "Prüfungsteile", official: "Offizielle Modellsätze (kostenlos)", kb: "Übungstest im Buch (mit Audio und Lösungen)", tips: "Allgemeine Tipps", telc: "telc", start: "Test starten", watchT: "Beim Sehen", wordsT: "Wichtige Wörter und Sätze", qT: "Fragen", all: "Alle", more: "Mehr bei der Quelle", how: "So lernst du damit", lvl: "Niveau", progress: "Fortschritt im Niveau", mark: "Als erledigt markieren" },
+    ar: { toTrainer: "ابعته للترينر", sentT: "اتبعت ✓ – الترينر هيرد عليك في «الرسايل».", selfT: "مراجعة سريعة وانت بتكتب", cWords: "عدد الكلمات", cHello: "تحية في الأول (Liebe… / Sehr geehrte…)", cBye: "تحية في الآخر (Viele Grüße…)", cConn: "كلمات ربط (weil, dass, deshalb …)", cCaps: "الجمل بتبدأ بحرف كبير", best: "أحسن نتيجة", cont: "كمّل", sents: "جملة", vocab: "كلماتي", wordsX: "الكلمات اللي حفظتها من القراءة والفيديوهات – بتتراجع في الوقت المناسب عشان متتنسيش.", dict: "إملاء", dictX: "اسمع جملة من النص واكتبها – أحسن تمرين للسمع والإملاء مع بعض.", streak: "يوم ورا بعض", goal: "هدف النهارده", goalX: (a, b) => `${a} من ${b} أنشطة`, due: "كلمات عليها الدور", review: "راجع", typeIt: "اكتب الكلمة", show: "اعرض المعنى", knew: "✓ عارفها", forgot: "✗ لسه", learned: "اتحفظت", total: "كل الكلمات", starter: (l) => `ضيف كلمات مستوى ${l}`, emptyW: "لسه مفيش كلمات محفوظة. دوس على أي كلمة في نص قراءة واحفظها، أو ضيف كلمات المستوى.", noneDue: "مفيش كلمات عليها الدور دلوقتي. برافو!", practiceAll: "اتمرّن على الكل", finished: "خلّصت المراجعة", sentence: (a, b) => `جملة ${a} من ${b}`, play: "اسمع", showS: "اعرض الجملة", nextS: "الجملة الجاية", yourA: "اكتب اللي سمعته…", noVoice: "جهازك مفيهوش صوت ألماني – دوس «اعرض الجملة» وانقلها، أو جرّب من الموبايل.", dictDone: (p) => `خلّصت الإملاء: ${p}%`, art: "مع الأداة", saveW: "احفظ", sync: "تقدّمك محفوظ على حسابك ويظهر على أي جهاز.", wrongCase: "انتبه للحروف الكبيرة والصغيرة", learn: "مسار التعلّم", read: "القراءة", write: "الكتابة", prep: "تدريب الامتحان", fun: "مسلسلات وكرتون", learnX: "كل اللي تعمله في المستوى ده بالترتيب – ابدأ من أول خطوة مش خالصة.", today: "النهارده", todayX: "الخطوة الجاية في مسارك", go: "ابدأ", done: "خلصان", open: "افتح", min: "دقيقة", words: "كلمة", qs: "سؤال", back: "رجوع", tap: "دوس على أي كلمة تشوف معناها وتصريفها.", listen: "اسمع النص", slow: "أبطأ", stop: "وقف", check: "صحّح", again: "حاول تاني", result: (a, b) => `${a} من ${b} صح`, questions: "أسئلة على النص", save: "☆ احفظ الكلمة", saved: "★ اتحفظت", myWords: "كلماتي من القراءة", none: "مفيش", say: "انطق", step: "خطوة", books: "الكتاب والفصل", booksX: "كمّل من الكتاب التفاعلي (Kursbuch) بالصوت والحلول.", kompass: "بوصلة القواعد", kompassX: "اتعلّم القاعدة اللي عليها الدور بفيديو وشرح.", readX: "نصوص طويلة بصور: دوس على كلمة تشوف ترجمتها، وبعدين جاوب على الأسئلة.", writeX: "مواضيع زي الامتحان بالظبط، مع تعبيرات جاهزة، قائمة مراجعة، ونموذج إجابة.", funX: "مسلسلات وكرتون وفيديوهات ألماني جوه المنصة، مع أهم الكلمات وأسئلة.", testX: "اختبار قصير كل فترة يوريك وصلت لفين.", prepX: "شكل امتحان جوته و telc، نصايح لكل جزء، ونماذج امتحانات رسمية.", tests: "اختبارات دورية", task: "المطلوب", points: "لازم تكتب عن", red: "تعبيرات تساعدك (دوس عشان تضيفها)", checklist: "قبل ما تبعت", model: "نموذج إجابة", showModel: "اعرض نموذج الإجابة", send: "ابعت للتصحيح", sending: "بيتصحح…", wc: "كلمة", target: "المطلوب", timer: "تايمر", ownText: "اكتب هنا…", noAi: "التصحيح مش متاح دلوقتي – قارن بنموذج الإجابة أو ابعته للترينر في الواجبات.", steps: "الطريقة", exam: "الامتحان", parts: "أجزاء الامتحان", official: "نماذج امتحانات رسمية (ببلاش)", kb: "امتحان تجريبي في الكتاب (بالصوت والحل)", tips: "نصايح عامة", telc: "telc", start: "ابدأ الاختبار", watchT: "وانت بتتفرج", wordsT: "أهم الكلمات والجمل", qT: "أسئلة", all: "الكل", more: "المزيد من المصدر", how: "إزاي تستفيد", lvl: "مستوى", progress: "التقدّم في المستوى", mark: "علّم إنك خلصته" },
+    en: { toTrainer: "Send to my trainer", sentT: "Sent ✓ – your trainer will answer in Messages.", selfT: "Quick check while you write", cWords: "Word count", cHello: "Greeting at the start (Liebe… / Sehr geehrte…)", cBye: "Closing at the end (Viele Grüße…)", cConn: "Linking words (weil, dass, deshalb …)", cCaps: "Sentences start with a capital letter", best: "Best score", cont: "Continue", sents: "sentences", vocab: "My words", wordsX: "Words you saved from reading and videos – reviewed at the right time so you don't forget them.", dict: "Dictation", dictX: "Listen to a sentence from the text and write it – listening and spelling in one exercise.", streak: "days in a row", goal: "Today's goal", goalX: (a, b) => `${a} of ${b} activities`, due: "words to review", review: "Review", typeIt: "Type the word", show: "Show meaning", knew: "✓ I knew it", forgot: "✗ Not yet", learned: "learned", total: "all words", starter: (l) => `Add ${l} words`, emptyW: "No saved words yet. Tap any word in a reading text and save it, or add the words of your level.", noneDue: "Nothing to review right now. Well done!", practiceAll: "Practise all", finished: "Review finished", sentence: (a, b) => `Sentence ${a} of ${b}`, play: "Listen", showS: "Show sentence", nextS: "Next sentence", yourA: "Write what you hear…", noVoice: "Your device has no German voice – tap «Show sentence» and copy it, or try on your phone.", dictDone: (p) => `Dictation finished: ${p}%`, art: "with the article", saveW: "Save", sync: "Your progress is saved to your account and shows on every device.", wrongCase: "Watch capital and small letters", learn: "Learning path", read: "Reading", write: "Writing", prep: "Exam training", fun: "Series & cartoons", learnX: "Everything for this level in order – start with the first step that isn't done.", today: "Today", todayX: "Your next step", go: "Start", done: "Done", open: "Open", min: "min", words: "words", qs: "questions", back: "Back", tap: "Tap any word to see its meaning and forms.", listen: "Listen to the text", slow: "Slower", stop: "Stop", check: "Check", again: "Try again", result: (a, b) => `${a} of ${b} correct`, questions: "Questions on the text", save: "☆ Save word", saved: "★ Saved", myWords: "My words from reading", none: "none", say: "Say it", step: "Step", books: "Book & chapter", booksX: "Continue in the interactive Kursbuch with audio and answer keys.", kompass: "Grammar Compass", kompassX: "Learn the next grammar topic with a video and explanation.", readX: "Long texts with pictures: tap a word for its translation, then answer the questions.", writeX: "Exactly like the exam, with ready phrases, a checklist and a model answer.", funX: "Series, cartoons and German videos inside the platform, with key words and questions.", testX: "A short test every few weeks shows how far you've come.", prepX: "Goethe and telc exam formats, tips for every part and official model tests.", tests: "Periodic tests", task: "Task", points: "Write about", red: "Useful phrases (tap to add)", checklist: "Before you send", model: "Model answer", showModel: "Show model answer", send: "Send for correction", sending: "Correcting…", wc: "words", target: "target", timer: "Timer", ownText: "Write here…", noAi: "Correction is not available right now – compare with the model answer or send it to your trainer as homework.", steps: "How it works", exam: "Exam", parts: "Exam parts", official: "Official model tests (free)", kb: "Practice test in the book (with audio and key)", tips: "General tips", telc: "telc", start: "Start the test", watchT: "While watching", wordsT: "Key words and phrases", qT: "Questions", all: "All", more: "More from the source", how: "How to use it", lvl: "Level", progress: "Progress in this level", mark: "Mark as done" },
+    de: { toTrainer: "An meinen Trainer schicken", sentT: "Gesendet ✓ – dein Trainer antwortet unter «Nachrichten».", selfT: "Schnellcheck beim Schreiben", cWords: "Wortzahl", cHello: "Anrede am Anfang (Liebe… / Sehr geehrte…)", cBye: "Gruß am Ende (Viele Grüße…)", cConn: "Konnektoren (weil, dass, deshalb …)", cCaps: "Sätze beginnen groß", best: "Beste Bewertung", cont: "Weiter", sents: "Sätze", vocab: "Meine Wörter", wordsX: "Wörter, die du beim Lesen und bei den Videos gemerkt hast – zur richtigen Zeit wiederholt, damit du sie nicht vergisst.", dict: "Diktat", dictX: "Hör einen Satz aus dem Text und schreib ihn – Hören und Rechtschreibung in einer Übung.", streak: "Tage in Folge", goal: "Tagesziel", goalX: (a, b) => `${a} von ${b} Aktivitäten`, due: "Wörter zum Wiederholen", review: "Wiederholen", typeIt: "Wort schreiben", show: "Bedeutung zeigen", knew: "✓ Gewusst", forgot: "✗ Noch nicht", learned: "gelernt", total: "alle Wörter", starter: (l) => `Wörter ${l} hinzufügen`, emptyW: "Noch keine Wörter gemerkt. Tippe in einem Lesetext auf ein Wort und merk es dir, oder füg die Wörter deines Niveaus hinzu.", noneDue: "Gerade nichts zu wiederholen. Super!", practiceAll: "Alle üben", finished: "Wiederholung fertig", sentence: (a, b) => `Satz ${a} von ${b}`, play: "Anhören", showS: "Satz zeigen", nextS: "Nächster Satz", yourA: "Schreib, was du hörst…", noVoice: "Dein Gerät hat keine deutsche Stimme – tippe auf «Satz zeigen» und schreib ihn ab, oder probier es am Handy.", dictDone: (p) => `Diktat fertig: ${p}%`, art: "mit Artikel", saveW: "Merken", sync: "Dein Fortschritt ist in deinem Konto gespeichert und auf jedem Gerät da.", wrongCase: "Achte auf Groß- und Kleinschreibung", learn: "Mein Lernweg", read: "Lesen", write: "Schreiben", prep: "Prüfungstraining", fun: "Serien & Cartoons", learnX: "Alles für dein Niveau in der richtigen Reihenfolge – fang mit dem ersten offenen Schritt an.", today: "Heute", todayX: "Dein nächster Schritt", go: "Los", done: "Erledigt", open: "Öffnen", min: "Min.", words: "Wörter", qs: "Fragen", back: "Zurück", tap: "Tippe auf ein Wort: Bedeutung und Formen.", listen: "Text anhören", slow: "Langsamer", stop: "Stopp", check: "Prüfen", again: "Nochmal", result: (a, b) => `${a} von ${b} richtig`, questions: "Fragen zum Text", save: "☆ Wort merken", saved: "★ Gemerkt", myWords: "Meine Wörter aus den Texten", none: "keine", say: "Aussprechen", step: "Schritt", books: "Buch & Kapitel", booksX: "Weiter im interaktiven Kursbuch mit Audio und Lösungen.", kompass: "Grammatik-Kompass", kompassX: "Das nächste Grammatikthema mit Video und Erklärung.", readX: "Lange Texte mit Bildern: Wort antippen, Übersetzung sehen, dann Fragen beantworten.", writeX: "Wie in der Prüfung, mit Redemitteln, Checkliste und Musterlösung.", funX: "Serien, Cartoons und Videos auf Deutsch direkt hier, mit Wörtern und Fragen.", testX: "Alle paar Wochen ein kurzer Test: Wo stehst du?", prepX: "Prüfungsformate von Goethe und telc, Tipps zu jedem Teil und offizielle Modellsätze.", tests: "Zwischentests", task: "Aufgabe", points: "Inhaltspunkte", red: "Redemittel (antippen zum Einfügen)", checklist: "Vor dem Abschicken", model: "Musterlösung", showModel: "Musterlösung zeigen", send: "Korrigieren lassen", sending: "Wird korrigiert…", wc: "Wörter", target: "Ziel", timer: "Timer", ownText: "Hier schreiben…", noAi: "Die Korrektur ist gerade nicht verfügbar – vergleiche mit der Musterlösung oder schick den Text als Hausaufgabe an deinen Trainer.", steps: "So geht's", exam: "Prüfung", parts: "Prüfungsteile", official: "Offizielle Modellsätze (kostenlos)", kb: "Übungstest im Buch (mit Audio und Lösungen)", tips: "Allgemeine Tipps", telc: "telc", start: "Test starten", watchT: "Beim Sehen", wordsT: "Wichtige Wörter und Sätze", qT: "Fragen", all: "Alle", more: "Mehr bei der Quelle", how: "So lernst du damit", lvl: "Niveau", progress: "Fortschritt im Niveau", mark: "Als erledigt markieren" },
   }[lang];
   const tx = (o) => (o ? o[lang] || o.en || "" : "");
   const txa = (o) => (o ? (lang === "de" ? o.en : o[lang] || o.en) : "");   // explanations exist in ar/en
   // --- progress (this browser)
   const P = (() => { try { return JSON.parse(localStorage.getItem("dd_learn") || "{}"); } catch { return {}; } })();
-  const save = () => { try { localStorage.setItem("dd_learn", JSON.stringify(P)); } catch {} };
-  const mark = (k, id, v = 1) => { (P[k] = P[k] || {})[id] = v; save(); };
+  const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = () => iso(new Date());
+  let pushT = null, dirty = false;
+  const flush = () => { if (!dirty) return; dirty = false; clearTimeout(pushT); fetch("/api/me/learn", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: P }) }).then((r) => { if (!r.ok) dirty = true; }).catch(() => { dirty = true; }); };
+  const push = () => { dirty = true; clearTimeout(pushT); pushT = setTimeout(flush, 1200); };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+  const save = (sync = true) => { try { localStorage.setItem("dd_learn", JSON.stringify(P)); } catch {} if (sync) push(); };
+  const tick = () => { const D = (P.days = P.days || {}); D[today()] = (D[today()] || 0) + 1; };
+  const mark = (k, id, v = 1) => { (P[k] = P[k] || {})[id] = v; tick(); save(); };
   const got = (k, id) => P[k] && P[k][id] != null;
+  // what the server has (another device) + this browser: best score, every word (0 = removed), newest card state
+  const merge = (S) => {
+    if (!S || typeof S !== "object") return; const M = (k) => (P[k] = P[k] && typeof P[k] === "object" ? P[k] : {});
+    for (const k of ["read", "test", "dict", "write"]) for (const [id, v] of Object.entries(S[k] || {})) if (typeof v === "number" && !(M(k)[id] >= v)) M(k)[id] = v;
+    for (const k of ["fun", "words"]) for (const [id, v] of Object.entries(S[k] || {})) if (!(id in M(k))) M(k)[id] = v;
+    for (const [d, v] of Object.entries(S.days || {})) if (!(M("days")[d] >= v)) M("days")[d] = v;
+    for (const [w, v] of Object.entries(S.srs || {})) if (v && (!M("srs")[w] || (v.t || 0) > (M("srs")[w].t || 0))) M("srs")[w] = v;
+    if (S.goal && !P.goal) P.goal = S.goal;
+  };
+  const synced = fetch("/api/me/learn").then((r) => (r.ok ? r.json() : null)).then((r) => { if (!r || !r.ok) return; const before = JSON.stringify(r.data || {}); merge(r.data); save(false); if (JSON.stringify(P) !== before) push(); }).catch(() => {});
+  const ready = Promise.race([synced, new Promise((r) => setTimeout(r, 2500))]);
+  const streak = () => { const D = P.days || {}; let n = 0, t = new Date(); if (!D[iso(t)]) t = new Date(t - 864e5); while (D[iso(t)] && n < 999) { n++; t = new Date(t - 864e5); } return n; };
+  // vocabulary trainer: saved words with Leitner boxes (0 → 6), next review after 0, 1, 2, 4, 8, 16, 32 days
+  const IV = [0, 1, 2, 4, 8, 16, 32].map((d) => d * 864e5);
+  const deck = () => Object.entries(P.words || {}).filter(([, v]) => v).map(([de, v]) => ({ de, g: v[0] || "", ar: v[1] || "", en: v[2] || "", s: (P.srs || {})[de] || { b: 0, d: 0 } }));
+  const isDue = (w) => (w.s.d || 0) <= Date.now();
   // --- data
   const cache = {};
   const data = (n) => cache[n] || (cache[n] = fetch("/learn/" + n + ".json").then((r) => r.json()));
@@ -38,6 +61,10 @@ window.DDLearn = (ctx) => {
     .wt textarea{width:100%;min-height:220px;font:400 17px/1.7 var(--fl);direction:ltr;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:12px}
     .chip{display:inline-block;border:1px solid var(--line);background:#F6F8FC;border-radius:999px;padding:5px 10px;margin:3px;cursor:pointer;font-family:var(--fl);direction:ltr;font-size:14px}
     .tcard{cursor:pointer;padding:0;overflow:hidden}.tcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#111}.tcard .b{padding:12px 14px}
+    .fc{max-width:560px;margin:0 auto;text-align:center;padding:26px 18px}.fc .de1{font:800 32px var(--fl);direction:ltr}.fc .g{color:var(--muted);font-family:var(--fl);direction:ltr}.fc .m{font-size:20px;margin:14px 0}
+    .dots i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#E9ECF4;margin:0 3px;vertical-align:middle}.dots i.on{background:var(--gold)}
+    .df{font:500 19px/1.9 var(--fl);direction:ltr;text-align:left}.df .ok{color:#1E7A4F}.df .no{color:#C62828;text-decoration:underline wavy}.df .miss{color:#C62828;background:#FFF3F2;border-radius:4px;padding:0 3px}
+    .dinp{width:100%;font:400 19px/1.6 var(--fl);direction:ltr;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:12px}
     .ytbox{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#111}`; document.head.appendChild(s); };
   const bar = (p) => `<div style="height:10px;background:#E9ECF4;border-radius:10px;overflow:hidden"><i style="display:block;height:100%;width:${p}%;background:var(--gold)"></i></div>`;
 
@@ -63,21 +90,25 @@ window.DDLearn = (ctx) => {
   };
 
   // --- learning path for one level
+  const sents = (t) => { const S = (t.paras.join(" ").match(/[^.!?]+[.!?]["“]?/g) || []).map((x) => x.trim()).filter((x) => { const n = x.split(/\s+/).length; return n >= 4 && n <= 14; }); const k = Math.max(1, Math.floor(S.length / 8)); return S.filter((_, i) => i % k === 0).slice(0, 8); };
   async function plan(lv) {
+    await ready;
     const [R, W, F, E] = await Promise.all([data("reading"), data("writing"), data("fun"), data("exams")]);
     const rd = R.texts.filter((t) => t.lv === lv), wr = W.tasks.filter((t) => t.lv === lv), fn = F.items.filter((t) => t.lv === lv), ts = (E.tests[lv] || []);
     const steps = [
       { k: "books", ic: "book-2", t: L.books, x: L.booksX, items: [], link: booksTo("/"), ext: true },
       { k: "kompass", ic: "language", t: L.kompass, x: L.kompassX, items: [], link: booksTo("/kompass/" + lv.toLowerCase()), ext: true },
       { k: "read", ic: "cards", t: L.read, x: L.readX, items: rd.map((t) => ({ id: t.id, t: t.title, done: got("read", t.id), go: ["read", lv, t.id] })) },
+      { k: "dict", ic: "headset", t: L.dict, x: L.dictX, items: rd.map((t) => ({ id: t.id, t: t.title, done: got("dict", t.id), go: ["dict", lv, t.id] })) },
       { k: "fun", ic: "movie", t: L.fun, x: L.funX, items: fn.map((t) => ({ id: t.id, t: t.t, done: got("fun", t.id), go: ["fun", lv, t.id] })) },
       { k: "write", ic: "notebook", t: L.write, x: L.writeX, items: wr.map((t) => ({ id: t.id, t: t.exam, done: got("write", t.id), go: ["write", lv, t.id] })) },
       { k: "test", ic: "target", t: L.tests, x: L.testX, items: ts.map((t) => ({ id: t.id, t: t.t, done: got("test", t.id), go: ["prep", lv, t.id] })) },
+      { k: "words", ic: "star", t: L.vocab, x: L.wordsX, items: [], go: ["words", lv], n: deck().filter(isDue).length },
       { k: "prep", ic: "shield-check", t: L.prep, x: L.prepX, items: [], go: ["prep", lv] },
     ];
     const all = steps.flatMap((s) => s.items), done = all.filter((i) => i.done).length;
     // next step: alternate reading → video → writing → test, first one not done
-    const order = ["read", "fun", "write", "test"], next = (() => { for (let r = 0; r < 8; r++) for (const k of order) { const s = steps.find((x) => x.k === k), it = s.items[r]; if (it && !it.done) return { ...it, k, ic: s.ic, st: s.t }; } return null; })();
+    const order = ["read", "dict", "fun", "write", "test"], next = (() => { for (let r = 0; r < 8; r++) for (const k of order) { const s = steps.find((x) => x.k === k), it = s.items[r]; if (it && !it.done) return { ...it, k, ic: s.ic, st: s.t }; } return null; })();
     return { steps, pct: all.length ? Math.round((done / all.length) * 100) : 0, next };
   }
   // buttons with data-lgo='["view", level, id]' are opened by the app (one click handler for every page, see app.js)
@@ -87,15 +118,15 @@ window.DDLearn = (ctx) => {
   const views = {
     async learn(lv) {
       css(); lv = myLv(lv); const p = await plan(lv);
-      V.innerHTML = top(L.learn + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.learnX}</p>` + lvBar(lv, "learn") +
-        `<div class="card" style="margin-bottom:14px"><b>${L.progress}: ${p.pct}%</b>${bar(p.pct)}${p.next ? `<p style="margin:12px 0 6px"><b>${icon("rocket")} ${L.todayX}:</b> ${esc(p.next.st)} – <span class="de">${esc(p.next.t)}</span></p>${goBtn(p.next.go, L.go + " →")}` : ""}</div>` +
+      V.innerHTML = top(L.learn + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.learnX}</p>` + lvBar(lv, "learn") + daily() +
+        `<div class="card" id="lpP" style="margin-bottom:14px"><b>${L.progress}: ${p.pct}%</b>${bar(p.pct)}${p.next ? `<p style="margin:12px 0 6px"><b>${icon("rocket")} ${L.todayX}:</b> ${esc(p.next.st)} – <span class="de">${esc(p.next.t)}</span></p>${goBtn(p.next.go, L.go + " →")}` : ""}</div>` +
         p.steps.map((s, i) => { const d = s.items.length && s.items.every((x) => x.done), cur = !d && s.items.some((x) => !x.done) && p.next && p.next.k === s.k;
           return `<div class="card lw${d ? " ok" : ""}${cur ? " cur" : ""}" style="margin-bottom:10px"><div class="n">${d ? "✓" : i + 1}</div><div class="b"><h3>${icon(s.ic)} ${s.t}</h3><p class="muted mt0" style="margin-bottom:0">${s.x}</p>
-          <div class="it">${s.link ? `<a class="btn navy sm" target="_blank" rel="noopener" href="${esc(s.link)}">${L.open} ↗</a>` : ""}${s.go ? goBtn(s.go, L.open, "navy") : ""}${s.items.map((it) => goBtn(it.go, (it.done ? "✓ " : "") + esc(it.t), it.done ? "soft" : "soft")).join("")}</div></div></div>`; }).join("");
+          <div class="it">${s.link ? `<a class="btn navy sm" target="_blank" rel="noopener" href="${esc(s.link)}">${L.open} ↗</a>` : ""}${s.go ? goBtn(s.go, L.open + (s.n ? ` · ${s.n} ${L.due}` : ""), "navy") : ""}${s.items.map((it) => goBtn(it.go, (it.done ? "✓ " : "") + esc(it.t), it.done ? "soft" : "soft")).join("")}</div></div></div>`; }).join("");
       V.onclick = (e) => onLv(e);
     },
     async read(lv, id) {
-      css(); lv = myLv(lv); const R = await data("reading");
+      css(); await ready; lv = myLv(lv); const R = await data("reading");
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv);
         V.innerHTML = top(L.read) + `<p class="muted">${L.readX}</p>` + lvBar(lv, "read") + `<div class="grid g2">` + T.map((t) => `<div class="card tcard" data-lgo='${esc(JSON.stringify(["read", lv, t.id]))}'><img src="/learn/img/${esc(t.img)}" alt="" loading="lazy" style="background:#EEF2F8"><div class="b"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${esc(lang === "de" ? "" : t[lang] || t.en)}</p><span class="pill">${t.words} ${L.words}</span> <span class="pill">${t.min} ${L.min}</span> <span class="pill">${t.q.length} ${L.qs}</span>${got("read", t.id) ? ` <span class="pill" style="background:#E8F7EE">✓ ${P.read[t.id]}%</span>` : ""}</div></div>`).join("") + `</div>` + myWords(R);
@@ -107,7 +138,7 @@ window.DDLearn = (ctx) => {
       V.innerHTML = top(`<span class="de">${esc(t.title)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["read", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
         `<div class="card" style="max-width:860px"><img class="rdimg" src="/learn/img/${esc(t.img)}" alt="${esc(t.title)}"><p class="muted mt0">${esc(lang === "de" ? "" : t[lang] || t.en)} · <span class="pill de">${t.lv}</span> <span class="pill">${t.words} ${L.words}</span></p>
         <p class="small" style="background:#FFF8E1;border-radius:10px;padding:8px 12px">👆 ${L.tap}</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button type="button" class="btn navy sm" id="rdPlay">🔊 ${L.listen}</button><button type="button" class="btn soft sm" id="rdSlow">🐢 ${L.slow}</button><button type="button" class="btn soft sm" id="rdStop">■ ${L.stop}</button></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button type="button" class="btn navy sm" id="rdPlay">🔊 ${L.listen}</button><button type="button" class="btn soft sm" id="rdSlow">🐢 ${L.slow}</button><button type="button" class="btn soft sm" id="rdStop">■ ${L.stop}</button>${goBtn(["dict", lv, t.id], "🎧 " + L.dict, "soft")}</div>
         <div class="rd" lang="de">${t.paras.map((p) => `<p>${wrap(p)}</p>`).join("")}</div></div>
         <h3>${icon("checklist")} ${L.questions}</h3><div style="max-width:860px">${quiz(t.id, t.q)}</div>`;
       wireQuiz(t.id, (s) => mark("read", t.id, Math.max(s, (P.read || {})[t.id] || 0)));
@@ -121,7 +152,7 @@ window.DDLearn = (ctx) => {
         const T = Wd.tasks.filter((t) => t.lv === lv);
         V.innerHTML = top(L.write) + `<p class="muted">${L.writeX}</p>` + lvBar(lv, "write") +
           `<div class="card" style="margin-bottom:14px"><b>${L.steps}</b><ol style="margin:8px 0 0">${Wd.steps.map((s) => `<li>${esc(tx(s))}</li>`).join("")}</ol></div>` +
-          T.map((t) => `<div class="card" style="margin-bottom:10px"><span class="pill de">${esc(t.exam)}</span> <span class="pill">${t.words[0]}–${t.words[1]} ${L.wc}</span> <span class="pill">${t.min} ${L.min}</span>${got("write", t.id) ? ' <span class="pill" style="background:#E8F7EE">✓</span>' : ""}<p class="de" style="margin:10px 0 6px;direction:ltr;text-align:left">${esc(t.t)}</p>${lang === "de" ? "" : `<p class="muted mt0">${esc(t.ar && lang === "ar" ? t.ar : "")}</p>`}${goBtn(["write", lv, t.id], L.open + " →")}</div>`).join("");
+          T.map((t) => `<div class="card" style="margin-bottom:10px"><span class="pill de">${esc(t.exam)}</span> <span class="pill">${t.words[0]}–${t.words[1]} ${L.wc}</span> <span class="pill">${t.min} ${L.min}</span>${got("write", t.id) ? ` <span class="pill" style="background:#E8F7EE">✓${P.write[t.id] > 1 ? ` ${L.best}: ${P.write[t.id]}` : ""}</span>` : ""}<p class="de" style="margin:10px 0 6px;direction:ltr;text-align:left">${esc(t.t)}</p>${lang === "de" ? "" : `<p class="muted mt0">${esc(t.ar && lang === "ar" ? t.ar : "")}</p>`}${goBtn(["write", lv, t.id], L.open + " →")}</div>`).join("");
         V.onclick = (e) => onLv(e); return;
       }
       const t = Wd.tasks.find((x) => x.id === id); if (!t) return views.write(lv);
@@ -132,19 +163,38 @@ window.DDLearn = (ctx) => {
         <div class="card" style="margin-top:12px"><h3 class="mt0">${L.checklist}</h3>${t.check.map((c, i) => `<label style="display:flex;gap:8px;align-items:center;direction:ltr;text-align:left;font-family:var(--fl);margin:4px 0"><input type="checkbox"> ${esc(c)}</label>`).join("")}</div></div>
         <div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><b><span id="wc">0</span> ${L.wc} <span class="muted">(${L.target}: ${t.words[0]}–${t.words[1]})</span></b><button type="button" class="btn soft sm" id="wtT">⏱ ${L.timer} ${t.min}:00</button></div>
         <textarea id="wtx" lang="de" spellcheck="false" placeholder="${L.ownText}">${esc(txt)}</textarea>
-        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn gold" id="wtS">${L.send}</button><button type="button" class="btn soft" id="wtM">${L.showModel}</button></div><div id="wtR"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn gold" id="wtS">${L.send}</button><button type="button" class="btn soft" id="wtM">${L.showModel}</button><button type="button" class="btn navy" id="wtTr">${icon("message-circle")} ${L.toTrainer}</button></div><div id="wtR"></div>
+        <div class="card" style="margin-top:12px;background:#F8FAFD"><b>${L.selfT}</b><ul id="wtSelf" style="list-style:none;padding:0;margin:8px 0 0"></ul></div>
         <div id="wtMod" style="display:none" class="card"><h3 class="mt0">${L.model}</h3><div class="text" style="white-space:pre-wrap">${esc(t.model)}</div></div></div></div></div>`;
-      const ta = $("#wtx"), wc = () => { $("#wc").textContent = (ta.value.match(/[A-Za-zÄÖÜäöüß0-9-]+/g) || []).length; try { localStorage.setItem(key, ta.value); } catch {} };
+      const mail = /^(Liebe|Lieber|Hallo|Sehr geehrte|Hi)\b/.test(t.model.trim());
+      const CONN = /\b(weil|dass|denn|deshalb|deswegen|obwohl|wenn|als|damit|trotzdem|außerdem|aber|sondern|darum|während|nachdem|bevor|ob)\b/g;
+      const self = () => {
+        const v = ta.value.trim(), n = (v.match(/[A-Za-zÄÖÜäöüß0-9-]+/g) || []).length, lines = v.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+        const conn = new Set((v.match(CONN) || []).map((x) => x.toLowerCase())).size, need = t.lv === "A1" ? 1 : t.lv === "A2" ? 2 : 3;
+        const sents = v.split(/(?<=[.!?])\s+/).filter((x) => /[A-Za-zÄÖÜäöüß]/.test(x)), caps = sents.every((x) => /^[„"(]?[A-ZÄÖÜ0-9]/.test(x.trim()));
+        const R = [[n >= t.words[0] && n <= t.words[1] * 1.25, `${L.cWords}: ${n} / ${t.words[0]}–${t.words[1]}`]];
+        if (mail) R.push([/^(Liebe|Lieber|Hallo|Sehr geehrte|Guten Tag|Hi)\b/.test(lines[0] || ""), L.cHello], [/(Grüße|Grüßen|Gruß|Bis bald|Dein|Deine|Ihr|Ihre)\b/.test(lines.slice(-3).join(" ")), L.cBye]);
+        R.push([conn >= need, `${L.cConn}: ${conn}`], [!!v && caps, L.cCaps]);
+        $("#wtSelf").innerHTML = R.map(([ok, x]) => `<li style="margin:4px 0">${ok ? "✅" : "⬜"} ${esc(x).replace(/\(([^)]*)\)/g, '<bdi dir="ltr" class="de">($1)</bdi>')}</li>`).join("");
+      };
+      const ta = $("#wtx"), wc = () => { $("#wc").textContent = (ta.value.match(/[A-Za-zÄÖÜäöüß0-9-]+/g) || []).length; self(); try { localStorage.setItem(key, ta.value); } catch {} };
       ta.oninput = wc; wc();
       let tm = null; $("#wtT").onclick = (e) => { if (tm) { clearInterval(tm); tm = null; e.target.textContent = `⏱ ${L.timer} ${t.min}:00`; return; } let s = t.min * 60; tm = setInterval(() => { s--; e.target.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) { clearInterval(tm); tm = null; e.target.textContent = "⏱ 0:00 ✓"; } }, 1000); };
-      $("#wtM").onclick = () => { $("#wtMod").style.display = "block"; mark("write", t.id); };
+      $("#wtM").onclick = () => { $("#wtMod").style.display = "block"; if (!got("write", t.id)) mark("write", t.id); };
+      $("#wtTr").onclick = async (e) => {
+        if (ta.value.trim().length < 20) { ta.focus(); return; }
+        e.target.disabled = true;
+        const head = `✍️ ${L.write}: ${t.exam} (${t.lv})\n${t.t.slice(0, 300)}\n\n`, r = await DD.post("/api/me/messages", { body: (head + ta.value.trim()).slice(0, 2000) }).catch(() => ({}));
+        e.target.disabled = false; $("#wtR").innerHTML = r.ok ? `<p class="msg ok">${L.sentT}</p>` : `<p class="msg err">${esc(r.error || "✗")}</p>`; if (r.ok && !got("write", t.id)) mark("write", t.id);
+      };
       $("#wtS").onclick = async (e) => {
         if (ta.value.trim().length < 20) { ta.focus(); return; }
         if (!C.ai) { $("#wtR").innerHTML = `<p class="muted">${L.noAi}</p>`; return; }
         e.target.disabled = true; e.target.textContent = L.sending;
         const r = await DD.post("/api/ai/homework", { task: t.t + " " + t.points.join(" "), level: t.lv, text: ta.value }).catch(() => ({}));
         e.target.disabled = false; e.target.textContent = L.send;
-        $("#wtR").innerHTML = r.ok && r.ai && r.ai.writing ? DD.aiWriting(r.ai.writing) : `<p class="msg err">${esc(r.error || L.noAi)}</p>`; mark("write", t.id);
+        $("#wtR").innerHTML = r.ok && r.ai && r.ai.writing ? DD.aiWriting(r.ai.writing) : `<p class="msg err">${esc(r.error || L.noAi)}</p>`;
+        const sc = r.ok && r.ai && r.ai.writing && +r.ai.writing.score; mark("write", t.id, sc ? Math.max(sc, +(P.write || {})[t.id] || 0) : (P.write || {})[t.id] || 1);
       };
       V.onclick = (e) => { const c = e.target.closest("[data-red]"); if (!c) return; const s = ta.selectionStart ?? ta.value.length; ta.value = ta.value.slice(0, s) + (s && !/\s$/.test(ta.value.slice(0, s)) ? " " : "") + c.dataset.red + " " + ta.value.slice(s); wc(); ta.focus(); };
     },
@@ -185,13 +235,98 @@ window.DDLearn = (ctx) => {
         `<div class="grid g2"><div><iframe class="ytbox" src="https://www.youtube-nocookie.com/embed/${esc(t.yt)}?rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de" title="${esc(t.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         <p class="muted small">${esc(s.by)} · <a href="${esc(s.more)}" target="_blank" rel="noopener">${L.more} ↗</a></p>
         <div class="card"><h3 class="mt0">👀 ${L.watchT}</h3><p class="mt0">${esc(tx(t.task))}</p></div></div>
-        <div><div class="card"><h3 class="mt0">${L.wordsT}</h3><table class="tb" style="width:100%">${t.words.map(([de, ar, en]) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(de)}</b> <button type="button" class="btn soft sm" data-say="${esc(de)}" aria-label="${L.say}" style="padding:2px 8px">🔊</button></td><td>${esc(lang === "ar" ? ar : en)}</td></tr>`).join("")}</table></div>
+        <div><div class="card"><h3 class="mt0">${L.wordsT}</h3><table class="tb" style="width:100%">${t.words.map(([de, ar, en]) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(de)}</b> <button type="button" class="btn soft sm" data-say="${esc(de)}" aria-label="${L.say}" style="padding:2px 8px">🔊</button> <button type="button" class="btn soft sm" data-svw='${esc(JSON.stringify([de, ar, en]))}' style="padding:2px 8px">${(P.words || {})[de] ? "★" : "☆"} ${L.saveW}</button></td><td>${esc(lang === "ar" ? ar : en)}</td></tr>`).join("")}</table></div>
         <h3>${L.qT}</h3>${quiz(t.id, t.q.map(([q, o, a]) => ({ t: "mc", q, o, a })))}</div></div>`;
       wireQuiz(t.id, () => mark("fun", t.id));
-      V.onclick = (e) => { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say, 0.85); };
+      V.onclick = (e) => { const b = e.target.closest("[data-say]"); if (b) return speak(b.dataset.say, 0.85);
+        const v = e.target.closest("[data-svw]"); if (!v) return; const [de, ar, en] = JSON.parse(v.dataset.svw); P.words = P.words || {}; P.words[de] = P.words[de] ? 0 : ["", ar, en]; save(); v.textContent = (P.words[de] ? "★ " : "☆ ") + L.saveW; };
+    },
+    async words(lv, mode) {
+      css(); await ready; lv = myLv(lv); const D = deck(), du = D.filter(isDue), learned = D.filter((w) => w.s.b >= 5).length;
+      const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["words", lv]))}'>${icon("arrow-left")} ${L.back}</button>`;
+      const mean = (w) => (lang === "ar" ? w.ar || w.en : w.en || w.ar);
+      if (!mode) {
+        V.innerHTML = top(L.vocab) + `<p class="muted">${L.wordsX}</p>` +
+          `<div class="card" style="margin-bottom:14px;display:flex;justify-content:space-around;text-align:center;gap:8px">${[[du.length, L.due], [D.length, L.total], [learned, L.learned]].map(([n, t]) => `<div><b style="font-size:28px;display:block">${n}</b><span class="muted small">${t}</span></div>`).join("")}</div>` +
+          (D.length ? `<div class="card" style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${du.length ? goBtn(["words", lv, "cards"], `🔁 ${L.review} (${du.length})`) + goBtn(["words", lv, "type"], `⌨️ ${L.typeIt}`, "navy") : `<span>🎉 ${L.noneDue}</span> ` + goBtn(["words", lv, "all"], L.practiceAll, "navy")}</div>` : `<div class="card" style="margin-bottom:14px"><p class="mt0">${L.emptyW}</p></div>`) +
+          `<div class="card" style="margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap">${LV.map((l) => `<button type="button" class="btn soft sm" data-starter="${l}">＋ ${L.starter(l)}</button>`).join("")}</div>` +
+          (D.length ? `<div class="card"><table class="tb" style="width:100%">${D.sort((a, b) => (a.s.d || 0) - (b.s.d || 0)).map((w) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(w.de)}</b>${w.g ? `<br><small class="muted">${esc(w.g)}</small>` : ""}</td><td>${esc(mean(w))}</td><td style="white-space:nowrap"><span class="dots" title="${w.s.b}/6">${[1, 2, 3, 4, 5, 6].map((i) => `<i class="${w.s.b >= i ? "on" : ""}" style="width:8px;height:8px;margin:0 1px"></i>`).join("")}</span></td></tr>`).join("")}</table></div>` : "");
+        V.onclick = async (e) => { const b = e.target.closest("[data-starter]"); if (!b) return; const F = await data("fun"); P.words = P.words || {}; let n = 0;
+          for (const it of F.items.filter((x) => x.lv === b.dataset.starter)) for (const [de, ar, en] of it.words) if (!P.words[de] && n < 15) { P.words[de] = ["", ar, en]; n++; }
+          save(); views.words(lv); };
+        return;
+      }
+      let Q = (mode === "all" ? D : du).sort(() => Math.random() - 0.5).slice(0, 20), done = 0, right = 0;
+      const grade = (w, ok) => { const s = { ...w.s }; s.b = ok ? Math.min(6, (s.b || 0) + 1) : 0; s.d = Date.now() + IV[s.b]; s.t = Date.now(); (P.srs = P.srs || {})[w.de] = s; save(); };
+      const norm = (x) => x.trim().replace(/\s+/g, " ").replace(/[.!?]$/, "");
+      const card = () => {
+        const w = Q[0];
+        if (!w) { if (done) tick(); save(); V.innerHTML = top(L.vocab, back) + `<div class="card fc"><div style="font-size:46px">🎉</div><h3>${L.finished}</h3><p>${L.result(right, done)}</p>${goBtn(["words", lv], L.back, "navy")}</div>`; V.onclick = null; return; }
+        const prog = `<p class="muted small" style="text-align:center">${done + 1} / ${done + Q.length}</p>`;
+        if (mode === "type") {
+          V.innerHTML = top(L.typeIt, back) + prog + `<div class="card fc"><div class="m">${esc(mean(w))}</div>${w.g ? `<div class="g">${esc(w.g.replace(new RegExp(w.de.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "…"))}</div>` : ""}<input id="wIn" class="dinp" style="margin-top:14px;text-align:center" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Deutsch…"><div id="wFb" style="margin-top:12px;min-height:30px"></div><button type="button" class="btn gold" id="wChk">${L.check}</button></div>`;
+          const inp = $("#wIn"); inp.focus();
+          const chk = () => { if ($("#wChk").dataset.next) { Q.shift(); done++; return card(); }
+            const a = norm(inp.value), art = (w.g.match(/^(der|die|das)\s/) || [])[1], C2 = [w.de, art ? art + " " + w.de : null].filter(Boolean).map(norm), ok = C2.some((x) => x.toLowerCase() === a.toLowerCase());
+            const exact = ok && C2.includes(a);
+            grade(w, ok); if (ok) right++; else Q.push(Q[0]);
+            $("#wFb").innerHTML = (ok ? `<b style="color:#1E7A4F">✓ ${esc(art ? art + " " + w.de : w.de)}</b>` + (!exact ? `<br><small class="muted">${L.wrongCase}</small>` : art && a.toLowerCase() === w.de.toLowerCase() ? `<br><small class="muted">${L.art}: ${esc(art + " " + w.de)}</small>` : "") : `<b style="color:#C62828">✗ ${esc(art ? art + " " + w.de : w.de)}</b>`);
+            speak(art ? art + " " + w.de : w.de, 0.85); $("#wChk").textContent = L.cont + " →"; $("#wChk").dataset.next = "1"; };
+          $("#wChk").onclick = chk; inp.onkeydown = (e) => { if (e.key === "Enter") chk(); };
+        } else {
+          V.innerHTML = top(L.review, back) + prog + `<div class="card fc"><div class="de1">${esc(w.de)}</div>${w.g ? `<div class="g">${esc(w.g)}</div>` : ""}<p><button type="button" class="btn soft sm" id="wSay">🔊 ${L.say}</button></p><div id="wM" style="display:none"><div class="m">${esc(mean(w))}</div>${lang !== "en" && w.en ? `<div class="g">${esc(w.en)}</div>` : ""}<p style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button type="button" class="btn soft" id="wNo">${L.forgot}</button><button type="button" class="btn gold" id="wOk">${L.knew}</button></p></div><button type="button" class="btn navy" id="wShow">${L.show}</button></div>`;
+          speak(w.de, 0.85);
+          $("#wSay").onclick = () => speak(w.de, 0.85);
+          $("#wShow").onclick = (e) => { e.target.style.display = "none"; $("#wM").style.display = "block"; };
+          $("#wOk").onclick = () => { grade(w, true); right++; done++; Q.shift(); card(); };
+          $("#wNo").onclick = () => { grade(w, false); done++; Q.push(Q.shift()); if (Q.filter((x) => x === w).length > 1) Q.pop(); card(); };
+        }
+        V.onclick = null;
+      };
+      card();
+    },
+    async dict(lv, id) {
+      css(); await ready; lv = myLv(lv); const R = await data("reading");
+      if (!id) {
+        const T = R.texts.filter((t) => t.lv === lv);
+        V.innerHTML = top(L.dict) + `<p class="muted">${L.dictX}</p>` + lvBar(lv, "dict") + `<div class="grid g2">` + T.map((t) => `<div class="card"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${sents(t).length} ${L.sents}${got("dict", t.id) ? ` · ✓ ${P.dict[t.id]}%` : ""}</p>${goBtn(["dict", lv, t.id], "🎧 " + L.go + " →")}</div>`).join("") + `</div>`;
+        V.onclick = (e) => onLv(e); return;
+      }
+      const t = R.texts.find((x) => x.id === id); if (!t) return views.dict(lv);
+      const S = sents(t), sc = []; let i = 0;
+      const toks = (x) => (x.match(/[A-Za-zÄÖÜäöüßé0-9]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*/g) || []);
+      const diff = (want, got) => { // longest common subsequence of words → which expected words were written right
+        const a = toks(want), b = toks(got), m = a.map(() => b.map(() => 0));
+        for (let x = a.length - 1; x >= 0; x--) for (let y = b.length - 1; y >= 0; y--) m[x][y] = a[x] === b[y] ? 1 + ((m[x + 1] || [])[y + 1] || 0) : Math.max((m[x + 1] || [])[y] || 0, m[x][y + 1] || 0);
+        const ok = new Set(); for (let x = 0, y = 0; x < a.length && y < b.length;) { if (a[x] === b[y]) { ok.add(x); x++; y++; } else if (((m[x + 1] || [])[y] || 0) >= (m[x][y + 1] || 0)) x++; else y++; }
+        const near = (w) => b.some((g) => g.toLowerCase() === w.toLowerCase());
+        return { html: a.map((w, k) => ok.has(k) ? `<span class="ok">${esc(w)}</span>` : near(w) ? `<span class="no" title="${L.wrongCase}">${esc(w)}</span>` : `<span class="miss">${esc(w)}</span>`).join(" "), p: a.length ? Math.round((ok.size / a.length) * 100) : 0 };
+      };
+      const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["dict", lv]))}'>${icon("arrow-left")} ${L.back}</button>`;
+      const step = () => {
+        if (i >= S.length) { const p = Math.round(sc.reduce((a, b) => a + b, 0) / Math.max(1, sc.length)); mark("dict", t.id, Math.max(p, (P.dict || {})[t.id] || 0));
+          V.innerHTML = top(`<span class="de">${esc(t.title)}</span>`, back) + `<div class="card fc"><div style="font-size:46px">🎧</div><h3>${L.dictDone(p)}</h3>${goBtn(["dict", lv, t.id], L.again, "soft")} ${goBtn(["read", lv, t.id], L.read, "navy")}</div>`; V.onclick = null; return; }
+        const s = S[i];
+        V.innerHTML = top(`🎧 ${L.dict} · <span class="de">${esc(t.title)}</span>`, back) + `<div class="card" style="max-width:760px"><p class="muted mt0">${L.sentence(i + 1, S.length)}</p>${bar(Math.round((i / S.length) * 100))}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin:14px 0"><button type="button" class="btn navy" id="dP">🔊 ${L.play}</button><button type="button" class="btn soft" id="dS">🐢 ${L.slow}</button><button type="button" class="btn soft sm" id="dV">👁 ${L.showS}</button></div>
+          <p id="dNv" class="small muted" style="display:none">${L.noVoice}</p><p id="dT" class="de" style="display:none;direction:ltr;text-align:left;background:#F6F8FC;border-radius:10px;padding:8px 12px">${esc(s)}</p>
+          <textarea id="dIn" class="dinp" rows="2" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L.yourA}"></textarea>
+          <div id="dR" class="df" style="margin:12px 0"></div><button type="button" class="btn gold" id="dC">${L.check}</button></div>`;
+        const play = (r) => speak(s, r); setTimeout(() => play(0.85), 250);
+        $("#dP").onclick = () => play(0.85); $("#dS").onclick = () => play(0.6); $("#dV").onclick = () => { $("#dT").style.display = "block"; };
+        setTimeout(() => { const vs = window.speechSynthesis ? speechSynthesis.getVoices() : []; if (!vs.some((v) => /^de/i.test(v.lang)) && $("#dNv")) $("#dNv").style.display = "block"; }, 1200);
+        $("#dC").onclick = (e) => { if (e.target.dataset.next) { i++; return step(); } const r = diff(s, $("#dIn").value); sc.push(r.p); $("#dR").innerHTML = r.html + ` <b style="font-family:var(--fb)">· ${r.p}%</b>`; e.target.textContent = i + 1 < S.length ? L.nextS + " →" : L.done + " ✓"; e.target.dataset.next = "1"; };
+        V.onclick = null;
+      };
+      step();
     },
   };
   const $ = (q) => V.querySelector(q) || document.querySelector(q);
+  // streak and goal of the day (shown on the learning path and the home card)
+  function daily() {
+    const g = P.goal || 3, n = Math.min(g, (P.days || {})[today()] || 0), st = streak(), du = deck().filter(isDue).length;
+    return `<div class="card" style="margin-bottom:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><b>🔥 ${st}</b> ${L.streak}</div><div><b>${L.goal}:</b> <span class="dots">${Array.from({ length: g }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span> <small class="muted">${L.goalX(n, g)}</small></div>${du ? `<button type="button" class="btn soft sm" data-lgo='["words"]'>🔁 ${du} ${L.due}</button>` : ""}</div><p class="small muted" style="margin:-6px 0 12px">☁️ ${L.sync}</p>`;
+  }
   // word sheet: lemma, grammar, Arabic/English, listen, save
   function sheet(R, k, el) {
     document.querySelectorAll(".rd w.on").forEach((x) => x.classList.remove("on")); el.classList.add("on");
@@ -203,16 +338,16 @@ window.DDLearn = (ctx) => {
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn navy sm" id="wsS">🔊 ${L.say}</button><button type="button" class="btn ${sv ? "soft" : "gold"} sm" id="wsV">${sv ? L.saved : L.save}</button></div>`;
     s.querySelector("#wsX").onclick = () => { s.remove(); el.classList.remove("on"); };
     s.querySelector("#wsS").onclick = () => speak(el.textContent === lemma ? lemma : el.textContent + ". " + lemma, 0.8);
-    s.querySelector("#wsV").onclick = (e) => { P.words = P.words || {}; if (P.words[lemma]) delete P.words[lemma]; else P.words[lemma] = [gram, ar, en]; save(); e.target.textContent = P.words[lemma] ? L.saved : L.save; document.querySelectorAll(".rd w").forEach((w) => { if (R.lex[+w.dataset.k][0] === lemma) w.classList.toggle("sv", !!P.words[lemma]); }); };
+    s.querySelector("#wsV").onclick = (e) => { P.words = P.words || {}; P.words[lemma] = P.words[lemma] ? 0 : [gram, ar, en]; save(); e.target.textContent = P.words[lemma] ? L.saved : L.save; document.querySelectorAll(".rd w").forEach((w) => { if (R.lex[+w.dataset.k][0] === lemma) w.classList.toggle("sv", !!P.words[lemma]); }); };
   }
   function myWords() {
-    const W = Object.entries(P.words || {}); if (!W.length) return "";
-    return `<details class="card" style="margin-top:14px"><summary><b>★ ${L.myWords} (${W.length})</b></summary><table class="tb" style="width:100%;margin-top:8px">${W.map(([l, [g, ar, en]]) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(l)}</b><br><small class="muted">${esc(g)}</small></td><td>${esc(lang === "ar" ? ar : en)}</td></tr>`).join("")}</table></details>`;
+    const W = Object.entries(P.words || {}).filter(([, v]) => v); if (!W.length) return "";
+    return `<details class="card" style="margin-top:14px"><summary><b>★ ${L.myWords} (${W.length})</b> <button type="button" class="btn gold sm" data-lgo='["words"]' style="margin-inline-start:8px">🔁 ${L.review}</button></summary><table class="tb" style="width:100%;margin-top:8px">${W.map(([l, [g, ar, en]]) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(l)}</b><br><small class="muted">${esc(g)}</small></td><td>${esc(lang === "ar" ? ar : en)}</td></tr>`).join("")}</table></details>`;
   }
   // card for the home page: next step of the learning path
   async function todayCard(lv) {
     lv = myLv(lv); const p = await plan(lv);
-    return `<div class="card" id="todayC" style="border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${icon("rocket")} ${L.today}: ${L.todayX}</h3>${p.next ? `<p class="mt0"><b>${esc(p.next.st)}</b> – <span class="de">${esc(p.next.t)}</span></p>` : ""}<div style="margin:8px 0 10px">${bar(p.pct)}<small class="muted">${L.progress} ${lv}: ${p.pct}%</small></div>${p.next ? goBtn(p.next.go, L.go + " →") + " " : ""}<button type="button" class="btn soft sm" data-go="learn">${L.learn}</button></div>`;
+    return `<div class="card" id="todayC" style="border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${icon("rocket")} ${L.today}: ${L.todayX}</h3>${p.next ? `<p class="mt0"><b>${esc(p.next.st)}</b> – <span class="de">${esc(p.next.t)}</span></p>` : ""}<div style="margin:8px 0 10px">${bar(p.pct)}<small class="muted">${L.progress} ${lv}: ${p.pct}%</small></div><p class="small" style="margin:0 0 10px">🔥 <b>${streak()}</b> ${L.streak} · ${L.goal}: <span class="dots">${Array.from({ length: P.goal || 3 }, (_, i) => `<i class="${i < Math.min(P.goal || 3, (P.days || {})[today()] || 0) ? "on" : ""}" style="width:10px;height:10px"></i>`).join("")}</span>${deck().filter(isDue).length ? ` · <button type="button" class="btn soft sm" data-lgo='["words"]'>🔁 ${deck().filter(isDue).length} ${L.due}</button>` : ""}</p>${p.next ? goBtn(p.next.go, L.go + " →") + " " : ""}<button type="button" class="btn soft sm" data-go="learn">${L.learn}</button></div>`;
   }
   return { views, labels: L, todayCard };
 };

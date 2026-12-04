@@ -133,6 +133,20 @@ async function turnstileOk(env, token, ip) {
   const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: fd }).then((x) => x.json()).catch(() => ({}));
   return !!r.success;
 }
+// learning-area progress (reading, tests, writing, videos, words, streak) per student; created on first use
+let learnReady = false;
+async function learnTable(DB) {
+  if (learnReady) return;
+  await DB.prepare("CREATE TABLE IF NOT EXISTS learn_progress (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, summary TEXT, updated INTEGER NOT NULL)").run();
+  learnReady = true;
+}
+function learnSummary(d) {
+  const n = (o) => Object.keys((o && typeof o === "object") ? o : {}).length;
+  const tests = Object.values(d.test || {}).filter((v) => typeof v === "number");
+  const days = Object.keys(d.days || {}).sort();
+  let streak = 0; for (let t = Date.now(); (d.days || {})[new Date(t).toISOString().slice(0, 10)] || (streak === 0 && (d.days || {})[new Date(t - 864e5).toISOString().slice(0, 10)]); t -= 864e5) { if ((d.days || {})[new Date(t).toISOString().slice(0, 10)]) streak++; else if (streak) break; if (streak > 400) break; }
+  return { read: n(d.read), tests: tests.length, avg: tests.length ? Math.round(tests.reduce((a, b) => a + b, 0) / tests.length) : null, write: n(d.write), fun: n(d.fun), words: n(d.words), dict: n(d.dict), streak, last: days[days.length - 1] || null };
+}
 async function body(req, max = 200000) { const t = await req.text(); if (t.length > max) throw new Error("too large"); return JSON.parse(t || "{}"); }
 const M = {
   ar: { busy: "الأسئلة السريعة مقفولة النهارده بسبب الضغط. ابعت سؤالك للترينر من «الترينر» في لوحتك وهيرد عليك.", many: "محاولات كتير، جرب بعد شوية.", ts: "تحقق الأمان فشل، حدّث الصفحة وجرب تاني.", contact: "اكتب الاسم ورقم موبايل صحيح.", q: "اكتب سؤالك ورقم موبايل صحيح.", taken: "الميعاد ده اتحجز، اختار ميعاد تاني.", trialUsed: "الرقم ده خد الفصل المجاني قبل كده.", trial: "لازم تعمل اختبار المستوى الأول عشان تفتح الفصل المجاني.", ai: "التصحيح الفوري مش متاح دلوقتي، جرب بعد شوية، والترينر هيراجع معاك.", reg: "اكتب الاسم، ورقم موبايل صحيح، وباسورد 8 حروف على الأقل.", exists: "الرقم أو الإيميل ده عليه حساب قبل كده. سجّل دخول.", badlogin: "البيانات غلط. جرّب تاني.", empty: "اكتب أو سجّل حاجة الأول.", late_cancel: "مينفعش تلغي قبل الميعاد بأقل من 12 ساعة.", no_sessions: "خلّصت كل السيشنز اللي في باقتك.", dl_limit: "وصلت للحد الأقصى لتحميل الملف ده." },
@@ -1021,6 +1035,23 @@ async function studentApi(req, env, p, ctx) {
     }).filter((x) => x.kap);
     return json({ ok: true, items }, 200, { "Cache-Control": "no-store" });
   }
+  // learning area: progress follows the student to every device; the trainer sees a summary
+  if (p === "/api/me/learn" && Mth === "GET") {
+    await learnTable(DB);
+    const r = await DB.prepare("SELECT data, updated FROM learn_progress WHERE user_id = ?1").bind(u.id).first();
+    let d = {}; try { d = r ? JSON.parse(r.data) : {}; } catch {}
+    return json({ ok: true, data: d, updated: r ? r.updated : 0 }, 200, { "Cache-Control": "no-store" });
+  }
+  if (p === "/api/me/learn" && Mth === "POST") {
+    let d; try { d = (await body(req, 120000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
+    if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
+    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "goal"]) if (d[k] != null) keep[k] = d[k];
+    const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
+    await learnTable(DB);
+    const t = Date.now();
+    await DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, summary = excluded.summary, updated = excluded.updated").bind(u.id, txt, JSON.stringify(learnSummary(keep)), t).run();
+    return json({ ok: true, updated: t });
+  }
   // my word bank (saved in the books, band 0 of book_progress): how many words, how many due for review now
   if (p === "/api/me/words" && Mth === "GET") {
     if (!u.lic_key || u.status !== "active") return json({ ok: true, total: 0, due: 0, learned: 0 });
@@ -1312,9 +1343,11 @@ async function staffApi(req, env, p, staff) {
   }
   if (p === "/api/admin/students") {
     if (Mth === "GET") {
+      await learnTable(DB);
       const r = (await DB.prepare(`SELECT u.*, e.id eid, e.levels, e.current_level, e.start, e.end, e.package, e.sessions_total,
         (SELECT COALESCE(SUM(pts),0) FROM points WHERE user_id = u.id) pts, (SELECT COUNT(*) FROM submissions WHERE user_id = u.id) subs,
         (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
+        (SELECT summary FROM learn_progress WHERE user_id = u.id) learn,
         (SELECT name FROM users t WHERE t.id = u.trainer_id AND t.role = 'trainer' AND t.status = 'active') trainer_name
         FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1) WHERE u.role = 'student'${mineOnly} ORDER BY u.id DESC LIMIT 1000`).all()).results;
       const trainers = (await DB.prepare("SELECT id, name, phone, email FROM users WHERE role = 'trainer' AND status = 'active' ORDER BY name").all()).results;
