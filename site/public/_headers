@@ -12,6 +12,13 @@
 /assets/*
   Cache-Control: public, max-age=3600, must-revalidate
 
+# the student app and its learning content: always ask for the current version (ETag makes it cheap), so an update is live at once
+/app/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/learn/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
