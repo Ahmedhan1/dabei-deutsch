@@ -60,9 +60,9 @@
     });
   }
   function redraw() { stopVideo(); apply(); if (window.__eg && window.__eg.route) try { window.__eg.route(); } catch (e) {} }
-  function setLang(l) { lang = l; try { localStorage.setItem(LKEY, l); } catch (e) {} redraw(); wBadge(); }
+  function setLang(l) { lang = l; try { localStorage.setItem(LKEY, l); } catch (e) {} redraw(); wBadge(); var k = $("#dabeiKb"); if (k) { k.remove(); kbButton(); } }
   fetch("/band" + NO + "/dabei.json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-    X = j || {}; apply(); switcher(); if (lang !== "en") redraw(); else decorate();
+    X = j || {}; apply(); switcher(); kbButton(); if (lang !== "en") redraw(); else decorate();
   }).catch(function () { X = {}; switcher(); });
 
   function switcher() {
@@ -271,6 +271,14 @@
     var n = dueList().length; b.innerHTML = "🧠 <span>" + esc(wt("review")) + "</span>" + (n ? " <b>" + n + "</b>" : "");
     b.title = wt("title") + " · " + live().length + " " + wt("total") + (n ? " · " + n + " " + wt("due") : "");
   }
+  // Kursbuch: the licensed course book pages of this band (shown when the band has some)
+  function kbButton() {
+    var nav = $(".topnav"); if (!nav || !X || !X.kb || $("#dabeiKb")) return;
+    var a = document.createElement("a"); a.id = "dabeiKb"; a.className = "dabei-rev dabei-kb"; a.href = "/band" + NO + "/kursbuch";
+    a.textContent = "📘 " + ({ en: "Course book", ar: "كتاب الكورس", de: "Kursbuch" }[lang] || "Course book");
+    a.title = X.kb + " " + ({ en: "units", ar: "وحدة", de: "Einheiten" }[lang] || "units");
+    nav.insertBefore(a, $("#dabeiRev") || $("#dabeiLang") || null);
+  }
   function wButton() {
     var nav = $(".topnav"); if (!nav || $("#dabeiRev")) return;
     var b = document.createElement("button"); b.type = "button"; b.id = "dabeiRev"; b.className = "dabei-rev"; b.onclick = review;
@@ -372,6 +380,6 @@
   if (qs.get("review") === "1") setTimeout(function () { wButton(); review(); }, 600);
 
   var pend = 0;
-  new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { wButton(); decorate(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { wButton(); kbButton(); decorate(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("hashchange", function () { stopVideo(); });
 })();

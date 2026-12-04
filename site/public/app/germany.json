@@ -1,5 +1,5 @@
 {
- "reviewed": "2026-12-02",
+ "reviewed": "2026-12-03",
  "steps": [
   {
    "id": "visa",
@@ -674,6 +674,537 @@
      "I paid no money to an unregistered agent"
     ]
    }
+  },
+  {
+   "id": "egypt",
+   "icon": "map-pin",
+   "level": "A1–B1",
+   "t": {
+    "ar": "9. الطريق الرسمي من مصر: مين يساعدك ببلاش",
+    "en": "9. The official route from Egypt: who helps you for free",
+    "de": "9. Der offizielle Weg aus Ägypten: Wer hilft kostenlos?"
+   },
+   "x": {
+    "ar": "متدفعش لسمسار وعدك بفيزا أو شغل. فيه جهات رسمية بتنصحك مجانًا: المركز المصري الألماني للوظائف والهجرة وإعادة الإدماج (EGC) في المعادي، وده بتشغّله الـ GIZ مع الحكومة المصرية وبيقدم استشارات مهنية ومعلومات عن الهجرة الشرعية لألمانيا (المركز نفسه مش بيوظّف، لكنه بيوجّهك للجهات الصح). ملف المصريين بالخارج بقى تبع وزارة الخارجية والهجرة وشؤون المصريين بالخارج من يوليو 2024. وفيه برامج رسمية زي THAMM Plus بين مصر والاتحاد الأوروبي وألمانيا للتدريب المهني والشغل في ألمانيا، بتعلن عن فتراتها على مواقع وكالة العمل الألمانية والـ GIZ. والسفارة الألمانية في القاهرة هي المرجع الوحيد للفيزا.",
+    "en": "Never pay a broker who promises a visa or a job. Official bodies advise you for free: the Egyptian-German Centre for Jobs, Migration and Reintegration (EGC) in Maadi, run by GIZ with the Egyptian government, offers career counselling and information on regular migration to Germany (it does not place people in jobs, but it sends you to the right offices). Since July 2024 Egyptians abroad and emigration are handled by the Ministry of Foreign Affairs, Emigration and Egyptian Expatriates. Official programmes such as THAMM Plus (Egypt, the EU and Germany) open places for vocational training and work in Germany; their calls are published by the German Federal Employment Agency and GIZ. The German Embassy in Cairo is the only authority for visas."
+   },
+   "words": [
+    [
+     "die Beratung",
+     "الاستشارة",
+     "advice"
+    ],
+    [
+     "kostenlos",
+     "مجانًا",
+     "free of charge"
+    ],
+    [
+     "der Vermittler",
+     "الوسيط / السمسار",
+     "broker, agent"
+    ],
+    [
+     "die Arbeitsagentur",
+     "وكالة العمل",
+     "employment agency"
+    ],
+    [
+     "das Programm",
+     "البرنامج",
+     "programme"
+    ],
+    [
+     "die Botschaft",
+     "السفارة",
+     "embassy"
+    ],
+    [
+     "seriös / unseriös",
+     "موثوق / مش موثوق",
+     "trustworthy / dubious"
+    ]
+   ],
+   "dialog": [
+    [
+     "Beraterin",
+     "Wie kann ich Ihnen helfen?",
+     "أقدر أساعدك إزاي؟"
+    ],
+    [
+     "Sie",
+     "Ich möchte eine Ausbildung in Deutschland machen. Welche Möglichkeiten habe ich?",
+     "عايز أعمل Ausbildung في ألمانيا. إيه الفرص اللي قدامي؟"
+    ],
+    [
+     "Beraterin",
+     "Welches Sprachniveau haben Sie schon?",
+     "مستواك في اللغة إيه دلوقتي؟"
+    ],
+    [
+     "Sie",
+     "Ich habe A2 und lerne gerade für B1.",
+     "معايا A2 وبذاكر دلوقتي لـ B1."
+    ]
+   ],
+   "check": {
+    "ar": [
+     "عرفت عنوان المركز المصري الألماني (EGC) وطريقة حجز استشارة",
+     "بتابع إعلانات البرامج الرسمية على مواقع وكالة العمل والـ GIZ",
+     "مش هدفع لحد فلوس عشان فيزا أو عقد شغل",
+     "بتأكد من أي عرض على موقع السفارة أو Make it in Germany"
+    ],
+    "en": [
+     "I know where the EGC is and how to book a consultation",
+     "I follow the calls of official programmes on the Employment Agency and GIZ websites",
+     "I will not pay anyone for a visa or a job contract",
+     "I check every offer on the embassy website or Make it in Germany"
+    ]
+   },
+   "links": [
+    [
+     "GIZ – Migration for Development (EGC Kairo)",
+     "https://www.giz.de/en/worldwide/100398.html"
+    ],
+    [
+     "THAMM Plus – Bundesagentur für Arbeit",
+     "https://www.arbeitsagentur.de/vor-ort/zav/projects-programs/crafts-technology-construction/thamm-plus/technik"
+    ],
+    [
+     "وزارة الخارجية والهجرة وشؤون المصريين بالخارج",
+     "https://www.mfa.gov.eg/"
+    ],
+    [
+     "السفارة الألمانية في القاهرة",
+     "https://kairo.diplo.de/eg-ar"
+    ]
+   ]
+  },
+  {
+   "id": "ausbildung",
+   "icon": "school",
+   "level": "B1",
+   "t": {
+    "ar": "10. الـ Ausbildung: المسارات والمناهج",
+    "en": "10. Ausbildung: the paths and the curricula",
+    "de": "10. Ausbildung: Wege und Ausbildungsordnungen"
+   },
+   "x": {
+    "ar": "الـ Ausbildung تدريب مهني بمرتب شهري، غالبًا من سنتين لـ 3 سنين ونص. فيه نوعين: المزدوجة (duale Ausbildung) وفيها بتشتغل في شركة وبتروح مدرسة مهنية (Berufsschule) يوم أو اتنين في الأسبوع، والمدرسية (schulische Ausbildung) زي التمريض ومهن كتير في الصحة. لكل مهنة مزدوجة منهج رسمي اسمه Ausbildungsordnung بيحدد هتتعلم إيه في كل سنة، وتقدر تقراه على موقع BIBB. وعلى BERUFENET بتلاقي وصف كل مهنة والمرتب والمهارات المطلوبة. أغلب الشركات عايزة B1 على الأقل، والمهن اللي فيها كلام كتير مع الناس (تمريض، فنادق، بيع) بتحتاج B2 بعد كده.",
+    "en": "An Ausbildung is vocational training with a monthly wage, usually two to three and a half years. There are two kinds: the dual Ausbildung, where you work in a company and go to a vocational school (Berufsschule) one or two days a week, and the school-based Ausbildung, e.g. nursing and many health professions. Every dual profession has an official curriculum, the Ausbildungsordnung, which lists what you learn in each year; you can read it on the BIBB website. BERUFENET describes every profession, its pay and the skills it needs. Most companies want at least B1; jobs with a lot of talking to people (nursing, hotels, sales) need B2 later on."
+   },
+   "table": {
+    "head": [
+     "Beruf",
+     "ar",
+     "en",
+     "Dauer"
+    ],
+    "rows": [
+     [
+      "Pflegefachfrau / Pflegefachmann",
+      "تمريض",
+      "nursing",
+      "3 Jahre"
+     ],
+     [
+      "Elektroniker/-in",
+      "كهربائي",
+      "electronics technician",
+      "3,5 Jahre"
+     ],
+     [
+      "Anlagenmechaniker/-in SHK",
+      "سباكة وتدفئة وتكييف",
+      "plumbing, heating, air conditioning",
+      "3,5 Jahre"
+     ],
+     [
+      "Kfz-Mechatroniker/-in",
+      "ميكانيكي عربيات",
+      "car mechatronics technician",
+      "3,5 Jahre"
+     ],
+     [
+      "Koch / Köchin",
+      "طباخ",
+      "cook",
+      "3 Jahre"
+     ],
+     [
+      "Hotelfachmann / Hotelfachfrau",
+      "فنادق",
+      "hotel specialist",
+      "3 Jahre"
+     ],
+     [
+      "Fachinformatiker/-in",
+      "برمجة وشبكات",
+      "IT specialist",
+      "3 Jahre"
+     ],
+     [
+      "Berufskraftfahrer/-in",
+      "سواق نقل",
+      "professional driver",
+      "3 Jahre"
+     ]
+    ]
+   },
+   "words": [
+    [
+     "der Ausbildungsplatz",
+     "مكان التدريب",
+     "training place"
+    ],
+    [
+     "der Betrieb",
+     "الشركة / الورشة",
+     "company"
+    ],
+    [
+     "die Berufsschule",
+     "المدرسة المهنية",
+     "vocational school"
+    ],
+    [
+     "die Ausbildungsvergütung",
+     "مرتب التدريب",
+     "training wage"
+    ],
+    [
+     "der Ausbildungsvertrag",
+     "عقد التدريب",
+     "training contract"
+    ],
+    [
+     "die Probezeit",
+     "فترة التجربة",
+     "probation period"
+    ],
+    [
+     "die Abschlussprüfung",
+     "امتحان التخرج",
+     "final exam"
+    ],
+    [
+     "der/die Azubi",
+     "المتدرب/ة",
+     "trainee"
+    ]
+   ],
+   "dialog": [
+    [
+     "Ausbilder",
+     "Warum haben Sie sich für diesen Beruf entschieden?",
+     "ليه اخترت المهنة دي؟"
+    ],
+    [
+     "Sie",
+     "Ich arbeite gern mit den Händen und möchte Elektroniker werden.",
+     "بحب الشغل بإيدي وعايز أبقى كهربائي."
+    ],
+    [
+     "Ausbilder",
+     "Was wissen Sie über unseren Betrieb?",
+     "تعرف إيه عن شركتنا؟"
+    ],
+    [
+     "Sie",
+     "Sie bilden seit vielen Jahren aus und arbeiten mit erneuerbaren Energien.",
+     "انتوا بتدربوا من سنين كتير وبتشتغلوا في الطاقة المتجددة."
+    ]
+   ],
+   "check": {
+    "ar": [
+     "اخترت مهنة وقريت وصفها على BERUFENET",
+     "قريت الـ Ausbildungsordnung بتاعتها على BIBB",
+     "عندي شهادة B1 أو بذاكر لها",
+     "جهّزت Lebenslauf و Anschreiben للـ Ausbildung",
+     "بدوّر على أماكن في بوابة وكالة العمل (فلتر Ausbildung)"
+    ],
+    "en": [
+     "I chose a profession and read its description on BERUFENET",
+     "I read its Ausbildungsordnung on BIBB",
+     "I have a B1 certificate or I am preparing for it",
+     "Lebenslauf and Anschreiben ready for an Ausbildung",
+     "I search for places on the Employment Agency portal (filter Ausbildung)"
+    ]
+   },
+   "links": [
+    [
+     "Make it in Germany – Visum zur Ausbildung",
+     "https://www.make-it-in-germany.com/en/visa-residence/types/training"
+    ],
+    [
+     "BIBB – Ausbildungsberufe und Ausbildungsordnungen",
+     "https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php"
+    ],
+    [
+     "BERUFENET – alle Berufe",
+     "https://web.arbeitsagentur.de/berufenet/"
+    ],
+    [
+     "Bundesagentur für Arbeit – Ausbildungsplätze",
+     "https://www.arbeitsagentur.de/jobsuche/"
+    ],
+    [
+     "ausbildung.de",
+     "https://www.ausbildung.de/"
+    ],
+    [
+     "Pflegeausbildung.net",
+     "https://www.pflegeausbildung.net/"
+    ],
+    [
+     "handwerk.de",
+     "https://www.handwerk.de/"
+    ]
+   ]
+  },
+  {
+   "id": "jobads",
+   "icon": "briefcase",
+   "level": "B1",
+   "t": {
+    "ar": "11. إزاي تقرا إعلان وظيفة ألماني",
+    "en": "11. How to read a German job ad",
+    "de": "11. Stellenanzeigen verstehen"
+   },
+   "x": {
+    "ar": "إعلان الوظيفة الألماني دايمًا بنفس الترتيب: الشركة (Wir sind…) – الوظيفة – المهام (Ihre Aufgaben) – المطلوب منك (Ihr Profil) – اللي هتاخده (Wir bieten) – إزاي تقدّم. (m/w/d) معناها إن الوظيفة للراجل والست والتنوع. Vollzeit دوام كامل، Teilzeit جزئي، unbefristet عقد مفتوح، befristet عقد محدد المدة. ولو مهنتك منظمة (تمريض، طب، تدريس) لازم Anerkennung (معادلة) قبل ما تشتغل بيها؛ اعرف خطواتها على بوابة Anerkennung in Deutschland (فيها عربي). وكارت الفرص (Chancenkarte) بيسمحلك تدوّر على شغل جوه ألمانيا بنظام نقاط، ومحتاج على الأقل A1 ألماني أو B2 إنجليزي.",
+    "en": "German job ads always follow the same order: the company (Wir sind…) – the position – the tasks (Ihre Aufgaben) – what they want from you (Ihr Profil) – what you get (Wir bieten) – how to apply. (m/w/d) means the job is open to men, women and diverse people. Vollzeit is full-time, Teilzeit part-time, unbefristet a permanent contract, befristet a fixed-term contract. If your profession is regulated (nursing, medicine, teaching) you need recognition (Anerkennung) before you can work in it; the steps are on the portal Anerkennung in Deutschland (also in Arabic). The Opportunity Card (Chancenkarte) lets you look for work inside Germany with a points system; it needs at least A1 German or B2 English."
+   },
+   "table": {
+    "head": [
+     "In der Anzeige",
+     "ar",
+     "en",
+     "Typisch"
+    ],
+    "rows": [
+     [
+      "Ihre Aufgaben",
+      "مهامك",
+      "your tasks",
+      "Pflege und Betreuung der Patienten"
+     ],
+     [
+      "Ihr Profil",
+      "المطلوب منك",
+      "your profile",
+      "abgeschlossene Ausbildung, Deutsch B2"
+     ],
+     [
+      "Wir bieten",
+      "إحنا بنقدم",
+      "we offer",
+      "unbefristeter Vertrag, 30 Tage Urlaub"
+     ],
+     [
+      "Berufserfahrung wünschenswert",
+      "الخبرة ميزة مش شرط",
+      "experience is a plus",
+      "–"
+     ],
+     [
+      "Quereinsteiger willkommen",
+      "مرحبين بغير المتخصصين",
+      "career changers welcome",
+      "–"
+     ],
+     [
+      "Schichtdienst",
+      "شغل بالورديات",
+      "shift work",
+      "Früh-, Spät-, Nachtschicht"
+     ],
+     [
+      "aussagekräftige Bewerbungsunterlagen",
+      "ملف تقديم كامل وواضح",
+      "complete application documents",
+      "Anschreiben, Lebenslauf, Zeugnisse"
+     ]
+    ]
+   },
+   "words": [
+    [
+     "die Stellenanzeige",
+     "إعلان الوظيفة",
+     "job advert"
+    ],
+    [
+     "(m/w/d)",
+     "راجل / ست / متنوع",
+     "male / female / diverse"
+    ],
+    [
+     "Vollzeit / Teilzeit",
+     "دوام كامل / جزئي",
+     "full-time / part-time"
+    ],
+    [
+     "unbefristet / befristet",
+     "عقد مفتوح / محدد",
+     "permanent / fixed-term"
+    ],
+    [
+     "das Gehalt (brutto / netto)",
+     "المرتب (قبل / بعد الضرايب)",
+     "salary (gross / net)"
+    ],
+    [
+     "die Anerkennung",
+     "المعادلة",
+     "recognition"
+    ],
+    [
+     "die Chancenkarte",
+     "كارت الفرص",
+     "Opportunity Card"
+    ],
+    [
+     "das Zeugnis",
+     "الشهادة / خطاب الخبرة",
+     "certificate, reference"
+    ]
+   ],
+   "dialog": [
+    [
+     "Personalerin",
+     "Sie haben sich auf die Stelle als Pflegefachkraft beworben. Haben Sie schon eine Anerkennung?",
+     "انت قدمت على وظيفة ممرض/ة. معاك معادلة؟"
+    ],
+    [
+     "Sie",
+     "Der Antrag läuft. Ich habe die Unterlagen im März eingereicht.",
+     "الطلب شغال. قدمت الورق في مارس."
+    ],
+    [
+     "Personalerin",
+     "Sind Sie bereit, im Schichtdienst zu arbeiten?",
+     "مستعد تشتغل ورديات؟"
+    ],
+    [
+     "Sie",
+     "Ja, das kenne ich aus dem Krankenhaus in Alexandria.",
+     "أيوه، متعود على كده من المستشفى في إسكندرية."
+    ]
+   ],
+   "check": {
+    "ar": [
+     "قريت 5 إعلانات حقيقية وطلعت منها Aufgaben / Profil / Wir bieten",
+     "عرفت هل مهنتي محتاجة Anerkennung",
+     "حسبت نقاطي للـ Chancenkarte على Make it in Germany",
+     "عملت قائمة كلمات من الإعلانات في «كلماتي»"
+    ],
+    "en": [
+     "I read 5 real ads and picked out Aufgaben / Profil / Wir bieten",
+     "I know whether my profession needs recognition",
+     "I checked my Opportunity Card points on Make it in Germany",
+     "I saved the new words from the ads in My words"
+    ]
+   },
+   "links": [
+    [
+     "Anerkennung in Deutschland (عربي)",
+     "https://www.anerkennung-in-deutschland.de/html/ar/index.php"
+    ],
+    [
+     "Make it in Germany – Chancenkarte",
+     "https://www.make-it-in-germany.com/en/visa-residence/types/job-search-opportunity-card"
+    ],
+    [
+     "Make it in Germany – Stellenbörse",
+     "https://www.make-it-in-germany.com/en/working-in-germany/job-listings"
+    ],
+    [
+     "Bundesagentur für Arbeit – Jobsuche",
+     "https://www.arbeitsagentur.de/jobsuche/"
+    ],
+    [
+     "BMAS – Fachkräfteeinwanderung",
+     "https://www.bmas.de/DE/Arbeit/Fachkraeftesicherung-und-Integration/Fachkraefteeinwanderung/fachkraefteeinwanderung.html"
+    ]
+   ]
+  },
+  {
+   "id": "free",
+   "icon": "notebook",
+   "level": "A1–C1",
+   "t": {
+    "ar": "12. اتعلم ببلاش من المصادر الألمانية الرسمية",
+    "en": "12. Learn for free with official German resources",
+    "de": "12. Kostenlos lernen mit offiziellen deutschen Angeboten"
+   },
+   "x": {
+    "ar": "جنب كورسك معانا، فيه مصادر ألمانية رسمية مجانية تكمّل بيها: vhs-Lernportal (بتاع الجامعات الشعبية الألمانية) فيه كورسات A1 لحد C1 وكورسات لغة للشغل والتمريض بتسجيل بإيميل بس. DW بتقدم كورسات ومسلسلات تعليمية كاملة (Nicos Weg، Mission Berlin) وأخبار بطيئة. nachrichtenleicht من راديو ألمانيا بتكتب أخبار الأسبوع بلغة سهلة مع صوت. وموقع دار نشر كتب Begegnungen فيه تمارين أونلاين لكل فصل، وإحنا ربطناها جوه الكتب على المنصة.",
+    "en": "Next to your course with us there are free official German resources: the vhs-Lernportal (of the German adult education centres) has courses from A1 to C1 and German for work and nursing; you only need an email address. DW offers complete courses and learning series (Nicos Weg, Mission Berlin) and slow news. nachrichtenleicht by Deutschlandfunk writes the news of the week in easy German with audio. The publisher of the Begegnungen books has online exercises for every chapter; we linked them inside the books on the platform."
+   },
+   "words": [
+    [
+     "kostenlos",
+     "مجاني",
+     "free"
+    ],
+    [
+     "sich registrieren",
+     "يسجّل",
+     "to register"
+    ],
+    [
+     "die Übung",
+     "التمرين",
+     "exercise"
+    ],
+    [
+     "die Folge",
+     "الحلقة",
+     "episode"
+    ],
+    [
+     "in einfacher Sprache",
+     "بلغة سهلة",
+     "in plain language"
+    ],
+    [
+     "der Hörtext",
+     "نص الاستماع",
+     "listening text"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "سجلت في vhs-Lernportal وبدأت الكورس بتاع مستواي",
+     "بسمع خبر واحد على nachrichtenleicht كل يوم",
+     "بتفرج على حلقة من مسلسل DW كل أسبوع",
+     "بحل التمارين الأونلاين بتاعة الفصل بعد ما أخلصه في الكتاب"
+    ],
+    "en": [
+     "Registered on the vhs-Lernportal and started the course of my level",
+     "I listen to one item on nachrichtenleicht every day",
+     "I watch one DW episode a week",
+     "I do the online exercises of each chapter after finishing it in the book"
+    ]
+   },
+   "links": [
+    [
+     "vhs-Lernportal",
+     "https://www.vhs-lernportal.de/"
+    ],
+    [
+     "DW Deutsch lernen",
+     "https://learngerman.dw.com/de/overview"
+    ],
+    [
+     "nachrichtenleicht (Deutschlandfunk)",
+     "https://www.nachrichtenleicht.de/"
+    ],
+    [
+     "Schubert-Verlag – Online-Aufgaben",
+     "https://aufgaben.schubert-verlag.de/index.htm"
+    ]
+   ]
   }
  ],
  "watch": [
@@ -755,6 +1286,96 @@
    "x": {
     "ar": "أفلام ومسلسلات ووثائقيات ألماني مجانًا، وأغلبها بترجمة ألماني (UT).",
     "en": "German films, series and documentaries for free, most with German subtitles (UT)."
+   }
+  },
+  {
+   "name": "DW Deutsch lernen (YouTube)",
+   "by": "Deutsche Welle",
+   "lv": "A1–B2",
+   "url": "https://www.youtube.com/@dwlearngerman",
+   "x": {
+    "ar": "القناة الرسمية لـ DW: دروس قصيرة وقواعد وحلقات المسلسلات التعليمية.",
+    "en": "DW's official channel: short lessons, grammar and the episodes of the learning series."
+   }
+  },
+  {
+   "name": "Mission Berlin",
+   "by": "Deutsche Welle",
+   "lv": "A1–A2",
+   "url": "https://learngerman.dw.com/de/mission-berlin/c-38534101",
+   "x": {
+    "ar": "لعبة مغامرة صوتية في برلين: بتحل ألغاز وبتسمع ألماني حقيقي.",
+    "en": "An audio adventure game in Berlin: solve puzzles while you listen to real German."
+   }
+  },
+  {
+   "name": "Deutsch mit Benjamin",
+   "by": "Benjamin – Der Deutschlehrer",
+   "lv": "A1–B2",
+   "url": "https://www.youtube.com/@DeutschmitBenjamin",
+   "x": {
+    "ar": "مدرس ألماني بيشرح القواعد بهدوء وبأمثلة كتير، بالألماني بس.",
+    "en": "A German teacher explains grammar calmly with many examples, in German only."
+   }
+  },
+  {
+   "name": "Deutsch für Euch",
+   "by": "Cari",
+   "lv": "A2–C1",
+   "url": "https://www.youtube.com/@DeutschFuerEuch",
+   "x": {
+    "ar": "شرح قواعد مفصّل جدًا من مدرسة ألمانية، ممتاز للمراجعة قبل الامتحان.",
+    "en": "Very detailed grammar explanations by a German teacher, great for revision before the exam."
+   }
+  },
+  {
+   "name": "Easy German Podcast",
+   "by": "Easy German",
+   "lv": "B1–C1",
+   "url": "https://www.easygerman.fm/",
+   "x": {
+    "ar": "بودكاست كلام يومي عن الحياة في ألمانيا، بنص كامل للأعضاء.",
+    "en": "An everyday podcast about life in Germany, with full transcripts for members."
+   }
+  },
+  {
+   "name": "Slow German",
+   "by": "Annik Rubens",
+   "lv": "A2–B2",
+   "url": "https://www.slowgerman.com/",
+   "x": {
+    "ar": "بودكاست ببطء عن ثقافة ألمانيا وحياتها، مع النص.",
+    "en": "A slow podcast about German culture and life, with the text."
+   }
+  },
+  {
+   "name": "nachrichtenleicht",
+   "by": "Deutschlandfunk",
+   "lv": "A2–B1",
+   "url": "https://www.nachrichtenleicht.de/",
+   "x": {
+    "ar": "أخبار الأسبوع بلغة سهلة وصوت، وقاموس للكلمات الصعبة.",
+    "en": "The news of the week in easy German with audio and a glossary."
+   }
+  },
+  {
+   "name": "Grimms Märchen",
+   "by": "Projekt Gutenberg",
+   "lv": "B1–B2",
+   "url": "https://www.projekt-gutenberg.org/grimm/maerchen/index.html",
+   "x": {
+    "ar": "حواديت الأخوين جريم الأصلية مجانًا: قراية ممتعة لمستوى B1 وفوق.",
+    "en": "The original fairy tales of the Brothers Grimm, free: enjoyable reading from B1 up."
+   }
+  },
+  {
+   "name": "vhs-Lernportal",
+   "by": "Deutscher Volkshochschul-Verband",
+   "lv": "A1–C1",
+   "url": "https://www.vhs-lernportal.de/",
+   "x": {
+    "ar": "كورسات مجانية رسمية، منها ألماني للشغل والتمريض وسواقين النقل.",
+    "en": "Free official courses, including German for work, nursing and professional drivers."
    }
   }
  ]

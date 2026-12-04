@@ -93,6 +93,50 @@ async function asset(env, path) {
   return new Response(v, { headers: { "Content-Type": TYPES[path.split(".").pop()] || "application/octet-stream", "Cache-Control": "private, max-age=3600", ...H } });
 }
 __name(asset, "asset");
+// Kursbuch: per band JSON (cached per isolate) and page images packed ~1 MB per KV value
+var KBC = {}, KBIDX = {};
+async function kbBand(env, n) {
+  const c = KBC[n];
+  if (c && Date.now() - c.t < 3e5) return c.v;
+  const raw = await env.BOOKS.get("dabei:kb:/band" + n, { cacheTtl: 300 });
+  let v = null;
+  if (raw) {
+    const j = JSON.parse(raw), pages = /* @__PURE__ */ new Set();
+    const tracks = /* @__PURE__ */ new Set();
+    for (const u of j.units || []) {
+      for (const pg of u.pages || []) {
+        pages.add(u.book + ":p" + String(pg.n).padStart(3, "0"));
+        for (const e of pg.els || []) if (e.aud) tracks.add(u.book + ":" + e.aud);
+      }
+      for (const a of u.aud || []) tracks.add(u.book + ":" + a.tr);
+    }
+    v = { raw, pages, tracks, units: (j.units || []).length };
+  }
+  KBC[n] = { t: Date.now(), v };
+  return v;
+}
+__name(kbBand, "kbBand");
+async function kbImage(env, book, page) {
+  let idx = KBIDX[book];
+  if (!idx || Date.now() - idx.t > 3e5) {
+    const j = await env.BOOKS.get(`dabei:kbimg:${book}:index`, { type: "json", cacheTtl: 300 });
+    if (!j) return null;
+    idx = KBIDX[book] = { t: Date.now(), j };
+  }
+  const e = idx.j[page];
+  if (!e) return null;
+  const ck = "kb" + idx.j.__v + book + page, hit = SLICE.get(ck);
+  if (hit) return hit;
+  const buf = await env.BOOKS.get(`dabei:kbimg:${book}:${idx.j.__v}:${e[0]}`, { type: "arrayBuffer", cacheTtl: 86400 });
+  if (!buf) return null;
+  const part = buf.slice(e[1], e[1] + e[2]);
+  SLICE.set(ck, part); SLICE_BYTES += part.byteLength;
+  for (const [k, v] of SLICE) { if (SLICE_BYTES <= 24e6) break; SLICE.delete(k); SLICE_BYTES -= v.byteLength; }
+  return part;
+}
+__name(kbImage, "kbImage");
+var kursbuchShell = /* @__PURE__ */ __name((n) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Kursbuch \xB7 dabei Deutsch</title><link rel="stylesheet" href="/_dabei/kursbuch.css"></head><body data-band="${n}"><div id="kb"><p class="kb-load">\u2026</p></div><script src="/_dabei/kursbuch.js"></script></body></html>`, "kursbuchShell");
 var hex = /* @__PURE__ */ __name((b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""), "hex");
 async function hmacRaw(key, msg) {
   const k = await crypto.subtle.importKey("raw", typeof key === "string" ? enc.encode(key) : key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -572,8 +616,42 @@ async function handle(req, env) {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
       if (!s.lic.books.includes(n)) return new Response("Dieses Buch ist nicht in deiner Lizenz enthalten. / This book is not part of your licence.", { status: 403 });
       if (rest === "/") rest = "/index.html";
+      // ---------- Kursbuch: licensed course book pages of this band (page image + electronic layer) ----------
+      if (rest === "/kursbuch" || rest === "/kursbuch/") return new Response(kursbuchShell(n), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, max-age=300", ...H } });
+      if (rest === "/kursbuch.json") {
+        const kb = await kbBand(env, n);
+        if (!kb) return json({ v: 1, units: [] }, 404);
+        return new Response(kb.raw, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, max-age=300", ...H } });
+      }
+      const kbi = rest.match(/^\/kb\/([A-Z0-9-]{2,8})\/(p\d{3})\.webp$/);
+      if (kbi) {
+        const kb = await kbBand(env, n);
+        if (!kb || !kb.pages.has(kbi[1] + ":" + kbi[2])) return new Response("Not found", { status: 404 });
+        const part = await kbImage(env, kbi[1], kbi[2]);
+        if (!part) return new Response("Not found", { status: 404 });
+        return new Response(part, { headers: { "Content-Type": "image/webp", "Cache-Control": "private, max-age=86400", ...H } });
+      }
+      const kba = rest.match(/^\/kba\/([A-Z0-9-]{2,8})\/(\d(?:\.\d{2}|\d))\.mp3$/);
+      if (kba) {
+        // course book audio (publisher MP3s): only tracks of this band's Kursbuch, behind the licence
+        const kb = await kbBand(env, n);
+        if (!kb || !kb.tracks.has(kba[1] + ":" + kba[2])) return new Response("Not found", { status: 404 });
+        const buf = await env.BOOKS.get(`dabei:kbaud:${kba[1]}:${kba[2]}`, { type: "arrayBuffer", cacheTtl: 86400 });
+        if (!buf) return new Response("Not found", { status: 404 });
+        const len = buf.byteLength, rg = (req.headers.get("Range") || "").match(/bytes=(\d*)-(\d*)/);
+        const AH = { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=86400", ...H };
+        if (rg && (rg[1] || rg[2])) {
+          let a = rg[1] ? +rg[1] : len - +rg[2], b = rg[1] && rg[2] ? Math.min(+rg[2], len - 1) : len - 1;
+          if (a < 0) a = 0;
+          if (a >= len || a > b) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${len}`, ...H } });
+          return new Response(buf.slice(a, b + 1), { status: 206, headers: { ...AH, "Content-Range": `bytes ${a}-${b}/${len}`, "Content-Length": String(b - a + 1) } });
+        }
+        return new Response(buf, { headers: { ...AH, "Content-Length": String(len) } });
+      }
       if (rest === "/dabei.json") {
         const x = await env.BOOKS.get("dabei:/band" + n, { type: "json", cacheTtl: 300 }) || {};
+        const kbx = await kbBand(env, n);
+        if (kbx) x.kb = kbx.units;
         if (x.k) {
           const ov = await videoOverrides(env), used = new Set(Object.values(x.k)), own = {};
           for (const k of Object.keys(ov)) if (used.has(k)) own[k] = ov[k];
