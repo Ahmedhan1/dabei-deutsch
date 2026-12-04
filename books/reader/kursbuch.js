@@ -15,7 +15,10 @@
 
   function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); s.a = s.a || {}; s.d = s.d || {}; return s; } catch (e) { return { a: {}, d: {} }; } }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  // natural German recordings from dabeideutsch.com (the same voices as the student app); browser voice when a word has none
+  if (!window.DSpeak && /(^|\.)dabeideutsch\.com$/.test(location.hostname) && !document.getElementById("dabeiVoice")) { var vsc = document.createElement("script"); vsc.id = "dabeiVoice"; vsc.async = true; vsc.src = "https://dabeideutsch.com/test/speak.js"; document.head.appendChild(vsc); }
   function speak(txt) {
+    if (window.DSpeak) return window.DSpeak.speak([["N", txt]], 0.9);
     try { var u = new SpeechSynthesisUtterance(txt); u.lang = "de-DE"; u.rate = 0.9; var v = speechSynthesis.getVoices().filter(function (x) { return /^de/i.test(x.lang); })[0]; if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
   }
   // ---------- save + sync (merged into the band progress, so every device of the licence sees the answers) ----------

@@ -95,22 +95,17 @@
     };
     show();
   }
-  const voices = () => (speechSynthesis.getVoices() || []).filter((v) => /^de/i.test(v.lang));
-  function speak(lines, rate) {
-    speechSynthesis.cancel(); const vs = voices();
-    const fem = vs.find((v) => /female|anna|petra|katja|helena|hedda|google deutsch/i.test(v.name)) || vs[0], mal = vs.find((v) => v !== fem && /male|markus|yannick|stefan|conrad|killian/i.test(v.name)) || vs.find((v) => v !== fem) || fem;
-    lines.forEach(([who, txt]) => { const u = new SpeechSynthesisUtterance(txt); u.lang = "de-DE"; u.rate = rate; u.voice = who === "B" ? mal : fem; u.pitch = who === "B" && mal === fem ? 0.8 : 1; speechSynthesis.speak(u); });
-  }
+  // natural recorded voices (speak.js); the browser voice only for a sentence without a recording
+  const speak = (lines, rate) => DSpeak.speak(lines, rate);
   function listening() {
-    if (!("speechSynthesis" in window)) { S.hNoAudio = true; return writing(); }
-    speechSynthesis.getVoices();
+    if (!window.DSpeak) { S.hNoAudio = true; return writing(); }
     const lvls = [...new Set([Math.max(0, S.gLevel - (S.gLevel > 1 ? 1 : 0)), S.gLevel, Math.min(3, S.gLevel + 1)])].map((i) => LV[i]).slice(-2);
     const clips = lvls.flatMap((lv) => B.listening[lv].map((c) => ({ ...c, lv }))); let k = 0;
     const show = () => {
-      if (k >= clips.length) { speechSynthesis.cancel(); return writing(); }
+      if (k >= clips.length) { DSpeak.stop(); return writing(); }
       const c = clips[k]; let plays = 0;
       frame(2, `Teil 3 · Hören · ${k + 1}/${clips.length}`, TX.lis, `<div class="listen"><button class="btn gold" id="play">${icon("player-play")} ${TX.play}</button><span class="muted" id="pl">${TX.twoLeft}</span><span class="de muted">«${esc(c.title)}»</span></div>` + c.items.map((it, j) => `<div class="qq"><div class="de qt">${j + 1}. ${esc(it.q)}</div>${mc(it, "h" + j)}</div>`).join("") + nextBtn());
-      if (!k) clock(10 * 60, () => { k = 99; speechSynthesis.cancel(); writing(); });
+      if (!k) clock(10 * 60, () => { k = 99; DSpeak.stop(); writing(); });
       $("#play").onclick = () => { if (plays >= 2) return; plays++; speak(c.lines, c.lv === "A1" ? 0.85 : c.lv === "A2" ? 0.92 : 1); $("#pl").textContent = plays >= 2 ? TX.none : TX.oneLeft; if (plays >= 2) $("#play").disabled = true; };
       $("#nx").onclick = () => { c.items.forEach((it, j) => { const v = val("h" + j); S.h.push({ lv: c.lv, ok: v === it.a, skip: v < 0 }); }); k++; show(); };
     };

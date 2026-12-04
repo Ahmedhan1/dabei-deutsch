@@ -286,7 +286,10 @@
     var b = document.createElement("button"); b.type = "button"; b.id = "dabeiRev"; b.className = "dabei-rev"; b.onclick = review;
     nav.insertBefore(b, $("#dabeiLang") || null); wBadge();
   }
+  // natural German recordings from dabeideutsch.com (the same voices as the student app); browser voice when a word has none
+  if (!window.DSpeak && /(^|\.)dabeideutsch\.com$/.test(location.hostname) && !document.getElementById("dabeiVoice")) { var vsc = document.createElement("script"); vsc.id = "dabeiVoice"; vsc.async = true; vsc.src = "https://dabeideutsch.com/test/speak.js"; document.head.appendChild(vsc); }
   function speak(txt) {
+    if (window.DSpeak) return window.DSpeak.speak([["N", txt]], 0.9);
     try { var s = window.speechSynthesis; if (!s) return; s.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = "de-DE"; u.rate = 0.9;
       var de = (s.getVoices() || []).filter(function (x) { return /^de(-|_|$)/i.test(x.lang); })[0]; if (de) u.voice = de; s.speak(u); } catch (e) {}
   }
@@ -323,7 +326,7 @@
       '<div class="rv-f"><button type="button" class="rv-anki">⬇ ' + esc(wt("anki")) + '</button><small>' + esc(wt("keys")) + "</small></div></div>";
     document.body.appendChild(d);
     var body = $(".rv-body", d), q = dueList(), cur2 = null, shown = false, prevFocus = document.activeElement;
-    var close = function () { document.removeEventListener("keydown", key); d.remove(); try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (prevFocus && prevFocus.focus) prevFocus.focus(); };
+    var close = function () { document.removeEventListener("keydown", key); d.remove(); try { if (window.DSpeak) window.DSpeak.stop(); window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (prevFocus && prevFocus.focus) prevFocus.focus(); };
     var stat = function () { var l = live(); $(".rv-stat", d).textContent = l.length + " " + wt("total") + " · " + l.filter(function (id) { return (W[id].box || 0) >= 5; }).length + " " + wt("learned") + " · " + q.length + " " + wt("due"); };
     function next() {
       shown = false; stat();
