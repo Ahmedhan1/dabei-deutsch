@@ -107,6 +107,7 @@ async function kbBand(env, n) {
       for (const pg of u.pages || []) {
         pages.add(u.book + ":p" + String(pg.n).padStart(3, "0"));
         for (const e of pg.els || []) if (e.aud) tracks.add(u.book + ":" + e.aud);
+        for (const t of pg.aud || []) tracks.add(u.book + ":" + t);
       }
       for (const a of u.aud || []) tracks.add(u.book + ":" + a.tr);
     }
@@ -309,7 +310,7 @@ async function ssoMake(env, key, name) {
   return b64u(iv) + "." + b64u(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 12e4 }))));
 }
 __name(ssoMake, "ssoMake");
-var SSO_TO = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,2}\/(#k\d{1,3}|\?review=1)?)?$/;
+var SSO_TO = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/;
 var LOGIN_BOX = /* @__PURE__ */ __name((max) => `<div class="card"><h2>Deine B\xFCcher \xB7 Your books</h2>
 <p dir="rtl" style="margin:.2em 0">\u0645\u0634\u062A\u0631\u0643\u061F \u0627\u0641\u062A\u062D \u0643\u062A\u0628\u0643 \u0628\u0636\u063A\u0637\u0629 \u0645\u0646 \u062D\u0633\u0627\u0628\u0643 \u0639\u0644\u0649 dabei Deutsch.</p>
 <p class="muted" style="margin:.2em 0">Subscriber? Open your books with one click from your account.</p>
@@ -342,6 +343,33 @@ var LEVELS = {
   B1: { name: "B1", de: "Mittelstufe", en: "Intermediate", ar: "\u0645\u062A\u0648\u0633\u0637", color: "#5B3A8E", dark: "#2E1A4D" },
   B2: { name: "B2", de: "Selbstst\xE4ndige Sprachverwendung", en: "Upper intermediate", ar: "\u0641\u0648\u0642 \u0627\u0644\u0645\u062A\u0648\u0633\u0637", color: "#8E2B2B", dark: "#3E0D10" }
 };
+// Library: further licensed books (bands 101+), shown page by page in the Kursbuch reader. Open to a licence that holds
+// any band of the same level. Content only in KV (dabei:kb:/band<N>, dabei:kbimg:<BOOK>:*, dabei:kbaud:<BOOK>:*).
+var LIB = {
+  101: { lv: "A1", t: "Netzwerk neu A1 \xB7 Kursbuch", pub: "Klett" },
+  102: { lv: "A1", t: "Netzwerk neu A1 \xB7 \xDCbungsbuch", pub: "Klett" },
+  103: { lv: "A1", t: "Fit f\xFCrs Goethe-Zertifikat A1", pub: "Hueber" },
+  104: { lv: "A2", t: "Netzwerk neu A2 \xB7 Kursbuch", pub: "Klett" },
+  105: { lv: "A2", t: "Netzwerk neu A2 \xB7 \xDCbungsbuch", pub: "Klett" },
+  106: { lv: "A2", t: "Pr\xFCfungstraining Goethe-Zertifikat A2", pub: "Cornelsen" },
+  107: { lv: "B1", t: "Spektrum Deutsch B1+", pub: "Schubert" },
+  108: { lv: "B1", t: "Zertifikat B1 neu \xB7 15 \xDCbungspr\xFCfungen", pub: "Hueber" },
+  109: { lv: "B1", t: "Menschen im Beruf \xB7 Pflege B1", pub: "Hueber" },
+  110: { lv: "B2", t: "Spektrum Deutsch B2", pub: "Schubert" }
+};
+async function canOpen(env, req, lic, n) {
+  const own = lic.books || [];
+  if (own.includes(n)) return true;
+  const L = LIB[n];
+  if (!L) return false;
+  return (await books(env, req)).some((b) => b.level === L.lv && own.includes(b.no));
+}
+__name(canOpen, "canOpen");
+var libList = /* @__PURE__ */ __name((L, open) => {
+  const ls = Object.entries(LIB).filter(([, b]) => b.lv === L.name);
+  if (!ls.length) return "";
+  return `<h2 style="margin-top:28px">Weitere B\xFCcher <span class="muted">\xB7 More books \xB7 <bdi dir="rtl">\u0643\u062A\u0628 \u0625\u0636\u0627\u0641\u064A\u0629</bdi></span></h2><p class="muted">${open ? "Originalseiten mit den Audios des Verlags, Notizen und Fortschritt \xB7 Original pages with the publisher's audio, notes and progress" : "Mit einem Band dieses Niveaus freigeschaltet \xB7 Unlocked with any book of this level"}</p><div class="grid">${ls.map(([n, b]) => `<a class="bk${open ? "" : " lock"}" href="${open ? `/band${n}/` : "#"}" data-lib="${n}"><b>${esc(b.t)}<br><span class="muted">${esc(b.pub)}</span></b></a>`).join("")}</div>`;
+}, "libList");
 var SESS = new WeakMap();
 // ---------- dabei layer on top of the book pages (book content in KV stays untouched) ----------
 // index.html of every book: our brand, the right privacy text (progress is synced), and the reader layer (/_dabei/reader.js)
@@ -427,7 +455,7 @@ async function handle(req, env) {
       if (!s) return json({ ok: false, error: "login" }, 401);
       if (!env.PDB) return json({ ok: false, error: "sync off" }, 503);
       const band = parseInt(u.searchParams.get("band") || "0", 10);
-      if (!(band >= 1 && band <= 40) || !(s.lic.books || []).includes(band)) return json({ ok: false }, 403);
+      if (!(band >= 1 && band <= 40 || LIB[band]) || !await canOpen(env, req, s.lic, band)) return json({ ok: false }, 403);
       const k = normKey(s.lic.key);
       if (req.method === "GET") {
         const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = ?2").bind(k, band).first();
@@ -598,7 +626,7 @@ async function handle(req, env) {
         const ok = s.lic.books.includes(b.no);
         return `<a class="bk${ok ? "" : " lock"}" href="${ok ? `/band${b.no}/` : "#"}"><img src="/band${b.no}/img/cover.jpg" alt="" onerror="this.style.visibility='hidden'"><b>${esc(b.label)} \xB7 ${esc(b.code)}<br><span class="muted">${esc(b.subtitle)}</span></b></a>`;
       }).join("");
-      return html(page(`dabei Deutsch ${L.name} \u2013 Bibliothek`, `<p><a href="/">\u2190 Niveau w\xE4hlen</a> \xB7 Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 <a href="/logout">Abmelden</a></p><h2>${L.name} <span class="muted">\xB7 ${L.de}</span></h2>${hasK ? `<a class="kpl" href="/kompass/${lv[1]}" style="display:block;background:#fff;border-radius:12px;padding:14px 18px;margin:0 0 16px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(0,0,0,.07);border-inline-start:6px solid ${L.color}"><b style="font-size:18px">\u{1F9ED} Grammatik-Kompass ${L.name}</b><br><span class="muted">Die ganze Grammatik in Pr\xFCfungsreihenfolge \xB7 All grammar step by step \xB7 <bdi dir="rtl">\u0643\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062F \u062E\u0637\u0648\u0629 \u0628\u062E\u0637\u0648\u0629</bdi></span></a>` : ""}<div class="grid">${list || "<p>Noch keine B\xE4nde.</p>"}</div>`, L.dark));
+      return html(page(`dabei Deutsch ${L.name} \u2013 Bibliothek`, `<p><a href="/">\u2190 Niveau w\xE4hlen</a> \xB7 Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 <a href="/logout">Abmelden</a></p><h2>${L.name} <span class="muted">\xB7 ${L.de}</span></h2>${hasK ? `<a class="kpl" href="/kompass/${lv[1]}" style="display:block;background:#fff;border-radius:12px;padding:14px 18px;margin:0 0 16px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(0,0,0,.07);border-inline-start:6px solid ${L.color}"><b style="font-size:18px">\u{1F9ED} Grammatik-Kompass ${L.name}</b><br><span class="muted">Die ganze Grammatik in Pr\xFCfungsreihenfolge \xB7 All grammar step by step \xB7 <bdi dir="rtl">\u0643\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062F \u062E\u0637\u0648\u0629 \u0628\u062E\u0637\u0648\u0629</bdi></span></a>` : ""}<div class="grid">${list || "<p>Noch keine B\xE4nde.</p>"}</div>${libList(L, bs.some((b) => s.lic.books.includes(b.no)))}`, L.dark));
     }
     const kp = p.match(/^\/kompass\/(a1|a2|b1|b2)\/?$/);
     if (kp) {
@@ -614,8 +642,8 @@ async function handle(req, env) {
       const n = +m[1];
       let rest = m[2] || "/";
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
-      if (!s.lic.books.includes(n)) return new Response("Dieses Buch ist nicht in deiner Lizenz enthalten. / This book is not part of your licence.", { status: 403 });
-      if (rest === "/") rest = "/index.html";
+      if (!await canOpen(env, req, s.lic, n)) return new Response("Dieses Buch ist nicht in deiner Lizenz enthalten. / This book is not part of your licence.", { status: 403 });
+      if (rest === "/") rest = LIB[n] ? "/kursbuch" : "/index.html";
       // ---------- Kursbuch: licensed course book pages of this band (page image + electronic layer) ----------
       if (rest === "/kursbuch" || rest === "/kursbuch/") return new Response(kursbuchShell(n), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, max-age=300", ...H } });
       if (rest === "/kursbuch.json") {

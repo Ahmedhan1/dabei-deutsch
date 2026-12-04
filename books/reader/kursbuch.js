@@ -6,9 +6,9 @@
   var N = +document.body.dataset.band, KEY = "dabei-kb-" + N, root = document.getElementById("kb");
   var LG = (function () { try { var l = localStorage.getItem("dabei-explain"); return ["en", "ar", "de"].indexOf(l) >= 0 ? l : "en"; } catch (e) { return "en"; } })();
   var T = {
-    en: { book: "Back to the book", unit: "Unit", page: "Page", orig: "Original page", hide: "Hide original", ex: "Exercise", listen: "Listen", answers: "My answers", done: "Done", prev: "Previous", next: "Next", cd: "Audio", nocd: "audio coming soon", kap: "Chapter", teil: "Part", front: "Extras", save: "Save to My words", saved: "Saved", look: "Dictionary", of: "of", empty: "No course book pages for this band yet.", sync: "Your answers are saved and synced to your licence.", lang: "Language", more: "More listening for this unit", trk: "Track", key: "Solution", keyhint: "Try it yourself first, then compare.", web: "Extra practice online for Chapter", ws: "worksheet (PDF)", progress: "done" },
-    ar: { book: "رجوع للكتاب", unit: "الوحدة", page: "صفحة", orig: "الصفحة الأصلية", hide: "إخفاء الأصل", ex: "تمرين", listen: "اسمع", answers: "إجاباتي", done: "خلّصته", prev: "السابق", next: "التالي", cd: "الصوت", nocd: "الصوت قريبًا", kap: "الفصل", teil: "الجزء", front: "إضافات", save: "احفظ في كلماتي", saved: "اتحفظت", look: "القاموس", of: "من", empty: "لسه مفيش صفحات كتاب للمستوى ده.", sync: "إجاباتك بتتحفظ وبتتزامن مع رخصتك.", lang: "اللغة", more: "صوتيات تانية للوحدة دي", trk: "تراك", key: "الحل", keyhint: "حل الأول بنفسك، وبعدين قارن.", web: "تمارين إضافية أونلاين للفصل", ws: "ورقة عمل (PDF)", progress: "خلصت" },
-    de: { book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", more: "Weitere Hörtexte dieser Einheit", trk: "Track", key: "Lösung", keyhint: "Erst selbst lösen, dann vergleichen.", web: "Online-Übungen zu Kapitel", ws: "Arbeitsblatt (PDF)", progress: "erledigt" }
+    en: { lib: "Back to the library", book: "Back to the book", unit: "Unit", page: "Page", orig: "Original page", hide: "Hide original", ex: "Exercise", listen: "Listen", answers: "My answers", done: "Done", prev: "Previous", next: "Next", cd: "Audio", nocd: "audio coming soon", kap: "Chapter", teil: "Part", front: "Extras", save: "Save to My words", saved: "Saved", look: "Dictionary", of: "of", empty: "No course book pages for this band yet.", sync: "Your answers are saved and synced to your licence.", lang: "Language", more: "More listening for this unit", trk: "Track", key: "Solution", keyhint: "Try it yourself first, then compare.", web: "Extra practice online for Chapter", ws: "worksheet (PDF)", progress: "done" },
+    ar: { lib: "رجوع للمكتبة", book: "رجوع للكتاب", unit: "الوحدة", page: "صفحة", orig: "الصفحة الأصلية", hide: "إخفاء الأصل", ex: "تمرين", listen: "اسمع", answers: "إجاباتي", done: "خلّصته", prev: "السابق", next: "التالي", cd: "الصوت", nocd: "الصوت قريبًا", kap: "الفصل", teil: "الجزء", front: "إضافات", save: "احفظ في كلماتي", saved: "اتحفظت", look: "القاموس", of: "من", empty: "لسه مفيش صفحات كتاب للمستوى ده.", sync: "إجاباتك بتتحفظ وبتتزامن مع رخصتك.", lang: "اللغة", more: "صوتيات تانية للوحدة دي", trk: "تراك", key: "الحل", keyhint: "حل الأول بنفسك، وبعدين قارن.", web: "تمارين إضافية أونلاين للفصل", ws: "ورقة عمل (PDF)", progress: "خلصت" },
+    de: { lib: "Zurück zur Bibliothek", book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", more: "Weitere Hörtexte dieser Einheit", trk: "Track", key: "Lösung", keyhint: "Erst selbst lösen, dann vergleichen.", web: "Online-Übungen zu Kapitel", ws: "Arbeitsblatt (PDF)", progress: "erledigt" }
   };
   var t = function (k) { return (T[LG] || T.en)[k] || T.en[k]; };
   var D = null, S = load(), UNIT = null;
@@ -147,7 +147,24 @@
     if (ta.value) d.open = true;
     d.appendChild(s); d.appendChild(ta); return d;
   }
+  function libPage(u, pg) {
+    // library book: the original page, the publisher's tracks printed on it, a done box and notes (no scanned text layer)
+    var sec = el("article", "kb-page kb-lib"), head = el("div", "kb-ph"), id = u.id + ":" + pg.n + ":page";
+    head.appendChild(el("b", "", pg.p > 0 ? t("page") + " " + pg.p : "\u00A0"));
+    var dl = el("label", "kb-done"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!S.d[id];
+    cb.onchange = function () { if (cb.checked) S.d[id] = 1; else delete S.d[id]; save(); };
+    dl.appendChild(cb); dl.appendChild(document.createTextNode(" " + t("done"))); head.appendChild(dl); sec.appendChild(head);
+    var au = pg.aud || [], host = sec;
+    if (au.length > 3) { host = el("details", "kb-more"); host.appendChild(el("summary", "", "🎧 " + au.length + " × " + t("trk") + " " + au[0] + " – " + au[au.length - 1])); sec.appendChild(host); }
+    au.forEach(function (tr) { host.appendChild(player(tr, "🎧 " + t("trk") + " " + tr)); });
+    var fig = el("figure", "kb-img kb-img-lib"), im = el("img"); im.loading = "lazy"; im.alt = t("page") + " " + pg.p;
+    im.src = "/band" + N + "/kb/" + u.book + "/p" + String(pg.n).padStart(3, "0") + ".webp";
+    im.onclick = function () { fig.classList.toggle("zoom"); };
+    fig.appendChild(im); sec.appendChild(fig); sec.appendChild(notes(id));
+    return sec;
+  }
   function renderPage(u, pg) {
+    if (D.lib) return libPage(u, pg);
     var sec = el("article", "kb-page"), head = el("div", "kb-ph");
     head.appendChild(el("b", "", t("page") + " " + pg.p));
     var tg = el("button", "kb-tg", "🖼 " + t("orig")); head.appendChild(tg); sec.appendChild(head);
@@ -180,7 +197,7 @@
     return sec;
   }
   function unitLabel(u) { return (u.k ? t("kap") + " " + u.k + (u.teil !== "-" ? " · " + t("teil") + " " + u.teil : "") + " – " : "") + u.title; }
-  function exIds(u) { var a = []; u.pages.forEach(function (pg) { (pg.els || []).forEach(function (e) { if (e.t === "ex") a.push(u.id + ":" + pg.n + ":" + e.no); }); }); return a; }
+  function exIds(u) { var a = []; if (D.lib) return u.pages.map(function (pg) { return u.id + ":" + pg.n + ":page"; }); u.pages.forEach(function (pg) { (pg.els || []).forEach(function (e) { if (e.t === "ex") a.push(u.id + ":" + pg.n + ":" + e.no); }); }); return a; }
   function stats() {
     if (!UNIT) return; var ids = exIds(UNIT), d = ids.filter(function (i) { return S.d[i]; }).length, s = document.getElementById("kbStat");
     if (s) s.textContent = ids.length ? d + " " + t("of") + " " + ids.length + " " + t("progress") : "";
@@ -224,7 +241,7 @@
   function frame() {
     root.innerHTML = "";
     if (LG === "ar") document.documentElement.dir = "ltr";
-    var top = el("div", "kb-top"), back = el("a", "kb-back", "← " + t("book")); back.href = "/band" + N + "/";
+    var top = el("div", "kb-top"), back = el("a", "kb-back", "← " + t(D.lib ? "lib" : "book")); back.href = D.lib ? "/" + D.lib : "/band" + N + "/";
     var sel = el("select"); sel.id = "kbSel"; sel.setAttribute("aria-label", t("unit"));
     var groups = {};
     D.units.forEach(function (u) {

@@ -145,7 +145,7 @@ function learnSummary(d) {
   const tests = Object.values(d.test || {}).filter((v) => typeof v === "number");
   const days = Object.keys(d.days || {}).sort();
   let streak = 0; for (let t = Date.now(); (d.days || {})[new Date(t).toISOString().slice(0, 10)] || (streak === 0 && (d.days || {})[new Date(t - 864e5).toISOString().slice(0, 10)]); t -= 864e5) { if ((d.days || {})[new Date(t).toISOString().slice(0, 10)]) streak++; else if (streak) break; if (streak > 400) break; }
-  return { read: n(d.read), tests: tests.length, avg: tests.length ? Math.round(tests.reduce((a, b) => a + b, 0) / tests.length) : null, write: n(d.write), fun: n(d.fun), words: n(d.words), dict: n(d.dict), speak: n(d.speak), hear: n(d.hear), streak, last: days[days.length - 1] || null };
+  return { read: n(d.read), tests: tests.length, avg: tests.length ? Math.round(tests.reduce((a, b) => a + b, 0) / tests.length) : null, write: n(d.write), fun: n(d.fun), words: n(d.words), dict: n(d.dict), speak: n(d.speak), hear: n(d.hear), beruf: n(d.beruf), streak, last: days[days.length - 1] || null };
 }
 async function body(req, max = 200000) { const t = await req.text(); if (t.length > max) throw new Error("too large"); return JSON.parse(t || "{}"); }
 const M = {
@@ -1014,7 +1014,7 @@ async function studentApi(req, env, p, ctx) {
   // one click from the student area into the books: a signed 2-minute link, the books site registers the device itself
   if (p === "/api/me/books" && Mth === "GET") {
     const base = String(((await getSettings(env)).links || {}).books || "https://books.dabeideutsch.com/").replace(/\/?$/, "/");
-    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,2}\/(#k\d{1,3}|\?review=1)?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
+    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
     const go = (loc) => new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
     if (!u.lic_key || u.status !== "active" || !env.LIC) return go(base.replace(/\/$/, "") + to);
     return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to));
@@ -1045,7 +1045,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/learn" && Mth === "POST") {
     let d; try { d = (await body(req, 120000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
-    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "goal"]) if (d[k] != null) keep[k] = d[k];
+    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal"]) if (d[k] != null) keep[k] = d[k];
     const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
     await learnTable(DB);
     const t = Date.now();

@@ -73,3 +73,9 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-web li { break-inside: avoid; margin: 0 0 8px; }
 .kb-web li small { display: block; color: var(--kb-mut); font-size: .82rem; }
 .kb-web-k { color: var(--kb-mut); font-size: .82rem; }
+/* library books: the original page is the content */
+.kb-lib .kb-img-lib { max-width: 900px; margin: 0 auto; position: static; }
+.kb-lib .kb-ph { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.kb-done { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; cursor: pointer; }
+.kb-done input { width: 20px; height: 20px; }
+.kb-lib .kb-aud, .kb-lib .kb-notes { max-width: 900px; margin: 8px auto; }

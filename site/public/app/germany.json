@@ -1,14 +1,14 @@
 {
- "reviewed": "2026-12-03",
+ "reviewed": "2026-12-04",
  "steps": [
   {
    "id": "visa",
    "icon": "world",
    "level": "A1–B1",
    "t": {
-    "ar": "1. أنهي فيزا تناسبك؟",
-    "en": "1. Which visa fits you?",
-    "de": "1. Welches Visum passt zu dir?"
+    "ar": "أنهي فيزا تناسبك؟",
+    "en": "Which visa fits you?",
+    "de": "Welches Visum passt zu dir?"
    },
    "x": {
     "ar": "قبل أي حاجة حدّد هدفك، لأن كل هدف ليه فيزا وشروط ومستوى لغة مختلف. القائمة دي للتوجيه بس؛ الشروط الرسمية الحالية دايمًا على موقع Make it in Germany وموقع السفارة الألمانية في القاهرة.",
@@ -123,16 +123,561 @@
      "Deutsche Botschaft Kairo",
      "https://kairo.diplo.de/"
     ]
+   ],
+   "phase": "before",
+   "img": "berlin"
+  },
+  {
+   "id": "study",
+   "icon": "school",
+   "level": "B2–C1",
+   "phase": "before",
+   "img": "uni",
+   "t": {
+    "ar": "الدراسة في الجامعة والمنح",
+    "en": "Studying at university and scholarships",
+    "de": "Studium und Stipendien"
+   },
+   "x": {
+    "ar": "الجامعات الحكومية في ألمانيا ببلاش تقريبًا: بتدفع رسوم ترم بس (حوالي 150–400 يورو)، ما عدا ولاية بادن فورتمبيرج اللي بتاخد رسوم من الطلاب من بره أوروبا. البرامج الألماني محتاجة غالبًا C1 (DSH-2 أو TestDaF)، وفيه برامج بالإنجليزي. شهادة الثانوية المصرية غالبًا مش كفاية لوحدها، فبتحتاج Studienkolleg (سنة تحضيرية بامتحان دخول) أو سنة أو اتنين دراسة ناجحة في جامعة مصرية. اتأكد من حالتك في قاعدة بيانات DAAD.",
+    "en": "Public universities in Germany are almost free: you pay a semester fee (about €150–400), except in Baden-Württemberg, which charges students from outside the EU. German-taught programmes usually need C1 (DSH-2 or TestDaF); there are English-taught programmes too. The Egyptian Thanaweya Amma alone is usually not enough: you need a Studienkolleg (a preparatory year with an entrance exam) or one or two years of successful study at an Egyptian university. Check your case in the DAAD admission database."
+   },
+   "table": {
+    "head": [
+     "Thema",
+     "ar",
+     "en",
+     "Offiziell"
+    ],
+    "rows": [
+     [
+      "Sperrkonto 2026",
+      "992 يورو في الشهر (11904 في السنة) لفيزا الدراسة",
+      "€992 a month (€11,904 a year) for a study visa",
+      "§ 16b AufenthG, BAföG-Satz"
+     ],
+     [
+      "Jobben im Studium",
+      "140 يوم كامل أو 280 نص يوم في السنة",
+      "140 full or 280 half days a year",
+      "§ 16b Abs. 3 AufenthG"
+     ],
+     [
+      "Studienbewerber",
+      "فيزا للتقديم على الجامعة لحد 9 شهور",
+      "applicant visa for up to 9 months",
+      "§ 17 AufenthG"
+     ],
+     [
+      "Nach dem Studium",
+      "18 شهر تدوّر على شغل، وإقامة دايمة بعد سنتين شغل",
+      "18 months to find a job, permanent residence after 2 years of work",
+      "§ 20, § 18c AufenthG"
+     ]
+    ]
+   },
+   "words": [
+    [
+     "die Hochschule, -n",
+     "الجامعة / المعهد العالي",
+     "university"
+    ],
+    [
+     "die Zulassung",
+     "القبول",
+     "admission"
+    ],
+    [
+     "das Studienkolleg",
+     "السنة التحضيرية",
+     "foundation course"
+    ],
+    [
+     "die Immatrikulation",
+     "قيد الطالب",
+     "enrolment"
+    ],
+    [
+     "der Semesterbeitrag",
+     "رسوم الترم",
+     "semester fee"
+    ],
+    [
+     "das Stipendium, Stipendien",
+     "المنحة",
+     "scholarship"
+    ],
+    [
+     "die Bewerbungsfrist",
+     "آخر ميعاد للتقديم",
+     "application deadline"
+    ],
+    [
+     "der Studiengang",
+     "البرنامج الدراسي",
+     "degree programme"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "اخترت 3 برامج على DAAD ومعروف لغة كل واحد",
+     "عرفت لو محتاج Studienkolleg (قاعدة بيانات DAAD)",
+     "قدّمت على uni-assist أو على الجامعة نفسها قبل الميعاد (غالبًا 15 يناير و15 يوليو)",
+     "دوّرت على منح في DAAD و Deutschlandstipendium",
+     "فتحت حساب مجمّد بعد ما جالي القبول"
+    ],
+    "en": [
+     "I chose 3 programmes on DAAD and know their language",
+     "I know whether I need a Studienkolleg (DAAD database)",
+     "I applied via uni-assist or the university before the deadline (often 15 January / 15 July)",
+     "I searched for scholarships on DAAD and the Deutschlandstipendium",
+     "I opened a blocked account after my admission"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "ابدأ قبل الترم بسنة على الأقل: القبول والترجمة والفيزا بياخدوا وقت.",
+     "لو مستواك B1 دلوقتي، احسب 6–9 شهور لحد C1 مع مذاكرة كل يوم."
+    ],
+    "en": [
+     "Start at least a year before the semester: admission, translations and the visa take time.",
+     "If you are at B1 now, plan 6–9 months to C1 with daily study."
+    ]
+   },
+   "links": [
+    [
+     "DAAD – Studiengänge und Zulassung (عربي/English)",
+     "https://www.daad.de/de/studieren-und-forschen-in-deutschland/"
+    ],
+    [
+     "DAAD – Stipendiendatenbank",
+     "https://www2.daad.de/deutschland/stipendium/datenbank/de/21148-stipendiendatenbank/"
+    ],
+    [
+     "uni-assist",
+     "https://www.uni-assist.de/"
+    ],
+    [
+     "Make it in Germany – Studium",
+     "https://www.make-it-in-germany.com/de/studium-ausbildung/studium-in-deutschland"
+    ],
+    [
+     "DAAD Kairo",
+     "https://www.daad.eg/"
+    ]
    ]
+  },
+  {
+   "id": "chancen",
+   "icon": "target",
+   "level": "A1–B1",
+   "phase": "before",
+   "img": "frankfurt",
+   "t": {
+    "ar": "كارت الفرص (Chancenkarte)",
+    "en": "The Opportunity Card (Chancenkarte)",
+    "de": "Die Chancenkarte"
+   },
+   "x": {
+    "ar": "فيزا لحد سنة تدوّر بيها على شغل جوه ألمانيا. الشروط الأساسية: مؤهل مهني (سنتين على الأقل) أو شهادة جامعة معترف بيها في مصر، وألماني A1 أو إنجليزي B2، وفلوس تكفيك. لو مؤهلك متعادل بالكامل في ألمانيا، مش محتاج نقط. لو مش متعادل، محتاج 6 نقط على الأقل (اللغة، والخبرة، والسن، والمعادلة الجزئية…). مسموحلك تشتغل لحد 20 ساعة في الأسبوع، وتجرّب شغل لمدة أسبوعين.",
+    "en": "A visa of up to one year to look for work inside Germany. Basic conditions: a vocational qualification (at least two years) or a university degree recognised in Egypt, German A1 or English B2, and enough money to live on. If your qualification is fully recognised in Germany you need no points; otherwise you need at least 6 points (language, experience, age, partial recognition…). You may work up to 20 hours a week and do two-week trial jobs."
+   },
+   "table": {
+    "head": [
+     "Punkte",
+     "ar",
+     "en",
+     "Punkte"
+    ],
+    "rows": [
+     [
+      "Teilanerkennung",
+      "معادلة جزئية للمؤهل",
+      "partial recognition of the qualification",
+      "4"
+     ],
+     [
+      "Engpassberuf",
+      "مهنة مطلوبة (زي التمريض)",
+      "shortage occupation (e.g. nursing)",
+      "1"
+     ],
+     [
+      "Berufserfahrung",
+      "خبرة (5 سنين من آخر 7 / سنتين من آخر 5)",
+      "experience (5 of the last 7 / 2 of the last 5 years)",
+      "3 / 2"
+     ],
+     [
+      "Deutsch",
+      "B2 / B1 / A2",
+      "B2 / B1 / A2",
+      "3 / 2 / 1"
+     ],
+     [
+      "Englisch C1",
+      "إنجليزي C1",
+      "English C1",
+      "1"
+     ],
+     [
+      "Alter",
+      "أقل من 35 / من 35 لـ 40",
+      "under 35 / 35–40",
+      "2 / 1"
+     ],
+     [
+      "Aufenthalt in DE",
+      "عشت في ألمانيا 6 شهور قبل كده",
+      "lived in Germany for 6 months before",
+      "1"
+     ]
+    ]
+   },
+   "words": [
+    [
+     "die Chancenkarte",
+     "كارت الفرص",
+     "Opportunity Card"
+    ],
+    [
+     "die Arbeitssuche",
+     "التدوير على شغل",
+     "job search"
+    ],
+    [
+     "die Probebeschäftigung",
+     "شغل تجريبي",
+     "trial employment"
+    ],
+    [
+     "der Punkterechner",
+     "حاسبة النقط",
+     "points calculator"
+    ],
+    [
+     "die Teilanerkennung",
+     "معادلة جزئية",
+     "partial recognition"
+    ],
+    [
+     "die Nebenbeschäftigung",
+     "شغل جانبي",
+     "part-time side job"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "حسبت نقطي على Make it in Germany",
+     "شهادتي المصرية معترف بيها رسميًا في مصر",
+     "عندي A1 ألماني أو B2 إنجليزي (والأحسن B1 ألماني)",
+     "عندي فلوس السنة: 1091 يورو في الشهر في 2026 (حساب مجمّد أو تعهّد)",
+     "حضّرت CV ألماني وقائمة شركات"
+    ],
+    "en": [
+     "I calculated my points on Make it in Germany",
+     "My Egyptian qualification is officially recognised in Egypt",
+     "I have German A1 or English B2 (better: German B1)",
+     "I can show the money for the year: €1,091 a month in 2026 (blocked account or declaration of commitment)",
+     "German CV and a list of companies ready"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "الكارت مش وعد بشغل: الأحسن تدوّر على شغل من مصر قبل ما تسافر.",
+     "كل نقطة ألماني بتفرق: B1 بيدّيك نقطتين، وبيفتحلك شغل أكتر بكتير."
+    ],
+    "en": [
+     "The card is not a job promise: start looking from Egypt before you travel.",
+     "German makes the difference: B1 gives you 2 points and many more job chances."
+    ]
+   },
+   "links": [
+    [
+     "Make it in Germany – Chancenkarte",
+     "https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/chancenkarte"
+    ],
+    [
+     "Punkterechner (Make it in Germany)",
+     "https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/chancenkarte/punkterechner"
+    ],
+    [
+     "Make it in Germany – Sperrkonto",
+     "https://www.make-it-in-germany.com/de/visum-aufenthalt/visum/sperrkonto"
+    ]
+   ]
+  },
+  {
+   "id": "skilled",
+   "icon": "briefcase",
+   "level": "B1",
+   "phase": "before",
+   "img": "klinik",
+   "t": {
+    "ar": "الشغل بمؤهل (عمالة ماهرة) والمعادلة",
+    "en": "Skilled work and recognition",
+    "de": "Fachkräfte und Anerkennung"
+   },
+   "x": {
+    "ar": "لو معاك مؤهل مهني أو جامعي وعندك عرض شغل، تقدر تاخد فيزا عمالة ماهرة. المهن المنظّمة زي التمريض والطب والتدريس لازم معادلتها (Anerkennung) قبل ما تشتغل بيها بالكامل. فيه كمان «شراكة المعادلة» (Anerkennungspartnerschaft): تسافر وتشتغل والمعادلة شغالة. الكارت الأزرق (Blaue Karte EU) للجامعيين بمرتب فوق حد معيّن بيتحدّث كل سنة.",
+    "en": "With a vocational or university qualification and a job offer you can get a skilled-worker visa. Regulated professions such as nursing, medicine and teaching must be recognised (Anerkennung) before you can work in them fully. There is also the recognition partnership (Anerkennungspartnerschaft): you travel and work while the recognition runs. The EU Blue Card is for graduates with a salary above a threshold that changes every year."
+   },
+   "words": [
+    [
+     "die Fachkraft, -kräfte",
+     "عامل ماهر / متخصص",
+     "skilled worker"
+    ],
+    [
+     "die Anerkennung",
+     "المعادلة",
+     "recognition"
+    ],
+    [
+     "der Defizitbescheid",
+     "قرار باللي ناقصك",
+     "notice of shortfalls"
+    ],
+    [
+     "die Kenntnisprüfung",
+     "امتحان المعرفة (للتمريض والطب)",
+     "knowledge test"
+    ],
+    [
+     "der Anpassungslehrgang",
+     "كورس استكمال",
+     "adaptation course"
+    ],
+    [
+     "die Blaue Karte EU",
+     "الكارت الأزرق",
+     "EU Blue Card"
+    ],
+    [
+     "die Vorabzustimmung",
+     "موافقة مسبقة من مكتب العمل",
+     "prior approval"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "عرفت لو مهنتي منظّمة (Anerkennungs-Finder)",
+     "قدّمت على المعادلة أو عندي عرض شغل بشراكة معادلة",
+     "شهاداتي مترجمة ترجمة معتمدة",
+     "عندي B1 (التمريض غالبًا B1–B2)"
+    ],
+    "en": [
+     "I know whether my profession is regulated (Anerkennungs-Finder)",
+     "I applied for recognition or have an offer with a recognition partnership",
+     "My certificates have certified translations",
+     "I have B1 (nursing usually B1–B2)"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "في التمريض: برنامج Triple Win الرسمي بيساعد في المعادلة والسفر ببلاش.",
+     "اطلب من الشغل الجديد يساعدك في المعادلة: شركات كتير بتعمل كده."
+    ],
+    "en": [
+     "For nursing, the official Triple Win programme helps with recognition and travel for free.",
+     "Ask your future employer to support the recognition – many do."
+    ]
+   },
+   "links": [
+    [
+     "Anerkennung in Deutschland (عربي)",
+     "https://www.anerkennung-in-deutschland.de/ar/"
+    ],
+    [
+     "Make it in Germany – Fachkräfte",
+     "https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/fachkraefte"
+    ],
+    [
+     "Make it in Germany – Blaue Karte EU",
+     "https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/blaue-karte-eu"
+    ],
+    [
+     "Make it in Germany – Pflegekräfte",
+     "https://www.make-it-in-germany.com/de/arbeiten-in-deutschland/gefragte-berufe/pflegekraefte"
+    ]
+   ]
+  },
+  {
+   "id": "azubiweg",
+   "icon": "rocket",
+   "level": "B1",
+   "phase": "before",
+   "img": "pflege",
+   "t": {
+    "ar": "الـ Ausbildung من الأول للآخر",
+    "en": "The Ausbildung from start to finish",
+    "de": "Die Ausbildung von A bis Z"
+   },
+   "x": {
+    "ar": "الطريق كله في 10 خطوات: (1) تختار المهنة على BERUFENET، (2) توصل لـ B1، (3) تترجم شهاداتك، (4) تدوّر على مكان (بوابة مكتب العمل، Make it in Germany، المستشفيات، Triple Win)، (5) تقدّم بـ Anschreiben و CV، (6) تعمل الإنترفيو (غالبًا فيديو)، (7) تمضي عقد الـ Ausbildung، (8) تقدّم على فيزا Ausbildung: العقد، وموافقة مكتب العمل في الـ Ausbildung المزدوجة، والألماني، وإثبات إن معاك فلوس (المرتب لو كفاية، أو حساب مجمّد يكمّل)، (9) توصل وتبدأ بين الشركة والمدرسة المهنية، (10) بعد الامتحان النهائي تاخد إقامة شغل، وبعد سنتين شغل تقدر تطلب إقامة دايمة.",
+    "en": "The whole way in 10 steps: (1) choose the profession on BERUFENET, (2) reach B1, (3) translate your certificates, (4) find a place (Employment Agency portal, Make it in Germany, hospitals, Triple Win), (5) apply with an Anschreiben and CV, (6) do the interview (often by video), (7) sign the Ausbildung contract, (8) apply for the Ausbildung visa: the contract, the Employment Agency's approval for a dual Ausbildung, German, and proof of money (the training pay if it is enough, or a blocked account for the difference), (9) arrive and start between the company and the vocational school, (10) after the final exam get a work permit, and after two years of work you can apply for permanent residence."
+   },
+   "table": {
+    "head": [
+     "Schritt",
+     "ar",
+     "en",
+     "Wann?"
+    ],
+    "rows": [
+     [
+      "Beruf wählen + B1",
+      "اختيار المهنة والوصول لـ B1",
+      "choose a profession, reach B1",
+      "12–18 Monate vorher"
+     ],
+     [
+      "Bewerben",
+      "التقديم",
+      "apply",
+      "9–12 Monate vorher"
+     ],
+     [
+      "Vertrag + Visum",
+      "العقد والفيزا",
+      "contract and visa",
+      "3–6 Monate vorher"
+     ],
+     [
+      "Start",
+      "البداية",
+      "start",
+      "meist 1. August / 1. September"
+     ],
+     [
+      "Zwischenprüfung",
+      "امتحان نص المدة",
+      "intermediate exam",
+      "nach ca. 1,5 Jahren"
+     ],
+     [
+      "Abschlussprüfung",
+      "الامتحان النهائي",
+      "final exam",
+      "nach 2–3,5 Jahren"
+     ]
+    ]
+   },
+   "words": [
+    [
+     "der Ausbildungsvertrag",
+     "عقد الـ Ausbildung",
+     "training contract"
+    ],
+    [
+     "die Zustimmung der Bundesagentur",
+     "موافقة مكتب العمل",
+     "approval of the Employment Agency"
+    ],
+    [
+     "die Ausbildungsvergütung",
+     "مرتب الـ Ausbildung",
+     "training pay"
+    ],
+    [
+     "die Berufsschule",
+     "المدرسة المهنية",
+     "vocational school"
+    ],
+    [
+     "die Zwischenprüfung",
+     "امتحان نص المدة",
+     "intermediate exam"
+    ],
+    [
+     "die Abschlussprüfung",
+     "الامتحان النهائي",
+     "final exam"
+    ],
+    [
+     "übernommen werden",
+     "الشركة تعيّنك بعد الـ Ausbildung",
+     "to be kept on"
+    ]
+   ],
+   "dialog": [
+    [
+     "Mohamed",
+     "Ich habe einen Ausbildungsvertrag als Pflegefachmann bekommen. Was brauche ich jetzt für das Visum?",
+     "خدت عقد Ausbildung تمريض. محتاج إيه دلوقتي للفيزا؟"
+    ],
+    [
+     "Botschaft",
+     "Den Vertrag, Ihr Sprachzertifikat, Ihre Zeugnisse mit Übersetzung und einen Nachweis über Ihre Finanzierung.",
+     "العقد، وشهادة اللغة، وشهاداتك مترجمة، وإثبات إنك مقتدر ماديًا."
+    ],
+    [
+     "Mohamed",
+     "Reicht die Ausbildungsvergütung als Nachweis?",
+     "مرتب الـ Ausbildung يكفي كإثبات؟"
+    ],
+    [
+     "Botschaft",
+     "Wenn sie hoch genug ist, ja. Sonst brauchen Sie zusätzlich ein Sperrkonto.",
+     "لو كفاية آه. لو لأ، محتاج كمان حساب مجمّد."
+    ]
+   ],
+   "check": {
+    "ar": [
+     "اخترت مهنة وقريت عنها على BERUFENET",
+     "عندي B1 أو قرّبت",
+     "شهاداتي مترجمة",
+     "قدّمت على 10 أماكن على الأقل",
+     "اتمرّنت على الإنترفيو (قسم Ausbildung والشغل)",
+     "مضيت العقد وقدّمت على الفيزا"
+    ],
+    "en": [
+     "I chose a profession and read about it on BERUFENET",
+     "I have B1 or I'm close",
+     "My certificates are translated",
+     "I applied to at least 10 places",
+     "I practised the interview (Ausbildung & work section)",
+     "Contract signed, visa applied for"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "اتمرّن على كلام المهنة نفسها من دلوقتي في قسم «Ausbildung والشغل».",
+     "اسأل في الإنترفيو عن السكن: مستشفيات كتير عندها سكن للمتدرّبين."
+    ],
+    "en": [
+     "Practise the language of your profession now in «Ausbildung & work».",
+     "Ask about housing in the interview – many hospitals have rooms for trainees."
+    ]
+   },
+   "links": [
+    [
+     "Make it in Germany – Visum zur Berufsausbildung",
+     "https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/ausbildung"
+    ],
+    [
+     "BERUFENET",
+     "https://web.arbeitsagentur.de/berufenet/"
+    ],
+    [
+     "Jobbörse – Ausbildungsplätze",
+     "https://www.arbeitsagentur.de/jobsuche/"
+    ],
+    [
+     "Deutsche Botschaft Kairo – Visa",
+     "https://kairo.diplo.de/eg-de/service/05-visaeinreise"
+    ]
+   ],
+   "beruf": 1
   },
   {
    "id": "papers",
    "icon": "checklist",
    "level": "A2",
    "t": {
-    "ar": "2. الورق وميعاد السفارة",
-    "en": "2. Documents and the embassy appointment",
-    "de": "2. Unterlagen und Termin bei der Botschaft"
+    "ar": "الورق وميعاد السفارة",
+    "en": "Documents and the embassy appointment",
+    "de": "Unterlagen und Termin bei der Botschaft"
    },
    "x": {
     "ar": "الطلب في أغلب أنواع الفيزا بيتقدّم أونلاين على بوابة الخارجية الألمانية (Auslandsportal) أو عن طريق الجهة اللي السفارة محدداها. جهّز الورق بدري: بعضه محتاج ترجمة معتمدة للألماني أو تصديق، وده بياخد وقت. اعمل نسخة PDF من كل ورقة.",
@@ -227,16 +772,18 @@
      "Deutsche Botschaft Kairo",
      "https://kairo.diplo.de/"
     ]
-   ]
+   ],
+   "phase": "before",
+   "img": "airport"
   },
   {
    "id": "money",
    "icon": "lock",
    "level": "A2",
    "t": {
-    "ar": "3. الحساب المجمّد (Sperrkonto) والتأمين الصحي",
-    "en": "3. Blocked account and health insurance",
-    "de": "3. Sperrkonto und Krankenversicherung"
+    "ar": "الحساب المجمّد (Sperrkonto) والتأمين الصحي",
+    "en": "Blocked account and health insurance",
+    "de": "Sperrkonto und Krankenversicherung"
    },
    "x": {
     "ar": "لفيزا الدراسة والكورس وكارت الفرص لازم تثبت إن معاك فلوس تعيش بيها. أشهر طريقة الحساب المجمّد: بتحط المبلغ مرة واحدة وبتسحب منه مبلغ محدد كل شهر. لفيزا الدراسة في 2026 المبلغ 992 يورو في الشهر (11.904 في السنة)، وأنواع تانية ممكن تكون أعلى، والمبلغ بيتغيّر كل سنة – اتأكد من موقع السفارة. والتأمين الصحي إجباري: من أول يوم شغل أو دراسة بتشترك في تأمين، وللفيزا غالبًا محتاج تأمين سفر لحد ما تبدأ.",
@@ -299,291 +846,18 @@
      "Deutsche Botschaft Kairo",
      "https://kairo.diplo.de/"
     ]
-   ]
-  },
-  {
-   "id": "week1",
-   "icon": "map-pin",
-   "level": "A2",
-   "t": {
-    "ar": "4. أول أسبوعين: تسجيل السكن والبنك والسيم",
-    "en": "4. The first two weeks: registration, bank, SIM",
-    "de": "4. Die ersten zwei Wochen: Anmeldung, Bank, SIM"
-   },
-   "x": {
-    "ar": "أول ما تسكن لازم تسجّل عنوانك (Anmeldung) في Bürgeramt خلال أسبوعين. محتاج الباسبور وورقة من صاحب السكن (Wohnungsgeberbestätigung). بعد التسجيل بيوصلك رقم الضرايب (Steuer-ID) بالبوسطة، وده محتاجه للشغل. بعدها افتح حساب بنك (Girokonto) واشترِ خط موبايل (بيتفعّل بالباسبور). وقبل ما الفيزا تخلص لازم تطلب الإقامة من Ausländerbehörde – احجز الميعاد بدري.",
-    "en": "As soon as you move in, register your address (Anmeldung) at the Bürgeramt within two weeks. You need your passport and a form from your landlord (Wohnungsgeberbestätigung). After registering, your tax ID (Steuer-ID) arrives by post – you need it for work. Then open a bank account (Girokonto) and get a SIM card (activated with your passport). Before your visa ends you must apply for your residence permit at the Ausländerbehörde – book early."
-   },
-   "words": [
-    [
-     "die Anmeldung",
-     "تسجيل السكن",
-     "registration of address"
-    ],
-    [
-     "das Bürgeramt",
-     "مكتب خدمات المواطنين",
-     "citizens' office"
-    ],
-    [
-     "die Wohnungsgeberbestätigung",
-     "إقرار صاحب السكن",
-     "landlord's confirmation"
-    ],
-    [
-     "die Steuer-ID",
-     "الرقم الضريبي",
-     "tax ID"
-    ],
-    [
-     "das Girokonto",
-     "الحساب الجاري",
-     "current account"
-    ],
-    [
-     "die Ausländerbehörde",
-     "مكتب الأجانب",
-     "immigration office"
-    ],
-    [
-     "die Meldebescheinigung",
-     "شهادة التسجيل",
-     "registration certificate"
-    ]
    ],
-   "dialog": [
-    [
-     "Sie",
-     "Guten Tag, ich möchte mich anmelden. Ich bin neu in der Stadt.",
-     "صباح الخير، عايز أسجّل سكني. أنا جديد في المدينة."
-    ],
-    [
-     "Bürgeramt",
-     "Haben Sie Ihren Pass und die Wohnungsgeberbestätigung?",
-     "معاك الباسبور وإقرار صاحب السكن؟"
-    ],
-    [
-     "Sie",
-     "Ja. Brauche ich noch etwas?",
-     "أيوه. محتاج حاجة تانية؟"
-    ],
-    [
-     "Bürgeramt",
-     "Nein, das reicht. Hier ist Ihre Meldebescheinigung. Die Steuer-ID kommt per Post.",
-     "لأ، كده كفاية. دي شهادة التسجيل. والرقم الضريبي هيوصلك بالبوسطة."
-    ]
-   ],
-   "check": {
-    "ar": [
-     "حجزت ميعاد Bürgeramt (الحجز أونلاين في أغلب المدن)",
-     "خدت Meldebescheinigung",
-     "وصلني الـ Steuer-ID",
-     "فتحت Girokonto",
-     "عندي خط موبايل",
-     "حجزت ميعاد Ausländerbehörde قبل ما الفيزا تخلص"
-    ],
-    "en": [
-     "Bürgeramt appointment booked (online in most cities)",
-     "Got my Meldebescheinigung",
-     "Steuer-ID arrived",
-     "Girokonto opened",
-     "SIM card active",
-     "Ausländerbehörde appointment booked before the visa ends"
-    ]
-   }
-  },
-  {
-   "id": "work",
-   "icon": "briefcase",
-   "level": "B1",
-   "t": {
-    "ar": "5. الشغل والسكن والـ CV الألماني",
-    "en": "5. Jobs, housing and the German CV",
-    "de": "5. Arbeit, Wohnung und deutscher Lebenslauf"
-   },
-   "x": {
-    "ar": "الـ CV الألماني (Lebenslauf) غالبًا صفحة أو اتنين، مرتب بالتاريخ من الأحدث، ومعاه رسالة تقديم (Anschreiben) قصيرة موجّهة للشركة. دوّر على الشغل على بوابة وكالة العمل الاتحادية وعلى Make it in Germany. والسكن صعب في المدن الكبيرة: ابدأ بـ WG (سكن مشترك) أو سكن مؤقت، واعرف الفرق بين الإيجار البارد (Kaltmiete) والدافي (Warmmiete). وما تحوّلش فلوس لحد قبل ما تشوف الشقة وتمضي عقد.",
-    "en": "A German CV (Lebenslauf) is usually one or two pages, in reverse order, with a short cover letter (Anschreiben) for each company. Look for jobs on the Federal Employment Agency portal and on Make it in Germany. Housing is hard in big cities: start with a shared flat (WG) or temporary housing, and know the difference between Kaltmiete (rent without heating and costs) and Warmmiete. Never send money before you have seen the flat and signed a contract."
-   },
-   "words": [
-    [
-     "die Bewerbung",
-     "التقديم على شغل",
-     "application"
-    ],
-    [
-     "das Anschreiben",
-     "رسالة التقديم",
-     "cover letter"
-    ],
-    [
-     "das Vorstellungsgespräch",
-     "الإنترفيو",
-     "job interview"
-    ],
-    [
-     "die Kaltmiete / Warmmiete",
-     "الإيجار من غير / مع المصاريف",
-     "rent without / with costs"
-    ],
-    [
-     "die Kaution",
-     "التأمين",
-     "deposit"
-    ],
-    [
-     "die WG (Wohngemeinschaft)",
-     "سكن مشترك",
-     "shared flat"
-    ],
-    [
-     "der Mietvertrag",
-     "عقد الإيجار",
-     "rental contract"
-    ]
-   ],
-   "dialog": [
-    [
-     "Firma",
-     "Erzählen Sie etwas über sich.",
-     "احكيلنا عن نفسك."
-    ],
-    [
-     "Sie",
-     "Ich bin Pflegefachkraft und habe fünf Jahre im Krankenhaus in Kairo gearbeitet.",
-     "أنا ممرض/ة وشغلت خمس سنين في مستشفى في القاهرة."
-    ],
-    [
-     "Firma",
-     "Warum möchten Sie in Deutschland arbeiten?",
-     "ليه عايز تشتغل في ألمانيا؟"
-    ],
-    [
-     "Sie",
-     "Ich möchte mich beruflich weiterentwickeln und in einem guten Team arbeiten.",
-     "عايز أطوّر نفسي مهنيًا وأشتغل في فريق كويس."
-    ]
-   ],
-   "check": {
-    "ar": [
-     "كتبت Lebenslauf ألماني بصورة احترافية (اختياري)",
-     "جهّزت Anschreiben أساسي أعدّله لكل شركة",
-     "اتمرّنت على أسئلة الإنترفيو مع الترينر",
-     "عندي سكن أول شهر على الأقل"
-    ],
-    "en": [
-     "German Lebenslauf written (photo optional)",
-     "Basic Anschreiben ready to adapt for each company",
-     "Practised interview questions with my trainer",
-     "Housing for at least the first month"
-    ]
-   },
-   "links": [
-    [
-     "Bundesagentur für Arbeit – Jobsuche",
-     "https://www.arbeitsagentur.de/jobsuche/"
-    ],
-    [
-     "Make it in Germany",
-     "https://www.make-it-in-germany.com/de/"
-    ]
-   ]
-  },
-  {
-   "id": "daily",
-   "icon": "calendar",
-   "level": "A2",
-   "t": {
-    "ar": "6. الحياة اليومية: المواصلات والدكتور والسوبرماركت",
-    "en": "6. Daily life: transport, doctor, supermarket",
-    "de": "6. Alltag: Verkehr, Arzt, Supermarkt"
-   },
-   "x": {
-    "ar": "المواصلات: الـ Deutschlandticket اشتراك شهري لكل المواصلات المحلية والقطارات الإقليمية في ألمانيا كلها (63 يورو في الشهر في 2026، و66,80 من يناير 2027). الدكتور: بتروح الأول لدكتور عام (Hausarzt) بكارت التأمين وبميعاد، وفي الطوارئ 112، ولدكتور الطوارئ بالليل 116117. السوبرماركت: أغلب المحلات قافلة يوم الحد، وزجاجات كتير عليها رهن (Pfand) بيرجعلك. وفيه رسوم إذاعة لكل سكن (Rundfunkbeitrag) حوالي 18 يورو في الشهر.",
-    "en": "Transport: the Deutschlandticket is a monthly pass for all local transport and regional trains in Germany (€63 a month in 2026, €66.80 from January 2027). Doctor: first go to a general practitioner (Hausarzt) with your insurance card and an appointment; emergency 112, out-of-hours doctor 116117. Supermarket: most shops are closed on Sunday, and many bottles have a deposit (Pfand) you get back. Every household pays a broadcasting fee (Rundfunkbeitrag), about €18 a month."
-   },
-   "words": [
-    [
-     "die Monatskarte",
-     "الاشتراك الشهري",
-     "monthly ticket"
-    ],
-    [
-     "umsteigen",
-     "يغيّر (قطر/أتوبيس)",
-     "to change (trains)"
-    ],
-    [
-     "der Hausarzt",
-     "الدكتور العام",
-     "GP"
-    ],
-    [
-     "die Überweisung",
-     "تحويل لدكتور متخصص / تحويل فلوس",
-     "referral / bank transfer"
-    ],
-    [
-     "das Rezept",
-     "الروشتة",
-     "prescription"
-    ],
-    [
-     "das Pfand",
-     "الرهن على الزجاجة",
-     "bottle deposit"
-    ],
-    [
-     "der Feiertag",
-     "إجازة رسمية",
-     "public holiday"
-    ]
-   ],
-   "dialog": [
-    [
-     "Praxis",
-     "Praxis Dr. Weber, guten Tag.",
-     "عيادة دكتور ڤيبر، صباح الخير."
-    ],
-    [
-     "Sie",
-     "Guten Tag, ich brauche einen Termin. Ich habe seit drei Tagen Fieber.",
-     "صباح الخير، محتاج ميعاد. عندي سخونية من تلات أيام."
-    ],
-    [
-     "Praxis",
-     "Können Sie heute um 11 Uhr kommen? Bringen Sie bitte Ihre Versichertenkarte mit.",
-     "تقدر تيجي النهارده الساعة 11؟ هات معاك كارت التأمين لو سمحت."
-    ],
-    [
-     "Sie",
-     "Ja, das passt. Vielen Dank!",
-     "أيوه، مناسب. شكرًا جدًا!"
-    ]
-   ],
-   "check": {
-    "ar": [
-     "اشتركت في Deutschlandticket أو اشتراك مدينتي",
-     "سجّلت عند Hausarzt",
-     "حافظ أرقام الطوارئ: 112 و116117",
-     "عارف مواعيد المحلات والإجازات الرسمية في ولايتي"
-    ],
-    "en": [
-     "Deutschlandticket or city pass bought",
-     "Registered with a Hausarzt",
-     "Emergency numbers saved: 112 and 116117",
-     "I know shop hours and public holidays in my state"
-    ]
-   }
+   "phase": "before",
+   "img": "frankfurt"
   },
   {
    "id": "family",
    "icon": "users",
    "level": "A1",
    "t": {
-    "ar": "7. لمّ الشمل: أول شهادة A1",
-    "en": "7. Family reunion: the first A1 certificate",
-    "de": "7. Familiennachzug: das erste A1-Zertifikat"
+    "ar": "لمّ الشمل: أول شهادة A1",
+    "en": "Family reunion: the first A1 certificate",
+    "de": "Familiennachzug: das erste A1-Zertifikat"
    },
    "x": {
     "ar": "لو جوزك أو مراتك عايش في ألمانيا، غالبًا محتاج شهادة A1 معترف بيها (زي Goethe-Zertifikat A1: Start Deutsch 1) قبل الفيزا، وفيه استثناءات حسب جنسية وإقامة الطرف التاني. بعد ما توصل، كورس الاندماج (Integrationskurs) بيكمّل معاك لحد B1 وبيعرّفك على الحياة في ألمانيا.",
@@ -632,16 +906,18 @@
      "Deutsche Botschaft Kairo",
      "https://kairo.diplo.de/"
     ]
-   ]
+   ],
+   "phase": "before",
+   "img": "muenchen"
   },
   {
    "id": "safe",
    "icon": "shield-check",
    "level": "–",
    "t": {
-    "ar": "8. احمي نفسك من النصب",
-    "en": "8. Protect yourself from fraud",
-    "de": "8. Schütz dich vor Betrug"
+    "ar": "احمي نفسك من النصب",
+    "en": "Protect yourself from fraud",
+    "de": "Schütz dich vor Betrug"
    },
    "x": {
     "ar": "محدش يقدر يضمنلك فيزا. السفارة وحدها هي اللي بتقرّر. ما تدفعش لحد بيوعدك بميعاد سفارة أسرع أو بعقد شغل مقابل فلوس، والشركات الألمانية الجادة ما بتطلبش فلوس علشان تشغّلك. أي معلومة قانونية هنا للتوجيه بس، والمرجع الرسمي هو السفارة والهيئات الألمانية.",
@@ -673,16 +949,18 @@
      "I checked every fact on an official website",
      "I paid no money to an unregistered agent"
     ]
-   }
+   },
+   "phase": "before",
+   "links": []
   },
   {
    "id": "egypt",
    "icon": "map-pin",
    "level": "A1–B1",
    "t": {
-    "ar": "9. الطريق الرسمي من مصر: مين يساعدك ببلاش",
-    "en": "9. The official route from Egypt: who helps you for free",
-    "de": "9. Der offizielle Weg aus Ägypten: Wer hilft kostenlos?"
+    "ar": "الطريق الرسمي من مصر: مين يساعدك ببلاش",
+    "en": "The official route from Egypt: who helps you for free",
+    "de": "Der offizielle Weg aus Ägypten: Wer hilft kostenlos?"
    },
    "x": {
     "ar": "متدفعش لسمسار وعدك بفيزا أو شغل. فيه جهات رسمية بتنصحك مجانًا: المركز المصري الألماني للوظائف والهجرة وإعادة الإدماج (EGC) في المعادي، وده بتشغّله الـ GIZ مع الحكومة المصرية وبيقدم استشارات مهنية ومعلومات عن الهجرة الشرعية لألمانيا (المركز نفسه مش بيوظّف، لكنه بيوجّهك للجهات الصح). ملف المصريين بالخارج بقى تبع وزارة الخارجية والهجرة وشؤون المصريين بالخارج من يوليو 2024. وفيه برامج رسمية زي THAMM Plus بين مصر والاتحاد الأوروبي وألمانيا للتدريب المهني والشغل في ألمانيا، بتعلن عن فتراتها على مواقع وكالة العمل الألمانية والـ GIZ. والسفارة الألمانية في القاهرة هي المرجع الوحيد للفيزا.",
@@ -778,16 +1056,17 @@
      "السفارة الألمانية في القاهرة",
      "https://kairo.diplo.de/eg-ar"
     ]
-   ]
+   ],
+   "phase": "before"
   },
   {
    "id": "ausbildung",
    "icon": "school",
    "level": "B1",
    "t": {
-    "ar": "10. الـ Ausbildung: المسارات والمناهج",
-    "en": "10. Ausbildung: the paths and the curricula",
-    "de": "10. Ausbildung: Wege und Ausbildungsordnungen"
+    "ar": "الـ Ausbildung: المسارات والمناهج",
+    "en": "Ausbildung: the paths and the curricula",
+    "de": "Ausbildung: Wege und Ausbildungsordnungen"
    },
    "x": {
     "ar": "الـ Ausbildung تدريب مهني بمرتب شهري، غالبًا من سنتين لـ 3 سنين ونص. فيه نوعين: المزدوجة (duale Ausbildung) وفيها بتشتغل في شركة وبتروح مدرسة مهنية (Berufsschule) يوم أو اتنين في الأسبوع، والمدرسية (schulische Ausbildung) زي التمريض ومهن كتير في الصحة. لكل مهنة مزدوجة منهج رسمي اسمه Ausbildungsordnung بيحدد هتتعلم إيه في كل سنة، وتقدر تقراه على موقع BIBB. وعلى BERUFENET بتلاقي وصف كل مهنة والمرتب والمهارات المطلوبة. أغلب الشركات عايزة B1 على الأقل، والمهن اللي فيها كلام كتير مع الناس (تمريض، فنادق، بيع) بتحتاج B2 بعد كده.",
@@ -960,16 +1239,18 @@
      "handwerk.de",
      "https://www.handwerk.de/"
     ]
-   ]
+   ],
+   "phase": "before",
+   "img": "schule"
   },
   {
    "id": "jobads",
    "icon": "briefcase",
    "level": "B1",
    "t": {
-    "ar": "11. إزاي تقرا إعلان وظيفة ألماني",
-    "en": "11. How to read a German job ad",
-    "de": "11. Stellenanzeigen verstehen"
+    "ar": "إزاي تقرا إعلان وظيفة ألماني",
+    "en": "How to read a German job ad",
+    "de": "Stellenanzeigen verstehen"
    },
    "x": {
     "ar": "إعلان الوظيفة الألماني دايمًا بنفس الترتيب: الشركة (Wir sind…) – الوظيفة – المهام (Ihre Aufgaben) – المطلوب منك (Ihr Profil) – اللي هتاخده (Wir bieten) – إزاي تقدّم. (m/w/d) معناها إن الوظيفة للراجل والست والتنوع. Vollzeit دوام كامل، Teilzeit جزئي، unbefristet عقد مفتوح، befristet عقد محدد المدة. ولو مهنتك منظمة (تمريض، طب، تدريس) لازم Anerkennung (معادلة) قبل ما تشتغل بيها؛ اعرف خطواتها على بوابة Anerkennung in Deutschland (فيها عربي). وكارت الفرص (Chancenkarte) بيسمحلك تدوّر على شغل جوه ألمانيا بنظام نقاط، ومحتاج على الأقل A1 ألماني أو B2 إنجليزي.",
@@ -1126,16 +1407,17 @@
      "BMAS – Fachkräfteeinwanderung",
      "https://www.bmas.de/DE/Arbeit/Fachkraeftesicherung-und-Integration/Fachkraefteeinwanderung/fachkraefteeinwanderung.html"
     ]
-   ]
+   ],
+   "phase": "before"
   },
   {
    "id": "free",
    "icon": "notebook",
    "level": "A1–C1",
    "t": {
-    "ar": "12. اتعلم ببلاش من المصادر الألمانية الرسمية",
-    "en": "12. Learn for free with official German resources",
-    "de": "12. Kostenlos lernen mit offiziellen deutschen Angeboten"
+    "ar": "اتعلم ببلاش من المصادر الألمانية الرسمية",
+    "en": "Learn for free with official German resources",
+    "de": "Kostenlos lernen mit offiziellen deutschen Angeboten"
    },
    "x": {
     "ar": "جنب كورسك معانا، فيه مصادر ألمانية رسمية مجانية تكمّل بيها: vhs-Lernportal (بتاع الجامعات الشعبية الألمانية) فيه كورسات A1 لحد C1 وكورسات لغة للشغل والتمريض بتسجيل بإيميل بس. DW بتقدم كورسات ومسلسلات تعليمية كاملة (Nicos Weg، Mission Berlin) وأخبار بطيئة. nachrichtenleicht من راديو ألمانيا بتكتب أخبار الأسبوع بلغة سهلة مع صوت. وموقع دار نشر كتب Begegnungen فيه تمارين أونلاين لكل فصل، وإحنا ربطناها جوه الكتب على المنصة.",
@@ -1203,6 +1485,872 @@
     [
      "Schubert-Verlag – Online-Aufgaben",
      "https://aufgaben.schubert-verlag.de/index.htm"
+    ]
+   ],
+   "phase": "before"
+  },
+  {
+   "id": "week1",
+   "icon": "map-pin",
+   "level": "A2",
+   "t": {
+    "ar": "أول أسبوعين: تسجيل السكن والبنك والسيم",
+    "en": "The first two weeks: registration, bank, SIM",
+    "de": "Die ersten zwei Wochen: Anmeldung, Bank, SIM"
+   },
+   "x": {
+    "ar": "أول ما تسكن لازم تسجّل عنوانك (Anmeldung) في Bürgeramt خلال أسبوعين. محتاج الباسبور وورقة من صاحب السكن (Wohnungsgeberbestätigung). بعد التسجيل بيوصلك رقم الضرايب (Steuer-ID) بالبوسطة، وده محتاجه للشغل. بعدها افتح حساب بنك (Girokonto) واشترِ خط موبايل (بيتفعّل بالباسبور). وقبل ما الفيزا تخلص لازم تطلب الإقامة من Ausländerbehörde – احجز الميعاد بدري.",
+    "en": "As soon as you move in, register your address (Anmeldung) at the Bürgeramt within two weeks. You need your passport and a form from your landlord (Wohnungsgeberbestätigung). After registering, your tax ID (Steuer-ID) arrives by post – you need it for work. Then open a bank account (Girokonto) and get a SIM card (activated with your passport). Before your visa ends you must apply for your residence permit at the Ausländerbehörde – book early."
+   },
+   "words": [
+    [
+     "die Anmeldung",
+     "تسجيل السكن",
+     "registration of address"
+    ],
+    [
+     "das Bürgeramt",
+     "مكتب خدمات المواطنين",
+     "citizens' office"
+    ],
+    [
+     "die Wohnungsgeberbestätigung",
+     "إقرار صاحب السكن",
+     "landlord's confirmation"
+    ],
+    [
+     "die Steuer-ID",
+     "الرقم الضريبي",
+     "tax ID"
+    ],
+    [
+     "das Girokonto",
+     "الحساب الجاري",
+     "current account"
+    ],
+    [
+     "die Ausländerbehörde",
+     "مكتب الأجانب",
+     "immigration office"
+    ],
+    [
+     "die Meldebescheinigung",
+     "شهادة التسجيل",
+     "registration certificate"
+    ]
+   ],
+   "dialog": [
+    [
+     "Sie",
+     "Guten Tag, ich möchte mich anmelden. Ich bin neu in der Stadt.",
+     "صباح الخير، عايز أسجّل سكني. أنا جديد في المدينة."
+    ],
+    [
+     "Bürgeramt",
+     "Haben Sie Ihren Pass und die Wohnungsgeberbestätigung?",
+     "معاك الباسبور وإقرار صاحب السكن؟"
+    ],
+    [
+     "Sie",
+     "Ja. Brauche ich noch etwas?",
+     "أيوه. محتاج حاجة تانية؟"
+    ],
+    [
+     "Bürgeramt",
+     "Nein, das reicht. Hier ist Ihre Meldebescheinigung. Die Steuer-ID kommt per Post.",
+     "لأ، كده كفاية. دي شهادة التسجيل. والرقم الضريبي هيوصلك بالبوسطة."
+    ]
+   ],
+   "check": {
+    "ar": [
+     "حجزت ميعاد Bürgeramt (الحجز أونلاين في أغلب المدن)",
+     "خدت Meldebescheinigung",
+     "وصلني الـ Steuer-ID",
+     "فتحت Girokonto",
+     "عندي خط موبايل",
+     "حجزت ميعاد Ausländerbehörde قبل ما الفيزا تخلص"
+    ],
+    "en": [
+     "Bürgeramt appointment booked (online in most cities)",
+     "Got my Meldebescheinigung",
+     "Steuer-ID arrived",
+     "Girokonto opened",
+     "SIM card active",
+     "Ausländerbehörde appointment booked before the visa ends"
+    ]
+   },
+   "phase": "arrive",
+   "img": "rathaus",
+   "links": []
+  },
+  {
+   "id": "housing",
+   "icon": "map-pin",
+   "level": "A2–B1",
+   "phase": "arrive",
+   "img": "wohnung",
+   "t": {
+    "ar": "السكن: إزاي تلاقي شقة من غير نصب",
+    "en": "Housing: finding a flat without being scammed",
+    "de": "Wohnen: eine Wohnung finden, ohne betrogen zu werden"
+   },
+   "x": {
+    "ar": "في المدن الكبيرة السكن صعب. ابدأ بأوضة في شقة مشتركة (WG) أو سكن مؤقت، ودوّر وانت جوه ألمانيا. الإيجار بيتكتب بطريقتين: Kaltmiete (الإيجار لوحده) و Warmmiete (معاه التدفئة والمصاريف). التأمين (Kaution) بالقانون أقصاه 3 أضعاف الـ Kaltmiete، وممكن تدفعه على 3 دفعات. علشان تسجّل عنوانك محتاج من صاحب الشقة ورقة Wohnungsgeberbestätigung.",
+    "en": "Housing is hard in big cities. Start with a room in a shared flat (WG) or temporary housing and search once you are in Germany. Rent is given in two ways: Kaltmiete (rent only) and Warmmiete (with heating and service charges). By law the deposit (Kaution) is at most three times the Kaltmiete, and you may pay it in three instalments. To register your address you need a Wohnungsgeberbestätigung from the landlord."
+   },
+   "words": [
+    [
+     "die WG (Wohngemeinschaft)",
+     "شقة مشتركة",
+     "shared flat"
+    ],
+    [
+     "die Kaltmiete / die Warmmiete",
+     "الإيجار من غير / مع المصاريف",
+     "rent without / with costs"
+    ],
+    [
+     "die Nebenkosten",
+     "المصاريف الإضافية",
+     "service charges"
+    ],
+    [
+     "die Kaution",
+     "التأمين",
+     "deposit"
+    ],
+    [
+     "der Mietvertrag",
+     "عقد الإيجار",
+     "tenancy agreement"
+    ],
+    [
+     "die Besichtigung",
+     "معاينة الشقة",
+     "viewing"
+    ],
+    [
+     "die Schufa-Auskunft",
+     "شهادة الملاءة المالية",
+     "credit report"
+    ],
+    [
+     "die Wohnungsgeberbestätigung",
+     "إقرار صاحب السكن",
+     "landlord's confirmation"
+    ]
+   ],
+   "dialog": [
+    [
+     "Du",
+     "Guten Tag, ich interessiere mich für das Zimmer in der WG. Ist es noch frei?",
+     "أهلًا، أنا مهتم بالأوضة في الـ WG. لسه فاضية؟"
+    ],
+    [
+     "Vermieterin",
+     "Ja. Die Warmmiete ist 520 Euro, die Kaution zwei Monatsmieten.",
+     "آه. الإيجار شامل 520 يورو، والتأمين إيجار شهرين."
+    ],
+    [
+     "Du",
+     "Kann ich mich mit der Adresse anmelden?",
+     "أقدر أسجّل عنواني على الشقة دي؟"
+    ],
+    [
+     "Vermieterin",
+     "Natürlich, Sie bekommen von mir die Wohnungsgeberbestätigung.",
+     "طبعًا، هديك ورقة Wohnungsgeberbestätigung."
+    ]
+   ],
+   "check": {
+    "ar": [
+     "عرفت الفرق بين Kaltmiete و Warmmiete",
+     "معايا ميزانية للتأمين (لحد 3 إيجارات)",
+     "مدفعتش ولا يورو قبل ما أشوف الشقة وأمضي العقد",
+     "خدت Wohnungsgeberbestätigung"
+    ],
+    "en": [
+     "I know the difference between Kaltmiete and Warmmiete",
+     "I budgeted for the deposit (up to 3 months' rent)",
+     "I paid nothing before seeing the flat and signing the contract",
+     "I have the Wohnungsgeberbestätigung"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "أشهر نصب: «أنا مسافر، حوّل التأمين وهبعتلك المفتاح». متحوّلش فلوس أبدًا قبل ما تشوف الشقة.",
+     "مواقع معروفة: WG-Gesucht و ImmoScout24 و Kleinanzeigen، ودايمًا اتأكد بنفسك."
+    ],
+    "en": [
+     "The classic scam: «I'm abroad, transfer the deposit and I'll post the key.» Never send money before seeing the flat.",
+     "Well-known sites: WG-Gesucht, ImmoScout24, Kleinanzeigen – always check yourself."
+    ]
+   },
+   "links": [
+    [
+     "BGB § 551 – Mietsicherheit (Kaution)",
+     "https://www.gesetze-im-internet.de/bgb/__551.html"
+    ],
+    [
+     "Make it in Germany – Wohnen",
+     "https://www.make-it-in-germany.com/de/leben-in-deutschland/wohnen"
+    ]
+   ]
+  },
+  {
+   "id": "insurance",
+   "icon": "shield-check",
+   "level": "A2",
+   "phase": "arrive",
+   "img": "klinik",
+   "t": {
+    "ar": "التأمين الصحي والتأمينات المهمة",
+    "en": "Health insurance and other important insurance",
+    "de": "Krankenversicherung und wichtige Versicherungen"
+   },
+   "x": {
+    "ar": "التأمين الصحي إجباري لكل واحد في ألمانيا. لو بتشتغل أو بتعمل Ausbildung، بتشترك في التأمين الحكومي (gesetzlich) زي TK و AOK و Barmer، والاشتراك بيتقسم بينك وبين الشركة وبيتخصم من المرتب. الطلاب ليهم سعر مخصوص. بعد ما تشترك بيجيلك كارت التأمين (Gesundheitskarte) وبتروح بيه للدكتور. نصيحة: تأمين المسؤولية (Haftpflicht) رخيص ومهم جدًا. وفيه رسوم الإذاعة (Rundfunkbeitrag) على كل شقة.",
+    "en": "Health insurance is compulsory for everyone in Germany. If you work or do an Ausbildung, you join the statutory insurance (gesetzlich) such as TK, AOK or Barmer; you and your employer share the contribution, which is deducted from your pay. Students have a special rate. You then get the insurance card (Gesundheitskarte) to show at the doctor's. Tip: personal liability insurance (Haftpflicht) is cheap and very useful. And every household pays the broadcasting fee (Rundfunkbeitrag)."
+   },
+   "words": [
+    [
+     "die Krankenkasse",
+     "شركة التأمين الصحي",
+     "health insurance fund"
+    ],
+    [
+     "gesetzlich / privat versichert",
+     "تأمين حكومي / خاص",
+     "statutory / private insurance"
+    ],
+    [
+     "die Gesundheitskarte",
+     "كارت التأمين",
+     "health card"
+    ],
+    [
+     "der Beitrag",
+     "الاشتراك",
+     "contribution"
+    ],
+    [
+     "die Haftpflichtversicherung",
+     "تأمين المسؤولية",
+     "liability insurance"
+    ],
+    [
+     "der Rundfunkbeitrag",
+     "رسوم الإذاعة والتلفزيون",
+     "broadcasting fee"
+    ],
+    [
+     "die Mitgliedsbescheinigung",
+     "شهادة إنك مشترك",
+     "membership certificate"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "اخترت Krankenkasse وخدت Mitgliedsbescheinigung للشغل أو الجامعة",
+     "وصلني كارت التأمين",
+     "عملت Haftpflicht",
+     "سجّلت في Rundfunkbeitrag (أو شريكي في السكن مسجّل)"
+    ],
+    "en": [
+     "Chose a Krankenkasse and got the membership certificate for my employer or university",
+     "Insurance card arrived",
+     "Took out liability insurance",
+     "Registered for the Rundfunkbeitrag (or my flatmate already pays)"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "متاخدش «تأمين سفر» على إنه تأمين صحي دايم: بيكفي لحد ما تبدأ الشغل أو الدراسة بس.",
+     "في الـ WG واحد بس بيدفع رسوم الإذاعة للشقة كلها: قسّموها بينكم."
+    ],
+    "en": [
+     "Travel insurance is not long-term health insurance: it only covers you until you start work or studies.",
+     "In a WG only one person pays the broadcasting fee for the whole flat – share it."
+    ]
+   },
+   "links": [
+    [
+     "Make it in Germany – Krankenversicherung",
+     "https://www.make-it-in-germany.com/de/leben-in-deutschland/versicherungen/krankenversicherung"
+    ],
+    [
+     "Bundesgesundheitsministerium – Krankenversicherung",
+     "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung.html"
+    ],
+    [
+     "Rundfunkbeitrag",
+     "https://www.rundfunkbeitrag.de/"
+    ]
+   ]
+  },
+  {
+   "id": "permit",
+   "icon": "certificate",
+   "level": "A2–B1",
+   "phase": "arrive",
+   "img": "lea",
+   "t": {
+    "ar": "الإقامة: من الفيزا للكارت",
+    "en": "Residence permit: from visa to card",
+    "de": "Aufenthaltstitel: vom Visum zur Karte"
+   },
+   "x": {
+    "ar": "الفيزا الوطنية (D) غالبًا لمدة قصيرة. قبل ما تخلص، لازم تحجز ميعاد في مكتب الأجانب (Ausländerbehörde) في مدينتك علشان تاخد الإقامة، وهي كارت إلكتروني (eAT). المواعيد ساعات بتاخد أسابيع، فاحجز بدري. لو الميعاد بعد ما الفيزا تخلص، قدّم طلبك قبلها، وهتاخد Fiktionsbescheinigung، ودي بتثبت إن إقامتك قانونية لحد ما يردّوا عليك.",
+    "en": "The national visa (D) is usually short. Before it expires you must book an appointment at the foreigners' office (Ausländerbehörde) of your city to get your residence permit, an electronic card (eAT). Appointments can take weeks, so book early. If the appointment is after your visa ends, apply before it ends; you then get a Fiktionsbescheinigung, which keeps your stay legal until the decision."
+   },
+   "words": [
+    [
+     "die Ausländerbehörde",
+     "مكتب الأجانب",
+     "foreigners' office"
+    ],
+    [
+     "der Aufenthaltstitel",
+     "الإقامة",
+     "residence permit"
+    ],
+    [
+     "der elektronische Aufenthaltstitel (eAT)",
+     "كارت الإقامة",
+     "residence card"
+    ],
+    [
+     "die Fiktionsbescheinigung",
+     "ورقة مؤقتة لحد الرد",
+     "provisional certificate"
+    ],
+    [
+     "verlängern",
+     "يجدّد",
+     "to extend"
+    ],
+    [
+     "das biometrische Passfoto",
+     "صورة بيومترية",
+     "biometric photo"
+    ],
+    [
+     "der Termin",
+     "الميعاد",
+     "appointment"
+    ]
+   ],
+   "dialog": [
+    [
+     "Sachbearbeiterin",
+     "Haben Sie alle Unterlagen dabei?",
+     "معاك كل الورق؟"
+    ],
+    [
+     "Du",
+     "Ja: Pass, biometrisches Foto, Meldebescheinigung, Krankenversicherung und meinen Ausbildungsvertrag.",
+     "آه: الباسبور، والصورة البيومترية، وشهادة السكن، والتأمين، وعقد الـ Ausbildung."
+    ],
+    [
+     "Sachbearbeiterin",
+     "Gut. Die Karte ist in etwa vier Wochen fertig. Bis dahin bekommen Sie eine Bescheinigung.",
+     "تمام. الكارت هيخلص في حوالي 4 أسابيع، ولحد كده هتاخد شهادة مؤقتة."
+    ]
+   ],
+   "check": {
+    "ar": [
+     "كتبت ميعاد انتهاء الفيزا في الموبايل",
+     "حجزت ميعاد Ausländerbehörde قبلها بـ 6 أسابيع على الأقل",
+     "جهّزت: الباسبور، والصورة، و Meldebescheinigung، والتأمين، والعقد أو القيد",
+     "خدت الكارت (أو Fiktionsbescheinigung)"
+    ],
+    "en": [
+     "Saved my visa end date in my phone",
+     "Booked the Ausländerbehörde at least 6 weeks before",
+     "Prepared passport, photo, Meldebescheinigung, insurance, contract or enrolment",
+     "Got the card (or a Fiktionsbescheinigung)"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "كل مدينة ليها مكتب أجانب ومواقعهم مختلفة: دوّر على اسم مدينتك + Ausländerbehörde Termin.",
+     "صوّر كل ورقة بتقدّمها، واحتفظ بإيصال إنك قدّمت."
+    ],
+    "en": [
+     "Every city has its own office and website: search for your city + «Ausländerbehörde Termin».",
+     "Photograph every document you hand in and keep the receipt that you applied."
+    ]
+   },
+   "links": [
+    [
+     "BAMF – Aufenthalt",
+     "https://www.bamf.de/DE/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/zuwandererdrittstaaten-node.html"
+    ],
+    [
+     "Make it in Germany – Aufenthaltstitel",
+     "https://www.make-it-in-germany.com/de/visum-aufenthalt/visum/aufenthaltstitel"
+    ]
+   ]
+  },
+  {
+   "id": "work",
+   "icon": "briefcase",
+   "level": "B1",
+   "t": {
+    "ar": "الشغل والسكن والـ CV الألماني",
+    "en": "Jobs, housing and the German CV",
+    "de": "Arbeit, Wohnung und deutscher Lebenslauf"
+   },
+   "x": {
+    "ar": "الـ CV الألماني (Lebenslauf) غالبًا صفحة أو اتنين، مرتب بالتاريخ من الأحدث، ومعاه رسالة تقديم (Anschreiben) قصيرة موجّهة للشركة. دوّر على الشغل على بوابة وكالة العمل الاتحادية وعلى Make it in Germany. والسكن صعب في المدن الكبيرة: ابدأ بـ WG (سكن مشترك) أو سكن مؤقت، واعرف الفرق بين الإيجار البارد (Kaltmiete) والدافي (Warmmiete). وما تحوّلش فلوس لحد قبل ما تشوف الشقة وتمضي عقد.",
+    "en": "A German CV (Lebenslauf) is usually one or two pages, in reverse order, with a short cover letter (Anschreiben) for each company. Look for jobs on the Federal Employment Agency portal and on Make it in Germany. Housing is hard in big cities: start with a shared flat (WG) or temporary housing, and know the difference between Kaltmiete (rent without heating and costs) and Warmmiete. Never send money before you have seen the flat and signed a contract."
+   },
+   "words": [
+    [
+     "die Bewerbung",
+     "التقديم على شغل",
+     "application"
+    ],
+    [
+     "das Anschreiben",
+     "رسالة التقديم",
+     "cover letter"
+    ],
+    [
+     "das Vorstellungsgespräch",
+     "الإنترفيو",
+     "job interview"
+    ],
+    [
+     "die Kaltmiete / Warmmiete",
+     "الإيجار من غير / مع المصاريف",
+     "rent without / with costs"
+    ],
+    [
+     "die Kaution",
+     "التأمين",
+     "deposit"
+    ],
+    [
+     "die WG (Wohngemeinschaft)",
+     "سكن مشترك",
+     "shared flat"
+    ],
+    [
+     "der Mietvertrag",
+     "عقد الإيجار",
+     "rental contract"
+    ]
+   ],
+   "dialog": [
+    [
+     "Firma",
+     "Erzählen Sie etwas über sich.",
+     "احكيلنا عن نفسك."
+    ],
+    [
+     "Sie",
+     "Ich bin Pflegefachkraft und habe fünf Jahre im Krankenhaus in Kairo gearbeitet.",
+     "أنا ممرض/ة وشغلت خمس سنين في مستشفى في القاهرة."
+    ],
+    [
+     "Firma",
+     "Warum möchten Sie in Deutschland arbeiten?",
+     "ليه عايز تشتغل في ألمانيا؟"
+    ],
+    [
+     "Sie",
+     "Ich möchte mich beruflich weiterentwickeln und in einem guten Team arbeiten.",
+     "عايز أطوّر نفسي مهنيًا وأشتغل في فريق كويس."
+    ]
+   ],
+   "check": {
+    "ar": [
+     "كتبت Lebenslauf ألماني بصورة احترافية (اختياري)",
+     "جهّزت Anschreiben أساسي أعدّله لكل شركة",
+     "اتمرّنت على أسئلة الإنترفيو مع الترينر",
+     "عندي سكن أول شهر على الأقل"
+    ],
+    "en": [
+     "German Lebenslauf written (photo optional)",
+     "Basic Anschreiben ready to adapt for each company",
+     "Practised interview questions with my trainer",
+     "Housing for at least the first month"
+    ]
+   },
+   "links": [
+    [
+     "Bundesagentur für Arbeit – Jobsuche",
+     "https://www.arbeitsagentur.de/jobsuche/"
+    ],
+    [
+     "Make it in Germany",
+     "https://www.make-it-in-germany.com/de/"
+    ]
+   ],
+   "phase": "arrive",
+   "img": "hamburg"
+  },
+  {
+   "id": "daily",
+   "icon": "calendar",
+   "level": "A2",
+   "t": {
+    "ar": "الحياة اليومية: المواصلات والدكتور والسوبرماركت",
+    "en": "Daily life: transport, doctor, supermarket",
+    "de": "Alltag: Verkehr, Arzt, Supermarkt"
+   },
+   "x": {
+    "ar": "المواصلات: الـ Deutschlandticket اشتراك شهري لكل المواصلات المحلية والقطارات الإقليمية في ألمانيا كلها (63 يورو في الشهر في 2026، و66,80 من يناير 2027). الدكتور: بتروح الأول لدكتور عام (Hausarzt) بكارت التأمين وبميعاد، وفي الطوارئ 112، ولدكتور الطوارئ بالليل 116117. السوبرماركت: أغلب المحلات قافلة يوم الحد، وزجاجات كتير عليها رهن (Pfand) بيرجعلك. وفيه رسوم إذاعة لكل سكن (Rundfunkbeitrag) حوالي 18 يورو في الشهر.",
+    "en": "Transport: the Deutschlandticket is a monthly pass for all local transport and regional trains in Germany (€63 a month in 2026, €66.80 from January 2027). Doctor: first go to a general practitioner (Hausarzt) with your insurance card and an appointment; emergency 112, out-of-hours doctor 116117. Supermarket: most shops are closed on Sunday, and many bottles have a deposit (Pfand) you get back. Every household pays a broadcasting fee (Rundfunkbeitrag), about €18 a month."
+   },
+   "words": [
+    [
+     "die Monatskarte",
+     "الاشتراك الشهري",
+     "monthly ticket"
+    ],
+    [
+     "umsteigen",
+     "يغيّر (قطر/أتوبيس)",
+     "to change (trains)"
+    ],
+    [
+     "der Hausarzt",
+     "الدكتور العام",
+     "GP"
+    ],
+    [
+     "die Überweisung",
+     "تحويل لدكتور متخصص / تحويل فلوس",
+     "referral / bank transfer"
+    ],
+    [
+     "das Rezept",
+     "الروشتة",
+     "prescription"
+    ],
+    [
+     "das Pfand",
+     "الرهن على الزجاجة",
+     "bottle deposit"
+    ],
+    [
+     "der Feiertag",
+     "إجازة رسمية",
+     "public holiday"
+    ]
+   ],
+   "dialog": [
+    [
+     "Praxis",
+     "Praxis Dr. Weber, guten Tag.",
+     "عيادة دكتور ڤيبر، صباح الخير."
+    ],
+    [
+     "Sie",
+     "Guten Tag, ich brauche einen Termin. Ich habe seit drei Tagen Fieber.",
+     "صباح الخير، محتاج ميعاد. عندي سخونية من تلات أيام."
+    ],
+    [
+     "Praxis",
+     "Können Sie heute um 11 Uhr kommen? Bringen Sie bitte Ihre Versichertenkarte mit.",
+     "تقدر تيجي النهارده الساعة 11؟ هات معاك كارت التأمين لو سمحت."
+    ],
+    [
+     "Sie",
+     "Ja, das passt. Vielen Dank!",
+     "أيوه، مناسب. شكرًا جدًا!"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "اشتركت في Deutschlandticket أو اشتراك مدينتي",
+     "سجّلت عند Hausarzt",
+     "حافظ أرقام الطوارئ: 112 و116117",
+     "عارف مواعيد المحلات والإجازات الرسمية في ولايتي"
+    ],
+    "en": [
+     "Deutschlandticket or city pass bought",
+     "Registered with a Hausarzt",
+     "Emergency numbers saved: 112 and 116117",
+     "I know shop hours and public holidays in my state"
+    ]
+   },
+   "phase": "arrive",
+   "img": "markt",
+   "links": []
+  },
+  {
+   "id": "career",
+   "icon": "chart-line",
+   "level": "B1–C1",
+   "phase": "future",
+   "img": "uni",
+   "t": {
+    "ar": "تطوّر في شغلك",
+    "en": "Growing in your career",
+    "de": "Beruflich weiterkommen"
+   },
+   "x": {
+    "ar": "بعد الـ Ausbildung أو أول شغل، فيه طرق كتير تكبّر بيها مرتبك ومسؤوليتك: تخصّص (Weiterbildung)، أو شهادة Meister أو Techniker، أو دراسة جامعية بعد الـ Ausbildung (ممكن من غير ثانوية عامة ألماني لو عندك خبرة)، أو كورسات لغة للشغل من BAMF لحد C1. وفي التمريض: عناية مركّزة، وعمليات، وإدارة قسم.",
+    "en": "After your Ausbildung or first job there are many ways to grow your pay and responsibility: specialisation (Weiterbildung), a Meister or Techniker qualification, university after an Ausbildung (possible without a German Abitur if you have experience), or BAMF job-language courses up to C1. In nursing: intensive care, theatre, ward management."
+   },
+   "words": [
+    [
+     "die Weiterbildung",
+     "التدريب المتقدّم / التخصّص",
+     "further training"
+    ],
+    [
+     "der Meister / der Techniker",
+     "شهادة المعلّم / الفنّي",
+     "master craftsman / technician"
+    ],
+    [
+     "der Berufssprachkurs",
+     "كورس لغة للشغل",
+     "job-language course"
+    ],
+    [
+     "die Gehaltserhöhung",
+     "زيادة المرتب",
+     "pay rise"
+    ],
+    [
+     "die Beförderung",
+     "الترقية",
+     "promotion"
+    ],
+    [
+     "die Fortbildung",
+     "كورس تدريبي",
+     "training course"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "كتبت هدفي بعد سنتين",
+     "سألت شركتي عن التدريب المتقدّم",
+     "سجّلت في كورس لغة للشغل لو محتاج"
+    ],
+    "en": [
+     "I wrote down my goal for two years from now",
+     "I asked my employer about further training",
+     "I signed up for a job-language course if needed"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "C1 بيفتحلك ترقيات ومرتبات أعلى بكتير، خصوصًا في المهن الطبية.",
+     "شركات كتير بتدفع تمن التدريب: اسأل في اجتماع التقييم السنوي."
+    ],
+    "en": [
+     "C1 opens promotions and much higher pay, especially in medical jobs.",
+     "Many employers pay for training – ask in your annual review."
+    ]
+   },
+   "links": [
+    [
+     "BAMF – Deutsch für den Beruf",
+     "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/DeutschBeruf/deutsch-beruf-node.html"
+    ],
+    [
+     "Aufstiegs-BAföG",
+     "https://www.aufstiegs-bafoeg.de/"
+    ],
+    [
+     "Bundesagentur – Weiterbildung",
+     "https://www.arbeitsagentur.de/karriere-und-weiterbildung"
+    ]
+   ]
+  },
+  {
+   "id": "stay",
+   "icon": "map-pin",
+   "level": "B1",
+   "phase": "future",
+   "img": "hamburg",
+   "t": {
+    "ar": "الإقامة الدايمة (Niederlassungserlaubnis)",
+    "en": "Permanent residence (Niederlassungserlaubnis)",
+    "de": "Die Niederlassungserlaubnis"
+   },
+   "x": {
+    "ar": "الإقامة الدايمة مالهاش ميعاد انتهاء. المدة بتختلف حسب طريقك: لو خلّصت Ausbildung أو جامعة في ألمانيا، بعد سنتين شغل. للعمالة الماهرة عمومًا بعد 3 سنين. للكارت الأزرق بعد 27 شهر، أو 21 شهر لو معاك B1. الشروط الأساسية: شغل، واشتراك في التأمينات الاجتماعية والمعاش طول المدة، ومصاريفك مغطّية، وسكن كفاية، وألماني (غالبًا B1)، ومعرفة بالمجتمع (امتحان «Leben in Deutschland»).",
+    "en": "Permanent residence has no end date. The time depends on your route: after a German Ausbildung or degree, two years of work; for skilled workers in general, three years; with the EU Blue Card, 27 months, or 21 months with B1. Basic conditions: work, pension and social-insurance contributions for that time, secure income, enough living space, German (usually B1) and knowledge of society (the «Leben in Deutschland» test)."
+   },
+   "table": {
+    "head": [
+     "Weg",
+     "ar",
+     "en",
+     "Dauer"
+    ],
+    "rows": [
+     [
+      "Ausbildung/Studium in DE",
+      "بعد Ausbildung أو جامعة في ألمانيا",
+      "after a German Ausbildung or degree",
+      "2 Jahre Arbeit"
+     ],
+     [
+      "Fachkraft (§ 18c)",
+      "عمالة ماهرة",
+      "skilled worker",
+      "3 Jahre"
+     ],
+     [
+      "Blaue Karte EU",
+      "الكارت الأزرق",
+      "EU Blue Card",
+      "27 Monate (mit B1: 21)"
+     ],
+     [
+      "Allgemein (§ 9)",
+      "القاعدة العامة",
+      "general rule",
+      "5 Jahre"
+     ]
+    ]
+   },
+   "words": [
+    [
+     "die Niederlassungserlaubnis",
+     "الإقامة الدايمة",
+     "settlement permit"
+    ],
+    [
+     "unbefristet",
+     "من غير ميعاد انتهاء",
+     "permanent"
+    ],
+    [
+     "die Rentenversicherung",
+     "التأمين على المعاش",
+     "pension insurance"
+    ],
+    [
+     "der Lebensunterhalt",
+     "مصاريف المعيشة",
+     "living costs"
+    ],
+    [
+     "der Test „Leben in Deutschland“",
+     "امتحان الحياة في ألمانيا",
+     "Life in Germany test"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "حسبت إمتى أقدر أقدّم حسب طريقي",
+     "عندي B1 (شهادة)",
+     "نجحت في «Leben in Deutschland»",
+     "جهّزت كشف المعاش (Rentenversicherungsverlauf)"
+    ],
+    "en": [
+     "I worked out when I can apply on my route",
+     "I have a B1 certificate",
+     "Passed «Leben in Deutschland»",
+     "Got my pension record (Rentenversicherungsverlauf)"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "اتمرّن على أسئلة «Leben in Deutschland» من دلوقتي: هي نفسها تقريبًا اللي في امتحان الجنسية."
+    ],
+    "en": [
+     "Start practising the «Leben in Deutschland» questions now – they are almost the same as for citizenship."
+    ]
+   },
+   "links": [
+    [
+     "Make it in Germany – Niederlassungserlaubnis",
+     "https://www.make-it-in-germany.com/de/visum-aufenthalt/dauerhaft-in-deutschland/niederlassungserlaubnis"
+    ],
+    [
+     "BAMF – Abschlussprüfung mit Test „Leben in Deutschland“",
+     "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Integrationskurse/Abschlusspruefung/abschlusspruefung-node.html"
+    ]
+   ]
+  },
+  {
+   "id": "citizen",
+   "icon": "award",
+   "level": "B1",
+   "phase": "future",
+   "img": "reichstag",
+   "t": {
+    "ar": "الجنسية الألمانية",
+    "en": "German citizenship",
+    "de": "Die Einbürgerung"
+   },
+   "x": {
+    "ar": "من 30 أكتوبر 2025 الجنسية بقت بعد 5 سنين إقامة قانونية، والطريق السريع بعد 3 سنين اتلغى. الشروط: ألماني B1، ونجاح في امتحان الجنسية (Einbürgerungstest)، وإنك تصرف على نفسك من غير مساعدات (مع استثناءات)، ومفيش جرايم، وتعترف بالنظام الديمقراطي. ومن يونيو 2024 ألمانيا بتسمح بالجنسية المزدوجة، لكن اسأل مصر كمان عن شروطها للاحتفاظ بالجنسية المصرية. الرسوم حوالي 255 يورو للكبير.",
+    "en": "Since 30 October 2025 citizenship requires 5 years of legal residence; the 3-year fast track was abolished. Conditions: German B1, passing the naturalisation test (Einbürgerungstest), supporting yourself without benefits (with exceptions), no criminal convictions, and commitment to the democratic order. Since June 2024 Germany allows dual citizenship – also check Egypt's rules for keeping Egyptian citizenship. The fee is about €255 for an adult."
+   },
+   "words": [
+    [
+     "die Einbürgerung",
+     "التجنّس",
+     "naturalisation"
+    ],
+    [
+     "die Staatsangehörigkeit",
+     "الجنسية",
+     "citizenship"
+    ],
+    [
+     "der Einbürgerungstest",
+     "امتحان الجنسية",
+     "citizenship test"
+    ],
+    [
+     "die doppelte Staatsangehörigkeit",
+     "الجنسية المزدوجة",
+     "dual citizenship"
+    ],
+    [
+     "das Bekenntnis zur Verfassung",
+     "الاعتراف بالدستور",
+     "commitment to the constitution"
+    ],
+    [
+     "straffrei",
+     "من غير سوابق",
+     "without convictions"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "حسبت إمتى هكمّل 5 سنين",
+     "عندي B1",
+     "نجحت في Einbürgerungstest",
+     "سألت عن الجنسية المصرية (الاحتفاظ بيها)"
+    ],
+    "en": [
+     "I worked out when I reach 5 years",
+     "I have B1",
+     "Passed the Einbürgerungstest",
+     "Checked the rules for keeping Egyptian citizenship"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "القوانين اتغيّرت كذا مرة من 2024 لـ 2025: اتأكد دايمًا من موقع BAMF أو مكتب الجنسية في مدينتك قبل ما تقدّم."
+    ],
+    "en": [
+     "The law changed several times in 2024–2025: always check BAMF or your city's naturalisation office before applying."
+    ]
+   },
+   "links": [
+    [
+     "BAMF – Einbürgerung",
+     "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Einbuergerung/einbuergerung-node.html"
+    ],
+    [
+     "Gesetz: StAG (gesetze-im-internet.de)",
+     "https://www.gesetze-im-internet.de/stag/"
     ]
    ]
   }
@@ -1376,6 +2524,50 @@
    "x": {
     "ar": "كورسات مجانية رسمية، منها ألماني للشغل والتمريض وسواقين النقل.",
     "en": "Free official courses, including German for work, nursing and professional drivers."
+   }
+  }
+ ],
+ "phases": [
+  {
+   "id": "before",
+   "img": "airport",
+   "t": {
+    "ar": "قبل السفر",
+    "en": "Before you travel",
+    "de": "Vor der Reise"
+   },
+   "x": {
+    "ar": "اختار طريقك، وجهّز اللغة والورق والفلوس، وقدّم على الفيزا.",
+    "en": "Choose your route, then prepare the language, the documents and the money, and apply for the visa.",
+    "de": "Weg wählen, Sprache, Unterlagen und Finanzierung vorbereiten, Visum beantragen."
+   }
+  },
+  {
+   "id": "arrive",
+   "img": "tram",
+   "t": {
+    "ar": "بعد الوصول",
+    "en": "After you arrive",
+    "de": "Nach der Ankunft"
+   },
+   "x": {
+    "ar": "أول أسابيع وشهور: السكن، والتسجيل، والبنك، والتأمين، والإقامة، والشغل أو الدراسة، والحياة اليومية.",
+    "en": "The first weeks and months: housing, registration, bank, insurance, residence permit, work or study, and daily life.",
+    "de": "Die ersten Wochen und Monate: Wohnung, Anmeldung, Konto, Versicherung, Aufenthaltstitel, Arbeit oder Studium, Alltag."
+   }
+  },
+  {
+   "id": "future",
+   "img": "reichstag",
+   "t": {
+    "ar": "المستقبل",
+    "en": "The long term",
+    "de": "Die Zukunft"
+   },
+   "x": {
+    "ar": "تطوّر في شغلك، وتاخد إقامة دايمة، وبعدها الجنسية لو حابب.",
+    "en": "Grow in your career, get permanent residence and, if you wish, citizenship.",
+    "de": "Beruflich weiterkommen, Niederlassungserlaubnis, und wenn du willst: Einbürgerung."
    }
   }
  ]
