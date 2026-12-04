@@ -280,7 +280,9 @@
     nav.insertBefore(a, $("#dabeiRev") || $("#dabeiLang") || null);
   }
   function wButton() {
-    var nav = $(".topnav"); if (!nav || $("#dabeiRev")) return;
+    var nav = $(".topnav"), ex = $("#dabeiRev");
+    if (ex) { if (!ex.onclick) { ex.onclick = review; wBadge(); } return; }   // a button already in the page (saved page, re-drawn nav) gets its handler too
+    if (!nav) return;
     var b = document.createElement("button"); b.type = "button"; b.id = "dabeiRev"; b.className = "dabei-rev"; b.onclick = review;
     nav.insertBefore(b, $("#dabeiLang") || null); wBadge();
   }
