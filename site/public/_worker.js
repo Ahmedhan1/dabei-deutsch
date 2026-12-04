@@ -145,7 +145,7 @@ function learnSummary(d) {
   const tests = Object.values(d.test || {}).filter((v) => typeof v === "number");
   const days = Object.keys(d.days || {}).sort();
   let streak = 0; for (let t = Date.now(); (d.days || {})[new Date(t).toISOString().slice(0, 10)] || (streak === 0 && (d.days || {})[new Date(t - 864e5).toISOString().slice(0, 10)]); t -= 864e5) { if ((d.days || {})[new Date(t).toISOString().slice(0, 10)]) streak++; else if (streak) break; if (streak > 400) break; }
-  return { read: n(d.read), tests: tests.length, avg: tests.length ? Math.round(tests.reduce((a, b) => a + b, 0) / tests.length) : null, write: n(d.write), fun: n(d.fun), words: n(d.words), dict: n(d.dict), streak, last: days[days.length - 1] || null };
+  return { read: n(d.read), tests: tests.length, avg: tests.length ? Math.round(tests.reduce((a, b) => a + b, 0) / tests.length) : null, write: n(d.write), fun: n(d.fun), words: n(d.words), dict: n(d.dict), speak: n(d.speak), streak, last: days[days.length - 1] || null };
 }
 async function body(req, max = 200000) { const t = await req.text(); if (t.length > max) throw new Error("too large"); return JSON.parse(t || "{}"); }
 const M = {
@@ -1045,7 +1045,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/learn" && Mth === "POST") {
     let d; try { d = (await body(req, 120000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
-    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "goal"]) if (d[k] != null) keep[k] = d[k];
+    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "goal"]) if (d[k] != null) keep[k] = d[k];
     const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
     await learnTable(DB);
     const t = Date.now();
