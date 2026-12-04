@@ -25,8 +25,10 @@
   // ---------- TTS (generic browser voice, clearly labelled) ----------
   const canTTS = "speechSynthesis" in window;
   function speak(t) {
+    t = t.replace(/\(.*?\)/g, "");
+    if (window.DSpeak) return DSpeak.speak([["N", t]], 0.85);   // natural recorded voice where there is one
     if (!canTTS) return; speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g, "")); u.lang = "de-DE"; u.rate = 0.85;
+    const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = 0.85;
     const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de")); if (v) u.voice = v;
     speechSynthesis.speak(u);
   }
