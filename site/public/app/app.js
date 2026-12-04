@@ -286,11 +286,14 @@
   // never paint over the page you opened after it (that used to leave buttons without a click handler)
   { let q = Promise.resolve(), last = 0;
     for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
-  const go = (v) => { const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws); $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; history.replaceState(null, "", "#" + v); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
+  const go = (v, push = true) => { const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws); $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; history[push ? "pushState" : "replaceState"]({ v }, "", "#" + v); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
   $("#nav").onclick = (e) => { const l = e.target.closest("button[data-l]"); if (l) { if (l.dataset.l !== lang) { fetch("/api/me/profile", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: l.dataset.l }) }).catch(() => {}); I18N.set(l.dataset.l); } return; } const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
-  document.addEventListener("click", (e) => { const b = e.target.closest("[data-lgo]"); if (!b) return; const [v, lv, id] = JSON.parse(b.dataset.lgo);
-    $$("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === v)); V.onclick = null; history.replaceState(null, "", "#" + v); views[v](lv, id).catch((er) => (V.innerHTML = `<div class="card">✗ ${esc(er.message)}</div>`)); window.scrollTo(0, 0); });
+  // pages of the learning area (level / item): the phone's Back button goes back step by step inside the app
+  const lgo = (v, lv, id, push = true) => { const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws);
+    $$("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === v)); V.onclick = null; history[push ? "pushState" : "replaceState"]({ v, lv, id }, "", "#" + v); views[v](lv, id).catch((er) => (V.innerHTML = `<div class="card">✗ ${esc(er.message)}</div>`)); window.scrollTo(0, 0); };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-lgo]"); if (!b) return; e.preventDefault(); const [v, lv, id] = JSON.parse(b.dataset.lgo); lgo(v, lv, id); });
+  window.addEventListener("popstate", (e) => { const st = e.state || { v: location.hash.slice(1) }; if (!views[st.v]) return; if (st.lv != null || st.id != null) lgo(st.v, st.lv, st.id, false); else go(st.v, false); });
   if (!ME.user.complete) {
     const u = ME.user;
     V.innerHTML = `<div class="card" style="max-width:640px;margin:0 auto"><h2 class="mt0">${icon("user-check")} ${X.cpT}</h2><p class="muted">${X.cpX}</p><form method="post" action="#" id="cpf"><div class="grid g2" style="gap:0 12px">
@@ -302,5 +305,5 @@
     return;
   }
   if (new URLSearchParams(location.search).get("verified")) { history.replaceState(null, "", "/app/" + location.hash); setTimeout(() => { const n = document.createElement("div"); n.className = "card"; n.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:999;background:#F1FBF5;border-color:#9ED9B8;font-weight:600"; n.textContent = VX[4]; document.body.appendChild(n); setTimeout(() => n.remove(), 5000); }, 300); }
-  const start = location.hash.slice(1); go(views[start] && tabs.some((t) => t[0] === start) ? start : "home");
+  const start = location.hash.slice(1); go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);
 })();
