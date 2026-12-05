@@ -6,7 +6,7 @@
 <title>لوحة التحكم – dabei Deutsch</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1222"><link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!--/seo-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
@@ -32,7 +32,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 <div id="ui" class="hide">
   <aside class="side"><img src="/assets/logo-dark.svg">
     <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات PDF</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
-    <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
+    <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="shop">🛒 متجر كتب PDF <span class="cnt" id="cShop"></span></button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
     <button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
@@ -114,7 +114,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   }
   const views = {
     async overview() {
-      const o = await api("overview"); $("#cLeads").textContent = o.placements_pending || ""; $("#cQ").textContent = o.questions_new || ""; $("#cSt").textContent = o.students_pending || ""; $("#cQu").textContent = o.queue || ""; $("#cIn").textContent = o.unread || "";
+      const o = await api("overview"); $("#cLeads").textContent = o.placements_pending || ""; $("#cQ").textContent = o.questions_new || ""; $("#cSt").textContent = o.students_pending || ""; $("#cQu").textContent = o.queue || ""; $("#cIn").textContent = o.unread || ""; if ($("#cShop")) $("#cShop").textContent = o.shop_review || "";
       const k = (n, t) => `<div class="kpi"><b>${n}</b>${t}</div>`;
       const RC = { bad: ["#FFF5F6", "#F5C2C9", "⛔"], warn: ["#FFF9E6", "#F2D98A", "⚠️"], info: ["#F3F5FB", "#DCE1EE", "ℹ️"], ok: ["#F1FBF5", "#9ED9B8", "✅"] };
       const ready = (o.ready || []).map((r) => { const c = RC[r.level] || RC.info; return `<div style="background:${c[0]};border:1px solid ${c[1]};border-radius:12px;padding:10px 14px;margin-bottom:8px">${c[2]} ${esc(r.text)}</div>`; }).join("");
@@ -213,7 +213,9 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         ["sales", "support", "trainer"].forEach((k) => S.phones[k] = $$("#ph_" + k + " .phr").map((r) => { const i = r.querySelectorAll("input"); return { label: i[0].value, number: i[1].value.trim(), whatsapp: i[2].checked }; }).filter((p) => p.number));
         S.flash.active = $("#fA").checked; S.flash.label = sL(S.flash.label, $("#fL").value); S.flash.note = sL(S.flash.note, $("#fN").value); S.flash.ends_at = $("#fE").value ? new Date($("#fE").value + ":00+02:00").toISOString() : "";
         S.alerts = { email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#alE").value.trim()) ? $("#alE").value.trim() : "" };
-        S.links = { ...(S.links || {}), books: /^https:\/\/[\w.-]+(\/.*)?$/.test($("#lkB").value.trim()) ? $("#lkB").value.trim() : ((S.links || {}).books || "https://books.dabeideutsch.com/") };
+        const SOCD = { facebook: /^https:\/\/(www\.|m\.)?(facebook\.com|fb\.com)\/[\w.\-\/?=&%]+$/, instagram: /^https:\/\/(www\.)?instagram\.com\/[\w.\-\/]+$/, tiktok: /^https:\/\/(www\.)?tiktok\.com\/@[\w.\-]+\/?$/, youtube: /^https:\/\/(www\.)?youtube\.com\/[\w@.\-\/]+$/ };
+        const soc = {}; for (const k in SOCD) { const v = ($("#sc_" + k) || {}).value; soc[k] = v && SOCD[k].test(v.trim()) ? v.trim() : ""; }
+        S.links = { ...(S.links || {}), ...soc, books: /^https:\/\/[\w.-]+(\/.*)?$/.test($("#lkB").value.trim()) ? $("#lkB").value.trim() : ((S.links || {}).books || "https://books.dabeideutsch.com/") };
         S.currency = sL(S.currency, $("#cur").value); S.wa_buy = sL(S.wa_buy, $("#waB").value); S.wa_ask = sL(S.wa_ask, $("#waA").value);
         S.hero = { title: sL(S.hero.title, $("#hT").value), sub: sL(S.hero.sub, $("#hS").value) };
         const st = $("#st").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]); S.stats = st.map(([n, t], i) => ({ n, t: sL((S.stats[i] || {}).t, t || "") }));
@@ -226,7 +228,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       const draw = (justRead) => { if (justRead) return read(); const f = S.flash || {};
         V.innerHTML = `<h2>نصوص وإعدادات الموقع</h2><div id="lb"></div>
         <div class="card" style="margin-bottom:12px"><b>🔥 العرض / الفلاش سيل</b><div class="row2"><label><input type="checkbox" id="fA"${f.active ? " checked" : ""}> العرض شغال (شريط فوق + عدّاد)</label><div></div><div><label class="f">اسم العرض</label><input class="f" id="fL" value="${esc(gL(f.label))}"></div><div><label class="f">جملة تحت العرض</label><input class="f" id="fN" value="${esc(gL(f.note))}"></div><div><label class="f">ينتهي (توقيت القاهرة) – فاضي = من غير عدّاد</label><input class="f" type="datetime-local" id="fE" value="${toLocal(f.ends_at)}"></div><div><label class="f">العملة</label><input class="f" id="cur" value="${esc(gL(S.currency))}"></div></div></div>
-        <div class="card" style="margin-bottom:12px"><b>🚨 إيميل التنبيهات</b><p class="small muted mt0">لما أي حد من حدود المنصة يوصل 80% بيوصلك إيميل هنا (مرة في اليوم لكل بند).</p><input class="f de" id="alE" type="email" value="${esc((S.alerts || {}).email || "")}" placeholder="you@example.com"></div><div class="card" style="margin-bottom:12px"><b>📚 رابط تطبيق الكتب</b><p class="small muted mt0">اللي بيفتح لما الطالب يدوس «افتح كتبي». لو ربطت books.dabeideutsch.com حطه هنا.</p><input class="f de" id="lkB" value="${esc((S.links || {}).books || "")}" placeholder="https://books.dabeideutsch.com/"></div>${ph("sales", "💳 أرقام المبيعات (زرار الاشتراك بيفتح أول رقم عليه واتساب)")}${ph("support", "🛠️ الدعم الفني")}${ph("trainer", "🧑‍🏫 الترينر")}
+        <div class="card" style="margin-bottom:12px"><b>🚨 إيميل التنبيهات</b><p class="small muted mt0">لما أي حد من حدود المنصة يوصل 80% بيوصلك إيميل هنا (مرة في اليوم لكل بند).</p><input class="f de" id="alE" type="email" value="${esc((S.alerts || {}).email || "")}" placeholder="you@example.com"></div><div class="card" style="margin-bottom:12px"><b>📚 رابط تطبيق الكتب</b><p class="small muted mt0">اللي بيفتح لما الطالب يدوس «افتح كتبي». لو ربطت books.dabeideutsch.com حطه هنا.</p><input class="f de" id="lkB" value="${esc((S.links || {}).books || "")}" placeholder="https://books.dabeideutsch.com/"></div><div class="card" style="margin-bottom:12px"><b>📣 صفحات السوشيال ميديا</b><p class="small muted mt0">اللينكات دي بتظهر في آخر كل صفحة في الموقع («تابعنا»). سيب الخانة فاضية لو مفيش صفحة.</p>${[["facebook","فيسبوك","https://www.facebook.com/dabeideutsch"],["instagram","إنستجرام","https://www.instagram.com/dabeideutsch"],["tiktok","تيك توك","https://www.tiktok.com/@dabeideutsch"],["youtube","يوتيوب","https://www.youtube.com/@dabeideutsch"]].map(([k, n, ph]) => `<label class="small">${n}<input class="f de" id="sc_${k}" value="${esc((S.links || {})[k] || "")}" placeholder="${ph}"></label>`).join("")}</div>${ph("sales", "💳 أرقام المبيعات (زرار الاشتراك بيفتح أول رقم عليه واتساب)")}${ph("support", "🛠️ الدعم الفني")}${ph("trainer", "🧑‍🏫 الترينر")}
         <div class="card" style="margin-bottom:12px"><b>💬 رسايل الواتساب</b><label class="f">رسالة الاشتراك ({package} {price} {name} {level})</label><textarea class="f" rows="3" id="waB">${esc(gL(S.wa_buy))}</textarea><label class="f">رسالة السؤال العام</label><input class="f" id="waA" value="${esc(gL(S.wa_ask))}"></div>
         <div class="card" style="margin-bottom:12px"><b>🏠 الصفحة الرئيسية</b><label class="f">العنوان (الجزء بعد … بيتلوّن)</label><input class="f" id="hT" value="${esc(gL(S.hero.title))}"><label class="f">الوصف</label><textarea class="f" rows="3" id="hS">${esc(gL(S.hero.sub))}</textarea>
           <label class="f">الأرقام (كل سطر: رقم | وصف)</label><textarea class="f" rows="4" id="st">${esc((S.stats || []).map((x) => `${x.n} | ${gL(x.t)}`).join("\n"))}</textarea></div>
@@ -239,7 +241,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       V.onclick = async (e) => { const t = e.target;
         if (t.dataset.addph) $("#ph_" + t.dataset.addph).insertAdjacentHTML("beforeend", phRow());
         if (t.hasAttribute("data-rmph")) t.closest(".phr").remove();
-        if (t.id === "saveS") { read(); const { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial } = S; await api("settings", { method: "PUT", body: { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial } }); $("#sm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
+        if (t.id === "saveS") { read(); const { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts } = S; await api("settings", { method: "PUT", body: { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts } }); $("#sm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
     },
     async ai() {
       const [S, o] = await Promise.all([api("settings"), api("overview")]); const A = S.ai;
@@ -359,7 +361,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         <table class="t" id="stT"><tr><th>الطالب</th><th>الحالة</th><th>الاشتراك</th><th>نشاط</th><th>${isA ? "تفعيل / تعديل" : canAssign ? "الترينر" : ""}</th></tr>${d.students.map((u) => `<tr data-q="${esc((u.name + " " + (u.phone || "") + " " + (u.email || "")).toLowerCase())}"><td><b>${esc(u.name)}</b><br><span class="de small">${esc(u.phone || "")}</span><br><span class="de small muted">${esc(u.email || "")}${u.email ? (u.email_verified ? ' <span title="الإيميل متأكد" style="color:var(--ok)">✓</span>' : ' <span class="small muted">(مش متأكد)</span>') : ""}</span>${u.phone ? `<br><a class="btn wa sm" target="_blank" href="${wa(u.phone, "")}">واتساب</a>` : ""}</td>
           <td>${stl[u.status] || u.status}<br><small>${u.trainer_name ? "🧑‍🏫 " + esc(u.trainer_name) : '<span style="color:var(--red)">⚠️ بدون ترينر</span>'}</small>${u.lic_key ? `<br><small class="de">🔑 ${esc(u.lic_key)}</small>` : ""}</td>
           <td>${u.levels ? `<b class="de">${JSON.parse(u.levels).join(" → ")}</b><br>الحالي: <b class="de">${esc(u.current_level || "")}</b><br><small>${dt(u.start)} → ${dt(u.end)}</small><br><small>${esc(u.package || "")} · ${u.sessions_total} سيشن</small>` : "—"}</td>
-          <td class="small">⭐ ${u.pts} نقطة<br>📝 ${u.subs} واجب<br>${(() => { let l = null; try { l = u.learn ? JSON.parse(u.learn) : null; } catch {} return l ? `<span title="منطقة التعلّم: قراءة / اختبارات (متوسط) / كتابة / فيديوهات / كلمات">📚 ${l.read} نص · ✅ ${l.tests} اختبار${l.avg != null ? ` (${l.avg}%)` : ""} · ✍️ ${l.write} · 🎬 ${l.fun} · 🔤 ${l.words}${l.hear ? ` · 👂 ${l.hear}` : ""}${l.speak ? ` · 🎙 ${l.speak}` : ""}${l.dict ? ` · 🎧 ${l.dict}` : ""}${l.streak ? ` · 🔥 ${l.streak} يوم` : ""}</span><br>` : ""; })()}${u.unread ? `💬 ${u.unread} رسالة جديدة<br>` : ""}آخر دخول: ${u.last_seen ? dt(u.last_seen) : "—"}</td>
+          <td class="small">⭐ ${u.pts} نقطة<br>📝 ${u.subs} واجب<br>${(() => { let l = null; try { l = u.learn ? JSON.parse(u.learn) : null; } catch {} return l ? `<span title="منطقة التعلّم: قراءة / اختبارات (متوسط) / كتابة / فيديوهات / كلمات">📚 ${l.read} نص · ✅ ${l.tests} اختبار${l.avg != null ? ` (${l.avg}%)` : ""} · ✍️ ${l.write} · 🎬 ${l.fun} · 🔤 ${l.words}${l.hear ? ` · 👂 ${l.hear}` : ""}${l.speak ? ` · 🎙 ${l.speak}` : ""}${l.beruf ? ` · 💼 ${l.beruf}` : ""}${l.dict ? ` · 🎧 ${l.dict}` : ""}${l.streak ? ` · 🔥 ${l.streak} يوم` : ""}</span><br>` : ""; })()}${u.unread ? `💬 ${u.unread} رسالة جديدة<br>` : ""}آخر دخول: ${u.last_seen ? dt(u.last_seen) : "—"}</td>
           <td>${isA ? `<details><summary class="btn soft sm">${u.status === "active" ? "تعديل" : "تفعيل"}</summary><div style="margin-top:8px;min-width:260px">
             <div class="small">المستويات:</div>${["A1", "A2", "B1", "B2"].map((l) => `<label class="small" style="margin-inline-end:8px"><input type="checkbox" data-lv="${u.id}" value="${l}"${u.levels && JSON.parse(u.levels).includes(l) ? " checked" : ""}> ${l}</label>`).join("")}
             <div class="row2"><input class="f small" data-pk="${u.id}" placeholder="الباقة" value="${esc(u.package || "")}"><input class="f small" type="number" data-mo="${u.id}" placeholder="شهور" value="3"></div>
@@ -446,6 +448,70 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
         if (t.dataset.asv) { const id = t.dataset.asv; const r = await api("assignments", { method: "POST", body: { id, title: $(`[data-at="${id}"]`).value, task: $(`[data-ak="${id}"]`).value, due_days: +$(`[data-ad="${id}"]`).value, sort: +$(`[data-as="${id}"]`).value, active: $(`[data-aa="${id}"]`).checked } }); if (!r.ok) return notify("✗ " + (r.error || "متحفظش"), false); t.textContent = "اتحفظ ✓"; }
         if (t.id === "nadd") { if ($("#nt").value.trim().length < 2 || $("#nk").value.trim().length < 5) return notify("✗ اكتب عنوان الواجب والمطلوب فيه الأول", false); const r = await api("assignments", { method: "POST", body: { level: lv, title: $("#nt").value, task: $("#nk").value, due_days: +$("#nd").value } }); if (!r.ok) return notify("✗ " + (r.error || "متحفظش"), false); views.assign(lv); } };
     },
+    async shop(focus) {
+      const ST = { review: ["🧾 مستني المراجعة", "#FFF9E6", "#F2D98A"], awaiting_payment: ["⏳ مستني الدفع", "#F3F5FB", "#DCE1EE"], approved: ["✅ متفعّل", "#F1FBF5", "#9ED9B8"], rejected: ["⛔ مرفوض", "#FFF5F6", "#F5C2C9"], cancelled: ["اتلغى", "#F6F6F6", "#DDD"] };
+      const [O, C] = await Promise.all([api("shop/orders" + (focus ? "?id=" + encodeURIComponent(focus) : "")), api("shop/settings")]);
+      const S = C.shop, BK = Object.fromEntries(C.books.map((b) => [b.band, b])), sum = Object.fromEntries((O.summary || []).map((x) => [x.status, x]));
+      const k = (n, t) => `<div class="kpi"><b>${n}</b>${t}</div>`;
+      const pdfs = C.books.filter((b) => b.pdf).length;
+      const warn = [!S.instapay.handle && !S.instapay.phone && !S.instapay.link ? "⚠️ بيانات InstaPay لسه فاضية: العميل هيشوف «ابعت على واتساب» بس. اكتبها تحت في «الدفع»." : "",
+        pdfs < C.books.length ? `⚠️ ملفات الـ PDF المرفوعة: ${pdfs} من ${C.books.length}. الكتب اللي ملفها مش جاهز بتظهر «قريبًا» ومينفعش تتطلب. (بتتبني من GitHub: Actions ← Check and deploy ← pdfs ✓)` : ""].filter(Boolean);
+      const bandsTxt = (l) => l.map((n) => BK[n]?.code || n).join("، ");
+      const row = (o) => { const st = ST[o.status] || [o.status, "#fff", "#ddd"];
+        return `<div class="card" style="margin-bottom:10px;border-color:${st[2]};background:${st[1]}" id="o_${o.id}">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center"><div><b class="de">${o.id}</b> · ${st[0]} · <span class="muted small">${dt(o.created)}</span></div><b style="font-size:20px">${o.total} ج.م</b></div>
+          <div class="row2 small" style="margin-top:8px"><div>👤 <b>${esc(o.name || o.uname || "")}</b><br>📱 <span class="de">${esc(o.phone || o.uphone || "")}</span>${o.email || o.uemail ? `<br>✉️ <span class="de">${esc(o.email || o.uemail)}</span>` : ""}<br>💳 ${o.method === "instapay" ? "InstaPay" : o.method === "wallet" ? "محفظة" : "واتساب"}${o.payer_ref ? ` · مرجع: <b class="de">${esc(o.payer_ref)}</b>` : ""}${o.paid_at ? `<br>🧾 الإيصال اترفع ${dt(o.paid_at)}` : ""}</div>
+            <div>${o.items.map((i) => `• ${esc(i.title)} – ${i.price} ج.م`).join("<br>")}<br><span class="muted">الكتب اللي هتتفتح: ${bandsTxt(o.bands)}</span>${o.note ? `<br>📝 ${esc(o.note)}` : ""}${o.admin_note ? `<br><span class="muted">ملاحظة الإدارة: ${esc(o.admin_note)}</span>` : ""}</div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${o.receipt_key ? `<a class="btn sm navy" href="/api/admin/shop/receipt?id=${o.id}" target="_blank" rel="noopener">🧾 عرض الإيصال</a>` : '<span class="muted small" style="align-self:center">مفيش إيصال مرفوع (ممكن يكون بعته على واتساب)</span>'}
+            ${["review", "awaiting_payment", "rejected"].includes(o.status) ? `<button class="btn sm gold" data-sa="approve" data-id="${o.id}">✓ تأكيد الدفع وتفعيل الكتب</button>` : ""}
+            ${["review", "awaiting_payment"].includes(o.status) ? `<button class="btn sm" data-sa="reject" data-id="${o.id}">رفض</button>` : ""}
+            ${o.status === "approved" && ROLE === "admin" ? `<button class="btn sm" data-sa="revoke" data-id="${o.id}">سحب التفعيل</button>` : ""}
+            ${o.wa_customer ? `<a class="btn sm soft" href="${o.wa_customer}" target="_blank" rel="noopener">💬 واتساب العميل</a>` : ""}</div></div>`; };
+      const books = C.books.map((b) => { const o = S.books[b.band] || {};
+        return `<tr><td class="de"><b>${b.code}</b></td><td class="de small">${esc(b.title)}</td><td>${b.ch}</td><td class="small">${b.pdf ? `✅ ${b.pdf.pages} ص · ${(b.pdf.bytes / 1e6).toFixed(1)} MB` : "⏳ لسه"}</td>
+          <td><input class="f" style="width:90px" type="number" min="1" data-bp="${b.band}" value="${o.price || ""}" placeholder="${S.price_book}"></td><td><label><input type="checkbox" data-ba="${b.band}" ${o.active === false ? "" : "checked"}> معروض</label></td></tr>`; }).join("");
+      const bun = (x, i) => `<div class="pkE" data-bi="${i}"><div class="row3"><div><label class="f">الاسم (عربي)</label><input class="f" data-k="ar" value="${esc(x.name?.ar || "")}"></div><div><label class="f">English</label><input class="f de" data-k="en" value="${esc(x.name?.en || "")}"></div><div><label class="f">Deutsch</label><input class="f de" data-k="de" value="${esc(x.name?.de || "")}"></div></div>
+        <div class="row3"><div><label class="f">السعر (ج.م)</label><input class="f" type="number" min="1" data-k="price" value="${x.price}"></div><div><label class="f">السعر قبل الخصم (اختياري)</label><input class="f" type="number" data-k="old" value="${x.old || ""}"></div><div><label class="f">الكود</label><input class="f de" data-k="id" value="${esc(x.id)}"></div></div>
+        <div class="small" style="margin-top:8px">الكتب: ${C.books.map((b) => `<label style="display:inline-block;margin:2px 6px"><input type="checkbox" data-kb="${b.band}" ${x.bands.includes(b.band) ? "checked" : ""}> <span class="de">${b.code}</span></label>`).join("")}</div>
+        <div style="margin-top:8px"><label><input type="checkbox" data-k="active" ${x.active === false ? "" : "checked"}> معروضة</label> · <label><input type="checkbox" data-k="best" ${x.best ? "checked" : ""}> «الأوفر» (مميزة)</label> · <button class="btn sm" data-bdel="${i}">مسح الباقة</button></div></div>`;
+      V.innerHTML = `<h2>🛒 متجر كتب الـ PDF</h2>
+        <p class="muted">العميل بيختار كتب أو باقات ← يسجّل دخول ← يعمل الطلب ← يدفع InstaPay ويرفع الإيصال (أو يبعته واتساب ومعاه لينك الطلب) ← إنت تراجع هنا وتدوس «تأكيد الدفع وتفعيل الكتب» ← الكتب تظهر له في <a href="/shop/#mine" target="_blank">/shop</a> للتحميل. الـ PDF بس، مش الكتاب التفاعلي.</p>
+        ${warn.map((w) => `<div style="background:#FFF9E6;border:1px solid #F2D98A;border-radius:12px;padding:10px 14px;margin-bottom:8px">${w}</div>`).join("")}
+        <div class="kpis">${k(sum.review?.n || 0, "مستني المراجعة")}${k(sum.awaiting_payment?.n || 0, "مستني الدفع")}${k(sum.approved?.n || 0, "متفعّل")}${k((sum.approved?.t || 0).toLocaleString("ar-EG") + " ج.م", "إجمالي المبيعات المؤكدة")}</div>
+        <div class="langbar" style="margin-top:16px">${[["orders", "الطلبات"], ["prices", "الأسعار والباقات"], ["pay", "الدفع والتواصل"]].map(([k2, n]) => `<button data-stab="${k2}" class="${k2 === "orders" ? "on" : ""}">${n}</button>`).join("")}</div>
+        <div id="st_orders"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${[["", "الكل"], ["review", "مستني المراجعة"], ["awaiting_payment", "مستني الدفع"], ["approved", "متفعّل"], ["rejected", "مرفوض"]].map(([v, n]) => `<button class="btn sm ${v === "" ? "navy" : ""}" data-sf="${v}">${n}</button>`).join("")}${focus ? `<button class="btn sm" data-sf="" >عرض كل الطلبات</button>` : ""}</div>
+          <div id="olist">${O.orders.length ? O.orders.map(row).join("") : '<p class="muted">مفيش طلبات لسه.</p>'}</div></div>
+        <div id="st_prices" class="hide"><div class="card"><div class="row3"><div><label class="f">سعر الكتاب الواحد (ج.م)</label><input class="f" type="number" min="1" id="spb" value="${S.price_book}"></div><div><label class="f">تحميلات لكل كتاب في اليوم</label><input class="f" type="number" min="1" max="50" id="sdl" value="${S.dl_per_day}"></div><div><label class="f">المتجر</label><label style="display:block;margin-top:10px"><input type="checkbox" id="sact" ${S.active === false ? "" : "checked"}> شغال</label></div></div></div>
+          <h3>الكتب</h3><p class="muted small">سيب السعر فاضي عشان يمشي على سعر الكتاب الواحد.</p><table class="t"><tr><th>الكتاب</th><th>العنوان</th><th>فصول</th><th>ملف الـ PDF</th><th>سعر خاص</th><th></th></tr>${books}</table>
+          <h3 style="margin-top:18px">الباقات</h3><div id="bunL">${S.bundles.map(bun).join("")}</div><button class="btn sm" id="bunAdd">+ باقة جديدة</button></div>
+        <div id="st_pay" class="hide"><div class="card"><h3 style="margin-top:0">InstaPay</h3><div class="row2"><div><label class="f">عنوان InstaPay (IPA)</label><input class="f de" id="ih" value="${esc(S.instapay.handle)}" placeholder="name@instapay"></div><div><label class="f">رقم الموبايل/المحفظة المرتبط</label><input class="f de" id="ip" value="${esc(S.instapay.phone)}" placeholder="01xxxxxxxxx"></div></div>
+          <div class="row2"><div><label class="f">لينك الدفع (اختياري، يبدأ بـ https://)</label><input class="f de" id="il" value="${esc(S.instapay.link)}" placeholder="https://ipn.eg/S/..."></div><div><label class="f">اسم صاحب الحساب (بيظهر للعميل عشان يتأكد)</label><input class="f" id="in" value="${esc(S.instapay.name)}"></div></div>
+          <h3>واتساب الطلبات</h3><label class="f">الرقم اللي بتوصله رسايل الطلبات (فاضي = أول رقم مبيعات عليه واتساب)</label><input class="f de" id="sw" value="${esc(S.whatsapp)}" placeholder="01xxxxxxxxx">
+          <h3>ملاحظة تظهر في صفحة المتجر (اختياري)</h3><div class="row3"><input class="f" id="na" value="${esc(S.note?.ar || "")}" placeholder="عربي"><input class="f de" id="ne" value="${esc(S.note?.en || "")}" placeholder="English"><input class="f de" id="nd" value="${esc(S.note?.de || "")}" placeholder="Deutsch"></div></div></div>
+        <div class="save hide" id="ssave"><button class="btn gold" id="ssv">حفظ الأسعار والإعدادات</button><span class="msg" id="ssm"></span></div>`;
+      const collect = () => ({ ...S, active: $("#sact").checked, price_book: +$("#spb").value, dl_per_day: +$("#sdl").value,
+        books: Object.fromEntries(C.books.map((b) => [b.band, { price: +$(`[data-bp="${b.band}"]`).value || null, active: $(`[data-ba="${b.band}"]`).checked }])),
+        bundles: $$("#bunL [data-bi]").map((el) => ({ id: $("[data-k=id]", el).value, price: +$("[data-k=price]", el).value, old: +$("[data-k=old]", el).value || null, active: $("[data-k=active]", el).checked, best: $("[data-k=best]", el).checked,
+          name: { ar: $("[data-k=ar]", el).value, en: $("[data-k=en]", el).value, de: $("[data-k=de]", el).value }, bands: $$("[data-kb]", el).filter((c) => c.checked).map((c) => +c.dataset.kb) })),
+        instapay: { handle: $("#ih").value.trim(), phone: $("#ip").value.trim(), link: $("#il").value.trim(), name: $("#in").value.trim() }, whatsapp: $("#sw").value.trim(), note: { ar: $("#na").value, en: $("#ne").value, de: $("#nd").value } });
+      V.onclick = async (e) => { const t = e.target.closest("button,a"); if (!t) return;
+        if (t.dataset.stab) { $$("[data-stab]").forEach((b) => b.classList.toggle("on", b === t)); ["orders", "prices", "pay"].forEach((x) => $("#st_" + x).classList.toggle("hide", x !== t.dataset.stab)); $("#ssave").classList.toggle("hide", t.dataset.stab === "orders" || ROLE !== "admin"); }
+        if ("sf" in t.dataset) { const r = await api("shop/orders?status=" + t.dataset.sf); $$("[data-sf]").forEach((b) => b.classList.toggle("navy", b === t)); $("#olist").innerHTML = r.orders.length ? r.orders.map(row).join("") : '<p class="muted">مفيش طلبات هنا.</p>'; if (focus) history.replaceState(null, "", "#"); }
+        if (t.dataset.sa) { const id = t.dataset.id, a = t.dataset.sa;
+          let note = "";
+          if (a === "approve" && !(await ask(`تأكيد إن فلوس الطلب ${id} وصلت؟\nالكتب هتتفتح للعميل فورًا للتحميل.`))) return;
+          if (a === "reject") { note = await askText("سبب الرفض (بيظهر للعميل):"); if (note === null) return; }
+          if (a === "revoke") { if (!(await ask("تسحب الكتب من العميل؟ مش هيقدر يحمّلها تاني."))) return; }
+          const r = await api("shop/order", { method: "POST", body: { id, action: a, note } }); if (!r.ok) return notify("✗ " + (r.error || "فشل"), false);
+          notify(a === "approve" ? "✓ اتفعّل. الكتب ظهرت للعميل في صفحة المتجر." : "✓ اتحفظ", true);
+          if (a === "approve" && r.wa_customer && (await ask("تبعت للعميل رسالة واتساب إن طلبه اتفعّل؟"))) window.open(r.wa_customer, "_blank", "noopener");
+          views.shop(focus); }
+        if (t.id === "bunAdd") { $("#bunL").insertAdjacentHTML("beforeend", bun({ id: "K" + Date.now().toString(36).slice(-4), bands: [], price: 100, active: true, name: {} }, $$("#bunL [data-bi]").length)); }
+        if (t.dataset.bdel) { if (await ask("تمسح الباقة دي؟")) t.closest("[data-bi]").remove(); }
+        if (t.id === "ssv") { const r = await api("shop/settings", { method: "PUT", body: { shop: collect() } }); $("#ssm").className = "msg " + (r.ok ? "ok" : "err"); $("#ssm").textContent = r.ok ? "اتحفظ ✓ (بيظهر على الموقع خلال دقيقة)" : r.error || "فشل"; }
+      };
+      if (focus) { const el = $("#o_" + CSS.escape(focus)); if (el) el.scrollIntoView({ block: "center" }); else notify("الطلب " + focus + " مش موجود.", false); }
+    },
     async files() {
       const F = await api("files");
       V.innerHTML = `<h2>ملفات PDF للطلاب</h2><p class="muted">الطالب بيشوف ملفات مستوياته بس، وينزّل كل ملف 5 مرات بالكتير، والملف بيتسمّى باسمه. (الحد الأقصى للملف الواحد 95 MB)</p>
@@ -502,14 +568,18 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   };
   let ROLE = "admin", PERMS = [];
   const CAN = (k) => ROLE === "admin" || PERMS.includes(k);
-  const VIEW_PERM = { overview: "overview", assign: "assign", files: "files", questions: "questions", slots: "slots", packages: "packages", placements: "placements" };
+  const VIEW_PERM = { overview: "overview", assign: "assign", files: "files", questions: "questions", slots: "slots", packages: "packages", placements: "placements", shop: "shop" };
   async function start() {
     $("#ui").classList.remove("hide");
     const w = await api("whoami").catch(() => ({ role: "admin" })); ROLE = w.role || "admin"; PERMS = w.perms || [];
     if (ROLE !== "admin") {
       // a trainer sees their own pages plus the admin pages the admin allowed
       $$(".side button[data-v]").forEach((b) => { const v = b.dataset.v; if (b.hasAttribute("data-admin") ? !(VIEW_PERM[v] && CAN(VIEW_PERM[v])) : (VIEW_PERM[v] && !CAN(VIEW_PERM[v]))) b.remove(); });
+      const ord = (location.hash.match(/order=([A-Z0-9]{4,20})/) || [])[1];
+      if (ord && CAN("shop")) { $$(".side button").forEach((b) => b.classList.toggle("on", b.dataset.v === "shop")); return views.shop(ord).catch(() => {}); }
       $$(".side button").forEach((b) => b.classList.remove("on")); $(".side button[data-v=queue]").classList.add("on"); return views.queue().catch(() => {}); }
+    const ord = (location.hash.match(/order=([A-Z0-9]{4,20})/) || [])[1];
+    if (ord && CAN("shop")) { $$(".side button").forEach((b) => b.classList.toggle("on", b.dataset.v === "shop")); return views.shop(ord).catch(() => {}); }
     views.overview().catch(() => {});
   }
   // one page at a time: views load in order and only the last one asked for is shown, so a slow page can

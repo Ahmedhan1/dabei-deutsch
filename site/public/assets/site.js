@@ -41,19 +41,26 @@ window.DD = (() => {
   const cur = (c) => L(c.currency) || "EGP";
 
   function header(active) {
-    const links = [["/#features", "nav_features"], ["/#tour", "nav_tour"], ["/#levels", "nav_levels"], ["/#packages", "nav_packages"], ["/test/", "nav_test"], ["/contact", "nav_contact"]];
+    const links = [["/#features", "nav_features"], ["/#tour", "nav_tour"], ["/#levels", "nav_levels"], ["/#packages", "nav_packages"], ["/test/", "nav_test"], ["/shop/", "nav_shop"], ["/contact", "nav_contact"]];
     const names = { ar: "العربية", en: "English", de: "Deutsch" };
     return `<div class="flash hide" id="flash"></div><header class="top"><div class="wrap"><a class="logo" href="/" aria-label="dabei Deutsch"><img src="/assets/logo.svg" alt="dabei Deutsch" width="190" height="42"></a>
       <nav id="mainnav">${links.map(([h, k]) => `<a href="${h}"${active === h ? ' class="on"' : ""}>${t(k)}</a>`).join("")}</nav>
       <div class="end"><div class="langsw" id="langsw"><button type="button" aria-label="${lang.toUpperCase()} – Language">${icon("world")}<span>${lang.toUpperCase()}</span></button><ul>${I18N.langs.map((l) => `<li><a href="#" data-l="${l}"${l === lang ? ' class="on"' : ""}>${names[l]}</a></li>`).join("")}</ul></div>
       <a class="btn soft sm" href="/app/" aria-label="${t("nav_login")}">${icon("user-check")}<span class="hide-sm">${t("nav_login")}</span></a><a class="btn gold sm cta" href="/test/">${t("cta_trial")}</a><button class="burger" aria-label="Menu" onclick="document.getElementById('mainnav').classList.toggle('open')">${icon("menu-2")}</button></div></div></header>`;
   }
+  // social pages from the admin (links.facebook …); only https links to these sites are shown
+  function soc(c) {
+    const L0 = c.links || {}, ok = { facebook: /^https:\/\/(www\.|m\.)?(facebook|fb)\.com\//, instagram: /^https:\/\/(www\.)?instagram\.com\//, tiktok: /^https:\/\/(www\.)?tiktok\.com\/@/, youtube: /^https:\/\/(www\.)?youtube\.com\// };
+    const N = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
+    const a = Object.keys(ok).filter((k) => typeof L0[k] === "string" && ok[k].test(L0[k])).map((k) => `<a class="de" href="${esc(L0[k])}" target="_blank" rel="noopener me">${N[k]}</a>`);
+    return a.length ? `<p class="fh" style="margin-top:14px">${t("f_follow")}</p>` + a.join("") : "";
+  }
   function footer(c) {
     const ph = (list) => (list || []).map((p) => `<a class="de" href="${p.whatsapp ? wa(p.number, L(c.wa_ask)) : "tel:" + esc(p.number)}" target="_blank" rel="noopener">${esc(p.number)}</a>`).join("");
     return `<footer><div class="wrap"><div class="cols"><div><img src="/assets/logo-dark.svg" alt="dabei Deutsch"><p>${t("footer_tag")}</p></div>
-      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a></div>
+      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a></div>
       <div><p class="fh">${t("g_sales")}</p>${ph(c.phones?.sales)}<p class="fh" style="margin-top:14px">${t("g_trainer")}</p>${ph(c.phones?.trainer)}</div>
-      <div><p class="fh">${t("g_support")}</p>${ph(c.phones?.support)}<p class="fh" style="margin-top:14px">${t("f_help")}</p><a href="/contact">${t("nav_contact")}</a><a href="/privacy">Privacy · الخصوصية</a></div></div>
+      <div><p class="fh">${t("g_support")}</p>${ph(c.phones?.support)}<p class="fh" style="margin-top:14px">${t("f_help")}</p><a href="/contact">${t("nav_contact")}</a><a href="/privacy">Privacy · الخصوصية</a>${soc(c)}</div></div>
       <div class="bottom"><span>© ${new Date().getFullYear()} dabei Deutsch · ${t("rights")}</span><span class="de">Ich bin dabei.</span></div></div></footer>
       <a class="fab" href="${wa(salesNumber(c), L(c.wa_ask))}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("brand-whatsapp")}</a>`;
   }

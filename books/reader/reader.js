@@ -8,7 +8,7 @@
    - Weiter / Zurück bar under every chapter tab: next tab, next chapter, next book
    - YouGlish link on every word (opens youglish.com in a new tab: real people saying the word)
    - Grammatik-Kompass link on every grammar box (the level's grammar in exam order, with every chapter that uses it)
-   - my word bank: ☆ on every word, 🧠 review with spaced repetition (listen, speak, YouGlish, DWDS), export for Anki;
+   - my word bank: ☆ on every word, review with spaced repetition (listen, speak, YouGlish, DWDS), export for Anki;
      synced per licence across all books and devices (/api/words)
    Everything is optional: if the extra file is missing the book works exactly as before. */
 (function () {
@@ -154,7 +154,7 @@
         stream.getTracks().forEach(function (x) { x.stop(); }); c.stream = null;
         if (c.url) URL.revokeObjectURL(c.url);
         c.blob = new Blob(parts, { type: r.mimeType || "audio/webm" }); c.url = URL.createObjectURL(c.blob);
-        btn.textContent = "🎙 " + t("rec"); btn.classList.remove("on"); status(c);
+        btn.textContent = "" + t("rec"); btn.classList.remove("on"); status(c);
       };
       r.start(); btn.textContent = "■ " + t("stop"); btn.classList.add("on"); status(c, t("recOn"));
       if (c.a != null && c.b != null) { c.loop = false; c.p.seekTo(c.a, true); c.p.playVideo(); c.until = c.b + 0.6; c.after = function () { if (r.state === "recording") r.stop(); }; }
@@ -163,11 +163,11 @@
   }
   function videoBox(list, topic) {
     var d = document.createElement("div"); d.className = "dabei-vid"; d.dataset.topic = topic;
-    d.innerHTML = '<div class="dv-h"><b>🎬 ' + esc(t("vids")) + "</b>" + (list.length > 1 ? '<span class="dv-tabs" role="tablist">' + list.map(function (v, i) { return '<button type="button" role="tab" data-i="' + i + '" aria-selected="' + (i ? "false" : "true") + '">' + (i + 1) + " · " + esc(v.c) + (v.d ? " · " + esc(v.d) : "") + "</button>"; }).join("") + "</span>" : "") + "</div>" +
+    d.innerHTML = '<div class="dv-h"><b>' + esc(t("vids")) + "</b>" + (list.length > 1 ? '<span class="dv-tabs" role="tablist">' + list.map(function (v, i) { return '<button type="button" role="tab" data-i="' + i + '" aria-selected="' + (i ? "false" : "true") + '">' + (i + 1) + " · " + esc(v.c) + (v.d ? " · " + esc(v.d) : "") + "</button>"; }).join("") + "</span>" : "") + "</div>" +
       '<div class="dv-stage"></div>' +
       '<div class="dv-tools" hidden><span class="dv-sp" role="group" aria-label="' + esc(t("speed")) + '">' + [0.5, 0.75, 1, 1.25].map(function (r) { return '<button type="button" data-act="rate" data-r="' + r + '">' + r + "×</button>"; }).join("") + "</span>" +
       '<button type="button" data-act="back" title="' + esc(t("back5")) + '">⟲ 5s</button><button type="button" data-act="a" title="' + esc(t("a")) + '">A</button><button type="button" data-act="b" title="' + esc(t("b")) + '">B</button><button type="button" data-act="loop" title="' + esc(t("loop")) + '">🔁</button>' +
-      '<button type="button" data-act="rec" class="dv-rec">🎙 ' + esc(t("rec")) + '</button><button type="button" data-act="me" disabled>▶ ' + esc(t("me")) + '</button><button type="button" data-act="cmp" disabled>⇄ ' + esc(t("cmp")) + '</button><span class="dv-st" role="status" aria-live="polite"></span>' +
+      '<button type="button" data-act="rec" class="dv-rec">' + esc(t("rec")) + '</button><button type="button" data-act="me" disabled>▶ ' + esc(t("me")) + '</button><button type="button" data-act="cmp" disabled>⇄ ' + esc(t("cmp")) + '</button><span class="dv-st" role="status" aria-live="polite"></span>' +
       '<p class="dv-help">' + esc(t("recNote")) + "</p></div>" +
       '<p class="dv-cc">CC · ' + esc(t("cc")) + ' <span class="dv-by"></span></p>';
     var sel = 0;
@@ -191,7 +191,7 @@
     if (h.tab === "words") $$(".vcard", body).forEach(function (c, j) {
       var v = ch.vocabulary[j]; if (!v || $(".dabei-yg", c)) return;
       var a = document.createElement("a"); a.className = "btn sm sec dabei-yg"; a.target = "_blank"; a.rel = "noopener"; a.title = t("yg"); a.setAttribute("aria-label", t("yg") + ": " + v.de);
-      a.href = "https://youglish.com/pronounce/" + encodeURIComponent(String(v.de).replace(/^(sich|der|die|das)\s+/i, "").split(/[ ,/(]/)[0]) + "/german"; a.textContent = "🎧 YouGlish";
+      a.href = "https://youglish.com/pronounce/" + encodeURIComponent(String(v.de).replace(/^(sich|der|die|das)\s+/i, "").split(/[ ,/(]/)[0]) + "/german"; a.textContent = "YouGlish";
       var acts = $(".acts", c); (acts || c).appendChild(a);
     });
     // grammar: short-explanation note, compass link, native-speaker videos (once per topic and chapter)
@@ -204,11 +204,11 @@
         if (!topic) return;
         if (!$(".dabei-kp", box)) {
           var a = document.createElement("a"); a.className = "dabei-kp"; a.href = "/kompass/" + LEVEL.toLowerCase() + "?lang=" + lang + "#" + topic; a.target = "_blank"; a.rel = "noopener";
-          a.textContent = "🧭 " + t("kompass"); inner.appendChild(a);
+          a.textContent = "" + t("kompass"); inner.appendChild(a);
         }
         var list = X.vids && X.vids[topic];
         if (!list || !list.length) return;
-        if (seen[topic]) { if (!$(".dabei-vid,.dabei-vsame", box)) { var s = document.createElement("p"); s.className = "dabei-vsame"; s.textContent = "🎬 " + t("vidSame"); inner.appendChild(s); } return; }
+        if (seen[topic]) { if (!$(".dabei-vid,.dabei-vsame", box)) { var s = document.createElement("p"); s.className = "dabei-vsame"; s.textContent = "" + t("vidSame"); inner.appendChild(s); } return; }
         seen[topic] = 1;
         if (!$(".dabei-vid", box)) inner.appendChild(videoBox(list, topic));
       });
@@ -219,8 +219,8 @@
       var nxt, oi = ORDER.indexOf(NO);
       if (ti < TABS.length - 1) nxt = { href: "#k" + ch.kap + "/" + TABS[ti + 1], txt: t("next") + ": " + TABN[TABS[ti + 1]] + " →" };
       else if (i < B.chapters.length - 1) nxt = { href: "#k" + B.chapters[i + 1].kap + "/start", txt: t("nextCh") + " " + B.chapters[i + 1].kap + ": " + B.chapters[i + 1].title_de + " →" };
-      else if (oi >= 0 && oi < ORDER.length - 1) nxt = { href: bookHref(ORDER[oi + 1]), txt: "🎉 " + t("done") + " " + t("nextBook") + " →", ext: true };
-      else nxt = { href: "/", txt: "🎉 " + t("done") + " ⌂ " + t("lib"), ext: true };
+      else if (oi >= 0 && oi < ORDER.length - 1) nxt = { href: bookHref(ORDER[oi + 1]), txt: "" + t("done") + " " + t("nextBook") + " →", ext: true };
+      else nxt = { href: "/", txt: "" + t("done") + " ⌂ " + t("lib"), ext: true };
       var bar = document.createElement("nav"); bar.className = "dabei-next"; bar.setAttribute("aria-label", "Kapitel-Navigation");
       bar.innerHTML = (prev ? '<a class="btn sec" href="' + prev.href + '">' + esc(prev.txt) + "</a>" : "<span></span>") +
         '<span class="dabei-dots" aria-hidden="true">' + TABS.map(function (x, k) { return '<i class="' + (k === ti ? "on" : k < ti ? "past" : "") + '"></i>'; }).join("") + "</span>" +
@@ -268,17 +268,22 @@
   function wShown(o) { return (o.art ? o.art + " " : "") + o.de; }
   function wBadge() {
     var b = $("#dabeiRev"); if (!b) return;
-    var n = dueList().length; b.innerHTML = "🧠 <span>" + esc(wt("review")) + "</span>" + (n ? " <b>" + n + "</b>" : "");
+    var n = dueList().length; b.innerHTML = "<span>" + esc(wt("review")) + "</span>" + (n ? " <b>" + n + "</b>" : "");
     b.title = wt("title") + " · " + live().length + " " + wt("total") + (n ? " · " + n + " " + wt("due") : "");
   }
   // Kursbuch: the licensed course book pages of this band (shown when the band has some)
   function kbButton() {
     var nav = $(".topnav"); if (!nav || !X || !X.kb || $("#dabeiKb")) return;
     var a = document.createElement("a"); a.id = "dabeiKb"; a.className = "dabei-rev dabei-kb"; a.href = "/band" + NO + "/kursbuch";
-    a.textContent = "📘 " + ({ en: "Course book", ar: "كتاب الكورس", de: "Kursbuch" }[lang] || "Course book");
-    a.title = X.kb + " " + ({ en: "units", ar: "وحدة", de: "Einheiten" }[lang] || "units");
+    // a separate book of its own publisher (Schubert-Verlag), not part of the Easy German book: say which one
+    var kbT = NO <= 5 ? "Begegnungen A1+" : NO <= 11 ? "Begegnungen A2+" : NO <= 16 ? "Erkundungen B2" : "Begegnungen B1+";
+    a.textContent = "" + kbT;
+    a.dir = "ltr";
+    a.title = kbT + " (Schubert-Verlag) · " + X.kb + " " + ({ en: "units", ar: "وحدة", de: "Einheiten" }[lang] || "units");
     nav.insertBefore(a, $("#dabeiRev") || $("#dabeiLang") || null);
   }
+  // one delegated handler: the review opens from whatever #dabeiRev is in the page now (a nav re-drawn after load included)
+  document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("#dabeiRev"); if (b && !b.onclick) review(); });
   function wButton() {
     var nav = $(".topnav"), ex = $("#dabeiRev");
     if (ex) { if (!ex.onclick) { ex.onclick = review; wBadge(); } return; }   // a button already in the page (saved page, re-drawn nav) gets its handler too
@@ -297,11 +302,11 @@
   function listen(o, out) {
     var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
     var r = new R(); r.lang = "de-DE"; r.maxAlternatives = 5; r.interimResults = false;
-    out.textContent = "🎙 …";
+    out.textContent = "…";
     r.onresult = function (e) {
       var alts = Array.prototype.slice.call(e.results[0]).map(function (a) { return a.transcript; }), want = norm(o.de).split(/[ ,/(]/)[0];
       var hit = alts.some(function (a) { return norm(a).split(" ").indexOf(want) >= 0 || norm(a) === norm(o.de); });
-      out.textContent = (hit ? "✅ " + wt("ok") : "🔁 " + wt("notQuite")) + " · " + wt("heard") + ": „" + alts[0] + "“";
+      out.textContent = (hit ? "✓ " + wt("ok") : "🔁 " + wt("notQuite")) + " · " + wt("heard") + ": „" + alts[0] + "“";
       if (!hit) speak(o.de);
     };
     r.onerror = function () { out.textContent = ""; };
@@ -322,7 +327,7 @@
   function review() {
     if ($("#dabeiReview")) return;
     var d = document.createElement("div"); d.id = "dabeiReview"; d.className = "dabei-rv"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", wt("title"));
-    d.innerHTML = '<div class="rv-box"><div class="rv-h"><b>🧠 ' + esc(wt("title")) + '</b><span class="rv-stat"></span><button type="button" class="rv-x" aria-label="' + esc(wt("close")) + '">✕</button></div><div class="rv-body"></div>' +
+    d.innerHTML = '<div class="rv-box"><div class="rv-h"><b>' + esc(wt("title")) + '</b><span class="rv-stat"></span><button type="button" class="rv-x" aria-label="' + esc(wt("close")) + '">✕</button></div><div class="rv-body"></div>' +
       '<div class="rv-f"><button type="button" class="rv-anki">⬇ ' + esc(wt("anki")) + '</button><small>' + esc(wt("keys")) + "</small></div></div>";
     document.body.appendChild(d);
     var body = $(".rv-body", d), q = dueList(), cur2 = null, shown = false, prevFocus = document.activeElement;
@@ -335,8 +340,8 @@
       var mean = lang === "ar" ? (o.ar || o.en) : o.en;
       body.innerHTML = '<div class="rv-card"><p class="rv-src">' + esc(wt("from")) + " " + esc(LBL[o.b] || "Band " + o.b) + " · Kap. " + esc(o.k) + "</p>" +
         '<p class="rv-de" lang="de">' + esc(wShown(o)) + (o.pl ? ' <small>(Pl. ' + esc(o.pl) + ")</small>" : "") + "</p>" +
-        '<div class="rv-tools"><button type="button" data-a="hear">🔊</button>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" data-a="say">🎙 ' + esc(wt("say")) + "</button>" : "") +
-        '<a href="https://youglish.com/pronounce/' + encodeURIComponent(word) + '/german" target="_blank" rel="noopener">🎧 YouGlish</a><a href="https://www.dwds.de/wb/' + encodeURIComponent(word) + '" target="_blank" rel="noopener">📖 ' + esc(wt("dict")) + "</a></div>" +
+        '<div class="rv-tools"><button type="button" data-a="hear">🔊</button>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" data-a="say">' + esc(wt("say")) + "</button>" : "") +
+        '<a href="https://youglish.com/pronounce/' + encodeURIComponent(word) + '/german" target="_blank" rel="noopener">YouGlish</a><a href="https://www.dwds.de/wb/' + encodeURIComponent(word) + '" target="_blank" rel="noopener">📖 ' + esc(wt("dict")) + "</a></div>" +
         '<p class="rv-said" role="status" aria-live="polite"></p>' +
         '<div class="rv-back" hidden><p class="rv-m"' + (lang === "ar" && o.ar ? ' dir="rtl" lang="ar"' : "") + ">" + esc(mean) + "</p>" + (o.ex ? '<p class="rv-ex" lang="de">„' + esc(o.ex) + "“</p>" : "") + "</div>" +
         '<div class="rv-act"><button type="button" class="btn rv-show">' + esc(wt("show")) + "</button></div>" +
@@ -375,7 +380,7 @@
     });
     if (!$(".dabei-wbar", body) && ch.vocabulary && ch.vocabulary.length) {
       var bar = document.createElement("div"); bar.className = "dabei-wbar";
-      bar.innerHTML = '<button type="button" class="btn sm sec" data-a="all">★ ' + esc(wt("saveAll")) + '</button><button type="button" class="btn sm" data-a="rev">🧠 ' + esc(wt("review")) + "</button>";
+      bar.innerHTML = '<button type="button" class="btn sm sec" data-a="all">★ ' + esc(wt("saveAll")) + '</button><button type="button" class="btn sm" data-a="rev">' + esc(wt("review")) + "</button>";
       $("[data-a=all]", bar).onclick = function () { ch.vocabulary.forEach(function (v) { wAdd(ch, v); }); wStore(true); wDecorate(ch, body); };
       $("[data-a=rev]", bar).onclick = review;
       var first = $(".vcard", body); if (first && first.parentNode) first.parentNode.insertBefore(bar, first); else body.insertBefore(bar, body.firstChild);

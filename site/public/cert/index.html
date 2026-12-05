@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Zertifikat – dabei Deutsch</title><link rel="icon" href="/assets/icon.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Zertifikat – dabei Deutsch</title><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#E3E7EE;font-family:Inter,sans-serif;color:#141B2D}
@@ -55,7 +55,7 @@
 (async () => {
   const q = new URLSearchParams(location.search), id = q.get("id") || "";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const r = await fetch("/api/cert?id=" + encodeURIComponent(id)).then((x) => x.json()).catch(() => ({}));
+  const r = id ? await fetch("/api/cert?id=" + encodeURIComponent(id)).then((x) => x.json()).catch(() => ({})) : {};   // no ID: nothing to ask the server
   const root = document.getElementById("root"), vurl = `${window.DD_SITE || "https://dabeideutsch.com"}/verify/?id=${encodeURIComponent(id)}`;
   if (!r.ok) { root.innerHTML = `<div class="err"><h2>Zertifikat nicht gefunden · Certificate not found</h2><p>ID: ${esc(id)}</p></div>`; return; }
   const c = r.cert, sig = r.signature || {}, d = c.detail || {}, pts = d.points || null;
