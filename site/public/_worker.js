@@ -371,6 +371,7 @@ const PERMS = {
   questions: "أسئلة الزوار",
   slots: "مواعيد مكالمة التعارف والحجوزات",
   packages: "الباقات والأسعار",
+  shop: "متجر كتب الـ PDF: مراجعة الطلبات والإيصالات وتفعيلها",
   overview: "نظرة عامة والإحصائيات",
 };
 const DEFAULT_PERMS = ["placements"];
@@ -409,6 +410,7 @@ async function api(req, env, ctx, p) {
     return js(await o.text() + `\nwindow.TRIAL_UNTIL=${t.exp};\n`, { ...H, ...extra });
   }
 
+  if (p.startsWith("/api/shop/")) return shopApi(req, env, p);
   if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, env, p, ctx);
 
   // errors seen in visitors' browsers (site.js reports them); kept: the last 100
@@ -557,6 +559,7 @@ async function api(req, env, ctx, p) {
     const staff = await adminSession(env, req);
     if (!staff) return json({ ok: false, error: "login" }, 401);
     const DB = env.DB;
+    if (p.startsWith("/api/admin/shop/")) return staff.can("shop") ? adminShop(req, env, p, staff) : json({ ok: false, error: "متجر الـ PDF محتاج صلاحية من الأدمن." }, 403);
     const extra = await staffApi(req, env, p, staff); if (extra) return extra;
     const ROUTE_PERM = { overview: "overview", capacity: "overview", "client-errors": "overview", questions: "questions", slots: "slots", leads: "slots", packages: "packages" };
     if (staff.role !== "admin" && p !== "/api/admin/logout" && !staff.can(ROUTE_PERM[p.slice(11)] || "-")) return json({ ok: false, error: "مش مسموحلك بالصفحة دي. اطلب الصلاحية من الأدمن." }, 403);
@@ -577,6 +580,7 @@ async function api(req, env, ctx, p) {
         leads_7d: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", week)).n, leads_new: (await q("SELECT COUNT(*) n FROM leads WHERE status = 'new'")).n,
         won: (await q("SELECT COUNT(DISTINCT e.user_id) n FROM enrollments e JOIN users u ON u.id = e.user_id WHERE e.status = 'active' AND u.role = 'student'")).n, trials_active: (await q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now())).n,
         questions_new: (await q("SELECT COUNT(*) n FROM questions WHERE status = 'new'")).n,
+        shop_review: await shopTables(DB).then(() => q("SELECT COUNT(*) n FROM shop_orders WHERE status = 'review'")).then((r) => r.n).catch(() => 0),
         bookings_next: (await q("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE s.starts_at > ?1 AND b.status = 'booked'", now())).n,
         ai_today: ((await q("SELECT n FROM hits WHERE k = ?1", "ai:" + today)) || { n: 0 }).n,
         ready: await readiness(env),
@@ -859,6 +863,10 @@ async function readiness(env) {
   if (!trainers) out.push({ level: "bad", text: "مفيش ولا ترينر متسجل. باقات «Pro + Trainer» والسيشنز وتصحيح الترينر بتعتمد عليه: ضيف ترينر من «الترينرز» قبل ما تبيعها." });
   const noTrainer = await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active' AND (trainer_id IS NULL OR trainer_id NOT IN (SELECT id FROM users WHERE role = 'trainer' AND status = 'active'))");
   if (noTrainer) out.push({ level: "warn", text: `${noTrainer} طالب مفعّل من غير ترينر. اختار لهم ترينر من «الطلاب».` });
+  { const S = await shopSettings(env);
+    if (S.active !== false && !S.instapay.handle && !S.instapay.phone && !S.instapay.link) out.push({ level: "warn", text: "متجر كتب الـ PDF: بيانات InstaPay لسه فاضية، فالعميل هيدفع عن طريق واتساب بس. اكتبها من «متجر كتب PDF ← الدفع والتواصل»." });
+    const pend = await shopTables(DB).then(() => q("SELECT COUNT(*) n FROM shop_orders WHERE status = 'review'")).catch(() => 0);
+    if (pend) out.push({ level: "warn", text: `${pend} طلب كتب PDF مستني مراجعة الإيصال والتفعيل (من «متجر كتب PDF»).` }); }
   if (!(s.signature || {}).img) out.push({ level: "bad", text: "مفيش توقيع إلكتروني مرفوع. شهادات اختبار المستوى مش هتطلع لحد ما ترفعه من «التوقيع على الشهادات»." });
   const consult = await q("SELECT COUNT(*) n FROM slots WHERE kind = 'consult' AND starts_at > ?1 AND booked < capacity", nowIso);
   if (!consult) out.push({ level: "warn", text: "مفيش مواعيد فاضية لمكالمة التعارف المجانية. الزوار بيشوفوا «مفيش مواعيد». ضيف مواعيد من «المواعيد والحجوزات»." });
@@ -1506,6 +1514,208 @@ async function staffApi(req, env, p, staff) {
     }
   }
   return null;
+}
+
+// ---------- PDF shop: the PDF edition of the 23 books, cart → order → InstaPay / WhatsApp → receipt → admin approves → download ----------
+// Prices, bundles and payment details are editable in the admin (settings key "shop"); the server always computes the total itself.
+// The PDFs live in the private R2 bucket (pdf/band<N>.pdf, built by the check-and-deploy workflow) and are only streamed to buyers.
+const SHOP_BOOKS = [[1, "A1.1", "Erste Schritte", 13], [2, "A1.2", "Alltag & Verben", 13], [3, "A1.3", "Essen, Haus & Leute", 13], [4, "A1.4", "Unterwegs", 13], [5, "A1.5", "Fälle & Präpositionen", 12],
+  [6, "A2.1", "Menschen & Alltag", 32], [7, "A2.2", "Verben, Orte & Gesundheit", 32], [8, "A2.3", "Zuhause, Freizeit & Gesundheit", 32], [9, "A2.4", "Unterwegs & im Alltag", 32], [10, "A2.5", "Leben in Deutschland", 33], [11, "A2.6", "Grammatik, Aussprache & Kultur", 42],
+  [21, "B1.1", "Leben, Lernen und Alltag", 25], [22, "B1.2", "Stadt, Land, Leute", 36], [23, "B1.3", "Meinungen & Gewohnheiten", 43], [24, "B1.4", "Sprache im Alltag", 41], [25, "B1.5", "Beziehungen & Werte", 28], [26, "B1.6", "Unterwegs in Deutschland", 20], [27, "B1.7", "Deutsch wie es wirklich ist", 24],
+  [12, "B2.1", "Arbeit, Geld & Glück", 23], [13, "B2.2", "Gesellschaft & Meinungen", 23], [14, "B2.3", "Freiheit, Gefühle & Partikeln", 21], [15, "B2.4", "Kultur, Österreich & Schweiz", 23], [16, "B2.5", "Leben, Liebe & Aussprache", 23]]
+  .map(([band, code, title, ch]) => ({ band, code, title, ch, level: code.slice(0, 2) }));
+const SHOP_BAND = Object.fromEntries(SHOP_BOOKS.map((b) => [b.band, b]));
+const DEFAULT_SHOP = {
+  active: true, price_book: 85, books: {},   // books: { "<band>": { price, active } } overrides
+  bundles: [
+    { id: "A1", bands: BANDS.A1, price: 299, old: 425, active: true, name: tri("باقة A1 كاملة (5 كتب)", "Full A1 bundle (5 books)", "A1-Paket (5 Bücher)") },
+    { id: "A2", bands: BANDS.A2, price: 349, old: 510, active: true, name: tri("باقة A2 كاملة (6 كتب)", "Full A2 bundle (6 books)", "A2-Paket (6 Bücher)") },
+    { id: "B1", bands: BANDS.B1, price: 399, old: 595, active: true, name: tri("باقة B1 كاملة (7 كتب)", "Full B1 bundle (7 books)", "B1-Paket (7 Bücher)") },
+    { id: "B2", bands: BANDS.B2, price: 299, old: 425, active: true, name: tri("باقة B2 كاملة (5 كتب)", "Full B2 bundle (5 books)", "B2-Paket (5 Bücher)") },
+    { id: "ALL", bands: SHOP_BOOKS.map((b) => b.band), price: 999, old: 1955, active: true, best: true, name: tri("المكتبة كاملة: 23 كتاب من A1 لـ B2", "The whole library: 23 books, A1 to B2", "Die ganze Bibliothek: 23 Bücher, A1 bis B2") },
+  ],
+  instapay: { handle: "", phone: "", link: "", name: "" },   // shown to the buyer after the order
+  whatsapp: "",            // number that gets the order messages (empty = first sales number with WhatsApp)
+  dl_per_day: 8,           // downloads per book and buyer per day
+  note: tri("", "", ""),
+};
+async function shopSettings(env) {
+  const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'shop'").first().catch(() => null);
+  let o = {}; try { o = r ? JSON.parse(r.value) || {} : {}; } catch {}
+  return { ...structuredClone(DEFAULT_SHOP), ...o, instapay: { ...DEFAULT_SHOP.instapay, ...(o.instapay || {}) } };
+}
+async function shopTables(DB) {
+  await DB.batch([
+    DB.prepare("CREATE TABLE IF NOT EXISTS shop_orders (id TEXT PRIMARY KEY, created TEXT NOT NULL, user_id INTEGER NOT NULL, name TEXT, phone TEXT, email TEXT, items TEXT NOT NULL, bands TEXT NOT NULL, total INTEGER NOT NULL, currency TEXT, method TEXT, status TEXT NOT NULL DEFAULT 'awaiting_payment', receipt_key TEXT, payer_ref TEXT, paid_at TEXT, note TEXT, admin_note TEXT, decided_at TEXT, decided_by TEXT)"),
+    DB.prepare("CREATE INDEX IF NOT EXISTS shop_orders_user ON shop_orders(user_id)"),
+    DB.prepare("CREATE INDEX IF NOT EXISTS shop_orders_status ON shop_orders(status)"),
+    DB.prepare("CREATE TABLE IF NOT EXISTS pdf_grants (user_id INTEGER NOT NULL, band INTEGER NOT NULL, order_id TEXT, created TEXT NOT NULL, downloads INTEGER DEFAULT 0, last_dl TEXT, PRIMARY KEY (user_id, band))"),
+  ]);
+}
+let PDF_MAN = null, PDF_MAN_AT = 0;
+async function pdfManifest(env) {     // which PDFs are uploaded (pages, size); cached for 10 minutes per isolate
+  if (PDF_MAN && Date.now() - PDF_MAN_AT < 600e3) return PDF_MAN;
+  const o = await env.UPLOADS.get("pdf/manifest.json").catch(() => null);
+  let m = {}; try { m = o ? Object.fromEntries((JSON.parse(await o.text()).bands || []).map((b) => [b.band, b])) : {}; } catch {}
+  PDF_MAN = m; PDF_MAN_AT = Date.now(); return m;
+}
+function shopCatalog(S, man) {
+  const books = SHOP_BOOKS.map((b) => { const o = S.books[b.band] || {}, m = man[b.band];
+    return { ...b, price: int(o.price, 0) > 0 ? int(o.price) : int(S.price_book, 85), active: o.active !== false, available: !!m, pages: m ? m.pages : null, mb: m ? Math.round(m.bytes / 1e5) / 10 : null }; })
+    .filter((b) => b.active);
+  const ok = new Set(books.map((b) => b.band));
+  const bundles = (S.bundles || []).filter((x) => x.active !== false && (x.bands || []).length && x.bands.every((n) => ok.has(+n)))
+    .map((x) => ({ id: String(x.id), name: x.name, bands: x.bands.map(Number), price: int(x.price), old: int(x.old) || books.filter((b) => x.bands.includes(b.band)).reduce((a, b) => a + b.price, 0), best: !!x.best, available: x.bands.every((n) => books.find((b) => b.band === +n)?.available) }));
+  return { books, bundles };
+}
+const orderId = () => "DD" + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("");
+const SHOP_ST = { awaiting_payment: "مستني الدفع", review: "الإيصال وصل – مستني المراجعة", approved: "اتفعّل ✓", rejected: "اترفض", cancelled: "اتلغى" };
+function orderText(o, S, L = "ar") {
+  const it = JSON.parse(o.items || "[]"), cur = L === "ar" ? "ج.م" : "EGP";
+  const lines = it.map((x) => `• ${x.title} – ${x.price} ${cur}`).join("\n");
+  const T = { ar: ["طلب جديد – متجر كتب PDF من dabei Deutsch", "رقم الطلب", "الاسم", "الموبايل", "الإيميل", "الطلب", "الإجمالي", "طريقة الدفع", "مرجع التحويل", "الإيصال", "اترفع على الموقع ✓", "هبعته هنا في الشات", "لينك المراجعة والتفعيل (للإدارة)"],
+    en: ["New order – dabei Deutsch PDF book shop", "Order", "Name", "Phone", "Email", "Items", "Total", "Payment", "Transfer reference", "Receipt", "uploaded on the website ✓", "I will send it here", "Review and activation link (staff)"],
+    de: ["Neue Bestellung – PDF-Buchshop von dabei Deutsch", "Bestellung", "Name", "Telefon", "E-Mail", "Artikel", "Summe", "Zahlung", "Überweisungsreferenz", "Beleg", "auf der Website hochgeladen ✓", "schicke ich hier", "Prüfen und freischalten (Team)"] }[L] || [];
+  return [T[0], `${T[1]}: ${o.id}`, `${T[2]}: ${o.name || ""}`, `${T[3]}: ${o.phone || ""}`, o.email ? `${T[4]}: ${o.email}` : "", `${T[5]}:\n${lines}`, `${T[6]}: ${o.total} ${cur}`,
+    `${T[7]}: ${o.method === "instapay" ? "InstaPay" : o.method === "wallet" ? "Wallet" : "WhatsApp"}`, o.payer_ref ? `${T[8]}: ${o.payer_ref}` : "", `${T[9]}: ${o.receipt_key ? T[10] : T[11]}`,
+    `${T[12]}: ${SITE}/admin/#order=${o.id}`].filter(Boolean).join("\n");
+}
+const shopWa = (S, cfg) => String(S.whatsapp || ((cfg.phones?.sales || []).find((p) => p.whatsapp) || (cfg.phones?.sales || [])[0] || {}).number || "").replace(/\D/g, "").replace(/^0/, "20");
+const pubOrder = (o, S, cfg, L) => { const t = orderText(o, S, L); return { id: o.id, created: o.created, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
+  status: o.status, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: o.status === "rejected" ? o.admin_note || "" : "", wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
+
+async function shopApi(req, env, p) {
+  const DB = env.DB, Mth = req.method, ip = req.headers.get("CF-Connecting-IP") || "0", q = new URL(req.url).searchParams;
+  await shopTables(DB);
+  const S = await shopSettings(env), u = await userSession(env, req), L = lang(q.get("lang"));
+  if (p === "/api/shop/catalog" && Mth === "GET") {
+    const cfg = await getSettings(env), c = shopCatalog(S, await pdfManifest(env));
+    const owned = u ? (await DB.prepare("SELECT band FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results.map((r) => r.band) : [];
+    return json({ ok: true, active: S.active !== false, ...c, currency: cfg.currency, note: S.note, owned, wa: shopWa(S, cfg),
+      instapay: { handle: S.instapay.handle || "", phone: S.instapay.phone || "", link: /^https:\/\//.test(S.instapay.link || "") ? S.instapay.link : "", name: S.instapay.name || "" },
+      user: u ? { name: u.name, phone: u.phone || "", email: u.email || "" } : null });
+  }
+  if (!u) return json({ ok: false, error: "login" }, 401);
+  const cfg = await getSettings(env);
+  if (p === "/api/shop/orders" && Mth === "GET") {
+    const o = (await DB.prepare("SELECT * FROM shop_orders WHERE user_id = ?1 ORDER BY created DESC LIMIT 50").bind(u.id).all()).results;
+    const man = await pdfManifest(env), g = (await DB.prepare("SELECT band, created, downloads FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results;
+    return json({ ok: true, orders: o.map((x) => pubOrder(x, S, cfg, L)), books: g.map((x) => ({ ...SHOP_BAND[x.band], band: x.band, since: x.created, downloads: x.downloads, ready: !!man[x.band], pages: man[x.band]?.pages || null })).filter((x) => x.code) });
+  }
+  if (p === "/api/shop/order" && Mth === "POST") {
+    if (S.active === false) return json({ ok: false, error: { ar: "المتجر متوقف مؤقتًا.", en: "The shop is paused.", de: "Der Shop ist pausiert." }[L] }, 403);
+    if (await limited(env, "so:" + u.id, 12, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const b = await body(req, 8000), { books, bundles } = shopCatalog(S, await pdfManifest(env));
+    const owned = new Set((await DB.prepare("SELECT band FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results.map((r) => r.band));
+    const items = [], bands = new Set();
+    for (const x of (Array.isArray(b.items) ? b.items : []).slice(0, 40)) {
+      if (x.t === "k") { const k = bundles.find((y) => y.id === String(x.id)); if (k && k.available && !items.some((i) => i.t === "k" && i.id === k.id)) { items.push({ t: "k", id: k.id, title: L === "ar" ? k.name.ar : k.name[L] || k.name.en, price: k.price, bands: k.bands }); k.bands.forEach((n) => bands.add(n)); } }
+      else { const bk = books.find((y) => y.band === int(x.id)); if (bk && bk.available && !items.some((i) => i.t === "b" && i.id === bk.band)) items.push({ t: "b", id: bk.band, title: `${bk.code} – ${bk.title}`, price: bk.price, bands: [bk.band] }); }
+    }
+    // a single book that a bundle in the same order already has is dropped; books the buyer already owns are not sold again
+    const fin = items.filter((i) => i.t === "k" || !items.some((k) => k.t === "k" && k.bands.includes(i.id))).filter((i) => i.t === "k" || !owned.has(i.id));
+    fin.filter((i) => i.t === "b").forEach((i) => bands.add(i.id));
+    const newBands = [...bands].filter((n) => !owned.has(n));
+    if (!fin.length || !newBands.length) return json({ ok: false, error: { ar: "السلة فاضية أو الكتب دي عندك بالفعل.", en: "Your cart is empty or you already own these books.", de: "Der Warenkorb ist leer oder du hast diese Bücher schon." }[L] }, 400);
+    const name = str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
+    if (phone.length < 8) return json({ ok: false, error: { ar: "اكتب رقم موبايل/واتساب صحيح عشان نتواصل معاك.", en: "Please enter a valid mobile / WhatsApp number.", de: "Bitte gib eine gültige Handy-/WhatsApp-Nummer an." }[L] }, 400);
+    const total = fin.reduce((a, i) => a + i.price, 0), method = ["instapay", "wallet", "whatsapp"].includes(b.method) ? b.method : "instapay";
+    // one open order at a time: a new checkout replaces the unpaid one
+    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND status = 'awaiting_payment'").bind(u.id).run();
+    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify(fin), bands: JSON.stringify(newBands.sort((a, c) => a - c)), total, currency: "EGP", method, note: str(b.note, 500) };
+    await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
+      .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
+    return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment" }, S, cfg, L) });
+  }
+  if (p === "/api/shop/receipt" && Mth === "POST") {
+    if (await limited(env, "sr:" + u.id, 20, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const o = await DB.prepare("SELECT * FROM shop_orders WHERE id = ?1 AND user_id = ?2").bind(str(q.get("id"), 20), u.id).first();
+    if (!o || !["awaiting_payment", "review", "rejected"].includes(o.status)) return json({ ok: false, error: "order" }, 404);
+    const type = (req.headers.get("Content-Type") || "").split(";")[0], ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "application/pdf": "pdf" }[type];
+    if (!ext) return json({ ok: false, error: { ar: "ارفع صورة (JPG / PNG) أو PDF.", en: "Upload a picture (JPG / PNG) or a PDF.", de: "Lade ein Bild (JPG / PNG) oder ein PDF hoch." }[L] }, 415);
+    const buf = await req.arrayBuffer();
+    if (buf.byteLength > 8e6 || buf.byteLength < 2000) return json({ ok: false, error: { ar: "حجم الملف لازم يكون أقل من 8 ميجا.", en: "The file must be smaller than 8 MB.", de: "Die Datei muss kleiner als 8 MB sein." }[L] }, 413);
+    const key = `receipts/${o.id}/${Date.now()}.${ext}`;
+    await env.UPLOADS.put(key, buf, { httpMetadata: { contentType: type }, customMetadata: { order: o.id, user: String(u.id) } });
+    await DB.prepare("UPDATE shop_orders SET receipt_key = ?2, payer_ref = ?3, paid_at = ?4, status = 'review' WHERE id = ?1").bind(o.id, key, str(q.get("ref"), 80) || o.payer_ref, now()).run();
+    const n = await DB.prepare("SELECT * FROM shop_orders WHERE id = ?1").bind(o.id).first();
+    return json({ ok: true, order: pubOrder(n, S, cfg, L) });
+  }
+  if (p === "/api/shop/cancel" && Mth === "POST") {
+    const b = await body(req, 500);
+    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE id = ?1 AND user_id = ?2 AND status = 'awaiting_payment'").bind(str(b.id, 20), u.id).run();
+    return json({ ok: true });
+  }
+  if (p === "/api/shop/pdf" && Mth === "GET") {
+    const band = int(q.get("band")), g = await DB.prepare("SELECT * FROM pdf_grants WHERE user_id = ?1 AND band = ?2").bind(u.id, band).first();
+    if (!g || !SHOP_BAND[band]) return json({ ok: false, error: "not yours" }, 403);
+    if (await limited(env, `pdl:${u.id}:${band}`, Math.max(1, int(S.dl_per_day, 8)), 86400)) return json({ ok: false, error: { ar: "وصلت لحد التحميل النهارده للكتاب ده. جرّب بكرة.", en: "Daily download limit for this book reached. Try again tomorrow.", de: "Tageslimit für dieses Buch erreicht. Versuch es morgen wieder." }[L] }, 429);
+    const f = await env.UPLOADS.get(`pdf/band${band}.pdf`);
+    if (!f) return json({ ok: false, error: { ar: "الملف بيتجهز، جرّب كمان شوية.", en: "The file is being prepared, please try again later.", de: "Die Datei wird vorbereitet, bitte später erneut versuchen." }[L] }, 404);
+    await DB.prepare("UPDATE pdf_grants SET downloads = downloads + 1, last_dl = ?3 WHERE user_id = ?1 AND band = ?2").bind(u.id, band, now()).run();
+    const b = SHOP_BAND[band], fn = `dabei-Deutsch_${b.code}_${b.title.replace(/[^\w]+/g, "-")}.pdf`.replace(/-+/g, "-");
+    return new Response(f.body, { headers: { "Content-Type": "application/pdf", "Content-Length": String(f.size), "Content-Disposition": `attachment; filename="${fn}"`, "Cache-Control": "private, no-store", ...H } });
+  }
+  return json({ ok: false }, 404);
+}
+
+async function adminShop(req, env, p, staff) {
+  const DB = env.DB, Mth = req.method, q = new URL(req.url).searchParams;
+  await shopTables(DB);
+  const S = await shopSettings(env), cfg = await getSettings(env);
+  if (p === "/api/admin/shop/settings") {
+    if (Mth === "GET") { const man = await pdfManifest(env); return json({ ok: true, shop: S, books: SHOP_BOOKS.map((b) => ({ ...b, pdf: man[b.band] || null })), defaults: DEFAULT_SHOP }); }
+    if (Mth === "PUT" && staff.role === "admin") {
+      const b = (await body(req, 60000)).shop || {}, clean = {
+        active: b.active !== false, price_book: Math.max(1, int(b.price_book, 85)), dl_per_day: Math.min(50, Math.max(1, int(b.dl_per_day, 8))),
+        books: Object.fromEntries(Object.entries(b.books || {}).filter(([k]) => SHOP_BAND[+k]).map(([k, v]) => [k, { price: int(v.price, 0) > 0 ? int(v.price) : null, active: v.active !== false }])),
+        bundles: (b.bundles || []).slice(0, 20).map((x, i) => ({ id: str(x.id, 20).replace(/[^\w-]/g, "") || "K" + i, bands: [...new Set((x.bands || []).map(Number).filter((n) => SHOP_BAND[n]))], price: Math.max(1, int(x.price, 1)), old: int(x.old, 0) || null,
+          active: x.active !== false, best: !!x.best, name: { ar: str(x.name?.ar, 120), en: str(x.name?.en, 120), de: str(x.name?.de, 120) } })).filter((x) => x.bands.length),
+        instapay: { handle: str(b.instapay?.handle, 80), phone: str(b.instapay?.phone, 30), link: /^https:\/\//.test(b.instapay?.link || "") ? str(b.instapay.link, 300) : "", name: str(b.instapay?.name, 80) },
+        whatsapp: str(b.whatsapp, 30).replace(/[^\d+]/g, ""), note: { ar: str(b.note?.ar, 400), en: str(b.note?.en, 400), de: str(b.note?.de, 400) },
+      };
+      await DB.prepare("INSERT INTO settings (key, value) VALUES ('shop', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(clean)).run();
+      return json({ ok: true });
+    }
+  }
+  if (p === "/api/admin/shop/orders" && Mth === "GET") {
+    const st = q.get("status") || "", id = str(q.get("id"), 20);
+    const rows = (await DB.prepare(`SELECT o.*, u.name uname, u.phone uphone, u.email uemail FROM shop_orders o LEFT JOIN users u ON u.id = o.user_id
+      WHERE (?1 = '' OR o.status = ?1) AND (?2 = '' OR o.id = ?2) ORDER BY CASE o.status WHEN 'review' THEN 0 WHEN 'awaiting_payment' THEN 1 ELSE 2 END, o.created DESC LIMIT 300`).bind(st, id).all()).results;
+    const sum = (await DB.prepare("SELECT status, COUNT(*) n, SUM(total) t FROM shop_orders GROUP BY status").all()).results;
+    return json({ ok: true, orders: rows.map((o) => ({ ...o, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}` : "" })), summary: sum });
+  }
+  if (p === "/api/admin/shop/receipt" && Mth === "GET") {
+    const o = await DB.prepare("SELECT receipt_key FROM shop_orders WHERE id = ?1").bind(str(q.get("id"), 20)).first();
+    const f = o && o.receipt_key ? await env.UPLOADS.get(o.receipt_key) : null;
+    if (!f) return json({ ok: false, error: "مفيش إيصال مرفوع للطلب ده." }, 404);
+    return new Response(f.body, { headers: { "Content-Type": f.httpMetadata?.contentType || "application/octet-stream", "Cache-Control": "private, no-store", "Content-Disposition": "inline", ...H } });
+  }
+  if (p === "/api/admin/shop/order" && Mth === "POST") {
+    const b = await body(req, 4000), o = await DB.prepare("SELECT * FROM shop_orders WHERE id = ?1").bind(str(b.id, 20)).first();
+    if (!o) return json({ ok: false, error: "الطلب مش موجود." }, 404);
+    const by = staff.role === "admin" ? "admin" : "trainer:" + staff.uid, bands = JSON.parse(o.bands || "[]");
+    if (b.action === "approve") {
+      if (o.status === "approved") return json({ ok: true, already: true });
+      if (o.status === "cancelled") return json({ ok: false, error: "الطلب ده اتلغى من العميل. خليه يعمل طلب جديد." }, 400);
+      await DB.batch([...bands.map((n) => DB.prepare("INSERT INTO pdf_grants (user_id, band, order_id, created) VALUES (?1,?2,?3,?4) ON CONFLICT(user_id, band) DO NOTHING").bind(o.user_id, n, o.id, now())),
+        DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500)),
+        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `📚 طلبك ${o.id} اتفعّل ✓ – الكتب PDF جاهزة للتحميل من ${SITE}/shop/#mine`)]);
+      return json({ ok: true, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nطلبك رقم ${o.id} من متجر كتب dabei Deutsch اتفعّل ✓\nحمّل الكتب PDF من هنا (بنفس حسابك): ${SITE}/shop/#mine\nبالتوفيق!`)}` : "" });
+    }
+    if (b.action === "reject") {
+      if (o.status === "approved") return json({ ok: false, error: "الطلب متفعّل. لو عايز تسحب الكتب استخدم «سحب التفعيل»." }, 400);
+      await DB.prepare("UPDATE shop_orders SET status = 'rejected', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500) || "الإيصال مش واضح أو المبلغ مش مطابق.").run();
+      return json({ ok: true });
+    }
+    if (b.action === "revoke" && staff.role === "admin") {
+      await DB.batch([DB.prepare("DELETE FROM pdf_grants WHERE user_id = ?1 AND order_id = ?2").bind(o.user_id, o.id), DB.prepare("UPDATE shop_orders SET status = 'rejected', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500) || "اتسحب التفعيل.")]);
+      return json({ ok: true });
+    }
+    if (b.action === "note") { await DB.prepare("UPDATE shop_orders SET admin_note = ?2 WHERE id = ?1").bind(o.id, str(b.note, 500)).run(); return json({ ok: true }); }
+    return json({ ok: false }, 400);
+  }
+  return json({ ok: false }, 404);
 }
 
 export default {

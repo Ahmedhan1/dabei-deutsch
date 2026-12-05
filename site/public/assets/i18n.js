@@ -16,7 +16,7 @@ window.DD_SITE = "https://dabeideutsch.com";
     w4: ["أونلاين بالكامل، بأسعار بالجنيه ودفع سهل.", "Fully online, prices in EGP and easy payment.", "Komplett online, Preise in EGP und einfache Zahlung."],
     more: ["اعرف أكتر", "Learn more", "Mehr erfahren"],
     nav_features: ["المميزات", "Features", "Vorteile"], nav_tour: ["جولة", "Tour", "Rundgang"], nav_levels: ["المستويات", "Levels", "Niveaus"], nav_packages: ["الباقات", "Pricing", "Preise"],
-    nav_test: ["اختبار المستوى", "Placement test", "Einstufungstest"], nav_contact: ["تواصل", "Contact", "Kontakt"], cta_trial: ["جرّب مجانًا", "Try for free", "Gratis testen"],
+    nav_test: ["اختبار المستوى", "Placement test", "Einstufungstest"], nav_contact: ["تواصل", "Contact", "Kontakt"], nav_shop: ["كتب PDF", "PDF books", "PDF-Bücher"], cta_trial: ["جرّب مجانًا", "Try for free", "Gratis testen"],
     hero_pill: ["A1 → B2 · ترينرز حقيقيين + سيشنز كلام", "A1 → B2 · Real trainers + speaking sessions", "A1 → B2 · Echte Trainer + Sprechstunden"],
     hero_cta1: ["اختبر مستواك مجانًا", "Take the free placement test", "Kostenlos einstufen"], hero_cta2: ["شوف الباقات", "See packages", "Pakete ansehen"], hero_cta3: ["جرّب فصل كامل مجانًا", "Try a full chapter free", "Ein Kapitel gratis testen"],
     hero_note: ["فصل A1.2 كامل مجانًا 24 ساعة لأي حساب جديد – فيديو، شادوينج، وواجب بتصحيح فوري، من غير دفع", "A full A1.2 chapter free for 24 hours with any new account – videos, shadowing and homework with instant feedback, no payment", "Kapitel A1.2 komplett 24 Stunden gratis mit jedem neuen Konto – Videos, Shadowing und Hausaufgabe mit Sofortkorrektur, ohne Zahlung"],
