@@ -275,8 +275,11 @@
   function kbButton() {
     var nav = $(".topnav"); if (!nav || !X || !X.kb || $("#dabeiKb")) return;
     var a = document.createElement("a"); a.id = "dabeiKb"; a.className = "dabei-rev dabei-kb"; a.href = "/band" + NO + "/kursbuch";
-    a.textContent = "📘 " + ({ en: "Course book", ar: "كتاب الكورس", de: "Kursbuch" }[lang] || "Course book");
-    a.title = X.kb + " " + ({ en: "units", ar: "وحدة", de: "Einheiten" }[lang] || "units");
+    // a separate book of its own publisher (Schubert-Verlag), not part of the Easy German book: say which one
+    var kbT = NO <= 5 ? "Begegnungen A1+" : NO <= 11 ? "Begegnungen A2+" : NO <= 16 ? "Erkundungen B2" : "Begegnungen B1+";
+    a.textContent = "📘 " + kbT;
+    a.dir = "ltr";
+    a.title = kbT + " (Schubert-Verlag) · " + X.kb + " " + ({ en: "units", ar: "وحدة", de: "Einheiten" }[lang] || "units");
     nav.insertBefore(a, $("#dabeiRev") || $("#dabeiLang") || null);
   }
   function wButton() {

@@ -352,6 +352,33 @@ var LIB = {
   109: { lv: "B1", t: "Menschen im Beruf \xB7 Pflege B1", pub: "Hueber" },
   110: { lv: "B2", t: "Spektrum Deutsch B2", pub: "Schubert" }
 };
+// Publishers: every book under its own publisher, with its real cover (/_dabei/covers/<code>.webp, see kursbuch/covers).
+// Begegnungen / Erkundungen (Schubert) live in the Kursbuch of the dabei bands: listed here as their own books.
+var PUBS = [
+  { id: "easy-german", name: "Easy German", note: { ar: "كتب dabei Deutsch التفاعلية المبنية على فيديوهات Easy German الحقيقية", en: "dabei Deutsch interactive books built on real Easy German videos", de: "Interaktive dabei-Deutsch-Bücher mit echten Easy-German-Videos" } },
+  { id: "schubert", name: "Schubert-Verlag", books: [
+    { c: "BEG-A1", kb: "A1", t: "Begegnungen A1+", lv: "A1", sub: "Integriertes Kurs- und Arbeitsbuch", bands: [1, 2, 3, 4, 5] },
+    { c: "BEG-A2", kb: "A2", t: "Begegnungen A2+", lv: "A2", sub: "Integriertes Kurs- und Arbeitsbuch", bands: [6, 7, 8, 9, 10, 11] },
+    { c: "BEG-B1", kb: "B1-1,B1-2", t: "Begegnungen B1+", lv: "B1", sub: "Integriertes Kurs- und Arbeitsbuch", bands: [21, 22, 23, 24, 25, 26, 27] },
+    { c: "ERK-B2", kb: "B2", t: "Erkundungen B2", lv: "B2", sub: "Integriertes Kurs- und Arbeitsbuch", bands: [12, 13, 14, 15, 16] },
+    { c: "SP-B1", n: 107 }, { c: "SP-B2", n: 110 }] },
+  { id: "klett", name: "Klett", books: [{ c: "NW-A1", n: 101 }, { c: "NWU-A1", n: 102 }, { c: "NW-A2", n: 104 }, { c: "NWU-A2", n: 105 }] },
+  { id: "hueber", name: "Hueber", books: [{ c: "FIT-A1", n: 103 }, { c: "ZB1", n: 108 }, { c: "MIB-P", n: 109 }] },
+  { id: "cornelsen", name: "Cornelsen", books: [{ c: "PT-A2", n: 106 }] }
+];
+var PT = {
+  ar: { pubs: "الكتب حسب دار النشر", pubsX: "كل كتاب في مكانه الصح عند الناشر بتاعه، بغلافه الحقيقي.", books: (n) => `${n} كتاب`, units: "الوحدات", openU: "افتح", kap: "الفصل", front: "مقدمة وملاحق", lvl: "المستوى", inLib: "متاح لو عندك أي كتاب من نفس المستوى", eg: "كتب dabei Deutsch × Easy German موجودة في صفحة كل مستوى" },
+  en: { pubs: "Books by publisher", pubsX: "Every book under its own publisher, with its real cover.", books: (n) => `${n} books`, units: "Units", openU: "Open", kap: "Chapter", front: "Front and back matter", lvl: "Level", inLib: "Open with any book of the same level", eg: "The dabei Deutsch × Easy German books are on each level page" },
+  de: { pubs: "Bücher nach Verlag", pubsX: "Jedes Buch bei seinem Verlag, mit echtem Cover.", books: (n) => `${n} Bücher`, units: "Einheiten", openU: "Öffnen", kap: "Kapitel", front: "Vorspann und Anhang", lvl: "Niveau", inLib: "Offen mit jedem Buch derselben Stufe", eg: "Die Bücher dabei Deutsch × Easy German stehen auf der Seite jeder Stufe" }
+};
+var pubTiles = /* @__PURE__ */ __name(async (env, req, lic, lang) => {
+  const X = PT[lang] || PT.en;
+  const tiles = PUBS.filter((p) => p.books).map((p) => `<a class="pub" href="/verlag/${p.id}"><span class="covs">${p.books.slice(0, 4).map((b) => `<img src="/_dabei/covers/${b.c}.webp" alt="" loading="lazy">`).join("")}</span><b>${esc(p.name)}</b><span class="muted">${X.books(p.books.length)}</span></a>`).join("");
+  return `<h2 style="font-size:22px;margin:34px 0 4px">${X.pubs}</h2><p class="muted" style="margin:0 0 14px">${X.pubsX} ${X.eg}.</p><div class="pubgrid">${tiles}</div>`;
+}, "pubTiles");
+var pubBook = /* @__PURE__ */ __name((b) => b.n ? { ...b, t: LIB[b.n].t, lv: LIB[b.n].lv, href: `/band${b.n}/` } : { ...b, href: `/buch/${b.c.toLowerCase()}` }, "pubBook");
+var pubOf = /* @__PURE__ */ __name((c) => PUBS.find((p) => (p.books || []).some((b) => b.c === c)), "pubOf");
+var realCover = /* @__PURE__ */ __name((b, pub, open, lockTxt) => `<a class="bk${open ? "" : " lock"}"${b.n ? ` data-lib="${b.n}"` : ` data-book="${b.c}"`} href="${open ? b.href : "#"}"${open ? "" : ' aria-disabled="true" tabindex="-1"'}>${open ? "" : `<span class="lk">\u{1F512} ${esc(lockTxt)}</span>`}<span class="cvw real"><img src="/_dabei/covers/${b.c}.webp" alt="${esc(b.t)}" loading="lazy" decoding="async"></span><span class="meta"><b><bdi lang="de" dir="ltr">${esc(b.t)}</bdi></b><span>${esc(pub)} \xB7 ${b.lv}</span></span></a>`, "realCover");
 async function canOpen(env, req, lic, n) {
   const own = lic.books || [];
   if (own.includes(n)) return true;
@@ -628,7 +655,7 @@ async function handle(req, env) {
       }).join("");
       return P({ title: "dabei Deutsch – " + t.choose, body: `<div class="hello"><div><h1>${t.hi(esc(s.lic.name))}</h1><p class="muted" style="margin:6px 0 0;font-size:15px">${t.hiX}</p></div>
         <div class="acc"><span>${t.licFor} <b>${esc(s.lic.name)}</b></span><span>${t.devN(s.lic.devices.length, mx)}</span><a class="btn ghost sm" href="/account">${t.manage}</a></div></div>
-        <h2 class="sr" style="font-size:20px;margin:0 0 12px">${t.choose}</h2><div class="lvgrid">${tiles}</div>` });
+        <h2 class="sr" style="font-size:20px;margin:0 0 12px">${t.choose}</h2><div class="lvgrid">${tiles}</div>${await pubTiles(env, req, s.lic, lang)}` });
     }
     if (p === "/account" || p === "/account/") {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
@@ -652,10 +679,34 @@ async function handle(req, env) {
         return `<a class="bk${ok ? "" : " lock"}" href="${ok ? `/band${b.no}/` : "#"}"${ok ? "" : ' aria-disabled="true" tabindex="-1"'}>${ok ? "" : `<span class="lk">\u{1F512} ${t.locked}</span>`}${cover(L.name, b.code, b.subtitle, `${t.band} ${b.no}`, `/band${b.no}/img/cover.jpg`)}<span class="meta"><b lang="de">${esc(b.subtitle || b.label)}</b><span>${esc(b.label)} \xB7 ${esc(b.code)}</span></span></a>`;
       }).join("");
       const open = bs.some((b) => s.lic.books.includes(b.no)), ls = Object.entries(LIB).filter(([, b]) => b.lv === L.name);
-      const lib = ls.length ? `<div class="sec" style="margin-top:34px"><h2>${t.more}</h2><span class="muted">${open ? t.moreOpen : t.moreLock}</span></div><div class="grid">${ls.map(([n, b]) => `<a class="bk${open ? "" : " lock"}" href="${open ? `/band${n}/` : "#"}" data-lib="${n}"${open ? "" : ' aria-disabled="true" tabindex="-1"'}>${open ? "" : `<span class="lk">\u{1F512} ${t.locked}</span>`}${cover(L.name, L.name, b.t, b.pub, "")}<span class="meta"><b lang="de">${esc(b.t)}</b><span>${esc(b.pub)}</span></span></a>`).join("")}</div>` : "";
+      const extra = PUBS.flatMap((pb) => (pb.books || []).map((b) => [pb.name, pubBook(b)])).filter(([, b]) => b.lv === L.name);
+      const lib = extra.length ? `<div class="sec" style="margin-top:34px"><h2>${t.more}</h2><span class="muted">${open ? t.moreOpen : t.moreLock}</span></div><div class="grid">${extra.map(([pn, b]) => realCover(b, pn, open || (b.bands || []).some((n) => s.lic.books.includes(n)), t.locked)).join("")}</div>` : "";
       return P({ title: `dabei Deutsch ${L.name} – ${t.lib}`, lv: L.name, crumbs: [["/", t.lib], [null, L.name]], body: `<div class="hero" style="--c:${c[0]};--d:${c[1]};--a:${c[2]}"><span class="big">${L.name}</span><div><h1>${esc(lvName(L))}</h1><p>${t.nBooks(bs.length)}${lang === "de" ? "" : ` \xB7 <span lang="de">${esc(L.de)}</span>`}</p></div></div>
         ${hasK ? `<a class="kcard" href="/kompass/${lv[1]}" style="--c:${c[0]}"><span class="ic" aria-hidden="true">\u{1F9ED}</span><span><b>${t.kompass} ${L.name}</b><span class="muted">${t.kompassX}</span></span><span class="go" aria-hidden="true">→</span></a>` : ""}
         <div class="sec"><h2>${t.yourBooks}</h2></div><div class="grid">${list || `<p class="muted">${t.noBooks}</p>`}</div>${lib}` });
+    }
+    const vg = p.match(/^\/verlag\/([a-z-]+)\/?$/), vpb = vg && PUBS.find((x) => x.id === vg[1]);
+    if (vpb) {
+      if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
+      if (!vpb.books) return new Response(null, { status: 302, headers: { Location: "/a1" } });
+      const X = PT[lang] || PT.en, all = await books(env, req), own = s.lic.books || [];
+      const cards = vpb.books.map(pubBook).map((b) => realCover(b, vpb.name, b.bands ? b.bands.some((n) => own.includes(n)) : own.includes(b.n) || all.some((x) => x.level === b.lv && own.includes(x.no)), t.locked)).join("");
+      return P({ title: `${vpb.name} – dabei Deutsch`, crumbs: [["/", t.lib], [null, vpb.name]], body: `<h1 style="font-size:30px;margin:0 0 6px">${esc(vpb.name)}</h1><p class="muted" style="margin:0 0 20px">${X.books(vpb.books.length)}</p><div class="grid">${cards}</div>` });
+    }
+    const bu = p.match(/^\/buch\/([a-z0-9-]+)\/?$/), bpb = bu && pubOf(bu[1].toUpperCase()), bb = bpb && bpb.books.find((x) => x.c === bu[1].toUpperCase());
+    if (bb && bb.n) return new Response(null, { status: 302, headers: { Location: `/band${bb.n}/` } });
+    if (bb) {
+      if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
+      const X = PT[lang] || PT.en, own = s.lic.books || [], kbs = bb.kb.split(","), rows = [];
+      for (const n of bb.bands) {
+        const kb = await kbBand(env, n);
+        if (!kb) continue;
+        for (const u of JSON.parse(kb.raw).units || []) if (kbs.includes(u.book)) rows.push({ n, u, ok: own.includes(n) });
+      }
+      const byK = {};
+      for (const r of rows) (byK[r.u.k] = byK[r.u.k] || []).push(r);
+      const list = Object.keys(byK).sort((a, c) => (+a || 99) - (+c || 99)).map((k) => `<section class="card" style="margin-bottom:12px"><h2 style="font-size:18px;margin:0 0 8px">${+k ? `${X.kap} ${k}` : X.front}</h2><ul class="units">${byK[k].map((r) => `<li>${r.ok ? `<a href="/band${r.n}/kursbuch#u=${encodeURIComponent(r.u.id)}">` : "<span>"}<b><bdi lang="de" dir="ltr">${esc(r.u.title)}</bdi></b>${r.u.teil && r.u.teil !== "-" ? ` <span class="muted">${esc(r.u.teil)}</span>` : ""}<span class="muted"> · ${(r.u.pages || []).length} S.</span>${r.ok ? "</a>" : " \u{1F512}</span>"}</li>`).join("")}</ul></section>`).join("");
+      return P({ title: `${bb.t} – ${bpb.name}`, crumbs: [["/", t.lib], [`/verlag/${bpb.id}`, bpb.name], [null, bb.t]], body: `<div class="bookhead"><img src="/_dabei/covers/${bb.c}.webp" alt="" width="150"><div><h1 style="font-size:30px;margin:0"><bdi lang="de" dir="ltr">${esc(bb.t)}</bdi></h1><p class="muted" style="margin:6px 0"><bdi lang="de" dir="ltr">${esc(bb.sub)} · ${esc(bpb.name)}</bdi></p><p style="margin:0">${X.lvl}: <b>${bb.lv}</b> · ${rows.length} ${X.units}</p></div></div>${list}` });
     }
     const kp = p.match(/^\/kompass\/(a1|a2|b1|b2)\/?$/);
     if (kp) {

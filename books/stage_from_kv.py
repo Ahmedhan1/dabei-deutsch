@@ -71,6 +71,9 @@ for n in nos:
 RD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reader")
 os.makedirs(os.path.join(OUT, "_dabei"), exist_ok=True)
 for f in ("reader.js", "reader.css", "kursbuch.js", "kursbuch.css"): shutil.copy(os.path.join(RD, f), os.path.join(OUT, "_dabei", f))
+# publishers' covers for the library (private repo only: kursbuch/covers; the public copy has none and skips this)
+CV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kursbuch", "covers")
+if os.path.isdir(CV): shutil.copytree(CV, os.path.join(OUT, "_dabei", "covers"), dirs_exist_ok=True)
 leaks = [r for r, _, fs in os.walk(OUT) for f in fs if f in SECRET]
 assert not leaks, leaks
 print("files", n_files, "bands", nos)
