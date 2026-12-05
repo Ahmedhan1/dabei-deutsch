@@ -10,6 +10,11 @@
     ar: { lib: "رجوع للمكتبة", book: "رجوع للكتاب", unit: "الوحدة", page: "صفحة", orig: "الصفحة الأصلية", hide: "إخفاء الأصل", ex: "تمرين", listen: "اسمع", answers: "إجاباتي", done: "خلّصته", prev: "السابق", next: "التالي", cd: "الصوت", nocd: "الصوت قريبًا", kap: "الفصل", teil: "الجزء", front: "إضافات", save: "احفظ في كلماتي", saved: "اتحفظت", look: "القاموس", of: "من", empty: "لسه مفيش صفحات كتاب للمستوى ده.", sync: "إجاباتك بتتحفظ وبتتزامن مع رخصتك.", lang: "اللغة", more: "صوتيات تانية للوحدة دي", trk: "تراك", key: "الحل", keyhint: "حل الأول بنفسك، وبعدين قارن.", web: "تمارين إضافية أونلاين للفصل", ws: "ورقة عمل (PDF)", progress: "خلصت" },
     de: { lib: "Zurück zur Bibliothek", book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", more: "Weitere Hörtexte dieser Einheit", trk: "Track", key: "Lösung", keyhint: "Erst selbst lösen, dann vergleichen.", web: "Online-Übungen zu Kapitel", ws: "Arbeitsblatt (PDF)", progress: "erledigt" }
   };
+  // companion material of library books (word list, Redemittel, transcripts, solutions)
+  [["en", { voc: "Word list", art: "Article trainer", red: "Useful phrases", sol: "Solutions", tx: "Transcript", score: "Best", again: "Again", mean: "my meaning", artq: "der, die or das?", fin: "Finished" }],
+   ["ar", { voc: "قائمة الكلمات", art: "تدريب أدوات التعريف", red: "عبارات مهمة", sol: "الحلول", tx: "نص التسجيل", score: "أفضل نتيجة", again: "من جديد", mean: "المعنى بتاعي", artq: "der ولا die ولا das؟", fin: "خلصت" }],
+   ["de", { voc: "Wortliste", art: "Artikeltrainer", red: "Redemittel", sol: "Lösungen", tx: "Transkript", score: "Bestwert", again: "Nochmal", mean: "meine Bedeutung", artq: "der, die oder das?", fin: "Fertig" }]
+  ].forEach(function (x) { Object.keys(x[1]).forEach(function (k) { if (T[x[0]]) T[x[0]][k] = x[1][k]; }); });
   var t = function (k) { return (T[LG] || T.en)[k] || T.en[k]; };
   var D = null, S = load(), UNIT = null;
 
@@ -138,6 +143,12 @@
     var sp = el("button", "kb-aud-s", "1×"); sp.type = "button"; sp.title = "Speed";
     sp.onclick = function () { var r = a.playbackRate === 1 ? 0.8 : a.playbackRate === 0.8 ? 0.65 : 1; a.playbackRate = r; sp.textContent = (r === 1 ? "1" : String(r)) + "×"; };
     w.appendChild(lb); w.appendChild(a); w.appendChild(sp);
+    var x = UNIT && UNIT.tx && UNIT.tx[tr];
+    if (x && x.l && x.l.length) {   // the publisher's transcript, hidden until the learner wants it (listen first)
+      var d = el("details", "kb-tx"), sm = el("summary", "", "📄 " + t("tx") + (x.a ? " · " + x.a : "")), body = el("div", "kb-tx-t"); body.setAttribute("lang", "de");
+      x.l.forEach(function (l) { body.appendChild(el("p", "", l)); });
+      d.appendChild(sm); d.appendChild(body); w.appendChild(d);
+    }
     return w;
   }
   function notes(id) {
@@ -196,6 +207,82 @@
     wrap.appendChild(img); wrap.appendChild(dig); sec.appendChild(wrap);
     return sec;
   }
+  function extras(u, main) {
+    // word list (own meaning per word, saved), article trainer, Redemittel, solutions per exercise
+    if (u.voc && u.voc.length) {
+      var wv = el("details", "kb-more kb-voc"); wv.appendChild(el("summary", "", "📚 " + t("voc") + " (" + u.voc.length + ")"));
+      var g = null, tb = null;
+      u.voc.forEach(function (v, i) {
+        if (v.g !== g || !tb) { g = v.g; if (g) { var hh = el("h3", "", g); hh.setAttribute("lang", "de"); wv.appendChild(hh); } tb = el("div", "kb-vl"); wv.appendChild(tb); }
+        var row = el("div", "kb-vr"), w = el("span", "kb-vw", (v.a ? v.a + " " : "") + v.w + (v.pl ? ", " + v.pl : "") + (v.x ? " (" + v.x + ")" : ""));
+        w.setAttribute("lang", "de"); w.dir = "ltr";
+        var sp = el("button", "kb-say", "🔊"); sp.type = "button"; sp.title = t("listen"); sp.onclick = function () { speak((v.a ? v.a + " " : "") + v.w.split(",")[0]); };
+        var id = u.id + ":v" + i, f = el("input", "kb-vm"); f.type = "text"; f.placeholder = t("mean"); f.value = S.a[id] || ""; f.setAttribute("aria-label", t("mean") + ": " + v.w);
+        f.oninput = function () { if (f.value) S.a[id] = f.value; else delete S.a[id]; save(); };
+        row.appendChild(sp); row.appendChild(w); row.appendChild(f); tb.appendChild(row);
+      });
+      main.appendChild(wv);
+      var nouns = u.voc.filter(function (v) { return v.a; });
+      if (nouns.length >= 4) main.appendChild(artTrainer(u, nouns));
+    }
+    if (u.red && u.red.length) {
+      var rd = el("details", "kb-more kb-red"); rd.appendChild(el("summary", "", "💬 " + t("red") + " (" + u.red.length + ")"));
+      var gg = null, ul = null;
+      u.red.forEach(function (r) {
+        if (r.g !== gg || !ul) { gg = r.g; if (gg) { var h3 = el("h3", "", gg); h3.setAttribute("lang", "de"); rd.appendChild(h3); } ul = el("ul"); rd.appendChild(ul); }
+        var li = el("li"), sp = el("button", "kb-say", "🔊"); sp.type = "button"; sp.onclick = function () { speak(r.t); };
+        var tx = el("span", "", r.t); tx.setAttribute("lang", "de"); li.appendChild(sp); li.appendChild(tx); ul.appendChild(li);
+      });
+      main.appendChild(rd);
+    }
+    if (u.keys && u.keys.length) {   // one fold per exercise, so a learner checks only the one just done
+      var ks = el("details", "kb-more kb-sol"); ks.appendChild(el("summary", "", "✔ " + t("sol") + " (" + u.keys.length + ")"));
+      u.keys.forEach(function (k) {
+        var d = el("details", "kb-key"); d.appendChild(el("summary", "", t("ex") + " " + k.a));
+        var b = el("div", "kb-key-t", k.t); b.setAttribute("lang", "de"); d.appendChild(b); ks.appendChild(d);
+      });
+      main.appendChild(ks);
+    }
+  }
+  function artTrainer(u, nouns) {
+    // der/die/das for every noun of the Lektion, in random order; wrong ones come back at the end; best score kept
+    var box = el("details", "kb-more kb-art"), sid = u.id + ":art";
+    var sm = el("summary", "", "🎯 " + t("art") + (S.a[sid] ? " · " + t("score") + " " + S.a[sid] : "")); box.appendChild(sm);
+    var stage = el("div", "kb-art-s"); box.appendChild(stage);
+    function run() {
+      var q = nouns.slice().sort(function () { return Math.random() - 0.5; }), first = {}, right = 0, total = q.length;
+      function next() {
+        stage.innerHTML = "";
+        if (!q.length) {
+          var res = right + "/" + total, best = S.a[sid] ? +S.a[sid].split("/")[0] : -1;
+          if (right > best) { S.a[sid] = res; save(); sm.textContent = "🎯 " + t("art") + " · " + t("score") + " " + res; }
+          stage.appendChild(el("p", "kb-art-r", "✓ " + t("fin") + ": " + res));
+          var ag = el("button", "kb-art-b", "↻ " + t("again")); ag.type = "button"; ag.onclick = run; stage.appendChild(ag); return;
+        }
+        var v = q[0];
+        stage.appendChild(el("small", "", t("artq") + " · " + Math.min(total, Object.keys(first).length + 1) + "/" + total));
+        var w = el("p", "kb-art-w", v.w); w.setAttribute("lang", "de"); w.dir = "ltr"; stage.appendChild(w);
+        var row = el("div", "kb-art-o");
+        ["der", "die", "das"].forEach(function (a) {
+          var b = el("button", "kb-art-b", a); b.type = "button";
+          b.onclick = function () {
+            [].forEach.call(row.children, function (x) { x.disabled = true; if (x.textContent === v.a) x.classList.add("ok"); });
+            var hit = a === v.a; if (!hit) b.classList.add("no");
+            if (!(v.w in first)) { first[v.w] = hit; if (hit) right++; }
+            q.shift(); if (!hit) q.push(v);   // retry the wrong ones
+            var fb = el("p", hit ? "kb-art-f ok" : "kb-art-f no", (hit ? "✓ " : "✗ ") + v.a + " " + v.w + (v.pl ? ", " + v.pl : "")); fb.setAttribute("lang", "de"); stage.appendChild(fb);
+            speak(v.a + " " + v.w);
+            setTimeout(next, hit ? 900 : 1800);
+          };
+          row.appendChild(b);
+        });
+        stage.appendChild(row);
+      }
+      next();
+    }
+    box.addEventListener("toggle", function () { if (box.open && !stage.childNodes.length) run(); });
+    return box;
+  }
   function unitLabel(u) { return (u.k ? t("kap") + " " + u.k + (u.teil !== "-" ? " · " + t("teil") + " " + u.teil : "") + " – " : "") + u.title; }
   function exIds(u) { var a = []; if (D.lib) return u.pages.map(function (pg) { return u.id + ":" + pg.n + ":page"; }); u.pages.forEach(function (pg) { (pg.els || []).forEach(function (e) { if (e.t === "ex") a.push(u.id + ":" + pg.n + ":" + e.no); }); }); return a; }
   function stats() {
@@ -229,6 +316,7 @@
       var tk = el("details", "kb-key kb-ukey"); tk.appendChild(el("summary", "", "✔ " + t("key") + " – " + u.title));
       var tt = el("div", "kb-key-t", u.key); tt.setAttribute("lang", "de"); tk.appendChild(tt); main.appendChild(tk);
     }
+    extras(u, main);
     u.pages.forEach(function (pg) { var a = renderPage(u, pg); a.id = "p" + pg.n; main.appendChild(a); });
     var nav = el("nav", "kb-nav");
     if (i > 0) { var pv = el("a", "", "← " + t("prev")); pv.href = "#u=" + us[i - 1].id; nav.appendChild(pv); } else nav.appendChild(el("span"));

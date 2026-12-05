@@ -86,3 +86,21 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-line .kb-say { flex: none; }
 /* reading width on large screens */
 @media (min-width: 1400px) { .kb-main, main { max-width: 1320px; margin-inline: auto; } }
+/* library companion material: word list, article trainer, Redemittel, solutions, transcripts */
+.kb-voc h3, .kb-red h3 { font-size: .95rem; margin: 12px 0 4px; color: var(--kb-mut); }
+.kb-vl { display: grid; gap: 4px; }
+.kb-vr { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 14rem); gap: 8px; align-items: center; padding: 3px 0; border-bottom: 1px solid #f0f0f0; }
+.kb-vw { overflow-wrap: anywhere; }
+.kb-vm { width: 100%; padding: 4px 8px; border: 1px solid var(--kb-line); border-radius: 6px; font: inherit; font-size: .9rem; }
+@media (max-width: 560px) { .kb-vr { grid-template-columns: auto minmax(0, 1fr); } .kb-vm { grid-column: 2; } }
+.kb-red ul { margin: 4px 0; padding: 0; list-style: none; } .kb-red li { padding: 3px 0; }
+.kb-art-s { padding: 8px 0; text-align: center; }
+.kb-art-w { font-size: 1.4rem; font-weight: 700; margin: 8px 0; }
+.kb-art-o { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.kb-art-b { min-width: 76px; padding: 10px 14px; border: 1px solid var(--kb-line); border-radius: 10px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.kb-art-b.ok { background: #e3f4e1; border-color: #3c9a3c; } .kb-art-b.no { background: #fbe4e4; border-color: #c43c3c; }
+.kb-art-f { margin: 8px 0 0; font-weight: 600; } .kb-art-f.ok { color: #2d7a2d; } .kb-art-f.no { color: #b03030; }
+.kb-art-r { font-size: 1.15rem; font-weight: 700; }
+.kb-tx { flex-basis: 100%; margin-top: 4px; } .kb-tx summary { cursor: pointer; font-size: .9rem; color: var(--kb-mut); }
+.kb-tx-t { padding: 6px 10px; background: #f7f8fa; border-radius: 8px; font-size: .92rem; line-height: 1.5; max-height: 60vh; overflow: auto; }
+.kb-tx-t p { margin: 0 0 6px; }
