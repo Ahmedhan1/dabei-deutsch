@@ -11,9 +11,9 @@
     de: { lib: "Zurück zur Bibliothek", book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", more: "Weitere Hörtexte dieser Einheit", trk: "Track", key: "Lösung", keyhint: "Erst selbst lösen, dann vergleichen.", web: "Online-Übungen zu Kapitel", ws: "Arbeitsblatt (PDF)", progress: "erledigt" }
   };
   // companion material of library books (word list, Redemittel, transcripts, solutions)
-  [["en", { voc: "Word list", art: "Article trainer", red: "Useful phrases", sol: "Solutions", tx: "Transcript", score: "Best", again: "Again", mean: "my meaning", artq: "der, die or das?", fin: "Finished" }],
-   ["ar", { voc: "قائمة الكلمات", art: "تدريب أدوات التعريف", red: "عبارات مهمة", sol: "الحلول", tx: "نص التسجيل", score: "أفضل نتيجة", again: "من جديد", mean: "المعنى بتاعي", artq: "der ولا die ولا das؟", fin: "خلصت" }],
-   ["de", { voc: "Wortliste", art: "Artikeltrainer", red: "Redemittel", sol: "Lösungen", tx: "Transkript", score: "Bestwert", again: "Nochmal", mean: "meine Bedeutung", artq: "der, die oder das?", fin: "Fertig" }]
+  [["en", { voc: "Word list", art: "Article trainer", red: "Useful phrases", sol: "Solutions", tx: "Transcript", score: "Best", again: "Again", mean: "my meaning", artq: "der, die or das?", fin: "Finished", wr: "Write on the page", wrOn: "Tap the spot on the page where you want to write", wrDone: "Done writing", wrN: "answers on this page" }],
+   ["ar", { voc: "قائمة الكلمات", art: "تدريب أدوات التعريف", red: "عبارات مهمة", sol: "الحلول", tx: "نص التسجيل", score: "أفضل نتيجة", again: "من جديد", mean: "المعنى بتاعي", artq: "der ولا die ولا das؟", fin: "خلصت", wr: "اكتب على الصفحة", wrOn: "دوس على المكان اللي عاوز تكتب فيه في الصفحة", wrDone: "خلصت كتابة", wrN: "إجابة على الصفحة دي" }],
+   ["de", { voc: "Wortliste", art: "Artikeltrainer", red: "Redemittel", sol: "Lösungen", tx: "Transkript", score: "Bestwert", again: "Nochmal", mean: "meine Bedeutung", artq: "der, die oder das?", fin: "Fertig", wr: "Auf die Seite schreiben", wrOn: "Tippen Sie auf die Stelle, an der Sie schreiben möchten", wrDone: "Fertig mit Schreiben", wrN: "Antworten auf dieser Seite" }]
   ].forEach(function (x) { Object.keys(x[1]).forEach(function (k) { if (T[x[0]]) T[x[0]][k] = x[1][k]; }); });
   var t = function (k) { return (T[LG] || T.en)[k] || T.en[k]; };
   var D = null, S = load(), UNIT = null;
@@ -158,6 +158,37 @@
     if (ta.value) d.open = true;
     d.appendChild(s); d.appendChild(ta); return d;
   }
+  function writeLayer(pw, fig, id, wb, wn) {
+    // the learner writes straight onto the original page: tap a spot, a field opens there; kept per page and synced.
+    // Positions are in % of the page, so they stay in place on every screen size and in the enlarged view.
+    var key = id + ":w", on = false, list = [];
+    try { list = JSON.parse(S.a[key] || "[]"); } catch (e) { list = []; }
+    function store() {
+      list = list.filter(function (n) { return n[2] && n[2].trim(); });
+      if (list.length) S.a[key] = JSON.stringify(list); else delete S.a[key];
+      wn.textContent = list.length ? list.length + " " + t("wrN") : ""; save();
+    }
+    function field(n) {
+      var f = el("input", "kb-wf"); f.type = "text"; f.value = n[2] || ""; f.setAttribute("lang", "de"); f.spellcheck = false; f.autocomplete = "off";
+      f.style.left = n[0] + "%"; f.style.top = n[1] + "%"; f.setAttribute("aria-label", t("wr"));
+      var fit = function () { f.style.width = Math.max(3, f.value.length + 1.5) + "ch"; }; fit();
+      f.oninput = function () { n[2] = f.value; fit(); S.a[key] = JSON.stringify(list.filter(function (x) { return x[2]; })); save(); };
+      f.onblur = function () { if (!f.value.trim()) { f.remove(); } store(); };
+      f.onclick = function (e) { e.stopPropagation(); };
+      pw.appendChild(f); return f;
+    }
+    list.forEach(field);
+    function mode(v) { on = v; fig.classList.toggle("kb-writing", on); wb.textContent = on ? "✓ " + t("wrDone") : "✎ " + t("wr"); wb.setAttribute("aria-pressed", on ? "true" : "false"); wb.title = on ? "" : t("wrOn"); }
+    wb.onclick = function () { mode(!on); if (on) fig.classList.remove("zoom"); };
+    pw.onclick = function (e) {
+      if (!on) { fig.classList.toggle("zoom"); return; }
+      if (e.target.tagName === "INPUT") return;
+      var r = pw.getBoundingClientRect();
+      var n = [+(100 * (e.clientX - r.left) / r.width).toFixed(2), +(100 * (e.clientY - r.top) / r.height - 1.2).toFixed(2), ""];
+      list.push(n); field(n).focus();
+    };
+    mode(false); store();
+  }
   function libPage(u, pg) {
     // library book: the original page, the publisher's tracks printed on it, a done box and notes (no scanned text layer)
     var sec = el("article", "kb-page kb-lib"), head = el("div", "kb-ph"), id = u.id + ":" + pg.n + ":page";
@@ -170,8 +201,11 @@
     au.forEach(function (tr) { host.appendChild(player(tr, "" + t("trk") + " " + tr)); });
     var fig = el("figure", "kb-img kb-img-lib"), im = el("img"); im.loading = "lazy"; im.alt = t("page") + " " + pg.p;
     im.src = "/band" + N + "/kb/" + u.book + "/p" + String(pg.n).padStart(3, "0") + ".webp";
-    im.onclick = function () { fig.classList.toggle("zoom"); };
-    fig.appendChild(im); sec.appendChild(fig); sec.appendChild(notes(id));
+    var pw = el("div", "kb-pw"); pw.appendChild(im); fig.appendChild(pw);
+    var bar = el("div", "kb-wbar"), wb = el("button", "kb-wb"), wn = el("span", "kb-wn"); wb.type = "button";
+    bar.appendChild(wb); bar.appendChild(wn); sec.appendChild(bar);
+    writeLayer(pw, fig, id, wb, wn);
+    sec.appendChild(fig); sec.appendChild(notes(id));
     return sec;
   }
   function renderPage(u, pg) {

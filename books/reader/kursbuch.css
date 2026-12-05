@@ -104,3 +104,19 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-tx { flex-basis: 100%; margin-top: 4px; } .kb-tx summary { cursor: pointer; font-size: .9rem; color: var(--kb-mut); }
 .kb-tx-t { padding: 6px 10px; background: #f7f8fa; border-radius: 8px; font-size: .92rem; line-height: 1.5; max-height: 60vh; overflow: auto; }
 .kb-tx-t p { margin: 0 0 6px; }
+/* writing on the original page (library books) */
+.kb-pw { position: relative; }
+.kb-pw img { width: 100%; }
+.kb-img-lib img { filter: contrast(1.06) saturate(1.04); image-rendering: auto; }
+.kb-img.zoom .kb-pw { width: 1200px; max-width: none; margin: 0 auto; }
+@media (max-width: 900px) { .kb-img.zoom .kb-pw { width: 200%; } }
+.kb-img.zoom .kb-pw img { width: 100%; min-width: 0; }
+.kb-img.kb-writing img { cursor: text; }
+.kb-wbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+.kb-wb { border: 1px solid #1f5fa8; color: #1f5fa8; background: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.kb-wb[aria-pressed="true"] { background: #1f5fa8; color: #fff; }
+.kb-wn { font-size: .85rem; color: var(--kb-mut); }
+.kb-wf { position: absolute; transform: translateY(-50%); min-width: 3ch; max-width: 60%; padding: 1px 4px; border: 0; border-bottom: 2px solid #1f5fa8;
+  background: rgba(255, 255, 255, .88); color: #0b3d91; font: 600 clamp(11px, 1.6vw, 17px)/1.2 "Segoe Print", "Bradley Hand", "Comic Neue", cursive, sans-serif; outline: none; border-radius: 3px 3px 0 0; }
+.kb-wf:focus { background: #fffbe6; box-shadow: 0 0 0 2px rgba(31, 95, 168, .25); }
+.kb-img.zoom .kb-wf { font-size: 18px; }
