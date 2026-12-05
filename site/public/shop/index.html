@@ -204,6 +204,7 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#drawer").classList.add("hide"); });
   paintBundles(); paintBooks(); paintCart(); await loadMine();
   if (C.user && localStorage.getItem("dd_shop_checkout") && lines().length) { localStorage.removeItem("dd_shop_checkout"); openCart("form"); }
+  else if (location.hash === "#cart" && lines().length) openCart();
   else if (location.hash === "#mine" && !$("#mine").hidden) $("#mine").scrollIntoView();
   else if (location.hash === "#mine" && !C.user) location.href = "/account/?next=/shop/";
 })();

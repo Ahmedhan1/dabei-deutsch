@@ -68,6 +68,12 @@
       en: `Hi, I'm ${ME.user.name} and I'd like to subscribe to dabei Deutsch.${lv ? ` My placement result: ${lv}.` : ""} Could you recommend the right package and payment options?`,
       de: `Hallo, ich bin ${ME.user.name} und möchte bei dabei Deutsch starten.${lv ? ` Mein Einstufungsergebnis: ${lv}.` : ""} Welches Paket passt zu mir und wie kann ich zahlen?` }[lang]; };
   const active = ME.user.status === "active" && ME.enrollment;
+  // the learning sections are for subscribers (the server refuses their content to everyone else, see _worker.js)
+  const canLearn = !!active || ME.user.role === "preview";
+  const LOCKED = ["learn", "gram", "read", "hear", "words", "write", "speak", "watch", "fun", "prep", "beruf"];
+  const SX = { ar: { shop: "الكتب والأسعار", after: "بعد الاشتراك", lockT: "القسم ده بيتفتح بعد الاشتراك", lockX: "اشترك في باقة وفريقنا هيفعّل حسابك، وساعتها كل الأقسام بتتفتح.", pk: "الباقات", inst: "بدل", pick: "اشترك في الباقة دي", free: "جرّب الفصل المجاني", pdfT: "كتب PDF", pdfX: "كتبنا بصيغة PDF تتحمّل وتذاكر منها في أي مكان.", book: "الكتاب الواحد", bundles: "باقات الكتب", save: "وفّر", add: "أضف للسلة", inCart: "في السلة ✓", own: "عندك ✓", cart: "السلة", toShop: "كمّل الطلب في المتجر", empty: "السلة فاضية", books: "كتب", soon: "قريبًا" },
+    en: { shop: "Books & prices", after: "After subscribing", lockT: "This section opens once you subscribe", lockX: "Pick a package and our team activates your account – then every section opens.", pk: "Packages", inst: "instead of", pick: "Subscribe to this package", free: "Try the free chapter", pdfT: "PDF books", pdfX: "Our books as PDF to download and study anywhere.", book: "One book", bundles: "Book bundles", save: "Save", add: "Add to cart", inCart: "In cart ✓", own: "Owned ✓", cart: "Cart", toShop: "Check out in the shop", empty: "Your cart is empty", books: "books", soon: "Soon" },
+    de: { shop: "Bücher & Preise", after: "Nach der Buchung", lockT: "Dieser Bereich öffnet sich nach der Buchung", lockX: "Paket wählen – unser Team schaltet dein Konto frei, dann sind alle Bereiche offen.", pk: "Pakete", inst: "statt", pick: "Dieses Paket buchen", free: "Gratis-Kapitel testen", pdfT: "PDF-Bücher", pdfX: "Unsere Bücher als PDF zum Herunterladen.", book: "Ein Buch", bundles: "Bücherpakete", save: "Spare", add: "In den Warenkorb", inCart: "Im Warenkorb ✓", own: "Gekauft ✓", cart: "Warenkorb", toShop: "Im Shop bestellen", empty: "Warenkorb leer", books: "Bücher", soon: "Bald" } }[lang];
   const V = $("#view");
   // «عرض المنصة» from the admin panel: a hidden account subscribed to everything
   if (ME.user.role === "preview") {
@@ -83,8 +89,9 @@
   const GL = { ar: ["اتعلّم", "الكورس", "أكتر"], en: ["Learn", "Course", "More"], de: ["Lernen", "Kurs", "Mehr"] }[lang];
   // tabs in three groups (a "-" entry starts a group): learning first, then the course with the trainer, then the rest
   const tabs = active ? [["-", GL[0]], ["home", "chart-line"], ["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["beruf", "briefcase"], ["-", GL[1]], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["-", GL[2]], ["certs", "certificate"], ["rank", "award"], ["germany", "plane"], ["placement", "school"], ["acct", "user-check"]]
-    : [["-", GL[0]], ["home", "chart-line"], ["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["beruf", "briefcase"], ["-", GL[2]], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["acct", "user-check"]];
-  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs">${tabs.map(([k, ic]) => k === "-" ? `<div class="ng">${ic}</div>` : `<button data-v="${k}">${icon(ic)} ${(k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}</button>`).join("")}</div>
+    : [["-", GL[0]], ["home", "chart-line"], ["shop", "shopping-cart"], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["acct", "user-check"], ["-", SX.after], ...[["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["beruf", "briefcase"]].map(([k, ic]) => [k, ic, 1])];
+  if (active) tabs.splice(tabs.findIndex((t) => t[0] === "certs"), 0, ["shop", "shopping-cart"]);
+  $("#nav").innerHTML = `<a href="/"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a><div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs">${tabs.map(([k, ic, lk]) => k === "-" ? `<div class="ng">${ic}</div>` : `<button data-v="${k}"${lk ? ' class="lk"' : ""}>${icon(ic)} ${(k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k])}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}${lk ? `<svg class="ic lki" aria-hidden="true"><use href="/assets/icons.svg#i-lock"/></svg>` : ""}</button>`).join("")}</div>
     <div class="foot">${esc(ME.user.name)}<br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>`;
   $("#logout").onclick = async (e) => { e.preventDefault(); await post("/api/auth/logout", {}); location.replace("/"); };
   if (C.ai && active) DD.coach();
@@ -169,9 +176,9 @@
       const LV = ["A1", "A2", "B1", "B2"], mine = String(ME.level || "A1").slice(0, 2).toUpperCase();
       lv = LV.includes(lv) ? lv : LV.includes(mine) ? mine : "A1";
       const T = (VD.topics || []).filter((t) => t.level === lv && t.vids && t.vids.length);
-      V.innerHTML = top(X.watch) + `<h3>${icon("player-play")} ${X.gv}</h3><p class="muted">${X.gvX}</p><div class="card" style="display:flex;gap:6px;flex-wrap:wrap" role="group">${LV.map((l) => `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-glv="${l}" aria-pressed="${l === lv}">${l}</button>`).join("")}</div>` +
-        T.map((t, n) => `<details class="card gvt" id="gv-${esc(t.id)}"><summary><b class="de">${n + 1}. ${esc(t.de)}</b> <span class="muted">· ${esc(lang === "de" ? "" : t[lang] || t.en)}</span> <span class="pill">${icon("movie")} ${t.vids.length}</span></summary><div class="grid g2" style="margin-top:10px">${t.vids.map((v) => `<div><button type="button" class="gvp" data-id="${esc(v.id)}" aria-label="▶ ${esc(v.t)}" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;cursor:pointer;background:#111 url(https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg) center/cover;color:#fff;font-size:30px">▶</button><p class="de" style="margin:6px 0 0;overflow-wrap:anywhere"><b>${esc(v.t)}</b><br><span class="muted">${esc(v.c)}${v.d ? " · " + esc(v.d) : ""}</span></p></div>`).join("")}</div></details>`).join("") +
-        `<h3>${icon("world")} ${X.watchX}</h3><div class="grid g2">` + G.watch.map((w) => `<div class="card"><h3 class="mt0 de">${icon("movie")} ${esc(w.name)}</h3><p class="muted mt0"><span class="pill de">${esc(w.lv)}</span> ${esc(w.by)}</p><p>${esc(tx(w.x))}</p><a class="btn soft sm" target="_blank" rel="noopener" href="${esc(w.url)}">${X.open} ↗</a></div>`).join("") + `</div>`;
+      V.innerHTML = top(X.watch) + `<div class="card gvl"><div class="gvh"><div><h3 class="mt0">${icon("player-play")} ${X.gv}</h3><p class="muted mt0">${X.gvX}</p></div><div class="seg" role="group">${LV.map((l) => `<button type="button" class="${l === lv ? "on" : ""}" data-glv="${l}" aria-pressed="${l === lv}">${l}</button>`).join("")}</div></div>` +
+        T.map((t, n) => `<details class="gvt" id="gv-${esc(t.id)}"><summary><span class="gn">${n + 1}</span><span class="gtt"><b class="de">${esc(t.de)}</b>${lang === "de" ? "" : `<span class="muted">${esc(t[lang] || t.en)}</span>`}</span><span class="pill">${icon("movie")} ${t.vids.length}</span></summary><div class="grid g2" style="margin-top:10px">${t.vids.map((v) => `<div><button type="button" class="gvp" data-id="${esc(v.id)}" aria-label="▶ ${esc(v.t)}" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;cursor:pointer;background:#111 url(https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg) center/cover;color:#fff;font-size:30px">▶</button><p class="de" style="margin:6px 0 0;overflow-wrap:anywhere"><b>${esc(v.t)}</b><br><span class="muted">${esc(v.c)}${v.d ? " · " + esc(v.d) : ""}</span></p></div>`).join("")}</div></details>`).join("") +
+        `</div><h3 style="margin-top:26px">${icon("world")} ${X.watchX}</h3><div class="grid g3 wlk">` + G.watch.map((w) => `<div class="card pc"><img class="cpic" src="/learn/img/gen/w-${/Podcast|Slow German|nachrichtenleicht/i.test(w.name) ? "podcast" : /Maus|logo!/i.test(w.name) ? "kids" : /tagesschau|Nachrichten|Mediathek/i.test(w.name) ? "news" : /Jojo|Nicos|Mission|Grimm/i.test(w.name) ? "series" : "course"}.webp" alt="" loading="lazy" onerror="this.remove()"><h3 class="mt0 de">${icon("movie")} ${esc(w.name)}</h3><p class="muted mt0"><span class="pill de">${esc(w.lv)}</span> ${esc(w.by)}</p><p>${esc(tx(w.x))}</p><a class="btn soft sm" target="_blank" rel="noopener" href="${esc(w.url)}">${X.open} ↗</a></div>`).join("") + `</div>`;
       V.onclick = (e) => {
         const l = e.target.closest("[data-glv]"); if (l) return views.watch(l.dataset.glv);
         const b = e.target.closest(".gvp"); if (!b) return;
@@ -184,8 +191,8 @@
       const todayCard = () => DL.todayCard().then((h) => { if ($("#todayC")) return; const a = V.querySelector(".kp") || V.querySelector(".card:last-of-type"); if (a && a.isConnected) a.insertAdjacentHTML("afterend", `<div style="margin-top:14px">${h}</div>`); }).catch(() => {});
       if (!active) {
         const num = DD.salesNumber(C);
-        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + emailCard() + plCard() + trialCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`;
-        todayCard();
+        V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + emailCard() + plCard() + trialCard() + `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>` + `<div class="card" style="margin-top:14px">${pkCards()}</div><div class="card" style="margin-top:14px" id="homeShop"></div>`;
+        shopBlock(false).then((h) => { const b = $("#homeShop"); if (b) { if (h) b.innerHTML = h; else b.remove(); } });
         return;
       }
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
@@ -283,7 +290,7 @@
     },
     async files() {
       const r = await api("/api/me/files");
-      V.innerHTML = top(X.files) + (r.files.map((f) => `<div class="slot"><div>${icon("notebook")} <b>${esc(f.title)}</b> <span class="pill de">${f.level}</span><br><small class="muted">${(f.size / 1048576).toFixed(1)} MB · ${X.dlLeft(Math.max(0, r.max - f.used))}</small></div><a class="btn navy sm" href="/api/me/file?id=${f.id}">${X.dl}</a></div>`).join("") || `<div class="card empty">${X.noFiles}</div>`);
+      V.innerHTML = top(X.files) + (r.files.map((f) => `<div class="slot"><div>${icon("notebook")} <b>${esc(f.title)}</b> <span class="pill de">${f.level}</span><br><small class="muted">${(f.size / 1048576).toFixed(1)} MB · ${X.dlLeft(Math.max(0, r.max - f.used))}</small></div><a class="btn navy sm" href="/api/me/file?id=${f.id}">${X.dl}</a></div>`).join("") || `<div class="card"><p class="muted mt0">${X.noFiles}</p>${await shopBlock(true)}</div>`);
     },
     async certs() {
       V.innerHTML = top(X.certs) + (ME.certificates.map((c) => `<div class="slot"><div>${icon("certificate")} <b class="de">${c.type === "placement" ? "Einstufung" : "Zertifikat"} ${esc(c.level)}</b> · ${c.type === "placement" ? c.score + "/100" : c.score + "%"}<br><small class="muted de">${esc(c.id)} · ${dt(c.issued, { day: "numeric", month: "long", year: "numeric" })}</small></div><div style="display:flex;gap:6px"><a class="btn gold sm" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${X.printC}</a><button class="btn soft sm" data-copy="${window.DD_SITE || "https://dabeideutsch.com"}/verify/?id=${encodeURIComponent(c.id)}">${X.verify}</button></div></div>`).join("") || `<div class="card empty">${X.noCerts}</div>`);
@@ -300,6 +307,43 @@
     },
   };
   Object.assign(views, DL.views);
+  // packages with their prices (same list as the home page), each with its own WhatsApp button
+  const cur = () => tx(C.currency) || "EGP";
+  const pkCards = () => { const num = DD.salesNumber(C), P = (C.packages || []).filter((p) => p.active !== 0 && !p.coming_soon);
+    if (!P.length) return "";
+    return `<div class="pks"><h3 class="mt0">${SX.pk}</h3><div class="pkg">${P.map((p) => `<article class="pk${p.highlight ? " hi" : ""}">${typeof p.badge === "string" ? (p.badge ? `<span class="pkb">${esc(p.badge)}</span>` : "") : tx(p.badge) ? `<span class="pkb">${esc(tx(p.badge))}</span>` : ""}<h4 class="de">${esc(tx(p.name) || p.name)}</h4><p class="muted pkt">${esc(tx(p.tagline))}</p>
+      <div class="pkp"><b>${(+p.price_new).toLocaleString()} ${esc(cur())}</b>${+p.price_old > +p.price_new ? `<s>${(+p.price_old).toLocaleString()}</s>` : ""}</div>${tx(p.duration) ? `<p class="small muted mt0">${esc(tx(p.duration))}</p>` : ""}
+      <ul class="pkf">${txs(p.features).slice(0, 5).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <a class="btn ${p.highlight ? "gold" : "navy"} sm pkc" target="_blank" rel="noopener" href="${wa(num, subMsg() + " — " + (tx(p.name) || p.name))}">${icon("brand-whatsapp")} ${SX.pick}</a></article>`).join("")}</div></div>`; };
+  // the PDF book shop inside the app: prices, bundles and the same cart as /shop/ (localStorage dd_cart)
+  let SHOPC = null;
+  const cartGet = () => { try { return JSON.parse(localStorage.getItem("dd_cart") || "[]"); } catch { return []; } };
+  const shopBlock = async (full) => {
+    const c = SHOPC || (SHOPC = await fetch("/api/shop/catalog").then((r) => r.json()).catch(() => null));
+    if (!c || !c.ok || c.active === false) return "";
+    const cart = cartGet(), has = (t, id) => cart.some((x) => x.t === t && String(x.id) === String(id)), own = new Set(c.owned || []), m = esc(tx(c.currency) || cur());
+    const minP = Math.min(...c.books.map((b) => b.price)), cnt = cart.length;
+    const bundle = (k) => `<article class="sb"><h4>${esc(typeof k.name === "string" ? k.name : tx(k.name))}</h4><p class="small muted mt0">${k.bands.length} ${SX.books}</p><div class="pkp"><b>${k.price} ${m}</b>${k.old > k.price ? `<s>${k.old}</s> <span class="sv">${SX.save} ${k.old - k.price}</span>` : ""}</div>
+      ${k.available ? `<button type="button" class="btn ${has("k", k.id) ? "soft" : "gold"} sm" data-cart="k:${esc(k.id)}">${has("k", k.id) ? SX.inCart : SX.add}</button>` : `<span class="small muted">${SX.soon}</span>`}</article>`;
+    const book = (b) => `<li><span class="de">${esc(b.code)} · ${esc(typeof b.title === "string" ? b.title : tx(b.title))}</span><b>${b.price} ${m}</b>${own.has(b.band) ? `<span class="small" style="color:var(--ok)">${SX.own}</span>` : b.available ? `<button type="button" class="btn ${has("b", b.band) ? "soft" : "navy"} xs" data-cart="b:${b.band}">${has("b", b.band) ? SX.inCart : SX.add}</button>` : `<span class="small muted">${SX.soon}</span>`}</li>`;
+    return `<div class="shopc"><div class="shh"><div><h3 class="mt0">${icon("book-2")} ${SX.pdfT}</h3><p class="muted mt0">${SX.pdfX} ${SX.book}: <b>${minP} ${m}</b></p></div>
+      <a class="btn ${cnt ? "gold" : "soft"} sm" href="/shop/${cnt ? "#cart" : ""}">${icon("shopping-cart")} ${SX.cart}${cnt ? ` (${cnt})` : ""} · ${SX.toShop}</a></div>
+      <h4>${SX.bundles}</h4><div class="sbg">${c.bundles.map(bundle).join("")}</div>
+      ${full ? `<details class="sbl"><summary>${c.books.length} ${SX.books}</summary><ul>${c.books.map(book).join("")}</ul></details>` : ""}</div>`;
+  };
+  document.addEventListener("click", async (e) => { const b = e.target.closest("[data-cart]"); if (!b) return;
+    const [t, id0] = b.dataset.cart.split(":"), id = t === "b" ? +id0 : id0; let cart = cartGet();
+    if (cart.some((x) => x.t === t && x.id === id)) cart = cart.filter((x) => !(x.t === t && x.id === id));
+    else { if (t === "k") { const k = SHOPC.bundles.find((y) => y.id === id); cart = cart.filter((x) => !(x.t === "b" && k.bands.includes(x.id))); } cart.push({ t, id }); }
+    localStorage.setItem("dd_cart", JSON.stringify(cart)); const box = b.closest(".shopc"); if (box) box.outerHTML = await shopBlock(!!box.querySelector(".sbl")); });
+  views.shop = async () => { V.innerHTML = top(SX.shop) + `<div class="card">${(await shopBlock(true)) || "…"}</div>` + (active ? "" : `<div class="card" style="margin-top:14px">${pkCards()}</div>`); };
+  // not subscribed (yet): a learning section shows what it is, the prices and how to start – never its content
+  if (!canLearn) for (const k of LOCKED) views[k] = async () => {
+    const name = k === "words" ? DL.labels.vocab : k === "speak" ? DL.labels.speakL : k === "watch" ? X.watch : DL.labels[k] || X[k] || k;
+    const what = DL.labels[(k === "words" ? "words" : k === "watch" ? "kompass" : k) + "X"] || "";
+    V.innerHTML = top(name) + `<div class="card lockc"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-lock"/></svg><div><h3 class="mt0">${SX.lockT}</h3>${what ? `<p class="mt0">${esc(what)}</p>` : ""}<p class="muted mt0">${SX.lockX}</p>
+      <div class="row"><a class="btn wa sm" target="_blank" rel="noopener" href="${wa(DD.salesNumber(C), subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a>${ME.trial === null || ME.trial > Date.now() ? `<a class="btn soft sm" href="/trial/">${SX.free}</a>` : ""}</div></div></div>
+      <div class="card" style="margin-top:14px">${pkCards()}</div>`; };
   // one page at a time: views load in order and only the last one asked for is shown, so a slow page can
   // never paint over the page you opened after it (that used to leave buttons without a click handler)
   { let q = Promise.resolve(), last = 0;

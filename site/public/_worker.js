@@ -831,6 +831,11 @@ async function checkPw(pw, stored) { if (!stored) return false; const [salt, h] 
 const normPhone = (v) => str(v, 30).replace(/[^\d+]/g, "");
 const normEmail = (v) => str(v, 120).toLowerCase();
 async function addPoints(env, uid, pts, reason) { await env.DB.prepare("INSERT INTO points (user_id, created, pts, reason) SELECT ?1,?2,?3,?4 WHERE EXISTS (SELECT 1 FROM users WHERE id = ?1 AND role = 'student')").bind(uid, now(), pts, reason).run(); }
+async function mayLearn(env, req) {
+  if (await adminSession(env, req).catch(() => null)) return true;
+  const u = await userSession(env, req); if (!u) return false;
+  return u.role === "preview" || (u.status === "active" && !!(await enrollment(env, u.id)));
+}
 async function enrollment(env, uid) { return env.DB.prepare("SELECT * FROM enrollments WHERE user_id = ?1 AND status = 'active' ORDER BY id DESC LIMIT 1").bind(uid).first(); }
 async function assignmentsFor(env, level) {
   let r = (await env.DB.prepare("SELECT * FROM assignments WHERE level = ?1 AND active = 1 ORDER BY sort, id").bind(level).all()).results || [];
@@ -1721,6 +1726,14 @@ async function adminShop(req, env, p, staff) {
 export default {
   async fetch(req, env, ctx) {
     const p = new URL(req.url).pathname;
+    // the learning content (texts, dialogues, exercises, video lists) is for subscribers only: active student with an
+    // active enrolment, the admin's preview account, or staff. Pictures and voice.json (only the list of recorded
+    // sentences, used by the open placement test) stay public.
+    if ((/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json") {
+      if (!env.SECRET || !(await mayLearn(env, req))) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+      const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set("Cache-Control", "private, no-store");
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     if (!p.startsWith("/api/") && p !== "/trial/book-data.js") return env.ASSETS.fetch(req);
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
     if (Math.random() < 0.1) ctx.waitUntil(meter(env, "req", 10).catch(() => {}));
