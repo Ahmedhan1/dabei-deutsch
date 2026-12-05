@@ -121,9 +121,9 @@
     var ins = el("div", "kb-ins"); ins.appendChild(el("span", "", e.instr || t("ex")));
     if (LG !== "de" && tr && tr[LG]) { var x = el("small", "kb-tr", tr[LG]); if (LG === "ar") x.dir = "rtl"; ins.appendChild(x); }
     h.appendChild(ins);
-    if (e.track && !e.aud) { var cd = el("span", "kb-cd", "🎧 " + e.track); cd.title = t("cd") + " " + e.track; h.appendChild(cd); }
+    if (e.track && !e.aud) { var cd = el("span", "kb-cd", "" + e.track); cd.title = t("cd") + " " + e.track; h.appendChild(cd); }
     box.appendChild(h);
-    if (e.aud) box.appendChild(player(e.aud, "🎧 " + t("trk") + " " + e.aud));
+    if (e.aud) box.appendChild(player(e.aud, "" + t("trk") + " " + e.aud));
     if (e.key) {   // the publisher's answer key (with the Hörtext of listening exercises), folded so nobody peeks by accident
       var kd = el("details", "kb-key"), ks = el("summary", "", "✔ " + t("key"));
       ks.title = t("keyhint"); kd.appendChild(ks);
@@ -145,14 +145,14 @@
     w.appendChild(lb); w.appendChild(a); w.appendChild(sp);
     var x = UNIT && UNIT.tx && UNIT.tx[tr];
     if (x && x.l && x.l.length) {   // the publisher's transcript, hidden until the learner wants it (listen first)
-      var d = el("details", "kb-tx"), sm = el("summary", "", "📄 " + t("tx") + (x.a ? " · " + x.a : "")), body = el("div", "kb-tx-t"); body.setAttribute("lang", "de");
+      var d = el("details", "kb-tx"), sm = el("summary", "", "" + t("tx") + (x.a ? " · " + x.a : "")), body = el("div", "kb-tx-t"); body.setAttribute("lang", "de");
       x.l.forEach(function (l) { body.appendChild(el("p", "", l)); });
       d.appendChild(sm); d.appendChild(body); w.appendChild(d);
     }
     return w;
   }
   function notes(id) {
-    var d = el("details", "kb-notes"), s = el("summary", "", "✍ " + t("answers")), ta = el("textarea");
+    var d = el("details", "kb-notes"), s = el("summary", "", "" + t("answers")), ta = el("textarea");
     ta.value = S.a[id + ":n"] || ""; ta.rows = 3; ta.setAttribute("lang", "de"); ta.spellcheck = true;
     ta.oninput = function () { S.a[id + ":n"] = ta.value; save(); };
     if (ta.value) d.open = true;
@@ -166,8 +166,8 @@
     cb.onchange = function () { if (cb.checked) S.d[id] = 1; else delete S.d[id]; save(); };
     dl.appendChild(cb); dl.appendChild(document.createTextNode(" " + t("done"))); head.appendChild(dl); sec.appendChild(head);
     var au = pg.aud || [], host = sec;
-    if (au.length > 3) { host = el("details", "kb-more"); host.appendChild(el("summary", "", "🎧 " + au.length + " × " + t("trk") + " " + au[0] + " – " + au[au.length - 1])); sec.appendChild(host); }
-    au.forEach(function (tr) { host.appendChild(player(tr, "🎧 " + t("trk") + " " + tr)); });
+    if (au.length > 3) { host = el("details", "kb-more"); host.appendChild(el("summary", "", "" + au.length + " × " + t("trk") + " " + au[0] + " – " + au[au.length - 1])); sec.appendChild(host); }
+    au.forEach(function (tr) { host.appendChild(player(tr, "" + t("trk") + " " + tr)); });
     var fig = el("figure", "kb-img kb-img-lib"), im = el("img"); im.loading = "lazy"; im.alt = t("page") + " " + pg.p;
     im.src = "/band" + N + "/kb/" + u.book + "/p" + String(pg.n).padStart(3, "0") + ".webp";
     im.onclick = function () { fig.classList.toggle("zoom"); };
@@ -178,14 +178,14 @@
     if (D.lib) return libPage(u, pg);
     var sec = el("article", "kb-page"), head = el("div", "kb-ph");
     head.appendChild(el("b", "", t("page") + " " + pg.p));
-    var tg = el("button", "kb-tg", "🖼 " + t("orig")); head.appendChild(tg); sec.appendChild(head);
+    var tg = el("button", "kb-tg", "" + t("orig")); head.appendChild(tg); sec.appendChild(head);
     var wrap = el("div", "kb-cols"), img = el("figure", "kb-img"), dig = el("div", "kb-dig");
     var im = el("img"); im.loading = "lazy"; im.alt = t("page") + " " + pg.p; im.src = "/band" + N + "/kb/" + u.book + "/p" + String(pg.n).padStart(3, "0") + ".webp";
     im.onclick = function () { img.classList.toggle("zoom"); };
     img.appendChild(im);
     var wide = matchMedia("(min-width: 1000px)").matches; img.hidden = !wide;
-    tg.onclick = function () { img.hidden = !img.hidden; tg.textContent = "🖼 " + (img.hidden ? t("orig") : t("hide")); };
-    tg.textContent = "🖼 " + (img.hidden ? t("orig") : t("hide"));
+    tg.onclick = function () { img.hidden = !img.hidden; tg.textContent = "" + (img.hidden ? t("orig") : t("hide")); };
+    tg.textContent = "" + (img.hidden ? t("orig") : t("hide"));
     var cur = null, curId = null, li = 0;
     (pg.els || []).forEach(function (e) {
       if (e.t === "ex") {
@@ -210,7 +210,7 @@
   function extras(u, main) {
     // word list (own meaning per word, saved), article trainer, Redemittel, solutions per exercise
     if (u.voc && u.voc.length) {
-      var wv = el("details", "kb-more kb-voc"); wv.appendChild(el("summary", "", "📚 " + t("voc") + " (" + u.voc.length + ")"));
+      var wv = el("details", "kb-more kb-voc"); wv.appendChild(el("summary", "", "" + t("voc") + " (" + u.voc.length + ")"));
       var g = null, tb = null;
       u.voc.forEach(function (v, i) {
         if (v.g !== g || !tb) { g = v.g; if (g) { var hh = el("h3", "", g); hh.setAttribute("lang", "de"); wv.appendChild(hh); } tb = el("div", "kb-vl"); wv.appendChild(tb); }
@@ -226,7 +226,7 @@
       if (nouns.length >= 4) main.appendChild(artTrainer(u, nouns));
     }
     if (u.red && u.red.length) {
-      var rd = el("details", "kb-more kb-red"); rd.appendChild(el("summary", "", "💬 " + t("red") + " (" + u.red.length + ")"));
+      var rd = el("details", "kb-more kb-red"); rd.appendChild(el("summary", "", "" + t("red") + " (" + u.red.length + ")"));
       var gg = null, ul = null;
       u.red.forEach(function (r) {
         if (r.g !== gg || !ul) { gg = r.g; if (gg) { var h3 = el("h3", "", gg); h3.setAttribute("lang", "de"); rd.appendChild(h3); } ul = el("ul"); rd.appendChild(ul); }
@@ -247,7 +247,7 @@
   function artTrainer(u, nouns) {
     // der/die/das for every noun of the Lektion, in random order; wrong ones come back at the end; best score kept
     var box = el("details", "kb-more kb-art"), sid = u.id + ":art";
-    var sm = el("summary", "", "🎯 " + t("art") + (S.a[sid] ? " · " + t("score") + " " + S.a[sid] : "")); box.appendChild(sm);
+    var sm = el("summary", "", "" + t("art") + (S.a[sid] ? " · " + t("score") + " " + S.a[sid] : "")); box.appendChild(sm);
     var stage = el("div", "kb-art-s"); box.appendChild(stage);
     function run() {
       var q = nouns.slice().sort(function () { return Math.random() - 0.5; }), first = {}, right = 0, total = q.length;
@@ -255,7 +255,7 @@
         stage.innerHTML = "";
         if (!q.length) {
           var res = right + "/" + total, best = S.a[sid] ? +S.a[sid].split("/")[0] : -1;
-          if (right > best) { S.a[sid] = res; save(); sm.textContent = "🎯 " + t("art") + " · " + t("score") + " " + res; }
+          if (right > best) { S.a[sid] = res; save(); sm.textContent = "" + t("art") + " · " + t("score") + " " + res; }
           stage.appendChild(el("p", "kb-art-r", "✓ " + t("fin") + ": " + res));
           var ag = el("button", "kb-art-b", "↻ " + t("again")); ag.type = "button"; ag.onclick = run; stage.appendChild(ag); return;
         }
@@ -297,12 +297,12 @@
     var h = el("header", "kb-uh"); h.appendChild(el("small", "", u.bt)); h.appendChild(el("h1", "", unitLabel(u))); var st = el("div", "kb-stat"); st.id = "kbStat"; h.appendChild(st);
     main.appendChild(h);
     if (u.aud && u.aud.length) {
-      var mo = el("details", "kb-more"); mo.appendChild(el("summary", "", "🎧 " + t("more") + " (" + u.aud.length + ")"));
+      var mo = el("details", "kb-more"); mo.appendChild(el("summary", "", "" + t("more") + " (" + u.aud.length + ")"));
       u.aud.forEach(function (a) { mo.appendChild(player(a.tr, a.label + " · " + t("trk") + " " + a.tr)); });
       main.appendChild(mo);
     }
     if (u.web && u.web.length) {   // the publisher's free online exercises and worksheets of this Kapitel
-      var wb = el("details", "kb-more kb-web"); wb.appendChild(el("summary", "", "🌐 " + t("web") + " " + u.k + " (" + u.web.length + ")"));
+      var wb = el("details", "kb-more kb-web"); wb.appendChild(el("summary", "", "" + t("web") + " " + u.k + " (" + u.web.length + ")"));
       var ul = el("ul");
       u.web.forEach(function (w) {
         var li = el("li"), a = el("a", "", w.t); a.href = w.u; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("lang", "de");
