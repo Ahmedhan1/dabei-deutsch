@@ -183,7 +183,7 @@
       }
       var host = cur || dig, wr = cur && cur.dataset.w === "1", id = curId || (u.id + ":" + pg.n + ":_");
       if (e.t === "row") {
-        var r = el("div", "kb-row"); r.style.gridTemplateColumns = "repeat(" + Math.min(e.cells.length, 6) + ", minmax(0,1fr))";
+        var r = el("div", e.cells.length === 2 ? "kb-row kb-row2" : "kb-row"); r.style.gridTemplateColumns = "repeat(" + Math.min(e.cells.length, 6) + ", minmax(0,1fr))";
         e.cells.forEach(function (c) { var cell = el("div", "kb-cell"); cell.appendChild(lineNode(c, id, li++, wr)); r.appendChild(cell); });
         host.appendChild(r);
       } else if (e.t === "p" && !cur && e.lines && e.lines.length === 1 && e.lines[0].length < 48 && !/[.!?,;:]$/.test(e.lines[0])) {

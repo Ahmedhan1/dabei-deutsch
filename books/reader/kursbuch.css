@@ -79,3 +79,10 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-done { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; cursor: pointer; }
 .kb-done input { width: 20px; height: 20px; }
 .kb-lib .kb-aud, .kb-lib .kb-notes { max-width: 900px; margin: 8px auto; }
+/* two-column rows (speaker + line, word + meaning): the first column only as wide as it needs, also on phones */
+.kb-row.kb-row2 { grid-template-columns: minmax(7em, 24%) minmax(0, 1fr) !important; }
+@media (max-width: 600px) { .kb-row.kb-row2 { grid-template-columns: 7.2em minmax(0, 1fr) !important; gap: 2px 10px; } }
+.kb-row2 .kb-line { display: block; }
+.kb-line .kb-say { flex: none; }
+/* reading width on large screens */
+@media (min-width: 1400px) { .kb-main, main { max-width: 1320px; margin-inline: auto; } }
