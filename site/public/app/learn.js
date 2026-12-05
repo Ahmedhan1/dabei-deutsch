@@ -53,7 +53,7 @@ window.DDLearn = (ctx) => {
   const withArt = (lemma, gram) => { const a = (String(gram || "").match(/^(der|die|das) /) || [])[1]; return a ? a + " " + lemma : lemma; };
   const css = () => { document.getElementById("wsheet")?.remove(); if (document.getElementById("learnCss")) return; const s = document.createElement("style"); s.id = "learnCss"; s.textContent = `
     .lw{display:flex;gap:12px;align-items:flex-start}.lw .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#E9ECF4;color:var(--navy2)}.lw.ok .n{background:var(--ok,#2F9E6A);color:#fff}.lw.cur .n{background:var(--gold);color:#0F1626}
-    .lw .b{flex:1;min-width:0}.lw h3{margin:4px 0}.lw .it{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lw .it a,.lw .it button{font-size:13px}
+    .lw .b{flex:1;min-width:0}.lw h3{margin:4px 0}.lw .it{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lw .it a,.lw .it button{font-size:13px;white-space:normal;max-width:100%;text-align:start}
     .rd{font:400 19px/1.95 var(--fl);direction:ltr;text-align:left}.rd p{margin:0 0 14px}.rd .sn{border-radius:6px;transition:background .2s}.rd .sn.cur{background:#E3ECFF;box-shadow:0 0 0 3px #E3ECFF}.rd w{cursor:pointer;border-radius:4px;padding:0 1px}.rd w:hover,.rd w.on{background:#FFE9A8}.rd w.sv{border-bottom:2px solid var(--gold)}
     .rdimg{width:100%;aspect-ratio:9/4;object-fit:cover;border-radius:14px;display:block;margin-bottom:14px;background:#EEF2F8}
     .wsheet{position:fixed;inset:auto 0 0 0;z-index:200;background:#fff;border-top:3px solid var(--gold);box-shadow:0 -10px 30px #0002;padding:16px 18px 20px;max-height:60vh;overflow:auto}
