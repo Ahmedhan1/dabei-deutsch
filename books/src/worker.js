@@ -138,7 +138,7 @@ async function kbImage(env, book, page) {
 }
 __name(kbImage, "kbImage");
 var kursbuchShell = /* @__PURE__ */ __name((n) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Kursbuch \xB7 dabei Deutsch</title><link rel="stylesheet" href="/_dabei/kursbuch.css"></head><body data-band="${n}"><div id="kb"><p class="kb-load">\u2026</p></div><script src="/_dabei/kursbuch.js"></script></body></html>`, "kursbuchShell");
+<link rel="icon" href="https://dabeideutsch.com/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://dabeideutsch.com/apple-touch-icon.png"><title>Kursbuch \xB7 dabei Deutsch</title><link rel="stylesheet" href="/_dabei/kursbuch.css"></head><body data-band="${n}"><div id="kb"><p class="kb-load">\u2026</p></div><script src="/_dabei/kursbuch.js"></script></body></html>`, "kursbuchShell");
 var hex = /* @__PURE__ */ __name((b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""), "hex");
 async function hmacRaw(key, msg) {
   const k = await crypto.subtle.importKey("raw", typeof key === "string" ? enc.encode(key) : key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -371,7 +371,7 @@ var SESS = new WeakMap();
 function bookPage(h) {
   return String(h)
     .replace(/<span class="logo">EASY<br>GERMAN<\/span>/, '<span class="logo">DABEI<br>DEUTSCH</span>')
-    .replace(/<title>Easy German /, "<title>dabei Deutsch \xB7 Easy German ")
+    .replace(/<title>Easy German /, '<link rel="icon" href="https://dabeideutsch.com/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://dabeideutsch.com/apple-touch-icon.png"><title>dabei Deutsch \xB7 Easy German ')
     .replace(/Your progress, notes and recordings are stored only in this browser on this device\. Nothing is uploaded\./, "Your progress and notes are saved with your licence and appear on all your devices. Recordings stay on this device.")
     .replace('<link rel="stylesheet" href="app.css">', '<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="/_dabei/reader.css">')
     .replace('<script src="app.js"></script>', '<script src="/_dabei/reader.js"></script><script src="app.js"></script>');
@@ -453,6 +453,8 @@ async function handle(req, env) {
   {
     const u = new URL(req.url), p = decodeURIComponent(u.pathname), ip = req.headers.get("CF-Connecting-IP") || "0";
     MAIN = String(env.MAIN_URL || "https://dabeideutsch.com").replace(/\/+$/, "");
+    // site icon: the same files as dabeideutsch.com (browsers and search engines ask for /favicon.ico)
+    if (/^\/(favicon\.ico|favicon\.svg|favicon-\d+x\d+\.png|apple-touch-icon\.png)$/.test(p)) return Response.redirect(MAIN + p, 301);
     if (!env.SECRET || env.SECRET.length < 24 || !env.ADMIN_PASSWORD) return new Response("Server not configured: set SECRET and ADMIN_PASSWORD.", { status: 500 });
     // ---------- progress sync: one copy per licence key and book, newest write wins, merged on the device ----------
     if (p === "/api/progress") {
