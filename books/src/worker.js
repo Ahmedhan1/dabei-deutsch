@@ -3,6 +3,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 
 // src/worker.js
 import ADMIN_HTML from "./admin.html";
+import { page as shellPage, shellLang, T as ST, cover, LV_COL } from "./shell.js";
 var SESSION_DAYS = 365, REFRESH_DAYS = 30, IDLE_DAYS = 60, SELF_REMOVALS = 2;
 var enc = new TextEncoder();
 var b64u = /* @__PURE__ */ __name((buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), "b64u");
@@ -30,7 +31,7 @@ function newKey() {
 }
 __name(newKey, "newKey");
 var maxDev = /* @__PURE__ */ __name((env) => +env.MAX_DEVICES || 3, "maxDev");
-var H = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN" };
+var H = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN", "Strict-Transport-Security": "max-age=31536000", "Permissions-Policy": "camera=(), geolocation=(), payment=(), microphone=(self)" };
 var json = /* @__PURE__ */ __name((o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json", ...H, ...extra } }), "json");
 var html = /* @__PURE__ */ __name((s, status = 200, extra = {}) => new Response(s, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...H, ...extra } }), "html");
 var cookies = /* @__PURE__ */ __name((req) => Object.fromEntries((req.headers.get("Cookie") || "").split(";").map((c) => c.trim().split("=")).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join("="))])), "cookies");
@@ -249,32 +250,24 @@ async function adminOk(env, req) {
   return safeEq(await hmac(env, u + ":" + pw.join(":")), await hmac(env, (env.ADMIN_USER || "admin") + ":" + env.ADMIN_PASSWORD));
 }
 __name(adminOk, "adminOk");
+// brute-force guard: only failed attempts count (20 per address per 15 minutes), so many students behind one address can still sign in
 async function rateLimited(env, ip) {
+  return +(await env.LIC.get("rl:" + ip + ":" + Math.floor(Date.now() / 9e5)) || 0) >= 20;
+}
+async function rlFail(env, ip) {
   const k = "rl:" + ip + ":" + Math.floor(Date.now() / 9e5);
-  const n = +(await env.LIC.get(k) || 0) + 1;
-  await env.LIC.put(k, String(n), { expirationTtl: 1800 });
-  return n > 20;
+  await env.LIC.put(k, String(+(await env.LIC.get(k) || 0) + 1), { expirationTtl: 1800 });
 }
 __name(rateLimited, "rateLimited");
-var page = /* @__PURE__ */ __name((title, inner, accent = "#111") => `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
-<style>body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#F3F4F6;color:#111}header{background:${accent};color:#fff;padding:20px}header .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}h1{margin:0;font:900 28px/1 Impact,sans-serif;letter-spacing:.02em}h1 a{color:inherit;text-decoration:none}h1 .a1{color:#B9E07A}h1 .b1{color:#D9C2FF}h1 .b2{color:#F2A08C}h1 .a2{color:#FFC94D}header nav a{color:#fff;opacity:.85;font-size:15px;margin-left:14px}
-main{max-width:1100px;margin:0 auto;padding:22px 16px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.08);max-width:460px;margin:30px auto}
-input{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:2px solid #C9CED6;border-radius:8px;letter-spacing:.08em;text-transform:uppercase}button{font:inherit;background:#111;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;margin-top:12px;width:100%}
-.err{color:#B3261E;font-weight:600}.muted{color:#666;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
-.bk{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12)}.bk img{width:100%;aspect-ratio:210/297;object-fit:cover;display:block}.bk b{display:block;padding:10px 12px}.bk.lock{opacity:.45;pointer-events:none;position:relative}.bk.lock::after{content:"\u{1F512} nicht freigeschaltet";position:absolute;top:10px;left:10px;background:#fff;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:700}
-.lvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:18px}.lv{display:block;text-decoration:none;color:#fff;border-radius:16px;padding:26px 24px;min-height:170px;position:relative;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.18);transition:transform .15s}.lv:hover{transform:translateY(-4px)}
-.lv .big{font:900 74px/1 Impact,sans-serif;letter-spacing:.02em}.lv .nm{font-size:20px;font-weight:700;margin-top:6px;padding-right:96px}.lv .ar{font-size:18px;opacity:.9;padding-right:96px}.lv .st{margin-top:14px;display:inline-block;background:rgba(255,255,255,.18);border-radius:30px;padding:5px 14px;font-weight:700;font-size:15px}.lv.off{filter:grayscale(.6);opacity:.6}
-.lv img{position:absolute;right:-18px;bottom:-26px;width:120px;transform:rotate(-8deg);border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.35)}h2{margin:.2em 0}
-</style></head><body><header><div class="in"><h1><a href="/">DABEI DEUTSCH <span class="a1">A1</span> \xB7 <span class="a2">A2</span> \xB7 <span class="b1">B1</span> \xB7 <span class="b2">B2</span></a></h1><nav><a href="${MAIN}/app/">\u2190 dabeideutsch.com</a></nav></div></header><main>${inner}</main></body></html>`, "page");
 var LOGIN_FN = `function devId(){let id=null;try{id=localStorage.getItem('eg-device')}catch(e){}if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());try{localStorage.setItem('eg-device',id)}catch(e){}}return id}
 async function fp(){const s=[navigator.userAgent,navigator.platform,navigator.language,screen.width+'x'+screen.height,screen.colorDepth,Intl.DateTimeFormat().resolvedOptions().timeZone,navigator.hardwareConcurrency||0,navigator.maxTouchPoints||0].join('|');const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function hw(){const u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(navigator.maxTouchPoints>1&&/Mac/.test(u))?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Win/.test(u)?'Windows':/CrOS/.test(u)?'ChromeOS':/Linux/.test(u)?'Linux':'other';const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);const s=[os,a+'x'+b,Intl.DateTimeFormat().resolvedOptions().timeZone,navigator.hardwareConcurrency||0,navigator.maxTouchPoints||0].join('|');const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 function devName(){const u=navigator.userAgent;const t=/iPad|Tablet|Android(?!.*Mobile)/i.test(u)||(navigator.maxTouchPoints>1&&/Mac/.test(u))?'Tablet':/Mobi|iPhone|Android/i.test(u)?'Handy':'Computer';const b=/Edg\\//.test(u)?'Edge':/Chrome\\//.test(u)?'Chrome':/Firefox\\//.test(u)?'Firefox':/Safari\\//.test(u)?'Safari':'Browser';return t+' \xB7 '+b}
 `;
 var LOGIN_JS = `<script>
-${LOGIN_FN}document.getElementById('f').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('m');m.textContent='\u2026';
+${LOGIN_FN}document.getElementById('f').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('m'),k=document.getElementById('k'),bt=e.target.querySelector('button');if(!k.value.trim()){k.focus();return}m.className='muted';m.textContent=document.documentElement.dataset.wait||'\u2026';bt.disabled=true;try{
 const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:document.getElementById('k').value,id:devId(),fp:await fp(),hw:await hw(),name:devName()})});
-const j=await r.json();if(j.ok)location.href='/';else{m.className='err';m.textContent=j.error}}
+const j=await r.json();if(j.ok){location.href='/';return}m.className='err';m.textContent=j.error||'?'}catch(x){m.className='err';m.textContent=document.documentElement.dataset.noconn||'Network error'}bt.disabled=false}
 <\/script>`;
 // ---------- single sign-on from dabeideutsch.com (2-minute link, AES-GCM with a key derived from LIC "sso:secret") ----------
 var MAIN = "https://dabeideutsch.com";
@@ -311,12 +304,14 @@ async function ssoMake(env, key, name) {
 }
 __name(ssoMake, "ssoMake");
 var SSO_TO = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/;
-var LOGIN_BOX = /* @__PURE__ */ __name((max) => `<div class="card"><h2>Deine B\xFCcher \xB7 Your books</h2>
-<p dir="rtl" style="margin:.2em 0">\u0645\u0634\u062A\u0631\u0643\u061F \u0627\u0641\u062A\u062D \u0643\u062A\u0628\u0643 \u0628\u0636\u063A\u0637\u0629 \u0645\u0646 \u062D\u0633\u0627\u0628\u0643 \u0639\u0644\u0649 dabei Deutsch.</p>
-<p class="muted" style="margin:.2em 0">Subscriber? Open your books with one click from your account.</p>
-<p><a href="${MAIN}/api/me/books"><button type="button">\u0627\u062F\u062E\u0644 \u0628\u062D\u0633\u0627\u0628\u0643 \xB7 Sign in</button></a></p><hr style="border:0;border-top:1px solid #E3E5EA;margin:18px 0">
-<p style="margin:.2em 0">Lizenzschl\xFCssel \xB7 Licence key \xB7 <bdi dir="rtl">\u0643\u0648\u062F \u0627\u0644\u0643\u062A\u0628</bdi><br><span class="muted">One key works on up to ${max} of your devices.</span></p>
-<form id="f"><input id="k" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" required><button>Aktivieren \xB7 Activate</button></form><p id="m" class="muted"></p></div>`, "LOGIN_BOX");
+var LOGIN_BOX = /* @__PURE__ */ __name((max, lang = "en", note = "") => {
+  const t = ST[lang] || ST.en;
+  return `<div class="gate"><section><span class="kick">${t.gateK}</span><h1>${t.gateH}</h1><p class="lead">${t.gateP}</p><ul class="feats">${t.feats.map((f) => `<li>${f}</li>`).join("")}</ul>
+<div class="pills">${Object.entries(LV_COL).map(([k, c]) => `<span class="pill" style="--c:${c[0]}">${k}</span>`).join("")}</div></section>
+<section class="card" aria-labelledby="gh">${note}<h2 id="gh" style="font-size:20px;margin-bottom:4px">${t.ssoH}</h2><p class="muted">${t.ssoX}</p>
+<a class="btn full" href="${MAIN}/api/me/books">${t.sso}</a><div class="or">${t.or}</div>
+<form id="f" novalidate><label for="k" style="font-weight:700;display:block;margin-bottom:6px">${t.keyL}</label><input id="k" class="in" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required dir="ltr" aria-describedby="kx m"><p id="kx" class="muted" style="margin:6px 0 12px">${t.keyX(max)}</p><button class="btn ghost full" type="submit">${t.act}</button></form><p id="m" class="muted" role="status" aria-live="polite" style="margin-top:10px"></p></section></div>`;
+}, "LOGIN_BOX");
 var BOOKS_CACHE = null;
 async function books(env, req) {
   if (BOOKS_CACHE && BOOKS_CACHE.t > Date.now() - 6e5) return BOOKS_CACHE.v;
@@ -406,26 +401,36 @@ var KOMPASS_T = {
 };
 function kompassPage(K, L, lic, lang, vids) {
   const T = KOMPASS_T[lang] || KOMPASS_T.en, ar = lang === "ar", tx = (x, f) => x[f + "_" + lang] || x[f + "_en"];
-  const vid = (x) => { const l = (vids || {})[x.id] || []; return l.length ? `<p class="lab">\u{1F3AC} ${T.vids}</p><div class="vids">${l.map((v) => `<div class="vd"><button type="button" class="vp" data-id="${esc(v.id)}" style="background-image:url(https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg)" aria-label="\u25B6 ${esc(v.t)}"><span aria-hidden="true">\u25B6</span></button><p lang="de"><b>${esc(v.t)}</b><br><span class="muted">${esc(v.c)}${v.d ? " \xB7 " + esc(v.d) : ""}</span></p></div>`).join("")}</div>` : ""; };
-  const tbl = (t) => t && t.head ? `<table><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "";
+  const vid = (x) => { const l = (vids || {})[x.id] || []; return l.length ? `<p class="lab">\u{1F3AC} ${T.vids}</p><div class="vids">${l.map((v) => `<div class="vd"><button type="button" class="vp" data-id="${esc(v.id)}" style="background-image:url(https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg)" aria-label="\u25B6 ${esc(v.t)}"><span aria-hidden="true">\u25B6</span></button><p lang="de" dir="auto"><b>${esc(v.t)}</b><br><span class="muted">${esc(v.c)}${v.d ? " \xB7 " + esc(v.d) : ""}</span></p></div>`).join("")}</div>` : ""; };
+  const tbl = (t) => t && t.head ? `<div class="tw" dir="ltr"><table><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   const topics = (K.topics || []).map((x, i) => {
     const own = (x.ch || []).filter((c) => lic.books.includes(c.b)), other = (x.ch || []).length - own.length;
-    return `<section class="tp" id="${esc(x.id)}"><div class="n">${T.step} ${i + 1}${x.note_en ? ` \xB7 <span class="new">${T.isnew}</span>` : ""}</div><h2 lang="de">${esc(x.de)}</h2>${lang === "de" ? "" : `<p class="t2" dir="auto">${esc(ar ? x.ar || x.en : x.en)}</p>`}
+    return `<section class="tp" id="${esc(x.id)}"><div class="n">${T.step} ${i + 1}${x.note_en ? ` \xB7 <span class="new">${T.isnew}</span>` : ""}</div><h2 lang="de" dir="auto">${esc(x.de)}</h2>${lang === "de" ? "" : `<p class="t2" dir="auto">${esc(ar ? x.ar || x.en : x.en)}</p>`}
       <p dir="auto">${esc(tx(x, "x"))}</p>${tbl(x.table)}
-      ${x.ex && x.ex.length ? `<p class="lab">${T.ex}</p><ul lang="de">${x.ex.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+      ${x.ex && x.ex.length ? `<p class="lab">${T.ex}</p><ul lang="de" dir="ltr">${x.ex.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
       ${x.tip_en ? `<p class="pit" dir="auto">\u26A0 ${esc(tx(x, "tip"))}</p>` : ""}${vid(x)}
-      ${x.q && x.q.length ? `<p class="lab">${T.q}</p>${x.q.map((q) => `<details class="qz"><summary lang="de">${esc(q.q)}</summary><p lang="de"><b>${T.show}:</b> ${esc(q.a)}</p></details>`).join("")}` : ""}
+      ${x.q && x.q.length ? `<p class="lab">${T.q}</p>${x.q.map((q) => `<details class="qz"><summary lang="de" dir="ltr">${esc(q.q)}</summary><p lang="de" dir="ltr"><b>${T.show}:</b> ${esc(q.a)}</p></details>`).join("")}` : ""}
       ${x.note_en ? `<p class="nw" dir="auto">\u2728 ${esc(tx(x, "note"))}</p>` : ""}
-      ${(x.ch || []).length ? `<p class="lab">${T.inbooks}</p><div class="chs">${own.slice(0, 12).map((c) => `<a href="/band${c.b}/#k${c.k}/grammar" lang="de">${esc(c.code)} \xB7 Kap. ${c.k}: ${esc(c.t)}</a>`).join("")}${other ? `<span class="muted">+${other} ${T.locked}</span>` : ""}</div>` : ""}</section>`;
+      ${(x.ch || []).length ? `<p class="lab">${T.inbooks}</p><div class="chs" dir="ltr">${own.slice(0, 12).map((c) => `<a href="/band${c.b}/#k${c.k}/grammar" lang="de">${esc(c.code)} \xB7 Kap. ${c.k}: ${esc(c.t)}</a>`).join("")}${other ? `<span class="muted">+${other} ${T.locked}</span>` : ""}</div>` : ""}</section>`;
   }).join("");
   const toc = (K.topics || []).map((x, i) => `<li><a href="#${esc(x.id)}"><b>${i + 1}.</b> <span lang="de">${esc(x.de)}</span>${x.note_en ? " \u2728" : ""}</a></li>`).join("");
-  return `<style>.kp{max-width:860px;margin:0 auto}.tp{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.07);scroll-margin-top:12px}.tp .n{font-size:13px;font-weight:700;color:${L.color};text-transform:uppercase;letter-spacing:.06em}.tp h2{margin:2px 0 0;color:${L.dark}}.tp .t2{margin:2px 0 10px;color:#555;font-weight:600}
-    .tp table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;display:block;overflow-x:auto}.tp th,.tp td{border:1px solid #DDE2E8;padding:6px 9px;text-align:start}.tp th{background:#F1F4F8}.lab{font-weight:700;margin:12px 0 4px;font-size:14px;color:#444}.pit{background:#FFF6E5;border-radius:8px;padding:8px 12px}.nw{background:#EAF7EE;border-radius:8px;padding:8px 12px}.new{background:#1E8E3E;color:#fff;border-radius:10px;padding:1px 8px}.qz{border:1px solid #DDE2E8;border-radius:8px;padding:6px 10px;margin:6px 0}.qz summary{cursor:pointer}
-    .chs{display:flex;flex-wrap:wrap;gap:6px}.chs a{background:#EEF3FA;border-radius:20px;padding:4px 12px;text-decoration:none;color:${L.dark};font-size:14px}.toc{columns:2 240px;padding-inline-start:0;list-style:none}.toc a{text-decoration:none;color:inherit}.sw a{margin-inline-start:8px}.sw a[aria-current]{font-weight:700;text-decoration:none}
-    .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.vd p{margin:6px 0 0;font-size:14px}.vp,.vd iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#111 center/cover no-repeat;cursor:pointer;position:relative}.vp span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(200,30,30,.92);color:#fff;font-size:22px;line-height:52px;text-align:center}
-    [dir=auto]{unicode-bidi:plaintext;text-align:start}${ar ? "body{font-family:'Noto Naskh Arabic',Tahoma,system-ui,sans-serif}" : ""}</style>
-    <div class="kp"><p><a href="/${L.name.toLowerCase()}">${T.back}</a> <span class="sw" style="float:inline-end">${T.h}: ${[["en", "EN"], ["ar", "\u0639"], ["de", "DE"]].map(([l, n]) => `<a href="?lang=${l}"${l === lang ? ' aria-current="true"' : ""}>${n}</a>`).join("")}</span></p>
-    <h2 style="font-size:30px">${L.name} \xB7 ${T.h}</h2><p dir="auto">${T.sub}</p><div class="tp"><ol class="toc">${toc}</ol></div>${topics}</div>
+  const c = LV_COL[L.name];
+  return `<style>.kp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start;--c:${c[0]};--d:${c[1]};--a:${c[2]}}
+    .kside{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 10px;box-shadow:var(--sh)}.kside summary{font-weight:800;font-size:14px;padding:2px 8px 8px;list-style:none;cursor:default}.kside summary::-webkit-details-marker{display:none}
+    .toc{list-style:none;padding:0;margin:0;counter-reset:t}.toc a{display:flex;gap:8px;text-decoration:none;color:var(--ink2);font-size:14px;line-height:1.35;padding:6px 8px;border-radius:8px}.toc a:hover,.toc a.on{background:#F1F4F8;color:var(--ink)}.toc a.on{box-shadow:inset 3px 0 0 var(--c)}html[dir=rtl] .toc a.on{box-shadow:inset -3px 0 0 var(--c)}.toc b{color:var(--c);min-width:1.6em}
+    .khead{border-radius:18px;color:#fff;padding:22px 24px;background:linear-gradient(140deg,var(--c),var(--d));margin-bottom:6px}.khead h1{font-size:clamp(24px,3vw,30px)}.khead .big{font:900 20px/1 Impact,"Arial Narrow",sans-serif;color:var(--a);letter-spacing:.04em}.khead p{margin:8px 0 0;opacity:.9;max-width:680px}
+    .tp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:var(--sh);scroll-margin-top:84px}.tp .n{font-size:12px;font-weight:800;color:var(--c);text-transform:uppercase;letter-spacing:.08em}.tp h2{margin:4px 0 0;color:var(--d);font-size:22px}.tp .t2{margin:2px 0 10px;color:var(--muted);font-weight:600}
+    .tp .tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}.tp table{border-collapse:collapse;width:100%;font-size:15px}.tp th,.tp td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:start;white-space:nowrap}.tp tr:last-child td{border-bottom:0}.tp th{background:#F6F8FA;font-size:13px;color:var(--ink2)}.tp td:first-child{font-weight:600}
+    .lab{font-weight:800;margin:16px 0 6px;font-size:13px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}.tp ul{margin:0;padding-inline-start:20px}.tp li{margin:2px 0}.pit{background:#FFF6E5;border:1px solid #F7DFAE;border-radius:10px;padding:10px 14px;margin-top:12px}.nw{background:#EAF7EE;border:1px solid #CBE9D3;border-radius:10px;padding:10px 14px}.new{background:#1E8E3E;color:#fff;border-radius:10px;padding:1px 8px;letter-spacing:0;text-transform:none}
+    .qz{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}.qz summary{cursor:pointer;font-weight:600}.qz[open] summary{margin-bottom:6px}
+    .chs{display:flex;flex-wrap:wrap;gap:6px}.chs a{background:#EEF3FA;border-radius:20px;padding:5px 12px;text-decoration:none;color:var(--d);font-size:14px;font-weight:600}.chs a:hover{background:#E1E9F5}
+    .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.vd p{margin:6px 0 0;font-size:14px;line-height:1.4}.vp,.vd iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#111 center/cover no-repeat;cursor:pointer;position:relative}.vp span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(200,30,30,.92);color:#fff;font-size:22px;line-height:54px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+    [dir=auto]{unicode-bidi:plaintext;text-align:start}
+    @media (max-width:900px){.kp{grid-template-columns:minmax(0,1fr);gap:0}.kside{position:static;max-height:none;padding:6px}.kside summary{cursor:pointer;padding:10px 12px}.kside summary::after{content:" ▾"}.kside[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}.toc{max-height:50vh;overflow:auto}.tp{padding:16px}.tp h2{font-size:20px}}</style>
+    <div class="khead" style="--c:${c[0]};--d:${c[1]};--a:${c[2]}"><span class="big">${L.name}</span><h1>${T.h}</h1><p dir="auto">${T.sub}</p></div>
+    <div class="kp"><details class="kside" id="ktoc" open><summary>${T.h} \xB7 ${(K.topics || []).length}</summary><ol class="toc">${toc}</ol></details><div>${topics}</div></div>
+    <script>(function(){var d=document.getElementById("ktoc");if(matchMedia("(max-width:900px)").matches)d.removeAttribute("open");d.addEventListener("click",function(e){if(e.target.closest("a")&&matchMedia("(max-width:900px)").matches)d.removeAttribute("open")});
+    if("IntersectionObserver" in window){var L={};d.querySelectorAll(".toc a").forEach(function(a){L[a.getAttribute("href").slice(1)]=a});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){d.querySelectorAll(".toc a.on").forEach(function(a){a.classList.remove("on")});var a=L[x.target.id];if(a){a.classList.add("on");if(!matchMedia("(max-width:900px)").matches)a.scrollIntoView({block:"nearest"})}}})},{rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll("section.tp").forEach(function(s){io.observe(s)})}})();</script>
     <script>document.addEventListener("click",function(e){var b=e.target.closest(".vp");if(!b)return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.replaceWith(f)});</script>`;
 }
 var worker_default = {
@@ -495,19 +500,20 @@ async function handle(req, env) {
       return json({ ok: false }, 405);
     }
     if (p === "/api/activate" && req.method === "POST") {
-      if (await rateLimited(env, ip)) return json({ ok: false, error: "Zu viele Versuche. Bitte sp\xE4ter erneut versuchen. / Too many attempts." }, 429);
+      const AT = ST[shellLang(req, u).lang];
+      if (await rateLimited(env, ip)) return json({ ok: false, code: "many", error: AT.errMany }, 429);
       const b = await req.json().catch(() => ({}));
       if (b.sso) {
         const t = await ssoRead(env, b.sso);
-        if (!t) return json({ ok: false, sso: "expired", error: "Link abgelaufen. Bitte \xF6ffne die B\xFCcher erneut aus deinem Konto. / Link expired, open the books again from your account." }, 403);
+        if (!t) { await rlFail(env, ip); return json({ ok: false, sso: "expired", code: "link", error: AT.errLink }, 403); }
         b.key = t.k;
       }
       const lic = await getLic(env, b.key);
       if (!lic || !lic.active) {
-        await log(env, "activate_fail", { ip });
-        return json({ ok: false, error: "Ung\xFCltiger Lizenzschl\xFCssel. / Invalid licence key." }, 403);
+        await log(env, "activate_fail", { ip }); await rlFail(env, ip);
+        return json({ ok: false, code: "key", error: AT.errKey }, 403);
       }
-      if (lic.expires && Date.parse(lic.expires) < Date.now()) return json({ ok: false, error: "Lizenz abgelaufen. / Licence expired." }, 403);
+      if (lic.expires && Date.parse(lic.expires) < Date.now()) return json({ ok: false, code: "expired", error: AT.errExp }, 403);
       const dev = { id: String(b.id || "").replace(/[^\w-]/g, "").slice(0, 64) || newKey(), fp: String(b.fp || "").slice(0, 64), hw: String(b.hw || "").slice(0, 64), ua: (req.headers.get("User-Agent") || "").slice(0, 200), name: String(b.name || "").slice(0, 60) };
       let d = lic.devices.find((x) => x.id === dev.id) || dev.hw && lic.devices.find((x) => x.hw === dev.hw) || dev.fp && lic.devices.find((x) => x.fp === dev.fp && x.ua === dev.ua);
       let added = false;
@@ -521,7 +527,7 @@ async function handle(req, env) {
       if (!d) {
         if (lic.devices.length >= (lic.maxDevices || maxDev(env))) {
           await log(env, "device_limit", { ip, key: lic.key, name: lic.name });
-          return json({ ok: false, error: `Diese Lizenz ist bereits auf ${lic.maxDevices || maxDev(env)} Ger\xE4ten aktiv. Bitte wende dich an den Verlag. / This licence is already active on ${lic.maxDevices || maxDev(env)} devices. Remove one on the start page of a device where you are logged in, or contact us.` }, 403);
+          return json({ ok: false, code: "full", error: AT.errFull(lic.maxDevices || maxDev(env)) }, 403);
         }
         d = { ...dev, first: (/* @__PURE__ */ new Date()).toISOString() };
         lic.devices.push(d);
@@ -580,6 +586,9 @@ async function handle(req, env) {
     }
     const s = await readSession(env, req);
     if (s) SESS.set(req, s);
+    const SL = shellLang(req, u), lang = SL.lang, t = ST[lang];
+    const P = (o, status = 200, extra = {}) => html(shellPage({ lang, s: o.anon ? null : s, path: u.pathname, main: MAIN, ...o }).replace("<html ", `<html data-wait="${t.wait}" data-noconn="${t.noConn}" `), status, { ...(SL.set ? { "Set-Cookie": SL.set } : {}), ...extra });
+    const lvName = (L) => L[lang] || L.en;
     // one books address: pages on an old host (easydeutsch.pages.dev, workers.dev, easygerman.eu.org) move to CANONICAL_HOST, signed in when they were
     const canon = env.CANONICAL_HOST;
     if (canon && u.hostname !== canon && /\.(pages|workers)\.dev$|(^|\.)easygerman\.eu\.org$/.test(u.hostname) && req.method === "GET" && SSO_TO.test(p.replace(/index\.html$/, ""))) {
@@ -589,9 +598,9 @@ async function handle(req, env) {
     if (p === "/sso" && req.method === "GET") {
       const tk = u.searchParams.get("t") || "", to = SSO_TO.test(u.searchParams.get("to") || "") ? u.searchParams.get("to") : "/", t = await ssoRead(env, tk);
       if (t && s && normKey(s.lic.key) === normKey(t.k)) return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "no-store" } });
-      if (!t) return html(page("dabei Deutsch \u2013 B\xFCcher", `<p class="err">Der Link ist abgelaufen. \xB7 This link has expired. \xB7 <bdi dir="rtl">\u0627\u0644\u0644\u064A\u0646\u0643 \u062E\u0644\u0635\u060C \u0627\u0641\u062A\u062D \u0627\u0644\u0643\u062A\u0628 \u062A\u0627\u0646\u064A \u0645\u0646 \u062D\u0633\u0627\u0628\u0643.</bdi></p>` + LOGIN_BOX(maxDev(env)) + LOGIN_JS), 200, { "Referrer-Policy": "no-referrer" });
-      return html(page("dabei Deutsch \u2013 B\xFCcher", `<div class="card"><h2>${esc(t.n || "")}</h2><p id="m" class="muted">B\xFCcher werden ge\xF6ffnet \u2026 \xB7 Opening your books \u2026 \xB7 <bdi dir="rtl">\u0628\u0646\u0641\u062A\u062D \u0643\u062A\u0628\u0643\u2026</bdi></p></div>
-<script>${LOGIN_FN}(async()=>{const m=document.getElementById('m');try{const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sso:${JSON.stringify(tk).replace(/</g, "\\u003c")},id:devId(),fp:await fp(),hw:await hw(),name:devName()})});const j=await r.json();if(j.ok){history.replaceState(null,'','/');location.replace(${JSON.stringify(to)});return}m.className='err';m.textContent=j.error||'?'}catch(e){m.className='err';m.textContent='Keine Verbindung / No connection'}})();<\/script>`), 200, { "Referrer-Policy": "no-referrer" });
+      if (!t) return P({ title: "dabei Deutsch \u2013 " + ST[lang].books, anon: true, body: LOGIN_BOX(maxDev(env), lang, `<p class="err" role="alert">${ST[lang].expired}</p>`) + LOGIN_JS }, 200, { "Referrer-Policy": "no-referrer" });
+      return P({ title: "dabei Deutsch \u2013 " + ST[lang].books, anon: true, body: `<div class="card msg"><div class="ic" aria-hidden="true">\u{1F4DA}</div><h1>${esc(t.n || "")}</h1><p id="m" class="muted" role="status">${ST[lang].opening}</p></div>
+<script>${LOGIN_FN}(async()=>{const m=document.getElementById('m');try{const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sso:${JSON.stringify(tk).replace(/</g, "\\u003c")},id:devId(),fp:await fp(),hw:await hw(),name:devName()})});const j=await r.json();if(j.ok){history.replaceState(null,'','/');location.replace(${JSON.stringify(to)});return}m.className='err';m.textContent=j.error||'?'}catch(e){m.className='err';m.textContent=${JSON.stringify(ST[lang].noConn)}}})();<\/script>` }, 200, { "Referrer-Policy": "no-referrer" });
     }
     if (p === "/api/device/remove" && req.method === "POST") {
       if (!s) return json({ ok: false }, 401);
@@ -608,41 +617,58 @@ async function handle(req, env) {
     }
     if (p === "/api/check") return json({ ok: !!s, name: s && s.lic.name }, s ? 200 : 401);
     if (p === "/" || p === "/index.html") {
-      if (!s) return html(page("dabei Deutsch \u2013 B\xFCcher", LOGIN_BOX(maxDev(env)) + LOGIN_JS));
-      const all = await books(env, req);
+      if (!s) return P({ title: "dabei Deutsch – " + t.books, body: LOGIN_BOX(maxDev(env), lang) + LOGIN_JS });
+      const all = await books(env, req), mx = s.lic.maxDevices || maxDev(env);
       const tiles = Object.values(LEVELS).map((L) => {
-        const bs = all.filter((b) => b.level === L.name), own = bs.filter((b) => s.lic.books.includes(b.no)), first = own[0] || bs[0];
-        return `<a class="lv${own.length ? "" : " off"}" href="/${L.name.toLowerCase()}" style="background:linear-gradient(135deg,${L.color},${L.dark})"><div class="big">${L.name}</div><div class="nm">${L.de} \xB7 ${L.en}</div><div class="ar" dir="rtl">${L.ar}</div>
-          <span class="st">${own.length ? `${own.length} von ${bs.length} B\xE4nden freigeschaltet` : "nicht freigeschaltet"}</span>${first ? `<img src="/band${first.no}/img/cover.jpg" alt="" onerror="this.remove()">` : ""}</a>`;
+        const bs = all.filter((b) => b.level === L.name), own = bs.filter((b) => s.lic.books.includes(b.no)), first = own[0] || bs[0], c = LV_COL[L.name];
+        return `<a class="lv${own.length ? "" : " off"}" href="/${L.name.toLowerCase()}" style="--c:${c[0]};--d:${c[1]};--a:${c[2]}"><span class="big">${L.name}</span><span class="nm">${esc(lvName(L))}</span>${lang === "de" ? "" : `<span class="sub" lang="de">${esc(L.de)}</span>`}
+          <span class="st">${own.length ? `<span class="bar" aria-hidden="true"><i style="width:${Math.round(100 * own.length / Math.max(1, bs.length))}%"></i></span>${t.unl(own.length, bs.length)}` : `\u{1F512} ${t.notUnl}`}</span>${first ? `<span class="stack"><img src="/band${first.no}/img/cover.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>` : ""}</a>`;
       }).join("");
-      return html(page("dabei Deutsch \u2013 Niveau w\xE4hlen", `<p>Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 ${esc(s.dev.name)} \xB7 <a href="/logout">Abmelden</a></p><p class="muted">Dein Lizenzschl\xFCssel \xB7 Your licence key \xB7 <bdi dir="rtl">\u0643\u0648\u062F\u0643</bdi>: <code id="lk" dir="ltr" style="unicode-bidi:isolate;font-size:16px;color:#111;background:#fff;padding:3px 8px;border-radius:6px">${esc(s.lic.key)}</code> <button style="width:auto;margin:0 0 0 6px;padding:4px 12px;font-size:14px" onclick="navigator.clipboard.writeText(document.getElementById('lk').textContent).then(()=>{this.textContent='\u2713'})">Kopieren \xB7 Copy</button><br>F\xFCr weitere Ger\xE4te (max. ${s.lic.maxDevices || maxDev(env)}). \xB7 Use it on your other devices.</p><details class="muted"><summary>Meine Ger\xE4te \xB7 My devices \xB7 \u0623\u062C\u0647\u0632\u062A\u064A (${s.lic.devices.length}/${s.lic.maxDevices || maxDev(env)})</summary><ul style="padding-left:18px">${s.lic.devices.map((x) => `<li>${esc(x.name || "Ger\xE4t")} \xB7 ${esc((x.last || x.first || "").slice(0, 10))} ${x.id === s.dev.id ? "<b>(dieses Ger\xE4t \xB7 this device)</b>" : `<button style="width:auto;margin:0 0 0 6px;padding:2px 10px;font-size:13px" onclick="rmDev(this,'${String(x.id).replace(/[^\w-]/g, "")}')">Entfernen \xB7 Remove</button>`}</li>`).join("")}</ul>Ger\xE4te, die ${IDLE_DAYS} Tage nicht benutzt wurden, werden automatisch ersetzt. \xB7 Devices unused for ${IDLE_DAYS} days are replaced automatically.</details><script>async function rmDev(b,id){if(!confirm('Entfernen? / Remove?'))return;const r=await fetch('/api/device/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});const j=await r.json();if(j.ok)b.parentNode.remove();else alert(j.error||'Error')}<\/script><h2>Welches Niveau? <span class="muted">\xB7 Choose your level \xB7 \u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u0648\u0649</span></h2><div class="lvgrid">${tiles}</div>`));
+      return P({ title: "dabei Deutsch – " + t.choose, body: `<div class="hello"><div><h1>${t.hi(esc(s.lic.name))}</h1><p class="muted" style="margin:6px 0 0;font-size:15px">${t.hiX}</p></div>
+        <div class="acc"><span>${t.licFor} <b>${esc(s.lic.name)}</b></span><span>${t.devN(s.lic.devices.length, mx)}</span><a class="btn ghost sm" href="/account">${t.manage}</a></div></div>
+        <h2 class="sr" style="font-size:20px;margin:0 0 12px">${t.choose}</h2><div class="lvgrid">${tiles}</div>` });
+    }
+    if (p === "/account" || p === "/account/") {
+      if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
+      const mx = s.lic.maxDevices || maxDev(env), d10 = (x) => esc((x || "").slice(0, 10));
+      const devs = s.lic.devices.map((x) => `<li><span class="n">${esc(x.name || "?")}</span><span class="muted">${t.lastUsed}: <bdi>${d10(x.last || x.first)}</bdi></span>${x.id === s.dev.id ? `<span class="tag">${t.thisDev}</span>` : `<button type="button" class="btn danger sm" data-rm="${String(x.id).replace(/[^\w-]/g, "")}">${t.remove}</button>`}</li>`).join("");
+      return P({ title: "dabei Deutsch – " + t.acct, crumbs: [["/", t.lib], [null, t.acct]], body: `<h1 style="font-size:28px;margin-bottom:18px">${t.acct}</h1><div class="cols">
+        <section class="card"><h2 style="font-size:19px">${t.key}</h2><p class="muted">${t.keyUse}</p><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><code id="lk" class="key">${esc(s.lic.key)}</code><button type="button" class="btn sm" id="cp">${t.copy}</button></div>
+        <p style="margin:16px 0 0">${t.licFor} <b>${esc(s.lic.name)}</b><br><span class="muted">${t.valid}: <bdi>${s.lic.expires ? d10(s.lic.expires) : t.forever}</bdi></span></p></section>
+        <section class="card"><h2 style="font-size:19px">${t.devices}</h2><p class="muted">${t.devN(s.lic.devices.length, mx)}</p><ul class="devs">${devs}</ul><p class="muted" style="margin-top:12px">${t.devX(IDLE_DAYS)}</p></section></div>
+        <p style="margin-top:22px"><a class="btn ghost" href="/logout">${t.out}</a></p>
+        <script>document.getElementById('cp').onclick=function(){var b=this,k=document.getElementById('lk'),done=function(){b.textContent=${JSON.stringify(t.copied)}},old=function(){var r=document.createRange();r.selectNodeContents(k);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')}catch(x){}done()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(k.textContent.trim()).then(done,old):old()};
+        document.addEventListener('click',async function(e){var b=e.target.closest('[data-rm]');if(!b||!confirm(${JSON.stringify(t.rmQ)}))return;b.disabled=true;try{var r=await fetch('/api/device/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.rm})});var j=await r.json();if(j.ok)b.closest('li').remove();else{alert(j.error||'Error');b.disabled=false}}catch(x){alert(${JSON.stringify(t.noConn)});b.disabled=false}});<\/script>` });
     }
     const lv = p.match(/^\/(a1|a2|b1|b2)\/?$/);
     if (lv) {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
-      const L = LEVELS[lv[1].toUpperCase()], bs = (await books(env, req)).filter((b) => b.level === L.name);
+      const L = LEVELS[lv[1].toUpperCase()], c = LV_COL[L.name], bs = (await books(env, req)).filter((b) => b.level === L.name);
       const hasK = !!(await env.BOOKS.get("dabei:kompass:" + L.name, { cacheTtl: 300 }));
       const list = bs.map((b) => {
         const ok = s.lic.books.includes(b.no);
-        return `<a class="bk${ok ? "" : " lock"}" href="${ok ? `/band${b.no}/` : "#"}"><img src="/band${b.no}/img/cover.jpg" alt="" onerror="this.style.visibility='hidden'"><b>${esc(b.label)} \xB7 ${esc(b.code)}<br><span class="muted">${esc(b.subtitle)}</span></b></a>`;
+        return `<a class="bk${ok ? "" : " lock"}" href="${ok ? `/band${b.no}/` : "#"}"${ok ? "" : ' aria-disabled="true" tabindex="-1"'}>${ok ? "" : `<span class="lk">\u{1F512} ${t.locked}</span>`}${cover(L.name, b.code, b.subtitle, `${t.band} ${b.no}`, `/band${b.no}/img/cover.jpg`)}<span class="meta"><b lang="de">${esc(b.subtitle || b.label)}</b><span>${esc(b.label)} \xB7 ${esc(b.code)}</span></span></a>`;
       }).join("");
-      return html(page(`dabei Deutsch ${L.name} \u2013 Bibliothek`, `<p><a href="/">\u2190 Niveau w\xE4hlen</a> \xB7 Lizenziert f\xFCr <b>${esc(s.lic.name)}</b> \xB7 <a href="/logout">Abmelden</a></p><h2>${L.name} <span class="muted">\xB7 ${L.de}</span></h2>${hasK ? `<a class="kpl" href="/kompass/${lv[1]}" style="display:block;background:#fff;border-radius:12px;padding:14px 18px;margin:0 0 16px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(0,0,0,.07);border-inline-start:6px solid ${L.color}"><b style="font-size:18px">\u{1F9ED} Grammatik-Kompass ${L.name}</b><br><span class="muted">Die ganze Grammatik in Pr\xFCfungsreihenfolge \xB7 All grammar step by step \xB7 <bdi dir="rtl">\u0643\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062F \u062E\u0637\u0648\u0629 \u0628\u062E\u0637\u0648\u0629</bdi></span></a>` : ""}<div class="grid">${list || "<p>Noch keine B\xE4nde.</p>"}</div>${libList(L, bs.some((b) => s.lic.books.includes(b.no)))}`, L.dark));
+      const open = bs.some((b) => s.lic.books.includes(b.no)), ls = Object.entries(LIB).filter(([, b]) => b.lv === L.name);
+      const lib = ls.length ? `<div class="sec" style="margin-top:34px"><h2>${t.more}</h2><span class="muted">${open ? t.moreOpen : t.moreLock}</span></div><div class="grid">${ls.map(([n, b]) => `<a class="bk${open ? "" : " lock"}" href="${open ? `/band${n}/` : "#"}" data-lib="${n}"${open ? "" : ' aria-disabled="true" tabindex="-1"'}>${open ? "" : `<span class="lk">\u{1F512} ${t.locked}</span>`}${cover(L.name, L.name, b.t, b.pub, "")}<span class="meta"><b lang="de">${esc(b.t)}</b><span>${esc(b.pub)}</span></span></a>`).join("")}</div>` : "";
+      return P({ title: `dabei Deutsch ${L.name} – ${t.lib}`, lv: L.name, crumbs: [["/", t.lib], [null, L.name]], body: `<div class="hero" style="--c:${c[0]};--d:${c[1]};--a:${c[2]}"><span class="big">${L.name}</span><div><h1>${esc(lvName(L))}</h1><p>${t.nBooks(bs.length)}${lang === "de" ? "" : ` \xB7 <span lang="de">${esc(L.de)}</span>`}</p></div></div>
+        ${hasK ? `<a class="kcard" href="/kompass/${lv[1]}" style="--c:${c[0]}"><span class="ic" aria-hidden="true">\u{1F9ED}</span><span><b>${t.kompass} ${L.name}</b><span class="muted">${t.kompassX}</span></span><span class="go" aria-hidden="true">→</span></a>` : ""}
+        <div class="sec"><h2>${t.yourBooks}</h2></div><div class="grid">${list || `<p class="muted">${t.noBooks}</p>`}</div>${lib}` });
     }
     const kp = p.match(/^\/kompass\/(a1|a2|b1|b2)\/?$/);
     if (kp) {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
       const L = LEVELS[kp[1].toUpperCase()], K = await env.BOOKS.get("dabei:kompass:" + L.name, { type: "json", cacheTtl: 300 });
       if (!K) return new Response(null, { status: 302, headers: { Location: "/" + kp[1] } });
-      const lg = ["en", "ar", "de"].includes(u.searchParams.get("lang")) ? u.searchParams.get("lang") : "en";
       const V = withVideos(Object.fromEntries((K.topics || []).map((x) => [x.id, x.vids || []])), await videoOverrides(env));
-      return html(page(`dabei Deutsch ${L.name} \u2013 Grammatik-Kompass`, kompassPage(K, L, s.lic, lg, V)));
+      return P({ title: `dabei Deutsch ${L.name} – ${t.kompass}`, lv: L.name, crumbs: [["/", t.lib], [`/${kp[1]}`, L.name], [null, t.kompass]], body: kompassPage(K, L, s.lic, lang, V) });
     }
     const m = p.match(/^\/band(\d+)(\/.*)?$/);
     if (m) {
       const n = +m[1];
       let rest = m[2] || "/";
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
-      if (!await canOpen(env, req, s.lic, n)) return new Response("Dieses Buch ist nicht in deiner Lizenz enthalten. / This book is not part of your licence.", { status: 403 });
+      if (!await canOpen(env, req, s.lic, n)) return P({ title: "dabei Deutsch \u2013 " + t.forbidden, body: `<div class="card msg"><div class="ic" aria-hidden="true">\u{1F512}</div><h1>${t.forbidden}</h1><p class="muted">${t.forbX}</p><p><a class="btn" href="/">${t.back}</a></p></div>` }, 403);
       if (rest === "/") rest = LIB[n] ? "/kursbuch" : "/index.html";
       // ---------- Kursbuch: licensed course book pages of this band (page image + electronic layer) ----------
       if (rest === "/kursbuch" || rest === "/kursbuch/") return new Response(kursbuchShell(n), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, max-age=300", ...H } });
@@ -701,6 +727,7 @@ window.LICENSEE=${JSON.stringify({ name: s.lic.name, device: s.dev.name })};
       }
       return asset(env, `/band${n}${rest}`);
     }
+    if (req.method === "GET" && /text\/html/.test(req.headers.get("Accept") || "")) return P({ title: "dabei Deutsch \u2013 " + t.notFound, body: `<div class="card msg"><div class="ic" aria-hidden="true">\u{1F9ED}</div><h1>${t.notFound}</h1><p class="muted">${t.notFoundX}</p><p><a class="btn" href="/">${t.back}</a></p></div>` }, 404);
     return new Response("Not found", { status: 404 });
   }
 };
