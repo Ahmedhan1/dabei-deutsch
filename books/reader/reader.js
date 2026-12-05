@@ -282,6 +282,8 @@
     a.title = kbT + " (Schubert-Verlag) · " + X.kb + " " + ({ en: "units", ar: "وحدة", de: "Einheiten" }[lang] || "units");
     nav.insertBefore(a, $("#dabeiRev") || $("#dabeiLang") || null);
   }
+  // one delegated handler: the review opens from whatever #dabeiRev is in the page now (a nav re-drawn after load included)
+  document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("#dabeiRev"); if (b && !b.onclick) review(); });
   function wButton() {
     var nav = $(".topnav"), ex = $("#dabeiRev");
     if (ex) { if (!ex.onclick) { ex.onclick = review; wBadge(); } return; }   // a button already in the page (saved page, re-drawn nav) gets its handler too
