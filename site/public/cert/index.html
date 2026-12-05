@@ -55,7 +55,7 @@
 (async () => {
   const q = new URLSearchParams(location.search), id = q.get("id") || "";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const r = await fetch("/api/cert?id=" + encodeURIComponent(id)).then((x) => x.json()).catch(() => ({}));
+  const r = id ? await fetch("/api/cert?id=" + encodeURIComponent(id)).then((x) => x.json()).catch(() => ({})) : {};   // no ID: nothing to ask the server
   const root = document.getElementById("root"), vurl = `${window.DD_SITE || "https://dabeideutsch.com"}/verify/?id=${encodeURIComponent(id)}`;
   if (!r.ok) { root.innerHTML = `<div class="err"><h2>Zertifikat nicht gefunden · Certificate not found</h2><p>ID: ${esc(id)}</p></div>`; return; }
   const c = r.cert, sig = r.signature || {}, d = c.detail || {}, pts = d.points || null;

@@ -5,7 +5,7 @@
 //   DSpeak.stop()   DSpeak.split(text) -> sentences   DSpeak.has(text, who)
 window.DSpeak = (() => {
   const base = (document.currentScript && /^https?:/.test(document.currentScript.src) ? new URL("/voice/", document.currentScript.src).href : "/voice/");
-  const VO = { A: "f", B: "m", N: "m", C: "g", D: "h" };
+  const VO = { A: "f", B: "m", N: "m", C: "r", D: "k" };
   // sentence split — the same rules as tools/voice_build.py (keep both in step)
   const AB = /^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$/;
   const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();

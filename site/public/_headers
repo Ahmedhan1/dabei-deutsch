@@ -23,9 +23,10 @@
 /learn/voice.json
   Access-Control-Allow-Origin: *
 
-# recorded voices: the file name is a hash of the voice and the sentence, so a file never changes
+# recorded voices: the file name is a hash of the voice and the sentence; a recording that is made again keeps its name,
+# so browsers keep a file for a week, not for ever
 /voice/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 
 /admin/*
   X-Robots-Tag: noindex, nofollow
