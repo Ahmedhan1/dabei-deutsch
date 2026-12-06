@@ -1,0 +1,2186 @@
+{
+"A1": [
+{
+"week": 1,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A1",
+"a1-kairo"
+],
+"title": "Lesen · Ein Tag in Kairo",
+"task": "Lesen Sie den Text „Ein Tag in Kairo“ (App → Lesen → A1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 1,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A1",
+"h-a1-cafe"
+],
+"title": "Hören · Im Café",
+"task": "Hören Sie „Im Café“ (App → Hören → A1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 1,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A1",
+"a1-w1"
+],
+"title": "Schreiben · Übung im Format Goethe A1 · Schreiben Teil 2",
+"task": "Sie sind krank und können morgen nicht zum Deutschkurs kommen. Schreiben Sie Ihrer Lehrerin, Frau Wagner, eine E-Mail.\n– Entschuldigen Sie sich.\n– Sagen Sie, warum Sie nicht kommen.\n– Fragen Sie nach den Hausaufgaben.\n(25–40 Wörter) / انت عيان ومش هتقدر تروح الكورس بكرة. اكتب إيميل للمدرّسة: اعتذر، قول السبب، واسأل على الواجب.",
+"model": "Liebe Frau Wagner,\nes tut mir leid, aber ich kann morgen leider nicht zum Kurs kommen. Ich bin krank und habe Fieber. Ich muss zu Hause bleiben. Was sind die Hausaufgaben? Können Sie mir bitte eine E-Mail schreiben?\nViele Grüße\nLina"
+},
+{
+"week": 1,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A1",
+"s-a1-vorstellen"
+],
+"title": "Sprechen · Sich vorstellen",
+"task": "Stellen Sie sich vor: Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / عرّف بنفسك: الاسم، السن، البلد، السكن، اللغات، الشغل، الهواية. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Leila: Hallo! Ich heiße Leila Haddad.\nLeila: Ich bin zweiunddreißig Jahre alt.\nLeila: Ich komme aus dem Libanon, aus Beirut.\nLeila: Jetzt wohne ich in Köln.\nLeila: Ich spreche Arabisch, Französisch und ein bisschen Deutsch.\nLeila: Ich bin Krankenschwester von Beruf.\nLeila: Mein Hobby ist Kochen. Ich koche gern für meine Freunde."
+},
+{
+"week": 2,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A1",
+"a1-wohnung"
+],
+"title": "Lesen · Karims Zimmer in Leipzig",
+"task": "Lesen Sie den Text „Karims Zimmer in Leipzig“ (App → Lesen → A1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 2,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A1",
+"h-a1-kurs"
+],
+"title": "Hören · Neu im Deutschkurs",
+"task": "Hören Sie „Neu im Deutschkurs“ (App → Hören → A1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 2,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A1",
+"a1-w2"
+],
+"title": "Schreiben · Übung im Format Goethe A1 · Schreiben Teil 2",
+"task": "Ihr Freund Tom hat am Samstag Geburtstag und macht eine Party. Schreiben Sie ihm eine Nachricht.\n– Bedanken Sie sich für die Einladung.\n– Sie kommen gern – fragen Sie nach der Uhrzeit.\n– Fragen Sie: Was können Sie mitbringen?\n(25–40 Wörter) / صاحبك عامل حفلة عيد ميلاد يوم السبت. اشكره على العزومة، قول إنك جاي واسأل الساعة كام، واسأل تجيب معاك إيه.",
+"model": "Lieber Tom,\nvielen Dank für die Einladung! Ich komme gern zu deiner Party. Um wie viel Uhr beginnt sie? Was kann ich mitbringen? Ich kann einen Kuchen oder Getränke kaufen.\nBis Samstag!\nKarim"
+},
+{
+"week": 2,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A1",
+"s-a1-fragen"
+],
+"title": "Sprechen · Fragen stellen und antworten",
+"task": "Thema „Einkaufen“. Stellen Sie mit den Wörtern Fragen und antworten Sie: Brot – Preis – Öffnungszeiten – Karte. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / موضوع «التسوّق». اسأل بالكلمات دي وجاوب: عيش – سعر – مواعيد – كارت. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Frau: Wo kaufst du dein Brot?\nMann: Ich kaufe mein Brot in der Bäckerei am Markt.\nMann: Was kostet ein Kilo Tomaten?\nFrau: Ein Kilo Tomaten kostet zwei Euro fünfzig.\nFrau: Wann öffnet der Supermarkt am Samstag?\nMann: Am Samstag öffnet er um sieben Uhr.\nMann: Kann man hier mit Karte zahlen?\nFrau: Ja, man kann mit Karte oder bar zahlen."
+},
+{
+"week": 3,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A1",
+"a1-markt"
+],
+"title": "Lesen · Auf dem Markt",
+"task": "Lesen Sie den Text „Auf dem Markt“ (App → Lesen → A1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 3,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A1",
+"h-a1-weg"
+],
+"title": "Hören · Wo ist die Post?",
+"task": "Hören Sie „Wo ist die Post?“ (App → Hören → A1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 3,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A1",
+"a1-w3"
+],
+"title": "Schreiben · Übung im Format telc/Goethe A1 · Formular + Nachricht",
+"task": "Sie möchten in Ihrer Stadt einen Deutschkurs am Abend besuchen. Schreiben Sie an die Sprachschule.\n– Sie möchten einen Abendkurs machen.\n– Fragen Sie nach dem Preis.\n– Fragen Sie, wann der Kurs beginnt.\n(25–40 Wörter) / عايز تاخد كورس ألماني بالليل. اكتب للمدرسة: قول عايز إيه، واسأل على السعر وميعاد البداية.",
+"model": "Sehr geehrte Damen und Herren,\nich möchte gern einen Deutschkurs am Abend machen. Ich arbeite am Tag. Wie viel kostet der Kurs? Und wann beginnt der nächste Kurs?\nMit freundlichen Grüßen\nOmar Saleh"
+},
+{
+"week": 3,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A1",
+"s-a1-bitten"
+],
+"title": "Sprechen · Um etwas bitten",
+"task": "Bitten Sie höflich um etwas: Fenster öffnen, Stift, Wasser, langsamer sprechen. Reagieren Sie auf die Bitte. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / اطلب حاجات بأدب: تفتح الشباك، قلم، مية، تتكلم أبطأ. ورد على الطلب. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Kursteilnehmerin: Entschuldigung, können Sie bitte das Fenster öffnen? Es ist sehr warm.\nLehrer: Ja, gern.\nKursteilnehmerin: Haben Sie vielleicht einen Stift für mich?\nLehrer: Tut mir leid, ich habe keinen Stift. Fragen Sie Ahmed.\nKursteilnehmerin: Können Sie bitte langsamer sprechen?\nLehrer: Natürlich. Ich spreche jetzt langsamer.\nKursteilnehmerin: Vielen Dank!"
+},
+{
+"week": 4,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A1",
+"a1-geburtstag"
+],
+"title": "Lesen · Ein Geburtstag in Berlin",
+"task": "Lesen Sie den Text „Ein Geburtstag in Berlin“ (App → Lesen → A1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 4,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A1",
+"l-a1-friseur"
+],
+"title": "Hören · Ein Termin beim Friseur",
+"task": "Hören Sie „Ein Termin beim Friseur“ (App → Hören → A1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 4,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A1",
+"a1-w4"
+],
+"title": "Schreiben · Übung im Format Goethe A1 · Schreiben Teil 2",
+"task": "Sie haben eine neue Wohnung. Schreiben Sie Ihrer Freundin Anna eine E-Mail.\n– Wo ist die Wohnung?\n– Wie ist die Wohnung (Zimmer, groß, klein …)?\n– Laden Sie Anna ein: wann?\n(25–40 Wörter) / عندك شقة جديدة. اكتب إيميل لصاحبتك آنا: الشقة فين؟ شكلها إيه؟ واعزمها – إمتى؟",
+"model": "Liebe Anna,\nich habe eine neue Wohnung! Sie ist in Nasr City, nicht weit von der Metro. Die Wohnung hat zwei Zimmer, eine kleine Küche und einen Balkon. Das Wohnzimmer ist groß und hell. Möchtest du mich am Samstag um vier Uhr besuchen? Ich mache Kaffee und Kuchen.\nViele Grüße\nLina"
+},
+{
+"week": 4,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A1",
+"s-a1-bild-markt"
+],
+"title": "Sprechen · Ein Bild beschreiben: Markt",
+"task": "Sehen Sie das Foto an. Was sehen Sie? Wer ist da? Was machen die Leute? Was kann man kaufen? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / بص على الصورة: شايف إيه؟ مين موجود؟ الناس بتعمل إيه؟ ممكن نشتري إيه؟ سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecher: Auf dem Bild sehe ich einen Markt.\nSprecher: Es gibt viele Stände mit Obst und Gemüse.\nSprecher: Links verkauft ein Mann Tomaten und Paprika.\nSprecher: In der Mitte stehen viele Leute. Sie kaufen ein.\nSprecher: Das Wetter ist schön. Ich glaube, es ist Samstagmorgen.\nSprecher: Ich gehe auch gern auf den Markt. Das Obst ist dort frisch."
+},
+{
+"week": 5,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A1",
+"a1-familie"
+],
+"title": "Lesen · Meine Familie",
+"task": "Lesen Sie den Text „Meine Familie“ (App → Lesen → A1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 5,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A1",
+"l-a1-supermarkt"
+],
+"title": "Hören · Durchsage im Supermarkt",
+"task": "Hören Sie „Durchsage im Supermarkt“ (App → Hören → A1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 5,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A1",
+"a1-w5"
+],
+"title": "Schreiben · Übung im Format Goethe A1 · Schreiben Teil 1 (Formular)",
+"task": "Sie möchten Mitglied im Sportverein „TSV Blau-Weiß“ werden. Schreiben Sie eine kurze Nachricht an den Verein.\n– Stellen Sie sich vor (Name, Alter, Herkunft).\n– Welchen Sport möchten Sie machen?\n– Wann haben Sie Zeit?\n(20–35 Wörter) / عايز تشترك في نادي رياضي. اكتب رسالة قصيرة: عرّف بنفسك، الرياضة اللي عايزها، وإمتى فاضي.",
+"model": "Sehr geehrte Damen und Herren,\nich heiße Omar Saleh. Ich bin 27 Jahre alt und komme aus Ägypten. Ich möchte gern Fußball spielen. Ich habe am Dienstag und am Samstag Zeit. Was kostet das?\nMit freundlichen Grüßen\nOmar Saleh"
+},
+{
+"week": 5,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A1",
+"s-a1-termin"
+],
+"title": "Sprechen · Rollenspiel: Termin beim Arzt",
+"task": "Sie rufen in der Arztpraxis an. Sagen Sie Ihren Namen und Ihr Problem und machen Sie einen Termin. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / بتتصل بالعيادة. قول اسمك ومشكلتك وخد ميعاد. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Praxis: Praxis Doktor Braun, guten Tag.\nPatient: Guten Tag, mein Name ist Karim Saleh. Ich habe seit gestern Halsschmerzen und Fieber.\nPraxis: Möchten Sie heute kommen?\nPatient: Ja, gern. Geht es am Vormittag?\nPraxis: Um elf Uhr ist ein Termin frei.\nPatient: Elf Uhr ist gut. Vielen Dank!\nPraxis: Bitte bringen Sie Ihre Karte mit. Auf Wiederhören!\nPatient: Auf Wiederhören!"
+},
+{
+"week": 6,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A1",
+"a1-kochen"
+],
+"title": "Lesen · Was essen wir heute?",
+"task": "Lesen Sie den Text „Was essen wir heute?“ (App → Lesen → A1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 6,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A1",
+"l-a1-markt"
+],
+"title": "Hören · Auf dem Wochenmarkt",
+"task": "Hören Sie „Auf dem Wochenmarkt“ (App → Hören → A1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 6,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A1",
+"a1-w6"
+],
+"title": "Schreiben · Übung im Format Goethe A1 · Schreiben Teil 2",
+"task": "Sie möchten am Wochenende mit Ihrer Kollegin Maria ins Kino gehen. Schreiben Sie ihr eine Nachricht.\n– Welcher Film? Wann?\n– Wo treffen Sie sich?\n– Bitten Sie um eine Antwort.\n(25–40 Wörter) / عايز تروح السينما مع زميلتك ماريا. اكتب لها: أنهي فيلم وإمتى، هتتقابلوا فين، واطلب منها ترد.",
+"model": "Liebe Maria,\nhast du am Samstag Zeit? Ich möchte den neuen Film „Sommer in Berlin“ sehen. Der Film beginnt um 20 Uhr. Treffen wir uns um halb acht vor dem Kino? Bitte schreib mir bald.\nViele Grüße\nSamira"
+},
+{
+"week": 6,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A1",
+"s-a1-familie"
+],
+"title": "Sprechen · Über die Familie sprechen",
+"task": "Erzählen Sie etwa eine Minute von Ihrer Familie: Wer? Wie alt? Wo wohnen sie? Was machen sie? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / احكي دقيقة عن عيلتك: مين، كام سنة، ساكنين فين، بيعملوا إيه. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Ahmad: Ich möchte von meiner Familie erzählen.\nAhmad: Ich bin verheiratet. Meine Frau heißt Rana. Sie ist dreißig Jahre alt und arbeitet als Lehrerin.\nAhmad: Wir haben zwei Kinder: Yara ist sieben und geht in die Schule, Omar ist drei und geht in den Kindergarten.\nAhmad: Meine Eltern wohnen noch in Syrien, in Aleppo. Mein Vater ist Rentner.\nAhmad: Ich habe auch einen Bruder. Er wohnt in Schweden.\nAhmad: Am Wochenende telefonieren wir oft mit der Familie."
+},
+{
+"week": 7,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A1",
+"a1-bus"
+],
+"title": "Lesen · Mit Bus und U-Bahn",
+"task": "Lesen Sie den Text „Mit Bus und U-Bahn“ (App → Lesen → A1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 7,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A1",
+"l-a1-kennenlernen"
+],
+"title": "Hören · Neu im Kurs",
+"task": "Hören Sie „Neu im Kurs“ (App → Hören → A1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 7,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A1",
+"a1-w7"
+],
+"title": "Schreiben · Übung im Format telc A1 · Schreiben (Formular)",
+"task": "Sie sind neu im Haus. Schreiben Sie eine Notiz für Ihre Nachbarn und laden Sie sie zu einem Kaffee ein.\n– Wer sind Sie? Welche Wohnung?\n– Wann ist das Treffen?\n– Was gibt es?\n(20–35 Wörter) / انت جديد في العمارة. اكتب ورقة للجيران وادعيهم على قهوة: انت مين وأنهي شقة، إمتى، وفيه إيه.",
+"model": "Liebe Nachbarn,\nich bin neu hier. Mein Name ist Lea Kowalski. Ich wohne im zweiten Stock links. Ich lade Sie am Sonntag um 15 Uhr zu einem Kaffee ein. Es gibt Kaffee und Kuchen. Ich freue mich!\nViele Grüße\nLea Kowalski"
+},
+{
+"week": 7,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A1",
+"s-a1-wohnung"
+],
+"title": "Sprechen · Ein Bild beschreiben: Wohnung",
+"task": "Beschreiben Sie das Foto: Welches Zimmer ist das? Was steht da? Wie finden Sie das Zimmer? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / وصف الصورة: دي أنهي أوضة؟ فيها إيه؟ رأيك فيها إيه؟ سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecherin: Das ist ein Wohnzimmer.\nSprecherin: In der Mitte steht ein großes Sofa. Davor steht ein kleiner Tisch.\nSprecherin: Das Zimmer ist hell und hat ein großes Fenster.\nSprecherin: Die Wände sind weiß.\nSprecherin: Mir gefällt das Zimmer. Es ist gemütlich."
+},
+{
+"week": 8,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A1",
+"a1-kurs"
+],
+"title": "Lesen · Mein Deutschkurs",
+"task": "Lesen Sie den Text „Mein Deutschkurs“ (App → Lesen → A1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 8,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A1",
+"l-a1-praxis"
+],
+"title": "Hören · Anruf in der Arztpraxis",
+"task": "Hören Sie „Anruf in der Arztpraxis“ (App → Hören → A1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 8,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A1",
+"a1-w8"
+],
+"title": "Schreiben · Übung im Format Goethe A1 · Schreiben Teil 2",
+"task": "Sie sind im Urlaub in Hamburg. Schreiben Sie Ihrem Freund Paul eine Postkarte.\n– Wo sind Sie und mit wem?\n– Wie ist das Wetter?\n– Was machen Sie jeden Tag?\n(25–40 Wörter) / انت في أجازة في هامبورج. اكتب كارت بوستال لصاحبك باول: فين ومع مين، الجو، وبتعمل إيه كل يوم.",
+"model": "Lieber Paul,\nich bin mit meiner Schwester in Hamburg. Das Wetter ist schön, aber es ist windig. Jeden Tag gehen wir spazieren und essen Fisch. Morgen machen wir eine Hafenrundfahrt. Hamburg ist toll!\nLiebe Grüße\nDina"
+},
+{
+"week": 8,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A1",
+"s-a1-wochenende"
+],
+"title": "Sprechen · Zusammen etwas planen",
+"task": "Planen Sie mit einem Freund den Samstag: Wohin? Wann? Was bringen Sie mit? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / خطّط مع صاحبك ليوم السبت: هتروحوا فين، إمتى، وهتجيبوا إيه. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Mia: Tom, hast du am Samstag Zeit?\nTom: Ja, am Nachmittag habe ich Zeit. Was wollen wir machen?\nMia: Wollen wir in den Park gehen? Das Wetter wird schön.\nTom: Gute Idee! Treffen wir uns um drei Uhr am Eingang?\nMia: Ja, gut. Ich bringe Kuchen mit.\nTom: Und ich bringe Getränke mit. Bis Samstag!"
+},
+{
+"week": 8,
+"skill": "pruefung",
+"kind": "text",
+"required": 0,
+"ref": [
+"prep",
+"A1",
+"mock"
+],
+"title": "Probeprüfung A1",
+"task": "Machen Sie die komplette Probeprüfung A1 (App → Prüfungstraining) und schreiben Sie hier Ihr Ergebnis pro Modul und was Ihnen schwer gefallen ist. / اعمل الامتحان التجريبي الكامل واكتب هنا نتيجتك في كل جزء وإيه اللي كان صعب."
+}
+],
+"A2": [
+{
+"week": 1,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-ausbildung"
+],
+"title": "Lesen · Der erste Tag in der Ausbildung",
+"task": "Lesen Sie den Text „Der erste Tag in der Ausbildung“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 1,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"h-a2-arzt"
+],
+"title": "Hören · Termin beim Arzt",
+"task": "Hören Sie „Termin beim Arzt“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 1,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w1"
+],
+"title": "Schreiben · Übung im Format Goethe A2 · Schreiben Teil 1",
+"task": "Sie sind mit Ihrer Freundin Julia im Café verabredet, aber Ihr Bus hat Verspätung. Schreiben Sie Julia eine SMS.\n– Entschuldigen Sie sich und sagen Sie, warum Sie später kommen.\n– Schreiben Sie, wann Sie da sind.\n– Machen Sie einen Vorschlag: Was soll Julia schon machen?\n(20–40 Wörter) / عندك ميعاد مع صاحبتك في الكافيه والأتوبيس اتأخر. ابعتلها رسالة: اعتذر وقول السبب، إمتى هتوصل، واقترح عليها تعمل إيه لحد ما توصل.",
+"model": "Hallo Julia,\ntut mir leid, mein Bus hat 20 Minuten Verspätung. Ich bin ungefähr um halb fünf im Café. Bestell doch schon einen Tee oder lies ein bisschen. Ich beeile mich!\nBis gleich\nHana"
+},
+{
+"week": 1,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A2",
+"s-a2-erlebnis"
+],
+"title": "Sprechen · Über ein Erlebnis berichten",
+"task": "Erzählen Sie von Ihrem letzten Wochenende: Was haben Sie gemacht? Mit wem? Wie war es? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / احكي عن الويك إند اللي فات: عملت إيه، مع مين، وكان عامل إزاي. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Nadia: Letztes Wochenende war sehr schön.\nNadia: Am Samstag bin ich mit meiner Freundin nach Heidelberg gefahren.\nNadia: Zuerst haben wir das Schloss besichtigt. Dann sind wir in der Altstadt spazieren gegangen.\nNadia: Danach haben wir in einem kleinen Restaurant gegessen.\nNadia: Am Sonntag bin ich zu Hause geblieben und habe für meinen Kurs gelernt.\nNadia: Am besten hat mir das Schloss gefallen. Die Aussicht war toll!"
+},
+{
+"week": 2,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-hamburg"
+],
+"title": "Lesen · Ein Wochenende in Hamburg",
+"task": "Lesen Sie den Text „Ein Wochenende in Hamburg“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 2,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"h-a2-wochenende"
+],
+"title": "Hören · Pläne fürs Wochenende",
+"task": "Hören Sie „Pläne fürs Wochenende“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 2,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w2"
+],
+"title": "Schreiben · Übung im Format Goethe A2 · Schreiben Teil 2",
+"task": "Ihre Heizung in der Wohnung funktioniert seit gestern nicht. Schreiben Sie eine E-Mail an Ihren Vermieter, Herrn Schulz.\n– Beschreiben Sie das Problem.\n– Bitten Sie um einen Termin mit dem Handwerker.\n– Sagen Sie, wann Sie zu Hause sind.\n(30–50 Wörter) / التدفئة في شقتك عطلانة من امبارح. اكتب إيميل لصاحب الشقة: اوصف المشكلة، اطلب ميعاد للفني، وقول إمتى بتكون في البيت.",
+"model": "Sehr geehrter Herr Schulz,\nseit gestern funktioniert die Heizung in meiner Wohnung nicht mehr. Es ist sehr kalt, besonders am Abend. Könnten Sie bitte einen Handwerker schicken? Ich bin jeden Tag ab 16 Uhr zu Hause, am Samstag den ganzen Tag.\nMit freundlichen Grüßen\nYoussef Hassan"
+},
+{
+"week": 2,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A2",
+"s-a2-planen"
+],
+"title": "Sprechen · Gemeinsam etwas planen",
+"task": "Sie und Ihr Partner wollen einer Kollegin ein Abschiedsgeschenk kaufen. Finden Sie einen Termin und einigen Sie sich auf ein Geschenk. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / انت وزميلك عايزين تشتروا هدية وداع لزميلة. اتفقوا على ميعاد وعلى الهدية. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sabine: Murat, wann gehen wir das Geschenk für Frau Klein kaufen? Hast du am Montag Zeit?\nMurat: Am Montag kann ich leider nicht, weil ich Spätschicht habe. Wie wäre es mit Dienstag nach der Arbeit?\nSabine: Dienstag passt. Und was kaufen wir? Vielleicht Blumen?\nMurat: Blumen sind schön, aber sie halten nicht lange. Wie wäre es mit einem Buch über Italien? Sie fährt doch oft nach Italien.\nSabine: Das ist eine gute Idee! Und dazu eine Karte von allen Kollegen.\nMurat: Einverstanden! Dann treffen wir uns am Dienstag um fünf vor der Buchhandlung."
+},
+{
+"week": 3,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-anmeldung"
+],
+"title": "Lesen · Die ersten Wochen in Deutschland",
+"task": "Lesen Sie den Text „Die ersten Wochen in Deutschland“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 3,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"h-a2-umtausch"
+],
+"title": "Hören · Eine Jacke umtauschen",
+"task": "Hören Sie „Eine Jacke umtauschen“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 3,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w3"
+],
+"title": "Schreiben · Übung im Format telc A2 · Brief",
+"task": "Sie waren am Wochenende in einer anderen Stadt. Schreiben Sie Ihrem Freund Paul eine E-Mail.\n– Wo waren Sie und mit wem?\n– Was haben Sie gemacht?\n– Was hat Ihnen (nicht) gefallen?\n(40–60 Wörter) / كنت في مدينة تانية في الويك إند. اكتب لصاحبك: كنت فين ومع مين، عملت إيه، وإيه اللي عجبك أو معجبكش.",
+"model": "Lieber Paul,\nam Wochenende war ich mit meiner Freundin Sara in Hamburg. Wir sind mit dem Zug gefahren. Am Samstag haben wir den Hafen und die Elbphilharmonie besucht. Die alten Häuser in der Speicherstadt haben mir sehr gut gefallen. Nicht so schön war das Wetter: Es hat den ganzen Tag geregnet.\nLiebe Grüße\nHana"
+},
+{
+"week": 3,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A2",
+"s-a2-bild-klinik"
+],
+"title": "Sprechen · Ein Bild beschreiben: Im Krankenhaus",
+"task": "Beschreiben Sie das Foto und erzählen Sie: Waren Sie schon einmal im Krankenhaus? Wie war es? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / وصف الصورة واحكي: دخلت مستشفى قبل كده؟ كانت التجربة عاملة إزاي؟ سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecherin: Auf dem Foto sieht man ein Krankenhaus oder eine Klinik.\nSprecherin: Im Vordergrund ist ein Flur. Ich denke, dass hier Ärzte und Pflegekräfte arbeiten.\nSprecherin: Alles ist sehr sauber und hell.\nSprecherin: Ich war schon einmal im Krankenhaus, als mein Sohn geboren wurde.\nSprecherin: Die Krankenschwestern waren sehr freundlich, aber das Essen war nicht so gut."
+},
+{
+"week": 4,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-zug"
+],
+"title": "Lesen · Mit dem Zug nach München",
+"task": "Lesen Sie den Text „Mit dem Zug nach München“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 4,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"l-a2-reklamation"
+],
+"title": "Hören · Eine Reklamation im Geschäft",
+"task": "Hören Sie „Eine Reklamation im Geschäft“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 4,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w4"
+],
+"title": "Schreiben · Übung im Format Goethe A2 · Schreiben Teil 2",
+"task": "Ihr Kollege Herr Braun hat Sie zu seiner Abschiedsfeier am Freitag eingeladen. Sie können nicht kommen. Schreiben Sie ihm eine E-Mail.\n– Bedanken Sie sich für die Einladung.\n– Sagen Sie, warum Sie nicht kommen können.\n– Machen Sie einen Vorschlag für ein Treffen.\n(30–50 Wörter) / زميلك هير براون عزمك على حفلة وداعه يوم الجمعة ومش هتقدر تروح. اكتب له: اشكره، قول ليه مش هتيجي، واقترح تتقابلوا وقت تاني.",
+"model": "Lieber Herr Braun,\nvielen Dank für die Einladung zu Ihrer Abschiedsfeier. Leider kann ich am Freitag nicht kommen, weil meine Schwester aus Ägypten zu Besuch kommt und ich sie vom Flughafen abholen muss. Das tut mir sehr leid. Können wir vielleicht nächste Woche zusammen Mittag essen? Ich lade Sie ein!\nViele Grüße\nOmar Saleh"
+},
+{
+"week": 4,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A2",
+"s-a2-wohnung"
+],
+"title": "Sprechen · Rollenspiel: Probleme in der Wohnung",
+"task": "Ihre Waschmaschine im Keller ist kaputt. Rufen Sie den Hausmeister an: Problem beschreiben, Termin vereinbaren. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / الغسالة في البدروم بايظة. اتصل بالبواب/الحارس: وصف المشكلة واتفق على ميعاد. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Mieterin: Guten Tag, Herr Schröder, hier ist Elif Demir aus dem dritten Stock. Ich rufe an, weil die Waschmaschine im Keller kaputt ist.\nHausmeister: Oh, seit wann denn?\nMieterin: Seit gestern Abend. Sie macht ein lautes Geräusch und das Wasser läuft nicht ab.\nHausmeister: Haben Sie schon den Stecker gezogen?\nMieterin: Ja, das habe ich gemacht. Könnten Sie bitte heute noch vorbeikommen?\nHausmeister: Heute geht es leider nicht. Morgen um neun Uhr kann ich kommen.\nMieterin: Gut, vielen Dank!"
+},
+{
+"week": 5,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-freunde"
+],
+"title": "Lesen · Freundschaft über Grenzen",
+"task": "Lesen Sie den Text „Freundschaft über Grenzen“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 5,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"l-a2-jobcenter"
+],
+"title": "Hören · Termin bei der Arbeitsagentur",
+"task": "Hören Sie „Termin bei der Arbeitsagentur“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 5,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w5"
+],
+"title": "Schreiben · Übung im Format Goethe A2 · Schreiben Teil 1 (SMS)",
+"task": "Sie sind krank und können heute nicht zur Arbeit. Schreiben Sie Ihrer Kollegin Petra eine SMS.\n– Entschuldigen Sie sich.\n– Was haben Sie?\n– Petra soll eine Aufgabe für Sie übernehmen.\n(20–40 Wörter) / انت عيان ومش هتروح الشغل. اكتب رسالة لزميلتك: اعتذر، قول عندك إيه، واطلب منها تعمل حاجة مكانك.",
+"model": "Hallo Petra,\nleider kann ich heute nicht zur Arbeit kommen. Ich habe hohes Fieber und Halsschmerzen, deshalb bleibe ich zu Hause. Kannst du bitte die Bestellung für Herrn Klein schicken? Die Unterlagen liegen auf meinem Tisch. Danke dir!\nBis bald\nNadia"
+},
+{
+"week": 5,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A2",
+"s-a2-meinung-sport"
+],
+"title": "Sprechen · Meinung sagen: Sport",
+"task": "Sagen Sie Ihre Meinung: Sport im Verein oder allein? Begründen Sie und fragen Sie Ihren Partner. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / قول رأيك: رياضة في نادي ولا لوحدك؟ قول السبب واسأل زميلك. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Lisa: Ich finde Sport im Verein besser, weil man dort neue Leute kennenlernt.\nLisa: Außerdem hat man feste Termine. Dann trainiert man regelmäßig. Und was meinst du?\nJonas: Für mich ist Zeit wichtig. Ich arbeite im Schichtdienst, deshalb gehe ich lieber allein joggen.\nJonas: Das kostet nichts und ich kann laufen, wann ich will.\nLisa: Da hast du recht. Aber allein ist es manchmal langweilig, oder?\nJonas: Manchmal schon. Dann höre ich einen Podcast."
+},
+{
+"week": 6,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-kleidung"
+],
+"title": "Lesen · Eine Jacke für den Winter",
+"task": "Lesen Sie den Text „Eine Jacke für den Winter“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 6,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"l-a2-flughafen"
+],
+"title": "Hören · Am Flughafen",
+"task": "Hören Sie „Am Flughafen“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 6,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w6"
+],
+"title": "Schreiben · Übung im Format Goethe A2 · Schreiben Teil 2",
+"task": "Ihre Sprachschule organisiert einen Ausflug. Schreiben Sie Ihrer Kursleiterin, Frau Möller.\n– Bedanken Sie sich für die Einladung.\n– Sie können nicht mitkommen: Grund.\n– Fragen Sie nach dem nächsten Ausflug.\n(30–50 Wörter) / مدرسة اللغة عاملة رحلة. اكتب للمدرّسة: اشكرها على الدعوة، مش هتقدر تيجي وليه، واسأل على الرحلة الجاية.",
+"model": "Liebe Frau Möller,\nvielen Dank für die Einladung zum Ausflug nach Heidelberg. Leider kann ich nicht mitkommen, weil meine Tochter an diesem Tag ihren ersten Schultag hat. Das ist sehr wichtig für uns. Gibt es im Herbst wieder einen Ausflug? Dann komme ich gern mit.\nViele Grüße\nAmina"
+},
+{
+"week": 6,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A2",
+"s-a2-wegbeschreibung"
+],
+"title": "Sprechen · Den Weg erklären",
+"task": "Eine Touristin fragt Sie nach dem Weg zum Bahnhof. Erklären Sie den Weg. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / سايحة بتسألك على طريق محطة القطر. اشرح لها الطريق. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Touristin: Entschuldigung, wie komme ich zum Hauptbahnhof?\nPassant: Gehen Sie hier geradeaus bis zur Ampel.\nPassant: An der Ampel biegen Sie rechts ab. Dann kommen Sie zu einem großen Platz mit einer Kirche.\nPassant: Gehen Sie über den Platz. Der Bahnhof ist gegenüber von der Post.\nTouristin: Ist das weit?\nPassant: Nein, das dauert ungefähr zehn Minuten zu Fuß.\nTouristin: Vielen Dank!"
+},
+{
+"week": 7,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-urlaub"
+],
+"title": "Lesen · Urlaub an der Ostsee",
+"task": "Lesen Sie den Text „Urlaub an der Ostsee“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 7,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"l-a2-elternabend"
+],
+"title": "Hören · Gespräch mit der Lehrerin",
+"task": "Hören Sie „Gespräch mit der Lehrerin“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 7,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w7"
+],
+"title": "Schreiben · Übung im Format telc A2 · Brief",
+"task": "Sie haben in einem Online-Shop eine Jacke bestellt, aber sie ist zu klein. Schreiben Sie an den Kundenservice.\n– Was haben Sie wann bestellt?\n– Was ist das Problem?\n– Was möchten Sie: Umtausch oder Geld zurück?\n(40–60 Wörter) / طلبت جاكيت أونلاين وطلع صغير. اكتب لخدمة العملاء: طلبت إيه وإمتى، المشكلة، وعايز تبديل ولا فلوسك.",
+"model": "Sehr geehrte Damen und Herren,\nam 3. März habe ich bei Ihnen eine schwarze Winterjacke in Größe M bestellt (Bestellnummer 48213). Die Jacke ist gestern angekommen, aber sie ist leider zu klein. Ich möchte die Jacke gern in Größe L umtauschen. Bitte schicken Sie mir ein Rücksendeetikett.\nMit freundlichen Grüßen\nKarim Mansour"
+},
+{
+"week": 7,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A2",
+"s-a2-bild-schule"
+],
+"title": "Sprechen · Ein Bild beschreiben: Schule",
+"task": "Beschreiben Sie das Foto und vergleichen Sie mit der Schule in Ihrem Land. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / وصف الصورة وقارن بالمدرسة في بلدك. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecher: Auf dem Bild sieht man ein Schulgebäude.\nSprecher: Es ist modern und hat viele Fenster.\nSprecher: In meinem Land sind die Klassen größer. Bei uns gibt es oft vierzig Kinder in einer Klasse.\nSprecher: In Deutschland gehen die Kinder oft nur bis mittags in die Schule.\nSprecher: Als ich Kind war, hatte ich eine Uniform. Das gibt es hier nicht."
+},
+{
+"week": 8,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-minijob"
+],
+"title": "Lesen · Mein Minijob im Café",
+"task": "Lesen Sie den Text „Mein Minijob im Café“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 8,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"l-a2-apotheke"
+],
+"title": "Hören · In der Apotheke",
+"task": "Hören Sie „In der Apotheke“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 8,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w8"
+],
+"title": "Schreiben · Übung im Format Goethe A2 · Schreiben Teil 2",
+"task": "Ihre Freundin Sara hat eine neue Stelle und fragt, wie Ihr neuer Job ist. Antworten Sie ihr.\n– Wo arbeiten Sie jetzt?\n– Was gefällt Ihnen, was nicht?\n– Schlagen Sie ein Treffen vor.\n(30–50 Wörter) / صاحبتك سارة بتسأل على شغلك الجديد. رد عليها: بتشتغل فين، إيه اللي عاجبك وإيه لأ، واقترح تتقابلوا.",
+"model": "Liebe Sara,\ndanke für deine Nachricht! Seit Januar arbeite ich in einem Hotel an der Rezeption. Die Kollegen sind sehr nett, und ich spreche viel Deutsch und Englisch. Aber ich muss oft am Wochenende arbeiten, das finde ich nicht so gut. Wollen wir uns am Mittwochabend in der Stadt treffen?\nLiebe Grüße\nMona"
+},
+{
+"week": 8,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"A2",
+"s-a2-beschwerde"
+],
+"title": "Sprechen · Rollenspiel: Im Restaurant reklamieren",
+"task": "Im Restaurant ist Ihr Essen kalt und Sie warten schon lange. Sprechen Sie höflich mit dem Kellner. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / في المطعم الأكل بارد ومستني بقالك كتير. اتكلم مع الجرسون بأدب. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Gast: Entschuldigung, aber die Suppe ist leider kalt.\nKellner: Oh, das tut mir leid.\nGast: Und wir warten schon fast vierzig Minuten auf das Hauptgericht.\nKellner: Heute ist die Küche sehr voll. Ich bringe Ihnen sofort eine warme Suppe.\nGast: Könnten Sie bitte auch fragen, wie lange das Hauptgericht noch dauert?\nKellner: Natürlich. Und als Entschuldigung bekommen Sie den Kaffee gratis.\nGast: Das ist nett, danke."
+},
+{
+"week": 9,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-sport"
+],
+"title": "Lesen · Fit bleiben",
+"task": "Lesen Sie den Text „Fit bleiben“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 9,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"l-a2-radio-wetter"
+],
+"title": "Hören · Wetterbericht im Radio",
+"task": "Hören Sie „Wetterbericht im Radio“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 9,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w9"
+],
+"title": "Schreiben · Übung im Format Goethe A2 · Schreiben Teil 2",
+"task": "Sie suchen eine Wohnung und haben eine Anzeige gelesen. Schreiben Sie der Vermieterin, Frau Krause.\n– Stellen Sie sich kurz vor.\n– Fragen Sie nach der Miete und den Nebenkosten.\n– Sie möchten die Wohnung ansehen: Wann?\n(30–50 Wörter) / بتدوّر على شقة وشفت إعلان. اكتب لصاحبة الشقة: عرّف بنفسك، اسأل على الإيجار والمصاريف، وعايز تتفرج عليها إمتى.",
+"model": "Sehr geehrte Frau Krause,\nich habe Ihre Anzeige für die Zweizimmerwohnung in der Ringstraße gelesen. Ich bin 31 Jahre alt und arbeite als Krankenpfleger im Klinikum. Ich rauche nicht und habe keine Haustiere. Wie hoch sind die Nebenkosten? Kann ich die Wohnung am Samstagvormittag ansehen?\nMit freundlichen Grüßen\nTarek Ibrahim"
+},
+{
+"week": 10,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-online"
+],
+"title": "Lesen · Online einkaufen – ja oder nein?",
+"task": "Lesen Sie den Text „Online einkaufen – ja oder nein?“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 10,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"l-a2-umzug"
+],
+"title": "Hören · Hilfe beim Umzug",
+"task": "Hören Sie „Hilfe beim Umzug“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 10,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"A2",
+"a2-w10"
+],
+"title": "Schreiben · Übung im Format telc A2 · Brief",
+"task": "Ihr Kind ist krank und kann zwei Tage nicht in die Schule gehen. Schreiben Sie der Klassenlehrerin, Frau Arslan.\n– Warum fehlt Ihr Kind?\n– Wie lange?\n– Bitten Sie um die Hausaufgaben.\n(40–60 Wörter) / ابنك عيان ومش هيروح المدرسة يومين. اكتب للمدرّسة: ليه غايب، قد إيه، واطلب الواجب.",
+"model": "Sehr geehrte Frau Arslan,\nmein Sohn Adam aus der Klasse 3b ist leider krank. Er hat eine Grippe und muss im Bett bleiben, deshalb kann er heute und morgen nicht in die Schule kommen. Am Freitag ist er hoffentlich wieder gesund. Könnten Sie mir bitte die Hausaufgaben per E-Mail schicken?\nMit freundlichen Grüßen\nSamir Haddad"
+},
+{
+"week": 11,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-fahrrad"
+],
+"title": "Lesen · Mit dem Fahrrad durch die Stadt",
+"task": "Lesen Sie den Text „Mit dem Fahrrad durch die Stadt“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 11,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"l-a2-restaurant"
+],
+"title": "Hören · Im Restaurant reklamieren",
+"task": "Hören Sie „Im Restaurant reklamieren“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 12,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"A2",
+"a2-sprachschule"
+],
+"title": "Lesen · Ein Monat in einer Sprachschule",
+"task": "Lesen Sie den Text „Ein Monat in einer Sprachschule“ (App → Lesen → A2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 12,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"A2",
+"l-a2-fitness"
+],
+"title": "Hören · Anmeldung im Fitnessstudio",
+"task": "Hören Sie „Anmeldung im Fitnessstudio“ (App → Hören → A2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 12,
+"skill": "pruefung",
+"kind": "text",
+"required": 0,
+"ref": [
+"prep",
+"A2",
+"mock"
+],
+"title": "Probeprüfung A2",
+"task": "Machen Sie die komplette Probeprüfung A2 (App → Prüfungstraining) und schreiben Sie hier Ihr Ergebnis pro Modul und was Ihnen schwer gefallen ist. / اعمل الامتحان التجريبي الكامل واكتب هنا نتيجتك في كل جزء وإيه اللي كان صعب."
+}
+],
+"B1": [
+{
+"week": 1,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-pflege"
+],
+"title": "Lesen · „Ich wollte immer Menschen helfen\" – Mona arbeitet in der Pflege",
+"task": "Lesen Sie den Text „„Ich wollte immer Menschen helfen\" – Mona arbeitet in der Pflege“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 1,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"h-b1-wohnung"
+],
+"title": "Hören · Die Wohnungsbesichtigung",
+"task": "Hören Sie „Die Wohnungsbesichtigung“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 1,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w1"
+],
+"title": "Schreiben · Übung im Format Goethe B1 · Schreiben Teil 1",
+"task": "Sie sind vor einem Monat in eine neue Stadt gezogen. Schreiben Sie Ihrem Freund Max eine E-Mail.\n– Beschreiben Sie: Wie ist die neue Wohnung?\n– Begründen Sie: Was gefällt Ihnen in der neuen Stadt besonders?\n– Machen Sie einen Vorschlag für ein Treffen.\n(70–100 Wörter) / نقلت مدينة جديدة من شهر. اكتب لصاحبك: اوصف الشقة، قول إيه اللي عاجبك في المدينة وليه، واقترح ميعاد تتقابلوا.",
+"model": "Lieber Max,\nwie geht es dir? Entschuldige, dass ich so lange nicht geschrieben habe, aber der Umzug war viel Arbeit. Meine neue Wohnung ist zwar klein, aber sehr hell und hat einen Balkon. Sie liegt nur zehn Minuten vom Bahnhof entfernt.\nBesonders gut gefällt mir in Leipzig, dass es so viele Parks gibt. Am Wochenende gehe ich oft am See spazieren. Außerdem sind die Leute hier sehr freundlich.\nHast du Lust, mich bald zu besuchen? Wie wäre es mit dem ersten Wochenende im Mai? Dann zeige ich dir die Stadt.\nIch freue mich auf deine Antwort!\nViele Grüße\nKarim"
+},
+{
+"week": 1,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B1",
+"s-b1-vortrag"
+],
+"title": "Sprechen · Ein Thema präsentieren",
+"task": "Präsentieren Sie das Thema „Online einkaufen“: eigene Erfahrung, Situation in Ihrem Land, Vor- und Nachteile, Ihre Meinung, Abschluss. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / قدّم موضوع «الشراء أونلاين»: تجربتك، الوضع في بلدك، المميزات والعيوب، رأيك، والختام. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Referent: Mein Thema heute ist Online-Einkaufen. Ich möchte zuerst von meinen Erfahrungen erzählen, dann über die Situation in meinem Heimatland sprechen und am Ende meine Meinung sagen.\nReferent: Ich kaufe vor allem Kleidung und Elektronik online, weil die Auswahl größer ist und ich Preise vergleichen kann.\nReferent: In Ägypten wird Online-Shopping auch immer beliebter, aber viele Leute bezahlen erst bei der Lieferung in bar.\nReferent: Ein großer Vorteil ist natürlich, dass man Zeit spart. Ein Nachteil ist, dass man die Sachen nicht anprobieren kann und viele Pakete wieder zurückschickt. Das ist schlecht für die Umwelt.\nReferent: Meiner Meinung nach ist Online-Shopping praktisch, aber ich kaufe Lebensmittel lieber im Geschäft.\nReferent: Damit bin ich am Ende. Vielen Dank fürs Zuhören! Haben Sie noch Fragen?"
+},
+{
+"week": 2,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-muell"
+],
+"title": "Lesen · Gelb, blau, braun, schwarz – wie man in Deutschland Müll trennt",
+"task": "Lesen Sie den Text „Gelb, blau, braun, schwarz – wie man in Deutschland Müll trennt“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 2,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"h-b1-schicht"
+],
+"title": "Hören · Schicht tauschen",
+"task": "Hören Sie „Schicht tauschen“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 2,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w2"
+],
+"title": "Schreiben · Übung im Format Goethe B1 · Schreiben Teil 2",
+"task": "Sie haben im Internet eine Diskussion über das Thema „Handy in der Schule“ gelesen. Schreiben Sie Ihre Meinung in das Forum.\n– Sagen Sie Ihre Meinung.\n– Begründen Sie sie mit Argumenten.\n– Nennen Sie ein Beispiel aus Ihrer Erfahrung.\n(70–100 Wörter) / اكتب رأيك في منتدى عن «الموبايل في المدرسة»: رأيك، أسبابك، ومثال من تجربتك.",
+"model": "Meiner Meinung nach sollten Handys im Unterricht verboten sein, aber in den Pausen erlaubt. Einerseits kann man mit dem Handy schnell Informationen suchen oder Wörter nachschlagen. Andererseits lenkt es viele Schüler ab, weil sie ständig Nachrichten lesen. Ein wichtiger Grund ist auch, dass Kinder in der Pause lieber miteinander sprechen sollten. Bei meinem kleinen Bruder habe ich gesehen, dass er sich ohne Handy viel besser konzentriert. Deshalb finde ich klare Regeln sinnvoll."
+},
+{
+"week": 2,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B1",
+"s-b1-planen"
+],
+"title": "Sprechen · Gemeinsam etwas planen",
+"task": "Ein Kollege hat bald 50. Geburtstag. Planen Sie zusammen eine Überraschung: Wo? Wann? Essen? Geschenk? Wer organisiert was? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / زميل هيتم ٥٠ سنة قريب. خطّطوا مفاجأة: فين، إمتى، الأكل، الهدية، ومين هيعمل إيه. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Petra: Ali, Herr Wagner wird nächsten Freitag fünfzig. Was hältst du davon, wenn wir eine kleine Überraschung im Büro machen?\nAli: Gute Idee! Ich schlage vor, dass wir in der Mittagspause feiern. Dann können alle kommen.\nPetra: Das finde ich gut, aber eine Stunde ist ziemlich kurz. Lieber nach Feierabend, denn dann haben wir mehr Zeit.\nAli: Stimmt, aber viele Kollegen müssen ihre Kinder abholen. Wie wäre es mit einem Frühstück am Morgen?\nPetra: Ein Frühstück ist super! Ich kümmere mich um Brötchen und Kuchen. Wer kümmert sich um das Geschenk?\nAli: Das mache ich. Ich sammle Geld und kaufe ihm einen Gutschein für sein Lieblingsrestaurant.\nPetra: Perfekt. Dann machen wir es so."
+},
+{
+"week": 3,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-pruefung"
+],
+"title": "Lesen · Der Tag der Prüfung",
+"task": "Lesen Sie den Text „Der Tag der Prüfung“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 3,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"h-b1-durchsage"
+],
+"title": "Hören · Durchsagen am Bahnhof",
+"task": "Hören Sie „Durchsagen am Bahnhof“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 3,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w3"
+],
+"title": "Schreiben · Übung im Format Goethe B1 · Schreiben Teil 3",
+"task": "Sie können am Freitag nicht zum Termin bei Ihrer Kursleiterin, Frau Becker, kommen. Schreiben Sie ihr eine Nachricht.\n– Entschuldigen Sie sich höflich.\n– Nennen Sie den Grund.\n– Schlagen Sie einen neuen Termin vor.\n(35–60 Wörter) / مش هتقدر تروح ميعاد يوم الجمعة مع المدرّسة. اكتبلها رسالة رسمية: اعتذر، قول السبب، واقترح ميعاد تاني.",
+"model": "Sehr geehrte Frau Becker,\nleider kann ich am Freitag nicht zu unserem Termin kommen, weil ich an diesem Tag zur Ausländerbehörde muss. Wäre es möglich, den Termin auf Montag oder Dienstag nach dem Kurs zu verschieben?\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen\nMona Saleh"
+},
+{
+"week": 3,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B1",
+"s-b1-diskussion"
+],
+"title": "Sprechen · Über ein Thema diskutieren",
+"task": "Diskutieren Sie: „Sollten Kinder ein eigenes Smartphone haben?“ Nennen Sie Argumente, reagieren Sie auf Ihren Partner und stellen Sie Rückfragen. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / ناقش: «لازم الأطفال يكون عندهم موبايل؟» قول حجج، رد على زميلك، واسأل أسئلة. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sofia: Ich bin der Meinung, dass Kinder erst mit etwa zwölf Jahren ein Smartphone haben sollten.\nDaniel: Warum erst dann? Meine Tochter ist neun und fährt allein mit dem Bus zur Schule. Mit dem Handy kann sie mich anrufen.\nSofia: Das verstehe ich. Aber dafür reicht ein einfaches Handy ohne Internet. Ein wichtiges Argument ist, dass viele Kinder zu viel Zeit mit Spielen und Videos verbringen.\nDaniel: Da bin ich anderer Meinung. Man kann ja Regeln und Zeitlimits einstellen.\nSofia: Wie meinst du das genau? Kontrollierst du das jeden Tag?\nDaniel: Ja, wir haben eine App. Eine Stunde am Tag, und nachts bleibt das Handy in der Küche.\nSofia: Das ist eine gute Lösung. Dann sind wir uns zumindest einig, dass Regeln wichtig sind."
+},
+{
+"week": 4,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-erstewoche"
+],
+"title": "Lesen · Die erste Woche im neuen Job",
+"task": "Lesen Sie den Text „Die erste Woche im neuen Job“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 4,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"l-b1-vorstellung"
+],
+"title": "Hören · Vorstellungsgespräch im Hotel",
+"task": "Hören Sie „Vorstellungsgespräch im Hotel“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 4,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w4"
+],
+"title": "Schreiben · Übung im Format telc B1 · Brief (halbformell)",
+"task": "Sie haben in der Zeitung eine Anzeige gelesen: Eine Sprachschule sucht Teilnehmer für einen Intensivkurs Deutsch B2 am Abend. Schreiben Sie an die Sprachschule.\n– Stellen Sie sich kurz vor.\n– Fragen Sie nach Kosten und Kurszeiten.\n– Fragen Sie, ob es einen Einstufungstest gibt.\n– Fragen Sie nach Ermäßigung für Studierende oder Azubis.\n(80–120 Wörter) / قريت إعلان: مدرسة لغة بتدوّر على طلبة لكورس B2 مكثّف بالليل. اكتب لهم: عرّف نفسك، واسأل عن السعر والمواعيد، وهل فيه اختبار تحديد مستوى، وهل فيه خصم للطلبة أو المتدربين.",
+"model": "Sehr geehrte Damen und Herren,\nmit großem Interesse habe ich Ihre Anzeige in der Zeitung gelesen. Ich heiße Karim Mansour, bin 24 Jahre alt und mache zurzeit eine Ausbildung als Pflegefachmann in Köln. Ich habe vor drei Monaten die B1-Prüfung bestanden und möchte jetzt B2 lernen.\nKönnten Sie mir bitte mitteilen, wie viel der Intensivkurs kostet und an welchen Tagen er stattfindet? Da ich tagsüber arbeite, kann ich nur nach 17 Uhr kommen. Außerdem möchte ich wissen, ob es vor dem Kurs einen Einstufungstest gibt. Zum Schluss noch eine Frage: Gibt es eine Ermäßigung für Auszubildende?\nIch freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\nKarim Mansour"
+},
+{
+"week": 4,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B1",
+"s-b1-bild-pflege"
+],
+"title": "Sprechen · Ein Bild beschreiben und Vermutungen äußern",
+"task": "Beschreiben Sie das Foto, äußern Sie Vermutungen über die Situation und sprechen Sie über den Beruf. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / وصف الصورة، خمّن الموقف، واتكلم عن المهنة. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecherin: Das Bild zeigt eine Pflegekraft und eine ältere Person.\nSprecherin: Vermutlich ist das in einem Pflegeheim oder bei der Person zu Hause.\nSprecherin: Es könnte sein, dass die Pflegerin gerade beim Aufstehen hilft oder Medikamente bringt.\nSprecherin: Ich stelle mir vor, dass der Beruf körperlich und emotional anstrengend ist, weil man viel Verantwortung hat und oft im Schichtdienst arbeitet.\nSprecherin: Trotzdem finde ich diesen Beruf sehr wichtig, denn ohne Pflegekräfte könnten viele alte Menschen nicht gut leben.\nSprecherin: In Deutschland werden Pflegekräfte dringend gesucht. Deshalb machen viele Zugewanderte eine Ausbildung in der Pflege."
+},
+{
+"week": 5,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-fernbeziehung"
+],
+"title": "Lesen · Liebe auf Distanz",
+"task": "Lesen Sie den Text „Liebe auf Distanz“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 5,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"l-b1-wohnungsamt"
+],
+"title": "Hören · Probleme mit der Heizung",
+"task": "Hören Sie „Probleme mit der Heizung“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 5,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w5"
+],
+"title": "Schreiben · Übung im Format Goethe B1 · Schreiben Teil 1",
+"task": "Sie haben letztes Wochenende ein Konzert besucht. Schreiben Sie Ihrem Freund Lukas eine E-Mail.\n– Beschreiben Sie: Was für ein Konzert war es?\n– Begründen Sie: Was hat Ihnen besonders gefallen?\n– Machen Sie einen Vorschlag für ein gemeinsames Konzert.\n(80–100 Wörter) / حضرت حفلة الويك إند اللي فات. اكتب لصاحبك لوكاس: وصف الحفلة، إيه اللي عجبك وليه، واقترح تروحوا حفلة سوا.",
+"model": "Lieber Lukas,\nstell dir vor, letzten Samstag war ich endlich auf einem Konzert von Mark Forster in der Stadthalle! Ich hatte die Karte schon seit einem halben Jahr. Am besten hat mir gefallen, dass er viele alte Lieder gesungen hat und das ganze Publikum mitgesungen hat. Die Stimmung war wirklich toll, obwohl es sehr voll und heiß war.\nIm Juli spielt eine Band aus Köln im Park. Hättest du Lust, mitzukommen? Die Karten kosten nur 20 Euro. Ich würde mich freuen, wenn wir zusammen hingehen.\nLiebe Grüße\nRania"
+},
+{
+"week": 5,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B1",
+"s-b1-beschwerde"
+],
+"title": "Sprechen · Rollenspiel: Beschwerde bei der Hausverwaltung",
+"task": "In Ihrem Haus ist seit Wochen der Aufzug kaputt. Rufen Sie die Hausverwaltung an, beschreiben Sie die Folgen und fordern Sie eine Lösung. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / الأسانسير عطلان بقاله أسابيع. اتصل بالإدارة، وصف تأثير ده عليك، واطلب حل. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Mieterin: Guten Tag, Ana Petrović, Lindenweg acht. Ich möchte mich über den Aufzug beschweren. Er ist seit drei Wochen kaputt.\nVerwaltung: Ja, das ist uns bekannt. Wir warten auf ein Ersatzteil.\nMieterin: Das ist für uns ein großes Problem, weil wir im siebten Stock wohnen. Meine Mutter ist achtzig und kann die Treppen nicht mehr steigen. Sie war seit zwei Wochen nicht mehr draußen.\nVerwaltung: Das tut mir leid. Das Ersatzteil sollte nächste Woche kommen.\nMieterin: Ich erwarte, dass Sie eine Übergangslösung finden. Bis wann können Sie den Aufzug reparieren?\nVerwaltung: Spätestens am Freitag nächster Woche. Für Ihre Mutter könnten wir einen Tragedienst organisieren, wenn sie einen Arzttermin hat.\nMieterin: Gut. Bitte bestätigen Sie mir das schriftlich."
+},
+{
+"week": 6,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-lebensmittel"
+],
+"title": "Lesen · Zu gut für die Tonne",
+"task": "Lesen Sie den Text „Zu gut für die Tonne“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 6,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"l-b1-uni-sprechstunde"
+],
+"title": "Hören · In der Sprechstunde",
+"task": "Hören Sie „In der Sprechstunde“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 6,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w6"
+],
+"title": "Schreiben · Übung im Format Goethe B1 · Schreiben Teil 2 (Forum)",
+"task": "In einem Online-Forum wird diskutiert: „Sollen Kinder im Haushalt helfen?“ Schreiben Sie Ihre Meinung.\n– Ihre Meinung zum Thema\n– Begründung mit einem Beispiel\n– Was ist für Kinder in welchem Alter möglich?\n(80–100 Wörter) / نقاش في منتدى: «لازم الأطفال يساعدوا في البيت؟» اكتب رأيك بسبب ومثال، وإيه المناسب لكل سن.",
+"model": "Meiner Meinung nach sollen Kinder unbedingt im Haushalt helfen. Sie lernen dadurch, Verantwortung zu übernehmen, und merken, wie viel Arbeit eine Familie hat. Bei uns zum Beispiel deckt mein Sohn (6) jeden Abend den Tisch, und meine Tochter (11) bringt den Müll raus und räumt ihr Zimmer auf.\nNatürlich muss die Aufgabe zum Alter passen. Kleine Kinder können Spielzeug wegräumen oder Blumen gießen, ältere Kinder können schon einfache Gerichte kochen. Wichtig ist, dass die Schule nicht darunter leidet. Zusammenfassend kann man sagen: Ein bisschen Hilfe schadet niemandem."
+},
+{
+"week": 6,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B1",
+"s-b1-erfahrung"
+],
+"title": "Sprechen · Über Erfahrungen sprechen: Ankommen in Deutschland",
+"task": "Erzählen Sie etwa zwei Minuten: Wie waren Ihre ersten Wochen in Deutschland oder in einer neuen Stadt? Was war schwierig, was hat geholfen? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / احكي دقيقتين: أول أسابيعك في ألمانيا أو مدينة جديدة كانت عاملة إزاي؟ إيه الصعب وإيه اللي ساعدك؟ سجّل إجابتك (دقيقة لـ 2).",
+"model": "Hassan: Als ich vor drei Jahren nach Leipzig kam, konnte ich fast kein Deutsch.\nHassan: Am Anfang war es schwer, Termine bei Ämtern zu verstehen. Die Briefe waren sehr kompliziert, und ich hatte oft Angst, etwas falsch zu machen.\nHassan: Geholfen hat mir vor allem ein Nachbar. Er hat mir die Briefe erklärt und mich zum Fußballverein mitgenommen.\nHassan: Im Verein habe ich viel Deutsch gesprochen, weil dort niemand Arabisch konnte.\nHassan: Inzwischen mache ich eine Ausbildung als Elektroniker und habe viele deutsche Freunde.\nHassan: Ich hätte nie gedacht, dass ich mich hier so schnell zu Hause fühle."
+},
+{
+"week": 7,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-deutschlandticket"
+],
+"title": "Lesen · Quer durchs Land für 58 Euro",
+"task": "Lesen Sie den Text „Quer durchs Land für 58 Euro“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 7,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"l-b1-krankenhaus"
+],
+"title": "Hören · Entlassung aus dem Krankenhaus",
+"task": "Hören Sie „Entlassung aus dem Krankenhaus“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 7,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w7"
+],
+"title": "Schreiben · Übung im Format telc B1 · Brief (formell)",
+"task": "Sie haben eine Zugfahrt gebucht, aber der Zug hatte drei Stunden Verspätung und Sie haben einen wichtigen Termin verpasst. Schreiben Sie eine Beschwerde an das Bahnunternehmen.\n– Wann und wohin sind Sie gefahren?\n– Was ist passiert und welche Folgen hatte das?\n– Was erwarten Sie jetzt?\n(80–120 Wörter) / حجزت قطر واتأخر ٣ ساعات وضاع عليك ميعاد مهم. اكتب شكوى: سافرت إمتى وفين، حصل إيه ونتيجته، وعايز إيه.",
+"model": "Sehr geehrte Damen und Herren,\nhiermit möchte ich mich über eine Verspätung beschweren. Am 14. Mai bin ich mit dem ICE 578 von Stuttgart nach Hamburg gefahren. Wegen einer technischen Störung kam der Zug mit drei Stunden Verspätung an. Im Zug gab es keine Informationen und auch keine Getränke.\nDadurch habe ich ein wichtiges Vorstellungsgespräch verpasst, für das ich extra einen Tag Urlaub genommen hatte. Ich bitte Sie daher, mir die Hälfte des Fahrpreises zu erstatten, wie es mir laut Fahrgastrechten zusteht. Die Fahrkarte habe ich als Kopie beigelegt.\nMit freundlichen Grüßen\nHamid Rahimi"
+},
+{
+"week": 7,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B1",
+"s-b1-telefon"
+],
+"title": "Sprechen · Rollenspiel: Informationen erfragen",
+"task": "Sie interessieren sich für einen Abendkurs „Buchhaltung“ an der Volkshochschule. Rufen Sie an und erfragen Sie: Termine, Kosten, Voraussetzungen, Anmeldung. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / مهتم بكورس مسائي «محاسبة». اتصل واسأل: المواعيد، التكلفة، الشروط، والتسجيل. سجّل إجابتك (دقيقة لـ 2).",
+"model": "VHS: Volkshochschule, Anmeldung, guten Tag.\nAnrufer: Guten Tag, ich hätte gern Informationen über den Kurs Buchhaltung für Anfänger. Können Sie mir sagen, wann der Kurs beginnt?\nVHS: Er beginnt am vierzehnten Oktober und findet zwölfmal dienstags von achtzehn bis einundzwanzig Uhr statt.\nAnrufer: Ich würde gern wissen, ob man Vorkenntnisse braucht.\nVHS: Nein, aber Sie sollten Deutsch auf B1-Niveau sprechen und Excel ein bisschen kennen.\nAnrufer: Und was kostet der Kurs?\nVHS: Hundertachtzig Euro. Mit einem Bildungsgutschein ist er kostenlos. Die Anmeldung geht online oder hier vor Ort.\nAnrufer: Habe ich das richtig verstanden: zwölf Termine, Beginn am vierzehnten Oktober, hundertachtzig Euro? Dann melde ich mich online an. Vielen Dank!"
+},
+{
+"week": 8,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-studienkolleg"
+],
+"title": "Lesen · Der Weg an eine deutsche Uni",
+"task": "Lesen Sie den Text „Der Weg an eine deutsche Uni“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 8,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"l-b1-nachrichten"
+],
+"title": "Hören · Kurznachrichten",
+"task": "Hören Sie „Kurznachrichten“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 8,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w8"
+],
+"title": "Schreiben · Übung im Format Goethe B1 · Schreiben Teil 3",
+"task": "Ihr Nachbar, Herr Vogel, hat Sie zu seinem 60. Geburtstag eingeladen. Sie können nicht kommen. Schreiben Sie ihm eine höfliche Absage.\n– Bedanken Sie sich.\n– Sagen Sie höflich ab und begründen Sie.\n– Schlagen Sie etwas anderes vor.\n(40–60 Wörter) / جارك عزمك على عيد ميلاده الستين ومش هتقدر تروح. اكتب له اعتذار مهذب: اشكره، اعتذر بسبب، واقترح حاجة تانية.",
+"model": "Sehr geehrter Herr Vogel,\nvielen Dank für Ihre freundliche Einladung zu Ihrem 60. Geburtstag. Leider kann ich nicht kommen, da ich an diesem Wochenende bei meiner Schwester in München bin. Darf ich Sie stattdessen nächste Woche zu einem Kaffee einladen? Ich wünsche Ihnen schon jetzt eine schöne Feier!\nMit freundlichen Grüßen\nLaila Nasser"
+},
+{
+"week": 8,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B1",
+"s-b1-bild-ubahn"
+],
+"title": "Sprechen · Zwei Bilder vergleichen: Unterwegs in der Stadt",
+"task": "Beschreiben Sie das Foto und vergleichen Sie: Wie kommen Sie zur Arbeit oder zum Kurs? Was ist besser: Auto, Bahn oder Fahrrad? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / وصف الصورة وقارن: بتروح الشغل أو الكورس إزاي؟ إيه الأحسن: عربية، قطر ولا عجلة؟ سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecher: Auf dem Foto sieht man eine Straßenbahn in einer Stadt.\nSprecher: Ich vermute, dass es morgens ist, weil viele Menschen zur Arbeit fahren.\nSprecher: Ich selbst fahre meistens mit der Straßenbahn zum Kurs. Im Gegensatz zum Auto muss ich keinen Parkplatz suchen.\nSprecher: Die Bahn ist billiger als das Auto, besonders mit dem Deutschlandticket.\nSprecher: Der Nachteil ist, dass sie manchmal Verspätung hat.\nSprecher: Im Sommer fahre ich am liebsten Fahrrad, weil es gesund ist und Spaß macht."
+},
+{
+"week": 9,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-bewerbung"
+],
+"title": "Lesen · Das Vorstellungsgespräch",
+"task": "Lesen Sie den Text „Das Vorstellungsgespräch“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 9,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"l-b1-ausbildung-pflege"
+],
+"title": "Hören · Ausbildung in der Pflege",
+"task": "Hören Sie „Ausbildung in der Pflege“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 9,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w9"
+],
+"title": "Schreiben · Übung im Format telc B1 · Brief (halbformell)",
+"task": "Sie möchten in einem Altenheim ehrenamtlich helfen. Schreiben Sie an die Leiterin, Frau Brandt.\n– Stellen Sie sich vor.\n– Warum möchten Sie helfen? Welche Erfahrung haben Sie?\n– Wann haben Sie Zeit und was möchten Sie wissen?\n(80–120 Wörter) / عايز تتطوع في دار مسنين. اكتب للمديرة: عرّف بنفسك، ليه عايز تساعد وخبرتك، وإمتى فاضي وعايز تعرف إيه.",
+"model": "Sehr geehrte Frau Brandt,\nich habe auf Ihrer Internetseite gelesen, dass Sie ehrenamtliche Helferinnen und Helfer suchen. Mein Name ist Nour Khalil, ich bin 24 Jahre alt und lebe seit zwei Jahren in Bremen.\nIch möchte gern helfen, weil ich gern mit älteren Menschen zusammen bin. In Syrien habe ich mich lange um meine Großmutter gekümmert. Außerdem möchte ich später eine Ausbildung in der Pflege machen. Ich könnte zum Beispiel vorlesen, spazieren gehen oder bei Festen helfen.\nIch habe dienstags und am Wochenende Zeit. Brauche ich ein Führungszeugnis?\nIch freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\nNour Khalil"
+},
+{
+"week": 10,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-hausarzt"
+],
+"title": "Lesen · Das deutsche Gesundheitssystem",
+"task": "Lesen Sie den Text „Das deutsche Gesundheitssystem“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 10,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"l-b1-teambesprechung"
+],
+"title": "Hören · Teambesprechung im Büro",
+"task": "Hören Sie „Teambesprechung im Büro“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 10,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B1",
+"b1-w10"
+],
+"title": "Schreiben · Übung im Format Goethe B1 · Schreiben Teil 2 (Forum)",
+"task": "In einer Radiosendung wird gefragt: „Online lernen oder im Kursraum – was ist besser?“ Schreiben Sie Ihre Meinung ins Gästebuch der Sendung.\n– Ihre Meinung\n– Vor- und Nachteile\n– eigene Erfahrung\n(80–100 Wörter) / برنامج راديو بيسأل: «الأونلاين ولا الكورس في الفصل أحسن؟» اكتب رأيك، المميزات والعيوب، وتجربتك.",
+"model": "Ich persönlich finde den Kurs im Kursraum besser, vor allem für Anfänger. Ein großer Vorteil ist, dass man direkt mit anderen sprechen kann und die Lehrerin Fehler sofort korrigiert. Online zu lernen ist allerdings flexibler: Man spart den Weg und kann auch nach der Arbeit lernen.\nIch habe selbst die Erfahrung gemacht, dass ich zu Hause schnell abgelenkt bin – das Handy, die Kinder, der Haushalt. Deshalb habe ich im Kursraum mehr gelernt. Am besten ist meiner Meinung nach eine Mischung: Unterricht vor Ort und Übungen online."
+},
+{
+"week": 11,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-kinderhandy"
+],
+"title": "Lesen · Ab wann ein Smartphone?",
+"task": "Lesen Sie den Text „Ab wann ein Smartphone?“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 11,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"l-b1-versicherung"
+],
+"title": "Hören · Schaden melden",
+"task": "Hören Sie „Schaden melden“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 12,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B1",
+"b1-klima"
+],
+"title": "Lesen · Klimaschutz im Alltag",
+"task": "Lesen Sie den Text „Klimaschutz im Alltag“ (App → Lesen → B1) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 12,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B1",
+"l-b1-podcast-ehrenamt"
+],
+"title": "Hören · Warum ich mich engagiere",
+"task": "Hören Sie „Warum ich mich engagiere“ (App → Hören → B1) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 12,
+"skill": "pruefung",
+"kind": "text",
+"required": 0,
+"ref": [
+"prep",
+"B1",
+"mock"
+],
+"title": "Probeprüfung B1",
+"task": "Machen Sie die komplette Probeprüfung B1 (App → Prüfungstraining) und schreiben Sie hier Ihr Ergebnis pro Modul und was Ihnen schwer gefallen ist. / اعمل الامتحان التجريبي الكامل واكتب هنا نتيجتك في كل جزء وإيه اللي كان صعب."
+}
+],
+"B2": [
+{
+"week": 1,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-homeoffice"
+],
+"title": "Lesen · Homeoffice – Freiheit oder Falle?",
+"task": "Lesen Sie den Text „Homeoffice – Freiheit oder Falle?“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 1,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"h-b2-homeoffice"
+],
+"title": "Hören · Radiogespräch: Homeoffice",
+"task": "Hören Sie „Radiogespräch: Homeoffice“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 1,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w1"
+],
+"title": "Schreiben · Übung im Format Goethe B2 · Schreiben Teil 1",
+"task": "In einem Online-Forum wird diskutiert: „Sollte man in einer Firma ganz im Homeoffice arbeiten dürfen?“ Schreiben Sie einen Forumsbeitrag.\n– Äußern Sie Ihre Meinung zum Thema.\n– Nennen Sie Vor- und Nachteile.\n– Beschreiben Sie eine eigene Erfahrung oder eine Situation in Ihrem Heimatland.\n– Machen Sie einen Vorschlag, wie man das Problem lösen kann.\n(140–180 Wörter) / اكتب مشاركة في منتدى عن «الشغل من البيت بالكامل»: رأيك، المميزات والعيوب، تجربة أو وضع في بلدك، واقتراح حل.",
+"model": "Zu der Frage, ob man ganz im Homeoffice arbeiten sollte, habe ich eine klare Meinung: Ein vollständiges Homeoffice halte ich nicht für sinnvoll.\nZwar spricht vieles dafür, von zu Hause zu arbeiten. Man spart den Weg zur Arbeit und kann sich seine Zeit freier einteilen. Dagegen spricht jedoch, dass der persönliche Kontakt zu den Kollegen fehlt und man sich schnell isoliert fühlt.\nIch habe selbst während meines ersten Jobs in Kairo ein halbes Jahr nur zu Hause gearbeitet. Anfangs fand ich das bequem, später fehlten mir aber die spontanen Gespräche, und ich habe viel langsamer gelernt als meine Kollegen im Büro. In Ägypten ist das Homeoffice außerdem noch nicht so verbreitet wie in Deutschland.\nEine mögliche Lösung wäre ein hybrides Modell mit festen Bürotagen für das ganze Team. Zusammenfassend lässt sich sagen, dass Flexibilität gut ist, solange der Austausch nicht verloren geht."
+},
+{
+"week": 1,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B2",
+"s-b2-vortrag"
+],
+"title": "Sprechen · Vortrag: Ein gesellschaftliches Thema",
+"task": "Halten Sie einen Vortrag (ca. 4 Min.) zum Thema „Vier-Tage-Woche“: Beschreiben Sie die Idee, nennen Sie Vor- und Nachteile, vergleichen Sie mit Ihrem Land und begründen Sie Ihre Meinung. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / قدّم عرض (٤ دقايق تقريبًا) عن «أسبوع الشغل ٤ أيام»: الفكرة، المميزات والعيوب، المقارنة ببلدك، ورأيك بأسباب. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Referentin: Ich möchte heute über die Vier-Tage-Woche sprechen. Ich werde zunächst erklären, was damit gemeint ist, anschließend Vor- und Nachteile nennen und abschließend meine eigene Meinung begründen.\nReferentin: Unter der Vier-Tage-Woche versteht man ein Modell, bei dem Beschäftigte nur vier statt fünf Tage arbeiten, meist bei gleichem Gehalt.\nReferentin: Befürworter argumentieren, dass ausgeruhte Mitarbeitende produktiver sind und seltener krank werden. Studien aus Großbritannien und Island scheinen das zu bestätigen.\nReferentin: Dem steht gegenüber, dass das Modell nicht in allen Branchen funktioniert. In der Pflege oder im Einzelhandel müsste man zusätzliches Personal einstellen, das ohnehin fehlt.\nReferentin: Im Vergleich zu Deutschland arbeiten die Menschen in meinem Herkunftsland deutlich länger, oft sechs Tage pro Woche. Dort wäre eine solche Reform zurzeit kaum vorstellbar.\nReferentin: Alles in allem komme ich zu dem Schluss, dass die Vier-Tage-Woche für Büroberufe eine echte Chance ist, aber kein Modell für alle. Vielen Dank für Ihre Aufmerksamkeit."
+},
+{
+"week": 2,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-anerkennung"
+],
+"title": "Lesen · Der lange Weg zur Anerkennung",
+"task": "Lesen Sie den Text „Der lange Weg zur Anerkennung“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 2,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"h-b2-beschwerde"
+],
+"title": "Hören · Beschwerde beim Kundenservice",
+"task": "Hören Sie „Beschwerde beim Kundenservice“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 2,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w2"
+],
+"title": "Schreiben · Übung im Format Goethe B2 · Schreiben Teil 2",
+"task": "Sie arbeiten in einer Firma und sollen nächste Woche eine Präsentation für einen wichtigen Kunden halten. Sie sind aber krank. Schreiben Sie Ihrer Vorgesetzten, Frau Dr. Roth.\n– Entschuldigen Sie sich und erklären Sie die Situation.\n– Schlagen Sie vor, wer die Präsentation halten könnte.\n– Bieten Sie an, wie Sie trotzdem helfen können.\n(90–120 Wörter) / انت عيان والمفروض تعمل عرض مهم لعميل الأسبوع الجاي. اكتب لمديرتك: اعتذر واشرح، اقترح مين يقدّم بدالك، وقول هتساعد إزاي.",
+"model": "Sehr geehrte Frau Dr. Roth,\nleider muss ich Ihnen mitteilen, dass ich bis Ende nächster Woche krankgeschrieben bin. Deshalb kann ich die Präsentation für die Firma Lehmann am Mittwoch nicht halten, was ich sehr bedaure.\nIch würde vorschlagen, dass Herr Yilmaz die Präsentation übernimmt, da er an dem Projekt von Anfang an mitgearbeitet hat und die Zahlen gut kennt.\nGerne schicke ich ihm bis morgen Abend die Folien und meine Notizen. Falls es Fragen gibt, bin ich am Nachmittag telefonisch erreichbar.\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen\nAhmed Nasser"
+},
+{
+"week": 2,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B2",
+"s-b2-diskussion"
+],
+"title": "Sprechen · Diskussion: Pro und Contra",
+"task": "Diskutieren Sie: „Sollte ein Pflichtjahr für junge Menschen eingeführt werden (z. B. im sozialen Bereich)?“ Vertreten Sie Ihre Position, gehen Sie auf Argumente ein und versuchen Sie, einen Kompromiss zu finden. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / ناقش: «لازم سنة خدمة إلزامية للشباب (مثلًا في المجال الاجتماعي)؟» دافع عن رأيك، رد على الحجج، وحاول توصل لحل وسط. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Frau Brandt: Ich vertrete die Position, dass ein soziales Pflichtjahr sinnvoll wäre. Junge Menschen lernen dabei Verantwortung und begegnen Menschen, die sie sonst nie treffen würden.\nHerr Yilmaz: Da muss ich widersprechen. Ein Pflichtjahr greift stark in die Freiheit ein. Viele wollen nach der Schule direkt studieren oder eine Ausbildung beginnen.\nFrau Brandt: Das mag sein, aber gerade in der Pflege und in Kitas fehlen dringend Menschen. Ein Pflichtjahr könnte hier helfen.\nHerr Yilmaz: Ihr Argument überzeugt mich nur teilweise. Ungelernte Kräfte können Fachkräfte nicht ersetzen. Und wer gezwungen wird, ist selten motiviert.\nFrau Brandt: Das ist ein berechtigter Einwand. Was halten Sie davon, wenn man den Freiwilligendienst attraktiver macht, zum Beispiel durch Punkte für das Studium oder ein höheres Taschengeld?\nHerr Yilmaz: Das finde ich deutlich besser. Könnten wir uns darauf einigen, dass Anreize sinnvoller sind als Zwang?\nFrau Brandt: Ja, darauf können wir uns einigen."
+},
+{
+"week": 3,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-wohnungsmarkt"
+],
+"title": "Lesen · Wohnen in der Großstadt – ein Luxus?",
+"task": "Lesen Sie den Text „Wohnen in der Großstadt – ein Luxus?“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 3,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"h-b2-ehrenamt"
+],
+"title": "Hören · Vortrag: Ehrenamt in Deutschland",
+"task": "Hören Sie „Vortrag: Ehrenamt in Deutschland“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 3,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w3"
+],
+"title": "Schreiben · Übung im Format telc B2 · Beschwerde",
+"task": "Sie haben online eine Waschmaschine bestellt. Sie wurde zwei Wochen zu spät geliefert und ist beschädigt. Schreiben Sie eine Beschwerde an den Kundenservice.\n– Beschreiben Sie, was passiert ist.\n– Erklären Sie, welche Folgen das für Sie hatte.\n– Formulieren Sie Ihre Forderung (Ersatz, Rabatt oder Geld zurück).\n– Setzen Sie eine Frist.\n(120–160 Wörter) / طلبت غسالة أونلاين ووصلت متأخرة أسبوعين ومكسورة. اكتب شكوى: اللي حصل، اتضرّيت إزاي، طلبك (بديل/خصم/فلوسك)، وحدد مهلة.",
+"model": "Sehr geehrte Damen und Herren,\nam 3. März habe ich bei Ihnen die Waschmaschine „Clean 700“ bestellt (Bestellnummer 48213). Laut Ihrer Website sollte sie innerhalb von drei Tagen geliefert werden. Tatsächlich kam sie erst nach zwei Wochen an – und zu meiner Enttäuschung ist die Tür beschädigt, sodass man das Gerät nicht benutzen kann.\nDadurch musste ich meine Wäsche wochenlang in einen Waschsalon bringen, was mich viel Zeit und Geld gekostet hat.\nIch erwarte daher, dass Sie mir innerhalb einer Woche ein neues, unbeschädigtes Gerät liefern und die beschädigte Maschine kostenlos abholen. Für die Verspätung bitte ich außerdem um einen angemessenen Preisnachlass.\nBitte teilen Sie mir bis zum 25. März mit, wann die Lieferung erfolgt. Andernfalls trete ich vom Kaufvertrag zurück und verlange den vollen Kaufpreis zurück.\nMit freundlichen Grüßen\nSalma Omar"
+},
+{
+"week": 3,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B2",
+"s-b2-bild-uni"
+],
+"title": "Sprechen · Bild beschreiben und interpretieren: Studium",
+"task": "Beschreiben Sie das Foto, interpretieren Sie die Stimmung und sprechen Sie über die Frage: Ist ein Studium heute noch der beste Weg in den Beruf? Nehmen Sie Ihre Antwort auf (1–2 Minuten). / وصف الصورة، فسّر الجو العام، واتكلم: هل الجامعة لسه أحسن طريق للشغل؟ سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecher: Das Foto zeigt ein Universitätsgebäude, vermutlich in einer traditionsreichen Stadt.\nSprecher: Es vermittelt den Eindruck von Wissen, Tradition und auch ein wenig Distanz.\nSprecher: Lange galt ein Studium als der sicherste Weg zu einem guten Beruf. Auffällig ist jedoch, dass heute viele Ausbildungsplätze unbesetzt bleiben, während die Zahl der Studierenden steigt.\nSprecher: Daraus lässt sich schließen, dass praktische Berufe unterschätzt werden. Ein Elektroniker oder eine Pflegefachkraft verdient heute oft ähnlich gut wie Akademiker und findet sofort eine Stelle.\nSprecher: Nicht zu unterschätzen ist allerdings, dass ein Studium mehr Flexibilität für spätere Wechsel bietet.\nSprecher: Letztlich hängt es davon ab, welche Fähigkeiten und Interessen jemand hat."
+},
+{
+"week": 4,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-puenktlich"
+],
+"title": "Lesen · Ist Pünktlichkeit typisch deutsch?",
+"task": "Lesen Sie den Text „Ist Pünktlichkeit typisch deutsch?“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 4,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"l-b2-homeoffice"
+],
+"title": "Hören · Homeoffice: Fluch oder Segen?",
+"task": "Hören Sie „Homeoffice: Fluch oder Segen?“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 4,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w4"
+],
+"title": "Schreiben · Übung im Format Goethe B2 · Schreiben Teil 1 (Forumsbeitrag)",
+"task": "In einem Forum wird diskutiert: „Sollten Fachkräfte aus dem Ausland schon vor der Einreise gut Deutsch sprechen müssen?“ Schreiben Sie einen Forumsbeitrag.\n– Äußern Sie Ihre Meinung zum Thema.\n– Nennen Sie Vorteile guter Deutschkenntnisse vor der Einreise.\n– Nennen Sie Nachteile oder Probleme dieser Forderung.\n– Machen Sie einen Vorschlag, wie man Fachkräfte beim Deutschlernen unterstützen kann.\n(150–200 Wörter) / في منتدى بيتناقشوا: لازم العمالة الماهرة من بره تتكلم ألماني كويس قبل ما تيجي ألمانيا؟ اكتب رأيك، ومميزات وعيوب الشرط ده، واقتراح لدعمهم في تعلم اللغة.",
+"model": "Meiner Meinung nach sind gute Deutschkenntnisse sehr wichtig, aber man sollte sie nicht in jedem Fall schon vor der Einreise verlangen.\nEinerseits hat es große Vorteile, wenn man die Sprache schon beherrscht. Man findet sich im Alltag schneller zurecht, kann mit Behörden sprechen und versteht die Kollegen von Anfang an. Gerade in Berufen wie der Pflege, in denen man mit Patienten kommuniziert, ist die Sprache sogar eine Frage der Sicherheit.\nAndererseits dauert es lange, eine Sprache bis zu einem hohen Niveau zu lernen. Viele Fachkräfte arbeiten in ihrem Heimatland Vollzeit und haben kaum Zeit für Kurse, die außerdem oft teuer sind. Dagegen lernt man eine Sprache am schnellsten dort, wo sie gesprochen wird. Wenn man zu hohe Anforderungen stellt, verliert Deutschland möglicherweise gute Leute an andere Länder.\nIch schlage deshalb vor, dass ein mittleres Niveau vor der Einreise genügt und die Arbeitgeber danach kostenlose Kurse während der Arbeitszeit anbieten.\nZusammenfassend lässt sich sagen: Deutsch ist der Schlüssel zur Integration, aber das Lernen sollte nicht an der Grenze enden."
+},
+{
+"week": 4,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B2",
+"s-b2-verhandlung"
+],
+"title": "Sprechen · Rollenspiel: Gehaltsverhandlung",
+"task": "Sie arbeiten seit zwei Jahren in einer Firma und möchten mehr Gehalt. Führen Sie das Gespräch mit Ihrer Vorgesetzten: Argumente, Zahlen, Alternativen. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / بقالك سنتين في الشركة وعايز زيادة. اتكلم مع مديرتك: حججك، الأرقام، والبدائل. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Mitarbeiter: Frau Weber, danke, dass Sie sich Zeit nehmen. Ich möchte mit Ihnen über meine Vergütung sprechen.\nVorgesetzte: Gern. Worum geht es konkret?\nMitarbeiter: In den letzten zwei Jahren habe ich zusätzliche Aufgaben übernommen. Ich betreue inzwischen drei Großkunden und habe zwei neue Kollegen eingearbeitet. Deshalb halte ich eine Erhöhung um acht Prozent für angemessen.\nVorgesetzte: Ihre Leistung sehe ich durchaus. Allerdings ist das Budget in diesem Jahr knapp. Acht Prozent kann ich Ihnen nicht zusagen.\nMitarbeiter: Das verstehe ich. Alternativ wäre für mich auch eine geringere Erhöhung denkbar, kombiniert mit einer Weiterbildung, die die Firma finanziert.\nVorgesetzte: Das klingt nach einer Lösung. Ich könnte vier Prozent ab Januar anbieten und den Projektmanagement-Kurs übernehmen.\nMitarbeiter: Damit bin ich einverstanden. Können wir festhalten, dass wir in einem Jahr noch einmal sprechen?\nVorgesetzte: Ja, das halte ich schriftlich fest."
+},
+{
+"week": 5,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-generationen"
+],
+"title": "Lesen · Jung und Alt unter einem Dach",
+"task": "Lesen Sie den Text „Jung und Alt unter einem Dach“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 5,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"l-b2-nachrichten-wirtschaft"
+],
+"title": "Hören · Wirtschaftsnachrichten",
+"task": "Hören Sie „Wirtschaftsnachrichten“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 5,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w5"
+],
+"title": "Schreiben · Übung im Format Goethe B2 · Schreiben Teil 1 (Forumsbeitrag)",
+"task": "In einem Forum wird diskutiert: „Soll das Auto in Innenstädten verboten werden?“ Schreiben Sie einen Beitrag.\n– Ihre Meinung zum Thema\n– Gründe für Ihre Meinung\n– Folgen für Geschäfte und Bewohner\n– Alternativen zum Verbot\n(150–200 Wörter) / نقاش: «لازم نمنع العربيات في وسط المدن؟» اكتب مساهمة: رأيك، الأسباب، التأثير على المحلات والسكان، وبدائل للمنع.",
+"model": "Die Frage, ob Autos aus den Innenstädten verbannt werden sollen, wird zurzeit in vielen Städten heftig diskutiert. Ich vertrete die Ansicht, dass ein vollständiges Verbot zwar sinnvoll klingt, aber nur schrittweise umgesetzt werden sollte.\nDafür spricht vor allem die Lebensqualität: Weniger Autos bedeuten saubere Luft, weniger Lärm und mehr Platz für Fußgänger, Radfahrer und Cafés. Städte wie Kopenhagen zeigen, dass Innenstädte dadurch sogar attraktiver werden.\nKritiker wenden jedoch ein, dass kleine Geschäfte Kundschaft verlieren könnten, besonders wenn der öffentliche Nahverkehr schlecht ausgebaut ist. Auch für ältere oder behinderte Menschen wäre ein striktes Verbot problematisch.\nEine mögliche Alternative wäre daher, zunächst Parkplätze zu reduzieren, Busse und Bahnen günstiger zu machen und Ausnahmen für Lieferverkehr zu schaffen. Alles in allem bin ich überzeugt, dass die autofreie Innenstadt kommen wird – entscheidend ist, dass niemand dabei auf der Strecke bleibt."
+},
+{
+"week": 5,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B2",
+"s-b2-stellungnahme"
+],
+"title": "Sprechen · Stellung nehmen: Automatisierung im Büro",
+"task": "Nehmen Sie Stellung: „Computerprogramme werden in Zukunft viele Büroberufe ersetzen.“ Stimmen Sie zu? Begründen Sie mit Beispielen und nennen Sie mögliche Folgen. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / خد موقف: «البرامج هتحل محل وظايف مكتبية كتير.» موافق؟ برّر بأمثلة واذكر النتايج المحتملة. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecher: Ich stimme der Aussage nur bedingt zu.\nSprecher: Einerseits übernehmen Programme schon heute viele Routineaufgaben. Dies zeigt sich beispielsweise an der Buchhaltung, wo Rechnungen automatisch gelesen und gebucht werden.\nSprecher: Andererseits entstehen dadurch auch neue Aufgaben: Jemand muss die Systeme einrichten, kontrollieren und Fehler erkennen.\nSprecher: Wenn Routinearbeit wegfällt, hätte das zur Folge, dass sich viele Beschäftigte weiterbilden müssen. Wer das nicht kann, könnte seinen Arbeitsplatz verlieren.\nSprecher: Entscheidend wird sein, ob Unternehmen und Staat rechtzeitig in Weiterbildung investieren.\nSprecher: Insgesamt glaube ich also nicht, dass Büroberufe verschwinden, sondern dass sie sich stark verändern."
+},
+{
+"week": 6,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-vegan"
+],
+"title": "Lesen · Weniger Fleisch – eine Frage der Haltung?",
+"task": "Lesen Sie den Text „Weniger Fleisch – eine Frage der Haltung?“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 6,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"l-b2-diskussion-auto"
+],
+"title": "Hören · Autofreie Innenstadt?",
+"task": "Hören Sie „Autofreie Innenstadt?“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 6,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w6"
+],
+"title": "Schreiben · Übung im Format telc B2 · Bewerbung",
+"task": "Sie haben eine Stellenanzeige gelesen: Ein Logistikunternehmen sucht eine „Teamleitung Lager (m/w/d)“. Schreiben Sie ein Bewerbungsanschreiben.\n– Grund für Ihr Schreiben\n– Ihre Qualifikationen und Erfahrungen\n– Warum Sie für die Stelle geeignet sind\n– Eintrittstermin und Gehaltsvorstellung\n(150–200 Wörter) / شفت إعلان وظيفة «قائد فريق في مخزن». اكتب خطاب تقديم: سبب الخطاب، مؤهلاتك وخبرتك، ليه مناسب، وإمتى تبدأ والمرتب المتوقع.",
+"model": "Bewerbung als Teamleitung Lager – Ihre Anzeige vom 2. Oktober auf stepstone.de\n\nSehr geehrte Frau Hartmann,\nmit großem Interesse habe ich Ihre Anzeige gelesen. Derzeit bin ich als stellvertretender Schichtleiter bei der Firma Transnord in Bremen tätig. Zu meinen Aufgaben gehören die Einsatzplanung von zwölf Mitarbeitenden, die Kontrolle der Wareneingänge und die Einarbeitung neuer Kollegen.\nIn den letzten zwei Jahren habe ich die Fehlerquote bei der Kommissionierung durch klare Abläufe um fast 30 Prozent gesenkt. Dabei konnte ich unter Beweis stellen, dass ich auch in stressigen Phasen ruhig bleibe und ein Team motivieren kann. Einen Staplerschein sowie gute Kenntnisse in SAP bringe ich mit.\nIch bin überzeugt, dass ich mit meiner Erfahrung gut zu Ihrem wachsenden Unternehmen passe. Ich könnte zum 1. Januar beginnen; meine Gehaltsvorstellung liegt bei 46.000 Euro brutto im Jahr.\nÜber die Einladung zu einem persönlichen Gespräch freue ich mich sehr.\nMit freundlichen Grüßen\nMehmet Aksoy"
+},
+{
+"week": 6,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B2",
+"s-b2-bild-flughafen"
+],
+"title": "Sprechen · Bild beschreiben: Ankommen und Abschied",
+"task": "Beschreiben Sie das Foto und sprechen Sie darüber, welche Gefühle mit Flughäfen verbunden sind. Erzählen Sie von einer eigenen Erfahrung. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / وصف الصورة واتكلم عن المشاعر المرتبطة بالمطارات. احكي عن تجربة شخصية. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecherin: Im Vordergrund ist eine große Halle eines Flughafens zu sehen, im Hintergrund erkennt man Anzeigetafeln und Reisende mit Koffern.\nSprecherin: Flughäfen sind für viele Menschen mit starken Gefühlen verbunden: Vorfreude auf den Urlaub, aber auch Abschiedsschmerz und Unsicherheit.\nSprecherin: Ich erinnere mich noch genau an den Tag, an dem ich nach Deutschland geflogen bin. Meine ganze Familie stand am Flughafen in Amman, und meine Mutter hat geweint.\nSprecherin: Bei der Ankunft in Frankfurt war ich gleichzeitig erleichtert und völlig überfordert, weil ich die Durchsagen kaum verstanden habe.\nSprecherin: Rückblickend würde ich sagen, dass dieser Tag der Beginn eines neuen Lebensabschnitts war, auch wenn er sich damals eher wie ein Verlust angefühlt hat."
+},
+{
+"week": 7,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-tourismus"
+],
+"title": "Lesen · Wenn Touristen zur Last werden",
+"task": "Lesen Sie den Text „Wenn Touristen zur Last werden“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 7,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"l-b2-vorlesung"
+],
+"title": "Hören · Aus einer Vorlesung: Spracherwerb",
+"task": "Hören Sie „Aus einer Vorlesung: Spracherwerb“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 7,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w7"
+],
+"title": "Schreiben · Übung im Format Goethe B2 · Schreiben Teil 2 (formelle Mitteilung)",
+"task": "Sie haben an einem Weiterbildungsseminar Ihrer Firma teilgenommen, das schlecht organisiert war. Schreiben Sie an die Personalabteilung.\n– Was war nicht gut?\n– Welche Folgen hatte das für Sie?\n– Konkrete Verbesserungsvorschläge\n(100–150 Wörter) / حضرت تدريب في الشركة وكان منظم وحش. اكتب لشؤون الموظفين: إيه اللي ماكانش كويس، أثّر عليك إزاي، واقتراحات للتحسين.",
+"model": "Sehr geehrte Damen und Herren,\nich wende mich an Sie, weil ich am 12. und 13. März am Seminar „Kundenkommunikation“ teilgenommen habe. Leider entsprach das Seminar nicht meinen Erwartungen.\nDer Raum war für 25 Personen viel zu klein, die Technik funktionierte am ersten Vormittag nicht, und die Unterlagen kamen erst am Ende. Außerdem waren die Inhalte sehr allgemein und hatten wenig mit unserer Arbeit im Kundendienst zu tun. Dies hatte zur Folge, dass ich kaum etwas in meinen Arbeitsalltag übernehmen konnte.\nIch möchte daher vorschlagen, vor dem nächsten Seminar kurz bei den Teilnehmenden abzufragen, welche Themen sie brauchen, und die Unterlagen vorab zu verschicken. Für Rückfragen stehe ich gern zur Verfügung.\nMit freundlichen Grüßen\nSalma Youssef"
+},
+{
+"week": 7,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B2",
+"s-b2-beschwerde"
+],
+"title": "Sprechen · Rollenspiel: Konflikt im Team lösen",
+"task": "Ein Kollege gibt seine Teile eines gemeinsamen Projekts immer zu spät ab. Sprechen Sie ihn direkt, aber konstruktiv an und vereinbaren Sie eine Lösung. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / زميل بيسلّم جزءه في المشروع متأخر دايمًا. كلّمه بصراحة وبشكل بنّاء واتفقوا على حل. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Aylin: Markus, hast du kurz Zeit? Mir ist aufgefallen, dass deine Teile für den Bericht in den letzten Wochen mehrmals zu spät kamen, zuletzt am Freitag zwei Tage nach der Frist.\nMarkus: Ja, das stimmt leider. Tut mir leid.\nAylin: Für mich bedeutet das, dass ich am Wochenende arbeiten muss, damit wir pünktlich abgeben. Woran liegt das deiner Meinung nach?\nMarkus: Ehrlich gesagt habe ich seit dem neuen Kunden viel mehr zu tun, und ich habe mich nicht getraut, das zu sagen.\nAylin: Das ist gut zu wissen. Was hältst du davon, wenn wir die Fristen für deine Teile zwei Tage früher setzen und du mir sofort Bescheid gibst, wenn es eng wird?\nMarkus: Das ist fair. Und ich spreche mit unserer Chefin über meine Arbeitsbelastung.\nAylin: Super. Lass uns festhalten: neue Fristen ab nächster Woche, und in einem Monat schauen wir, ob es funktioniert."
+},
+{
+"week": 8,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-dual"
+],
+"title": "Lesen · Das duale System – ein Exportschlager?",
+"task": "Lesen Sie den Text „Das duale System – ein Exportschlager?“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 8,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"l-b2-reklamation-hotel"
+],
+"title": "Hören · Beschwerde nach der Reise",
+"task": "Hören Sie „Beschwerde nach der Reise“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 8,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w8"
+],
+"title": "Schreiben · Übung im Format telc B2 · Stellungnahme",
+"task": "Ihre Stadt plant, die Öffnungszeiten der Stadtbibliothek zu kürzen, um Geld zu sparen. Schreiben Sie einen Leserbrief an die Lokalzeitung.\n– Bezug auf den Artikel\n– Bedeutung der Bibliothek für verschiedene Gruppen\n– Ihre Position mit Argumenten\n– Vorschläge, wie man anders sparen könnte\n(150–200 Wörter) / المدينة عايزة تقلل مواعيد المكتبة العامة توفيرًا للفلوس. اكتب رسالة للجريدة: إشارة للمقال، أهمية المكتبة لفئات مختلفة، موقفك وحججك، واقتراحات توفير تانية.",
+"model": "Mit Bestürzung habe ich Ihren Artikel vom 5. Februar über die geplanten Kürzungen bei der Stadtbibliothek gelesen.\nFür viele Menschen ist die Bibliothek weit mehr als ein Ort zum Bücherausleihen. Schülerinnen und Schüler, die zu Hause keinen ruhigen Platz haben, machen dort ihre Hausaufgaben. Ältere Menschen lesen Zeitungen und treffen Bekannte. Und gerade für Zugewanderte wie mich ist sie unverzichtbar: Hier habe ich Deutsch-Lernmaterial, kostenloses WLAN und Hilfe beim Ausfüllen von Formularen gefunden.\nIch halte die Entscheidung deshalb für kurzsichtig, denn gerade die Abendstunden, die gestrichen werden sollen, nutzen Berufstätige. Statt die Öffnungszeiten zu kürzen, könnte die Stadt zum Beispiel Ehrenamtliche einbinden, Räume am Abend für Kurse vermieten oder Sponsoren aus der regionalen Wirtschaft gewinnen.\nIch appelliere daher an den Stadtrat, die Pläne noch einmal zu überdenken.\nAmal Darwish, Weststadt"
+},
+{
+"week": 8,
+"skill": "sprechen",
+"kind": "audio",
+"required": 1,
+"ref": [
+"speak",
+"B2",
+"s-b2-zusammenfassen"
+],
+"title": "Sprechen · Einen Text mündlich zusammenfassen",
+"task": "Lesen Sie einen B2-Text aus dem Bereich Lesen (z. B. „Fachkräfte“ oder „Energiewende“) und fassen Sie ihn in etwa zwei Minuten mündlich zusammen: Thema, wichtigste Aussagen, Ihre Bewertung. Nehmen Sie Ihre Antwort auf (1–2 Minuten). / اقرا نص B2 من قسم القراءة (زي «العمالة الماهرة» أو «تحول الطاقة») ولخّصه شفهيًا في دقيقتين: الموضوع، أهم النقاط، وتقييمك. سجّل إجابتك (دقيقة لـ 2).",
+"model": "Sprecherin: Der Text behandelt das Thema Fachkräftemangel in Deutschland.\nSprecherin: Im Mittelpunkt steht die Frage, wie Unternehmen und Politik mehr qualifizierte Arbeitskräfte gewinnen können.\nSprecherin: Die Autorin stellt fest, dass vor allem in der Pflege, im Handwerk und in der IT Stellen unbesetzt bleiben.\nSprecherin: Darüber hinaus wird erwähnt, dass schnellere Anerkennungsverfahren und bessere Sprachkurse Zugewanderten den Einstieg erleichtern könnten.\nSprecherin: Ich halte den Text für informativ, weil er verschiedene Perspektiven zeigt. Allerdings hätte ich mir mehr konkrete Beispiele gewünscht."
+},
+{
+"week": 9,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-fachkraefte"
+],
+"title": "Lesen · Händeringend gesucht",
+"task": "Lesen Sie den Text „Händeringend gesucht“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 9,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"l-b2-ausbildung-it"
+],
+"title": "Hören · Quereinstieg in die IT",
+"task": "Hören Sie „Quereinstieg in die IT“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 9,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w9"
+],
+"title": "Schreiben · Übung im Format Goethe B2 · Schreiben Teil 2 (Bitte an Vorgesetzte)",
+"task": "Sie möchten Ihre Arbeitszeit für ein Jahr reduzieren, um eine Weiterbildung zu machen. Schreiben Sie an Ihre Vorgesetzte, Frau Dr. Roth.\n– Ihr Anliegen\n– Gründe und Nutzen für die Firma\n– Vorschlag zur Organisation Ihrer Aufgaben\n(100–150 Wörter) / عايز تقلل ساعات شغلك سنة عشان تاخد تدريب. اكتب لمديرتك: طلبك، الأسباب وفايدته للشركة، واقتراح لتنظيم شغلك.",
+"model": "Sehr geehrte Frau Dr. Roth,\nich möchte Sie um eine befristete Reduzierung meiner Arbeitszeit bitten. Ab September plane ich, berufsbegleitend die Weiterbildung zur Fachwirtin im Gesundheitswesen zu machen. Der Unterricht findet freitags und an zwei Samstagen im Monat statt.\nIch würde deshalb gern für ein Jahr von 40 auf 32 Stunden pro Woche reduzieren. Davon würde auch unser Team profitieren, da ich anschließend Aufgaben in der Abrechnung und Organisation übernehmen könnte, für die wir bisher externe Hilfe brauchen.\nMeine Aufgaben am Freitag könnten in dieser Zeit auf Montag bis Donnerstag verteilt werden; außerdem bin ich bereit, unsere neue Kollegin einzuarbeiten. Ich würde mich über ein persönliches Gespräch freuen.\nMit freundlichen Grüßen\nHanan Saeed"
+},
+{
+"week": 10,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-digitalamt"
+],
+"title": "Lesen · Behörde per Mausklick?",
+"task": "Lesen Sie den Text „Behörde per Mausklick?“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 10,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"l-b2-arztgespraech"
+],
+"title": "Hören · Aufklärungsgespräch vor einer Operation",
+"task": "Hören Sie „Aufklärungsgespräch vor einer Operation“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 10,
+"skill": "schreiben",
+"kind": "text",
+"required": 1,
+"ref": [
+"write",
+"B2",
+"b2-w10"
+],
+"title": "Schreiben · Übung im Format telc B2 · Beschwerde",
+"task": "Ihr Vermieter hat die Miete um 20 % erhöht, obwohl seit Monaten der Aufzug kaputt ist und es Schimmel im Bad gibt. Schreiben Sie ihm.\n– Bezug auf das Schreiben zur Mieterhöhung\n– Beschreibung der Mängel\n– Ihre rechtliche Position / Ihre Forderungen\n– Frist und nächste Schritte\n(120–160 Wörter) / صاحب البيت زوّد الإيجار ٢٠٪ والأسانسير عطلان والحمام فيه عفن. اكتب له: إشارة لخطاب الزيادة، العيوب، موقفك ومطالبك، والمهلة والخطوات الجاية.",
+"model": "Bezug nehmend auf Ihr Schreiben vom 1. Juni widerspreche ich hiermit der angekündigten Mieterhöhung um 20 Prozent. Nach meinen Informationen darf die Miete innerhalb von drei Jahren höchstens um 15 Prozent steigen; außerdem fehlt in Ihrem Schreiben eine Begründung mit dem Mietspiegel.\nHinzu kommt, dass die Wohnung seit Monaten erhebliche Mängel hat. Bereits seit Februar ist der Aufzug außer Betrieb, was für meine Familie mit einem Kinderwagen im fünften Stock eine große Belastung ist. Im Bad bildet sich trotz regelmäßigen Lüftens Schimmel; ich habe Ihnen dazu im März Fotos geschickt, aber keine Antwort erhalten.\nIch fordere Sie auf, beide Mängel bis zum 15. Juli zu beheben. Bis dahin behalte ich mir vor, die Miete angemessen zu mindern. Andernfalls werde ich mich an den Mieterverein wenden.\nMit freundlichen Grüßen\nRami Haddad"
+},
+{
+"week": 11,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-energiewende"
+],
+"title": "Lesen · Die Energiewende – Kraftakt mit offenem Ausgang",
+"task": "Lesen Sie den Text „Die Energiewende – Kraftakt mit offenem Ausgang“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 11,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"l-b2-kommentar-schule"
+],
+"title": "Hören · Kommentar: Digitale Schule",
+"task": "Hören Sie „Kommentar: Digitale Schule“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 12,
+"skill": "lesen",
+"kind": "text",
+"required": 0,
+"ref": [
+"read",
+"B2",
+"b2-dialekte"
+],
+"title": "Lesen · Moin, Servus, Grüß Gott",
+"task": "Lesen Sie den Text „Moin, Servus, Grüß Gott“ (App → Lesen → B2) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."
+},
+{
+"week": 12,
+"skill": "hoeren",
+"kind": "text",
+"required": 0,
+"ref": [
+"hear",
+"B2",
+"l-b2-betriebsrat"
+],
+"title": "Hören · Gespräch mit dem Betriebsrat",
+"task": "Hören Sie „Gespräch mit dem Betriebsrat“ (App → Hören → B2) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."
+},
+{
+"week": 12,
+"skill": "pruefung",
+"kind": "text",
+"required": 0,
+"ref": [
+"prep",
+"B2",
+"mock"
+],
+"title": "Probeprüfung B2",
+"task": "Machen Sie die komplette Probeprüfung B2 (App → Prüfungstraining) und schreiben Sie hier Ihr Ergebnis pro Modul und was Ihnen schwer gefallen ist. / اعمل الامتحان التجريبي الكامل واكتب هنا نتيجتك في كل جزء وإيه اللي كان صعب."
+}
+]
+}

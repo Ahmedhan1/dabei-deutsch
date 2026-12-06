@@ -34,7 +34,7 @@ window.DDLearn = (ctx) => {
   // what the server has (another device) + this browser: best score, every word (0 = removed), newest card state
   const merge = (S) => {
     if (!S || typeof S !== "object") return; const M = (k) => (P[k] = P[k] && typeof P[k] === "object" ? P[k] : {});
-    for (const k of ["read", "test", "dict", "write", "speak", "hear", "gram", "voc"]) for (const [id, v] of Object.entries(S[k] || {})) if (typeof v === "number" && !(M(k)[id] >= v)) M(k)[id] = v;
+    for (const k of ["read", "test", "dict", "write", "speak", "hear", "gram", "voc", "mock"]) for (const [id, v] of Object.entries(S[k] || {})) if (typeof v === "number" && !(M(k)[id] >= v)) M(k)[id] = v;
     for (const k of ["fun", "words"]) for (const [id, v] of Object.entries(S[k] || {})) if (!(id in M(k))) M(k)[id] = v;
     for (const [d, v] of Object.entries(S.days || {})) if (!(M("days")[d] >= v)) M("days")[d] = v;
     for (const [w, v] of Object.entries(S.srs || {})) if (v && (!M("srs")[w] || (v.t || 0) > (M("srs")[w].t || 0))) M("srs")[w] = v;
@@ -49,9 +49,33 @@ window.DDLearn = (ctx) => {
   const isDue = (w) => (w.s.d || 0) <= Date.now();
   // --- data
   const cache = {};
-  const data = (n) => cache[n] || (cache[n] = fetch("/learn/" + n + ".json").then((r) => r.json()));
-  const myLv = (lv) => (LV.includes(lv) ? lv : LV.includes(String(ctx.level || "").slice(0, 2).toUpperCase()) ? String(ctx.level).slice(0, 2).toUpperCase() : "A1");
-  const lvBar = (lv, view) => `<div class="card" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="${L.lvl}">${LV.map((l) => `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-lv="${l}" data-view="${view}" aria-pressed="${l === lv}">${l}</button>`).join("")}</div>`;
+  // what this student may open (server: entitlements() in _worker.js): all = staff/preview, paid = enrolled levels,
+  // trial = the A1.1 sample only. The server refuses every other file; here we only load what is allowed and say why
+  // the rest is locked.
+  const ENT = ctx.ent || { all: false, paid: false, trial: false, levels: [] };
+  const isOpen = (l) => ENT.all || (ENT.levels || []).includes(l);
+  const KX = { ar: { lock: "المستوى ده مش في اشتراكك", lockX: "اشتراكك بيفتح {L}. عشان تفتح المستوى ده اختار باقة فيها.", trial: "إنت في التجربة المجانية", trialX: "مفتوح لك عينة A1.1 كاملة: قواعد، قراءة، استماع، كتابة، كلام، فيديوهات وكتاب A1.1. باقي A1 وكل المستويات التانية بتتفتح بالاشتراك.", none: "اللي هنا بيتفتح في التجربة المجانية أو بعد الاشتراك.", go: "شوف الباقات", start: "ابدأ التجربة المجانية", paidOnly: "ألمانية المهن والأوسبيلدونج جزء من الباقات المدفوعة." },
+    en: { lock: "This level is not in your plan", lockX: "Your plan opens {L}. Choose a package that includes this level to open it.", trial: "You are on the free trial", trialX: "A complete A1.1 sample is open for you: grammar, reading, listening, writing, speaking, videos and book A1.1. The rest of A1 and all other levels open with a subscription.", none: "This opens with the free trial or a subscription.", go: "See packages", start: "Start the free trial", paidOnly: "German for jobs and Ausbildung is part of the paid packages." },
+    de: { lock: "Dieses Niveau ist nicht in deinem Paket", lockX: "Dein Paket öffnet {L}. Wähle ein Paket mit diesem Niveau, um es zu öffnen.", trial: "Du testest gerade kostenlos", trialX: "Für dich ist ein komplettes A1.1-Beispiel offen: Grammatik, Lesen, Hören, Schreiben, Sprechen, Videos und Buch A1.1. Der Rest von A1 und alle anderen Niveaus öffnen sich mit einem Abo.", none: "Das öffnet sich mit dem kostenlosen Test oder einem Abo.", go: "Pakete ansehen", start: "Kostenlos testen", paidOnly: "Deutsch für Beruf und Ausbildung gehört zu den bezahlten Paketen." } }[lang];
+  const lockCard = (x) => `<div class="card lockc" style="border:2px solid var(--gold);background:#FFFBEA;margin-bottom:14px"><h3 class="mt0">🔒 ${x.t}</h3><p class="muted">${x.x}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${x.start ? `<button type="button" class="btn gold sm" data-trialstart>${KX.start}</button>` : ""}<a class="btn ${x.start ? "soft" : "gold"} sm" href="#shop">${KX.go}</a></div></div>`;
+  const trialNote = () => `<div class="card" style="border:1px dashed var(--gold);background:#FFFBEA;margin-bottom:14px"><b>⭐ ${KX.trial}</b><p class="muted small" style="margin:6px 0 0">${KX.trialX}</p><a class="btn gold sm" style="margin-top:8px" href="#shop">${KX.go}</a></div>`;
+  const levelGate = (lv) => (isOpen(lv) ? "" : ENT.trial && lv === "A1" ? trialNote() : lockCard(ENT.paid ? { t: KX.lock, x: KX.lockX.replace("{L}", (ENT.levels || []).join(", ")) } : ENT.trial ? { t: KX.lock, x: KX.trialX } : { t: KX.lock, x: KX.none, start: true }));
+  const fetchJ = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error("locked " + r.status))));
+  const mergeJ = (parts) => { const o = {};
+    for (const d of parts) for (const [k, v] of Object.entries(d || {})) {
+      if (Array.isArray(v)) { const a = Array.isArray(o[k]) ? o[k] : (o[k] = []), seen = new Set(a.map((x) => x && x.id)); for (const x of v) if (!(x && x.id && seen.has(x.id))) a.push(x); }
+      else if (v && typeof v === "object" && o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) { for (const [kk, vv] of Object.entries(v)) o[k][kk] = Array.isArray(vv) && Array.isArray(o[k][kk]) ? mergeJ([{ x: o[k][kk] }, { x: vv }]).x : vv; }
+      else if (!(k in o)) o[k] = v;
+    } return o; };
+  const data = (n) => cache[n] || (cache[n] = ENT.all ? fetchJ("/learn/" + n + ".json")
+    : n === "beruf" ? fetchJ("/learn/lv/paid/beruf.json")
+    : Promise.all(["common", ...(ENT.levels || []), ...((ENT.trial || ENT.paid) && !(ENT.levels || []).includes("A1") ? ["trial"] : [])].map((b) => fetchJ("/learn/lv/" + b + "/" + n + ".json").catch(() => ({})))).then(mergeJ));
+  const myLv = (lv) => { const c = String(ctx.level || "").slice(0, 2).toUpperCase(), first = LV.find(isOpen) || "A1";
+    return LV.includes(lv) ? lv : isOpen(c) ? c : first; };
+  const lvBar = (lv, view) => `<div class="card" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="${L.lvl}">${LV.map((l) => `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-lv="${l}" data-view="${view}" aria-pressed="${l === lv}">${isOpen(l) || (ENT.trial && l === "A1") ? "" : "🔒 "}${l}</button>`).join("")}</div>` + levelGate(lv);
+  document.addEventListener("click", async (e) => { const b = e.target.closest && e.target.closest("[data-trialstart]"); if (!b) return; b.disabled = true;
+    const r = await fetch("/api/me/trial", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).then((x) => x.json()).catch(() => ({}));
+    if (r.ok) location.reload(); else { b.disabled = false; alert(r.error || "…"); } });
   const shuffle = (a, seed) => { const r = a.map((x, i) => [x, i]); let s = seed; for (let i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
   const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 100000, 7);
   const speak = (t, rate = 0.9, o) => { if (window.DSpeak) DSpeak.speak(Array.isArray(t) ? t : [["N", t]], rate, o); };
@@ -209,6 +233,116 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     };
     $("#spDn").onclick = (e) => { mark("speak", u.id, Math.max(1, Math.round(100 * [...document.querySelectorAll(".spCk")].filter((x) => x.checked).length / u.check.length))); e.target.textContent = "✓ " + L.done; };
   };
+  // ---- Probeprüfung: a short mock exam in the Goethe format, built only from this level's own content ----
+  // Lesen + Hören are marked automatically; Schreiben + Sprechen are rated with the official-style checklist by the student
+  // (and can be sent to the trainer). Answers, timers and the current module are kept in localStorage, so a reload or a
+  // lost connection does not lose anything; the result goes into the progress (P.mock).
+  const MX = {
+    ar: { t: "امتحان تجريبي كامل", x: "امتحان قصير بنفس شكل جوته: قراءة، استماع، كتابة، وكلام. كل جزء ليه وقت، والاستماع بيتسمع مرتين جوه السؤال نفسه. في الآخر بتشوف نتيجتك وتراجع كل إجابة.", start: "ابدأ الامتحان التجريبي", resume: "كمّل الامتحان", again: "امتحان تجريبي جديد", last: "آخر نتيجة", mods: { Lesen: "القراءة", "Hören": "الاستماع", Schreiben: "الكتابة", Sprechen: "الكلام" }, min: "دقيقة", left: "الوقت الباقي", timeUp: "خلص وقت الجزء ده، إجاباتك اتحفظت.", next: "الجزء اللي بعده", prev: "اللي قبله", submit: "سلّم الامتحان", sure: (n) => n ? `لسه فيه ${n} سؤال من غير إجابة. تسلّم برضه؟` : "تسلّم الامتحان دلوقتي؟", play: "▶ اسمع", plays: (n) => n >= 2 ? "سمعته مرتين" : n ? "فاضل مرة" : "هتسمعه مرتين", sit: "الموقف", words: (n, a, b) => `${n} كلمة (المطلوب ${a}–${b})`, points: "لازم تكتب عن:", rec: "🎙️ سجّل إجابتك", recStop: "⏹ وقّف", noRec: "التسجيل مش متاح في المتصفح ده – اتكلم بصوت عالي وقيّم نفسك.", prepT: "حضّر النقاط دي", resT: "نتيجة الامتحان التجريبي", pass: "ناجح ✓", fail: "محتاج تمرين أكتر", passX: "زي جوته: لازم 60% في كل جزء.", auto: "اتصحح تلقائي", self: "تقييمك لنفسك بالقائمة", selfX: "علّم على اللي عملته فعلًا – ده تقييم تقريبي. ابعته للترينر عشان يصححه بجد.", review: "راجع الإجابات", your: "إجابتك", right: "الصح", none: "من غير إجابة", model: "نموذج إجابة", send: "ابعت كتابتي للترينر", sent: "اتبعتت للترينر ✓", short: "نسخة قصيرة من الامتحان: الوقت الرسمي", total: "الإجمالي", back: "رجوع للتحضير", noContent: "لسه مفيش محتوى كفاية للمستوى ده في باقتك." },
+    en: { t: "Full mock exam", x: "A short exam in the Goethe format: reading, listening, writing and speaking. Each module has its own time, and you hear the listening twice right inside the question. At the end you see your result and review every answer.", start: "Start the mock exam", resume: "Continue the exam", again: "New mock exam", last: "Last result", mods: { Lesen: "Reading", "Hören": "Listening", Schreiben: "Writing", Sprechen: "Speaking" }, min: "min", left: "Time left", timeUp: "Time is up for this module – your answers are saved.", next: "Next module", prev: "Previous", submit: "Hand in the exam", sure: (n) => n ? `${n} questions are still unanswered. Hand in anyway?` : "Hand in the exam now?", play: "▶ Listen", plays: (n) => n >= 2 ? "Heard twice" : n ? "One more time" : "You hear it twice", sit: "Situation", words: (n, a, b) => `${n} words (target ${a}–${b})`, points: "Write about:", rec: "🎙️ Record your answer", recStop: "⏹ Stop", noRec: "Recording is not available in this browser – speak out loud and rate yourself.", prepT: "Prepare these points", resT: "Mock exam result", pass: "Passed ✓", fail: "Needs more practice", passX: "As at Goethe: 60% in every module.", auto: "marked automatically", self: "your self-check with the checklist", selfX: "Tick what you really did – this is an estimate. Send it to your trainer for a real mark.", review: "Review the answers", your: "Your answer", right: "Correct", none: "no answer", model: "Model answer", send: "Send my writing to the trainer", sent: "Sent to your trainer ✓", short: "Short version of the exam: official time", total: "Total", back: "Back to exam training", noContent: "There is not enough content for this level in your plan yet." },
+    de: { t: "Komplette Probeprüfung", x: "Eine kurze Prüfung im Goethe-Format: Lesen, Hören, Schreiben und Sprechen. Jedes Modul hat seine Zeit, die Hörtexte hörst du zweimal direkt in der Aufgabe. Am Ende siehst du dein Ergebnis und kannst jede Antwort prüfen.", start: "Probeprüfung starten", resume: "Prüfung fortsetzen", again: "Neue Probeprüfung", last: "Letztes Ergebnis", mods: { Lesen: "Lesen", "Hören": "Hören", Schreiben: "Schreiben", Sprechen: "Sprechen" }, min: "Min.", left: "Restzeit", timeUp: "Die Zeit für dieses Modul ist um – deine Antworten sind gespeichert.", next: "Nächstes Modul", prev: "Zurück", submit: "Prüfung abgeben", sure: (n) => n ? `${n} Aufgaben sind noch offen. Trotzdem abgeben?` : "Prüfung jetzt abgeben?", play: "▶ Hören", plays: (n) => n >= 2 ? "Zweimal gehört" : n ? "Noch einmal" : "Du hörst den Text zweimal", sit: "Situation", words: (n, a, b) => `${n} Wörter (Ziel ${a}–${b})`, points: "Schreiben Sie zu:", rec: "🎙️ Antwort aufnehmen", recStop: "⏹ Stopp", noRec: "Aufnahme geht in diesem Browser nicht – sprich laut und bewerte dich selbst.", prepT: "Bereite diese Punkte vor", resT: "Ergebnis der Probeprüfung", pass: "Bestanden ✓", fail: "Noch mehr üben", passX: "Wie bei Goethe: 60 % in jedem Modul.", auto: "automatisch bewertet", self: "deine Selbstbewertung mit der Checkliste", selfX: "Kreuze an, was du wirklich gemacht hast – das ist eine Schätzung. Schick es deinem Trainer für eine echte Bewertung.", review: "Antworten prüfen", your: "Deine Antwort", right: "Richtig", none: "keine Antwort", model: "Musterlösung", send: "Text an den Trainer schicken", sent: "An den Trainer geschickt ✓", short: "Kurzfassung der Prüfung – offizielle Zeit", total: "Gesamt", back: "Zurück zur Prüfungsvorbereitung", noContent: "Für dieses Niveau gibt es in deinem Paket noch nicht genug Inhalte." },
+  }[lang];
+  const MODS = ["Lesen", "Hören", "Schreiben", "Sprechen"];
+  const mockMin = (lv) => ({ Lesen: { A1: 15, A2: 20, B1: 25, B2: 30 }[lv], "Hören": { A1: 10, A2: 12, B1: 15, B2: 15 }[lv], Schreiben: { A1: 20, A2: 25, B1: 30, B2: 40 }[lv], Sprechen: { A1: 8, A2: 10, B1: 12, B2: 15 }[lv] });
+  async function mockExam(lv, fresh) {
+    const KEY = "dd_mock_" + lv, Lget = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
+    const [R, H, W, S, E] = await Promise.all([data("reading"), data("listening"), data("writing"), data("speaking").catch(() => ({ units: [] })), data("exams")]);
+    const pick = (arr, n, k) => { const a = arr.slice().sort((x, y) => (x.id < y.id ? -1 : 1)); return a.length ? Array.from({ length: Math.min(n, a.length) }, (_, i) => a[(k * n + i) % a.length]) : []; };
+    const rT = R.texts.filter((t) => t.lv === lv && (t.q || []).some((q) => q.t === "mc" || q.t === "rf")), hT = H.items.filter((t) => t.lv === lv && (t.q || []).length);
+    const wT = W.tasks.filter((t) => t.lv === lv), sT = (S.units || []).filter((u) => u.lv === lv && u.t);
+    const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["prep", lv]))}'>${icon("arrow-left")} ${MX.back}</button>`;
+    if (!rT.length || !hT.length || !wT.length) { V.innerHTML = top(MX.t, back) + `<div class="card">${MX.noContent}</div>`; V.onclick = (e) => { onLv(e); }; return; }
+    let st = Lget();
+    if (fresh || !st || st.v !== 1) {
+      const k = +((P.mock || {})[lv + ":n"] || 0);
+      st = { v: 1, lv, mod: "Lesen", items: { r: pick(rT, 2, k).map((t) => t.id), h: pick(hT, 2, k).map((t) => t.id), w: pick(wT, 1, k)[0].id, s: (pick(sT, 1, k)[0] || {}).id || "" }, ans: {}, end: {}, plays: {}, text: "", chk: {}, done: false };
+      localStorage.setItem(KEY, JSON.stringify(st));
+    }
+    const keep = () => localStorage.setItem(KEY, JSON.stringify(st));
+    const RT = st.items.r.map((id) => R.texts.find((t) => t.id === id)).filter(Boolean), HT = st.items.h.map((id) => H.items.find((t) => t.id === id)).filter(Boolean);
+    const WT = W.tasks.find((t) => t.id === st.items.w) || wT[0], ST = sT.find((u) => u.id === st.items.s);
+    // all marked questions: [key, question, options[], correct index, explanation]
+    const QS = [];
+    RT.forEach((t) => t.q.forEach((q, i) => { if (q.t === "mc") QS.push({ m: "Lesen", k: `r:${t.id}:${i}`, src: t.id, q: q.q, o: q.o, a: q.a, x: q.x }); else if (q.t === "rf") QS.push({ m: "Lesen", k: `r:${t.id}:${i}`, src: t.id, q: q.q, o: ["Richtig", "Falsch"], a: q.a, x: q.x }); }));
+    HT.forEach((t) => t.q.forEach(([q, o, a, x], i) => QS.push({ m: "Hören", k: `h:${t.id}:${i}`, src: t.id, q, o, a, x })));
+    const MIN = mockMin(lv), modsOf = MODS.filter((m) => m !== "Sprechen" || ST);
+    const open = (m) => QS.filter((q) => q.m === m && st.ans[q.k] == null).length;
+    const clk = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+    const official = Object.fromEntries((E.levels[lv]?.parts || []).map((p) => [p.m, p.min]));
+    let iv = null; const stopClock = () => { if (iv) clearInterval(iv); iv = null; };
+    const result = () => {
+      const pct = (m) => { const q = QS.filter((x) => x.m === m); return q.length ? Math.round((q.filter((x) => st.ans[x.k] === x.a).length / q.length) * 100) : 0; };
+      const self = (m, list) => (list || []).length ? Math.round(((list || []).filter((_, i) => st.chk[m + i]).length / list.length) * 100) : 0;
+      const r = { Lesen: pct("Lesen"), "Hören": pct("Hören"), Schreiben: self("w", WT.check) };
+      if (ST) r.Sprechen = self("s", ST.check);
+      return r;
+    };
+    const showResult = () => {
+      stopClock(); hush(); const r = result(), mods = Object.keys(r), tot = Math.round(mods.reduce((s, m) => s + r[m], 0) / mods.length), ok = mods.every((m) => r[m] >= 60);
+      const optTxt = (q, i) => (i == null ? `<i class="muted">${MX.none}</i>` : `<span class="de">${esc(q.o[i])}</span>`);
+      V.innerHTML = top(MX.resT + ` <span class="de">${lv}</span>`, back) +
+        `<div class="card center" style="margin-bottom:12px"><h2 class="mt0">${ok ? MX.pass : MX.fail}</h2><div style="font:900 56px var(--fl);color:${ok ? "var(--ok)" : "var(--red)"}">${tot}%</div><p class="muted small" style="margin:0">${MX.passX}</p>
+        <div class="grid g2" style="text-align:start;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${mods.map((m) => `<div class="card" style="margin:0"><b class="de">${m}</b> <small class="muted">· ${esc(MX.mods[m])}</small><b style="font:800 26px var(--fl);display:block;color:${r[m] >= 60 ? "var(--ok)" : "var(--red)"}">${r[m]}%</b><small class="muted">${/Lesen|Hören/.test(m) ? MX.auto : MX.self}</small></div>`).join("")}</div>
+        <p style="margin:14px 0 0"><button type="button" class="btn gold" id="mkNew">${MX.again}</button></p></div>` +
+        `<div class="card" id="mkSelf" style="margin-bottom:12px"><h3 class="mt0">✍️ Schreiben – ${MX.self}</h3><p class="small muted mt0">${MX.selfX}</p>${(WT.check || []).map((c, i) => `<label style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-chk="w${i}"${st.chk["w" + i] ? " checked" : ""}> <span class="de">${esc(c)}</span></label>`).join("")}
+          <details style="margin-top:8px"><summary>${MX.model}</summary><div class="de" dir="ltr" style="text-align:left;white-space:pre-wrap;margin-top:6px">${esc(WT.model || "")}</div></details>
+          ${st.text.trim() ? `<p style="margin:10px 0 0"><button type="button" class="btn navy sm" id="mkSend">${MX.send}</button> <span class="small" id="mkSent"></span></p>` : ""}</div>` +
+        (ST ? `<div class="card" style="margin-bottom:12px"><h3 class="mt0">🎙️ Sprechen – ${MX.self}</h3>${(ST.check || []).map((c, i) => `<label style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-chk="s${i}"${st.chk["s" + i] ? " checked" : ""}> <span class="de">${esc(c)}</span></label>`).join("")}</div>` : "") +
+        `<h3>${icon("checklist")} ${MX.review}</h3>` + ["Lesen", "Hören"].map((m) => `<div class="card" style="margin-bottom:12px"><h3 class="mt0 de">${m}</h3>${QS.filter((q) => q.m === m).map((q, n) => { const y = st.ans[q.k], good = y === q.a;
+          return `<div style="border-top:1px solid #eee;padding:8px 0"><b>${n + 1}.</b> <span class="de">${esc(q.q)}</span><br><span class="${good ? "ok" : "err"}" style="color:${good ? "var(--ok)" : "var(--red)"}">${good ? "✓" : "✗"} ${MX.your}: ${optTxt(q, y)}</span>${good ? "" : ` · ${MX.right}: ${optTxt(q, q.a)}`}${q.x ? `<div class="small muted">${esc(txa(q.x))}</div>` : ""}</div>`; }).join("")}</div>`).join("");
+      $("#mkNew").onclick = () => mockExam(lv, true);
+      V.querySelectorAll("[data-chk]").forEach((c) => (c.onchange = () => { st.chk[c.dataset.chk] = c.checked; keep(); const n = result(); (P.mock = P.mock || {})[lv] = Math.round(Object.values(n).reduce((s, v) => s + v, 0) / Object.keys(n).length); save(); }));
+      if ($("#mkSend")) $("#mkSend").onclick = async (e) => { e.target.disabled = true; const r2 = await DD.post("/api/me/messages", { body: (`${MX.t} ${lv} · Schreiben: ${WT.exam}\n${WT.t.slice(0, 300)}\n\n` + st.text.trim()).slice(0, 2000) }).catch(() => ({}));
+        $("#mkSent").textContent = r2.ok ? MX.sent : r2.error || "✗"; if (!r2.ok) e.target.disabled = false; };
+      V.onclick = (e) => { onLv(e); };
+    };
+    if (st.done) return showResult();
+    const handIn = () => { stopClock(); hush(); st.done = true; keep(); const r = result(), n = Object.keys(r).length;
+      P.mock = P.mock || {}; P.mock[lv] = Math.round(Object.values(r).reduce((s, v) => s + v, 0) / n); P.mock[lv + ":n"] = +(P.mock[lv + ":n"] || 0) + 1; tick(); save(); showResult(); };
+    const render = () => {
+      stopClock(); hush(); const m = st.mod;
+      if (!st.end[m]) { st.end[m] = Date.now() + MIN[m] * 60e3; keep(); }
+      const over = () => Date.now() >= st.end[m], lock = over() ? " disabled" : "";
+      const qHtml = (q, n) => `<div class="qz card" style="margin-bottom:10px" data-q="${q.k}"><div class="qn">${n}. <span class="de">${esc(q.q)}</span></div>${q.o.map((o, i) => `<button type="button" class="o${st.ans[q.k] === i ? " sel" : ""}" data-mo="${q.k}" data-i="${i}"${lock}>${esc(o)}</button>`).join("")}</div>`;
+      let body = "", n = 0;
+      if (m === "Lesen") body = RT.map((t, ti) => `<div class="card" style="margin-bottom:12px"><div class="eyebrow">Teil ${ti + 1}</div><h3 class="mt0 de">${esc(t.title)}</h3><div class="rd de" dir="ltr" lang="de" style="text-align:left">${t.paras.map((p) => `<p>${esc(p)}</p>`).join("")}</div></div>` + QS.filter((q) => q.src === t.id).map((q) => qHtml(q, ++n)).join("")).join("");
+      if (m === "Hören") body = HT.map((t, ti) => { const pl = +(st.plays[t.id] || 0);
+        return `<div class="card" style="margin-bottom:12px"><div class="eyebrow">Teil ${ti + 1}</div><p class="mt0"><b>${MX.sit}:</b> <span class="de">${esc((t.sit || {}).de || tx(t.sit))}</span></p>
+          <p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><button type="button" class="btn navy sm" data-mplay="${t.id}"${pl >= 2 || over() ? " disabled" : ""}>${MX.play}</button><span class="small muted" data-mpl="${t.id}">${MX.plays(pl)}</span></p>
+          ${QS.filter((q) => q.src === t.id).map((q) => qHtml(q, ++n)).join("")}</div>`; }).join("");
+      if (m === "Schreiben") { const wc = (st.text.match(/[A-Za-zÄÖÜäöüß]+/g) || []).length;
+        body = `<div class="card"><div class="eyebrow de">${esc(WT.exam)}</div><p class="de" dir="ltr" style="text-align:left;font-size:17px">${esc(WT.t)}</p><p class="mt0"><b>${MX.points}</b></p><ul class="de" dir="ltr" style="text-align:left">${(WT.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          <textarea class="f de" id="mkW" rows="10" dir="ltr" style="text-align:left;width:100%" spellcheck="false"${lock}>${esc(st.text)}</textarea><p class="small muted" id="mkWc">${MX.words(wc, WT.words[0], WT.words[1])}</p></div>`; }
+      if (m === "Sprechen" && ST) body = `<div class="card"><div class="eyebrow de">${esc(ST.exam || "Sprechen")}</div><p class="de" dir="ltr" style="text-align:left;font-size:17px">${esc(ST.t.de || tx(ST.t))}</p>${lang !== "de" ? `<p class="muted">${esc(tx(ST.t))}</p>` : ""}
+          ${(ST.prep || []).length ? `<p class="mt0"><b>${MX.prepT}:</b> ${ST.prep.map((p) => `<span class="chip de">${esc(p)}</span>`).join(" ")}</p>` : ""}
+          ${window.DRec && navigator.mediaDevices && window.MediaRecorder ? `<p><button type="button" class="btn gold" id="mkRec"${lock}>${MX.rec}</button> <span class="small muted" id="mkRt"></span></p><audio id="mkAu" controls style="display:none;width:100%"></audio>` : `<p class="muted">${MX.noRec}</p>`}</div>`;
+      const tabs = modsOf.map((x) => `<button type="button" class="btn sm ${x === m ? "gold" : "soft"}" data-mmod="${x}">${x === "Lesen" ? "📖" : x === "Hören" ? "🎧" : x === "Schreiben" ? "✍️" : "🎙️"} <span class="de">${x}</span>${/Lesen|Hören/.test(x) && open(x) ? ` <small>(${open(x)})</small>` : ""}</button>`).join("");
+      const i = modsOf.indexOf(m);
+      V.innerHTML = top(MX.t + ` <span class="de">${lv}</span>`, `<span class="clockw" style="font:700 18px var(--fl)" title="${esc(MX.left)}">⏱ <b id="mkClk">${clk(st.end[m] - Date.now())}</b></span>`) +
+        `<div class="card" style="margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5">${tabs}</div>` +
+        `<p class="small muted">${esc(MX.mods[m])} · ${MIN[m]} ${MX.min}${official[m] ? ` · ${MX.short}: ${official[m]} ${MX.min}` : ""}</p>` + (over() ? `<p class="msg err">${MX.timeUp}</p>` : "") +
+        `<div style="max-width:860px">${body}</div>` +
+        `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:14px;max-width:860px">${i > 0 ? `<button type="button" class="btn soft" data-mmod="${modsOf[i - 1]}">${MX.prev}</button>` : "<span></span>"}${i < modsOf.length - 1 ? `<button type="button" class="btn navy" data-mmod="${modsOf[i + 1]}">${MX.next} →</button>` : ""}<button type="button" class="btn gold" id="mkDone">${MX.submit}</button></div>`;
+      iv = setInterval(() => { const c = $("#mkClk"); if (!c) return stopClock(); const left = st.end[m] - Date.now(); c.textContent = clk(left); if (left <= 0) { stopClock(); hush(); const ni = modsOf.indexOf(m); if (ni < modsOf.length - 1) { st.mod = modsOf[ni + 1]; keep(); render(); } else render(); } }, 1000);
+      const ta = $("#mkW"); if (ta) ta.oninput = () => { st.text = ta.value; keep(); $("#mkWc").textContent = MX.words((ta.value.match(/[A-Za-zÄÖÜäöüß]+/g) || []).length, WT.words[0], WT.words[1]); };
+      if ($("#mkRec")) { const Rr = DRec((s2, t2, url) => { const b = $("#mkRec"); if (!b) return; if (s2 === "rec") { b.textContent = MX.recStop; $("#mkRt").textContent = clk(t2 * 1000); } else { b.textContent = MX.rec; if (url) { const a = $("#mkAu"); a.src = url; a.style.display = "block"; } } });
+        $("#mkRec").onclick = () => { hush(); Rr.toggle().catch(() => { $("#mkRt").textContent = MX.noRec; }); }; }
+      V.onclick = (e) => {
+        const o = e.target.closest("[data-mo]"); if (o && !o.disabled) { st.ans[o.dataset.mo] = +o.dataset.i; keep(); o.parentElement.querySelectorAll(".o").forEach((b) => b.classList.toggle("sel", b === o)); return; }
+        const pb = e.target.closest("[data-mplay]"); if (pb && !pb.disabled) { const t = HT.find((x) => x.id === pb.dataset.mplay); st.plays[t.id] = +(st.plays[t.id] || 0) + 1; keep(); const pl = st.plays[t.id];
+          V.querySelectorAll("[data-mplay]").forEach((b) => (b.disabled = true)); $(`[data-mpl="${t.id}"]`).textContent = MX.plays(pl);
+          speak(t.lines, lv === "A1" ? 0.85 : lv === "A2" ? 0.92 : 1, { onEnd: () => V.querySelectorAll("[data-mplay]").forEach((b) => { b.disabled = +(st.plays[b.dataset.mplay] || 0) >= 2 || Date.now() >= st.end[m]; }) }); return; }
+        const mb = e.target.closest("[data-mmod]"); if (mb) { st.mod = mb.dataset.mmod; keep(); render(); window.scrollTo(0, 0); return; }
+        if (e.target.closest("#mkDone")) { const left = QS.filter((q) => st.ans[q.k] == null).length; if (confirm(MX.sure(left))) handIn(); }
+      };
+    };
+    if (fresh || st.started) { st.started = true; keep(); return render(); }
+    // intro
+    const last = (P.mock || {})[lv];
+    V.innerHTML = top(MX.t + ` <span class="de">${lv}</span>`, back) + `<div class="card" style="max-width:760px"><p class="mt0">${MX.x}</p><ul>${modsOf.map((x) => `<li><b class="de">${x}</b> · ${esc(MX.mods[x])} · ${MIN[x]} ${MX.min}</li>`).join("")}</ul>${last != null ? `<p class="muted">${MX.last}: ${last}%</p>` : ""}<button type="button" class="btn gold" id="mkGo">${MX.start}</button></div>`;
+    $("#mkGo").onclick = () => { st.started = true; keep(); render(); };
+    V.onclick = (e) => { onLv(e); };
+  }
   const views = {
     async learn(lv) {
       css(); lv = myLv(lv); const p = await plan(lv);
@@ -300,7 +434,10 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => { const c = e.target.closest("[data-red]"); if (!c) return; const s = ta.selectionStart ?? ta.value.length; ta.value = ta.value.slice(0, s) + (s && !/\s$/.test(ta.value.slice(0, s)) ? " " : "") + c.dataset.red + " " + ta.value.slice(s); wc(); ta.focus(); };
     },
     async prep(lv, testId) {
-      css(); lv = myLv(lv); const E = await data("exams"), X = E.levels[lv];
+      css(); lv = myLv(lv); const E = await data("exams"), X = (E.levels || {})[lv];
+      // a level outside the plan: only the level bar with its lock card (the exam data of that level is not sent)
+      if (!X) { V.innerHTML = top(L.prep + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.prepX}</p>` + lvBar(lv, "prep"); V.onclick = (e) => onLv(e); return; }
+      if (testId === "mock") return mockExam(lv);
       if (testId) {
         const t = (E.tests[lv] || []).find((x) => x.id === testId); if (!t) return views.prep(lv);
         V.innerHTML = top(`<span class="de">${esc(t.t)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["prep", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
@@ -309,6 +446,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         V.onclick = null; return;
       }
       V.innerHTML = top(L.prep + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.prepX}</p>` + lvBar(lv, "prep") +
+        `<div class="card" id="mockCard" style="margin-bottom:14px;border:2px solid var(--gold);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 class="mt0">📝 ${MX.t} <span class="de">${lv}</span></h3><p class="muted mt0" style="margin-bottom:0">${MX.x}</p>${(P.mock || {})[lv] != null ? `<p class="small" style="margin:6px 0 0">${MX.last}: <b>${P.mock[lv]}%</b></p>` : ""}</div>${goBtn(["prep", lv, "mock"], (() => { try { const m = JSON.parse(localStorage.getItem("dd_mock_" + lv) || "null"); return m && m.started && !m.done ? MX.resume : MX.start; } catch { return MX.start; } })())}</div>` +
         `<div class="card" style="margin-bottom:14px"><h3 class="mt0 de">${esc(X.exam)}</h3><p class="muted mt0">${esc(tx(X.x))}</p><p class="small muted" style="margin:0">${esc(tx(E.note))}</p></div>` +
         `<h3>${icon("checklist")} ${L.parts}</h3><div class="grid g2">` + X.parts.map((p) => `<div class="card"><h3 class="mt0"><span class="de">${esc(p.m)}</span> <span class="pill">${p.min} ${L.min}</span></h3><ul class="de" style="direction:ltr;text-align:left;padding-inline-start:18px;margin:0 0 8px">${p.teile.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p style="margin:0;background:#FFF8E1;border-radius:10px;padding:8px 10px">${esc(tx(p.tip))}</p></div>`).join("") + `</div>` +
         (X.telc ? `<div class="card" style="margin-top:12px"><b class="de">telc</b>: ${esc(tx(X.telc))}</div>` : "") +
@@ -510,7 +648,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => { const b = e.target.closest("[data-say]"); if (b) return speak(b.dataset.say, 0.9); if (e.target.closest("[data-saveall]")) $("#saR").textContent = L.savedAll(saveAll(d.words)); };
     },
     async beruf(f, sub) {
-      css(); await ready; const B = await data("beruf"), PB = P.beruf || {};
+      css(); await ready;
+      if (!ENT.all && !ENT.paid) { V.innerHTML = top(L.beruf || "Beruf") + lockCard({ t: KX.lock, x: KX.paidOnly, start: !ENT.trial }); return; }
+      const B = await data("beruf"), PB = P.beruf || {};
       const nm = (x) => lang === "de" ? x.de : x.t[lang] || x.t.en, mean = (w) => lang === "ar" ? w[1] : w[2];
       const back = (g) => `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(g))}'>${icon("arrow-left")} ${L.back}</button>`;
       const doneOf = (F) => [...F.units, ...F.tasks, { id: F.id + ":w" }].filter((u) => PB[u.id]).length, allOf = (F) => F.units.length + F.tasks.length + 1;
