@@ -11,7 +11,7 @@
   }[lang];
   const GAMES = [
     { id: "last60", title: { ar: "آخر 60 ثانية", en: "The Last 60 Seconds", de: "Die letzten 60 Sekunden" }, x: { ar: "لغز في محطة قطر بالليل. اسمع، اقرا، وقرّر قبل ما الوقت يخلص.", en: "A mystery at a night-time station. Listen, read and decide before time runs out.", de: "Ein Rätsel im nächtlichen Bahnhof. Hör zu, lies und entscheide, bevor die Zeit abläuft." }, art: "/arcade/art/last60.webp", ch: { c1: { ar: "آخر قطر", en: "The Last Train", de: "Der letzte Zug" } } },
-    { id: "lieordie", title: { ar: "كدب ولا صدق؟", en: "Lie or Die", de: "Lüge oder Wahrheit" }, x: { ar: "مين بيكدب؟ اسمع كويس واكشف التناقض.", en: "Who is lying? Listen closely and catch the contradiction.", de: "Wer lügt? Hör genau hin und finde den Widerspruch." }, art: "", ch: {} },
+    { id: "lieordie", title: { ar: "كدب ولا صدق؟", en: "Lie or Die", de: "Lüge oder Wahrheit" }, x: { ar: "7 قضايا و35 مرحلة: افحص الأدلة، استجوب الشهود، واكشف مين بيكدب ومين غلطان – قبل ما الحقيقة تموت.", en: "7 cases, 35 stages: inspect evidence, question witnesses and expose who lies and who is just wrong – before the truth dies.", de: "7 Fälle, 35 Etappen: Beweise prüfen, Zeugen befragen und aufdecken, wer lügt und wer sich nur irrt – bevor die Wahrheit stirbt." }, art: "", ch: {} },
     { id: "germanlife", title: { ar: "ابني حياتك في ألمانيا", en: "Build Your German Life", de: "Dein Leben in Deutschland" }, x: { ar: "سكن، شغل، ورق رسمي – قرارات حقيقية بالألماني.", en: "Flat, job, paperwork – real decisions in German.", de: "Wohnung, Job, Behörden – echte Entscheidungen auf Deutsch." }, art: "", ch: {} },
   ];
   const L = (o) => (o && (o[lang] ?? o.en ?? o.de)) || "";
@@ -48,6 +48,8 @@
     const stats = A.paid && !A.staff ? `<div class="stat"><div class="st"><span>${T.left}</span><b>${A.left} / ${A.daily}</b></div><div class="st"><span>${T.mission}</span><b>${A.mission.done ? "✓" : ""} ${T.missionX(Math.min(A.mission.n, A.mission.goal), A.mission.goal)}</b><div class="bar"><i style="width:${Math.round(100 * Math.min(1, A.mission.n / Math.max(1, A.mission.goal)))}%"></i></div></div><div class="st"><span>${T.tier}</span><b>${esc(A.tier)}</b></div></div>` : "";
     const cards = GAMES.map((g) => {
       const rel = (A.released[g.id] || []), mine = A.staff || A.games.includes(g.id) || (A.trial && A.trial.active && A.trial.game === g.id);
+      // LIE OR DIE has its own level map (lod.js); its picture comes from the private media, so only when the account may open it
+      if (g.id === "lieordie" && (rel.length || A.staff) && window.LOD) return `<article class="game"><div class="art" style="${mine ? `background-image:url('/arcade/media/lieordie/${rel[0] || "s0101"}/sc01d.webp')` : "background:linear-gradient(135deg,#3A0D14,#0B1222)"}"><span class="tag">7 × 5</span></div><div class="bd"><h3>${esc(L(g.title))}</h3><p>${esc(L(g.x))}</p><div class="act">${mine ? `<button class="abtn" data-lod>${T.play} ▸</button>` : `<span>🔒 ${T.sub}</span>`}</div></div></article>`;
       if (!rel.length && !A.staff || !Object.keys(g.ch).length) return `<article class="game soon"><div class="art" style="${g.art ? `background-image:url('${g.art}')` : "background:linear-gradient(135deg,#1A2340,#2B1940)"}"><span class="tag">${T.soon}</span></div><div class="bd"><h3>${esc(L(g.title))}</h3><p>${esc(L(g.x))}</p></div></article>`;
       const chs = Object.entries(g.ch).filter(([c]) => A.staff || rel.includes(c)).map(([c, t], i) => {
         const r = runs.find((x) => x.game === g.id && x.chapter === c && (x.status === "active" || x.status === "paused")), fin = runs.some((x) => x.game === g.id && x.chapter === c && x.status === "completed");
@@ -58,6 +60,7 @@
     M.innerHTML = `<div class="ahero"><h1>${T.hub}</h1><p>${T.hubX}</p></div>${stats}${note}<div class="games">${cards}</div>`;
     const tb = $("#trial"); if (tb) tb.onclick = async () => { tb.disabled = true; const r = await api("/api/me/arcade/trial", {}).catch(() => ({})); if (!r.ok) toast(r.error === "used" ? T.trialUsed : T.err, true); hub(); };
     $$("[data-play]").forEach((b) => (b.onclick = () => startRun(b.dataset.play, b.dataset.run, b)));
+    const lb = $("[data-lod]"); if (lb) lb.onclick = () => window.LOD.home(M, hub);
   }
   function confirmBox(msg) {
     return new Promise((res) => {

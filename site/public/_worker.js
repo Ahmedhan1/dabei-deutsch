@@ -1969,7 +1969,7 @@ async function adminShop(req, env, p, staff) {
 const ARCADE_GAMES = ["last60", "lieordie", "germanlife"];
 const ARCADE_DEFAULT = {
   enabled: false, staff_only: true,                       // off for everyone until the team switches it on; then staff only until staff_only = false
-  released: { last60: ["c1"], lieordie: [], germanlife: [] },
+  released: { last60: ["c1"], lieordie: Array.from({ length: 35 }, (_, i) => `s0${1 + Math.floor(i / 5)}0${1 + (i % 5)}`), germanlife: [] },
   demo: { game: "last60", chapter: "c1", hours: 24 },
   tiers: { entry: { games: ["last60"], daily: 2 }, middle: { games: ["last60", "lieordie"], daily: 2 }, top: { games: ARCADE_GAMES, daily: 3 } },
   plan_tier: { a1: "entry", a2: "entry", b1: "entry", b2: "entry", exam: "entry", pro: "middle", ziel: "top", komplett: "top" },
@@ -1984,7 +1984,12 @@ async function arcadeTables(env) {
     env.DB.prepare("CREATE INDEX IF NOT EXISTS arcade_runs_user ON arcade_runs(user_id, game, chapter)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_daily (user_id INTEGER NOT NULL, day TEXT NOT NULL, allowance INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0, plan TEXT, updated TEXT, PRIMARY KEY (user_id, day))"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_trial (user_id INTEGER PRIMARY KEY, game TEXT NOT NULL, chapter TEXT NOT NULL, started TEXT NOT NULL, expires TEXT NOT NULL)"),
+    // best result per stage (all time + this week); the weekly ranking sums week_best of the current ISO week
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_best (user_id INTEGER NOT NULL, game TEXT NOT NULL, chapter TEXT NOT NULL, best INTEGER NOT NULL, secs INTEGER, week TEXT NOT NULL, week_best INTEGER NOT NULL, week_secs INTEGER, updated TEXT NOT NULL, PRIMARY KEY (user_id, game, chapter))"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS arcade_best_week ON arcade_best(game, week)"),
   ]);
+  // server-side scoring state of a run (answers already judged, points, tries); added later, so ALTER once
+  await env.DB.prepare("ALTER TABLE arcade_runs ADD COLUMN srv TEXT").run().catch(() => {});
   arcadeReady = true;
 }
 async function arcadeSettings(env) {
@@ -2034,7 +2039,7 @@ function arcadeMay(A, game, chapter) {
   if (A.trial && A.trial.active && A.trial.game === game && A.trial.chapter === chapter) return "trial";
   return null;
 }
-const arcadeRun = (r) => r && { id: r.id, game: r.game, chapter: r.chapter, day: r.day, kind: r.kind, status: r.status, created: r.created, updated: r.updated, ver: r.ver, state: (() => { try { return JSON.parse(r.state || "null"); } catch { return null; } })() };
+const arcadeRun = (r) => r && { id: r.id, game: r.game, chapter: r.chapter, day: r.day, kind: r.kind, status: r.status, created: r.created, updated: r.updated, ver: r.ver, state: (() => { try { return JSON.parse(r.state || "null"); } catch { return null; } })(), srv: (() => { try { return JSON.parse(r.srv || "null"); } catch { return null; } })() };
 async function arcadeApi(req, env, p, Mth, u) {
   const DB = env.DB;
   if (p === "/api/me/arcade" && Mth === "GET") {
@@ -2060,6 +2065,7 @@ async function arcadeApi(req, env, p, Mth, u) {
     if (!idem || idem.length < 8) return json({ ok: false, error: "idem" }, 400);
     const day = arcadeDay(b.day), A = await arcadeAccess(env, req, u, day), kind = arcadeMay(A, game, chapter);
     if (!kind) return json({ ok: false, error: A.open ? (A.reason || "locked") : "closed" }, 403);
+    if (game === "lieordie" && !(await lodOpen(env, u, A, chapter))) return json({ ok: false, error: "order" }, 403);
     const same = await DB.prepare("SELECT * FROM arcade_runs WHERE user_id = ?1 AND idem = ?2").bind(u.id, idem).first();
     if (same) return json({ ok: true, run: arcadeRun(same), resumed: true });
     // an unfinished run of this chapter is continued, never charged again
@@ -2091,11 +2097,129 @@ async function arcadeApi(req, env, p, Mth, u) {
     if (!w.meta.changes) return json({ ok: false, error: "stale", run: arcadeRun(await DB.prepare("SELECT * FROM arcade_runs WHERE id = ?1").bind(r.id).first()) }, 409);
     return json({ ok: true, ver });
   }
+  if (p === "/api/me/arcade/lod" && Mth === "GET") return lodHome(env, req, u, new URL(req.url).searchParams);
+  if (p === "/api/me/arcade/answer" && Mth === "POST") {
+    if (await limited(env, "arca:" + u.id, 400, 600)) return json({ ok: false, error: "rate" }, 429);
+    let b; try { b = await body(req, 4000); } catch { return json({ ok: false, error: "too large" }, 413); }
+    return lodAnswer(env, u, b);
+  }
   return null;
+}
+
+// ---- LIE OR DIE: answers are judged here, never in the browser. key.json (answers + explanations) is read from the
+// private bucket and is never served (arcadeMedia refuses key*). Points: right at the first try = full, second = half,
+// later = nothing; after three wrong tries the answer is shown with its reason. Rhythm statements: one try each; if
+// credibility runs out the student restarts the round (reset) and the round then counts half.
+const LOD_KEYS = new Map();
+async function lodKey(env, ch) {
+  const c = LOD_KEYS.get(ch); if (c && c.t > Date.now() - 300e3) return c.k;
+  const o = await env.UPLOADS.get(`arcade/lieordie/${ch}/key.json`); if (!o) return null;
+  const k = await o.json(); LOD_KEYS.set(ch, { k, t: Date.now() }); return k;
+}
+async function lodIndex(env) {
+  const c = LOD_KEYS.get("#index"); if (c && c.t > Date.now() - 300e3) return c.k;
+  const o = await env.UPLOADS.get("arcade/lieordie/index.json"); const k = o ? await o.json() : { stages: [] };
+  LOD_KEYS.set("#index", { k, t: Date.now() }); return k;
+}
+function isoWeek(d = new Date()) {
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())), n = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - n); const y = t.getUTCFullYear();
+  return y + "-W" + String(Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7)).padStart(2, "0");
+}
+const lodNorm = (t, a) => {
+  const v = String(a ?? "").trim().toLowerCase().slice(0, 300);
+  if (t === "order") return v.split(",").map((x) => x.trim()).join(",");
+  if (t === "match") return v.split(",").map((x) => x.replace(/\s/g, "")).sort().join(",");
+  return v;
+};
+// stage order = index.json; a stage is open when the one before it was solved (staff: everything)
+async function lodOpen(env, u, A, ch) {
+  if (A.staff) return true;
+  const st = (await lodIndex(env)).stages.map((x) => x.id).filter((x) => (A.released.lieordie || []).includes(x)), i = st.indexOf(ch);
+  if (i <= 0) return i === 0;
+  return !!(await env.DB.prepare("SELECT 1 FROM arcade_best WHERE user_id = ?1 AND game = 'lieordie' AND chapter = ?2").bind(u.id, st[i - 1]).first());
+}
+async function lodHome(env, req, u, q) {
+  const A = await arcadeAccess(env, req, u, arcadeDay(q.get("day")));
+  if (!A.open) return json({ ok: true, open: false }, 200, { "Cache-Control": "no-store" });
+  const idx = await lodIndex(env), rel = A.released.lieordie || [], wk = isoWeek();
+  const stages = idx.stages.filter((x) => A.staff || rel.includes(x.id));
+  const mine = (await env.DB.prepare("SELECT chapter, best, secs, week, week_best FROM arcade_best WHERE user_id = ?1 AND game = 'lieordie'").bind(u.id).all()).results || [];
+  const best = Object.fromEntries(mine.map((r) => [r.chapter, { best: r.best, secs: r.secs, week: r.week === wk ? r.week_best : 0 }]));
+  const unlocked = stages.filter((x, i) => A.staff || i === 0 || best[stages[i - 1].id]).map((x) => x.id);
+  const lv = int(q.get("level"), 0), ids = stages.filter((x) => !lv || +x.level === lv).map((x) => x.id);
+  let board = [], me = null;
+  if (ids.length) {
+    const ph = ids.map((_, i) => "?" + (i + 3)).join(",");
+    const rows = (await env.DB.prepare(`SELECT b.user_id, SUM(b.week_best) AS pts, SUM(b.week_secs) AS secs, COUNT(*) AS n, u.first_name, u.last_name, u.name FROM arcade_best b JOIN users u ON u.id = b.user_id WHERE b.game = ?1 AND b.week = ?2 AND b.chapter IN (${ph}) GROUP BY b.user_id ORDER BY pts DESC, secs ASC LIMIT 200`).bind("lieordie", wk, ...ids).all()).results || [];
+    const nm = (r) => { const f = String(r.first_name || r.name || "").trim().split(/\s+/)[0] || "–", l = String(r.last_name || String(r.name || "").trim().split(/\s+/)[1] || "").trim(); return f + (l ? " " + l[0] + "." : ""); };
+    board = rows.slice(0, 20).map((r, i) => ({ rank: i + 1, name: nm(r), pts: r.pts, n: r.n, me: r.user_id === u.id }));
+    const k = rows.findIndex((r) => r.user_id === u.id); if (k >= 0) me = { rank: k + 1, pts: rows[k].pts, n: rows[k].n };
+  }
+  const runs = (await env.DB.prepare("SELECT id, chapter, status, updated FROM arcade_runs WHERE user_id = ?1 AND game = 'lieordie' AND status IN ('active','paused') ORDER BY updated DESC LIMIT 10").bind(u.id).all()).results || [];
+  return json({ ok: true, open: true, staff: A.staff, games: A.games, paid: A.paid, mission: A.mission, left: Math.max(0, A.daily - A.used), daily: A.daily, reason: A.reason, stages, unlocked, best, week: wk, level: lv, board, me, runs }, 200, { "Cache-Control": "no-store" });
+}
+async function lodAnswer(env, u, b) {
+  const DB = env.DB, r = await DB.prepare("SELECT * FROM arcade_runs WHERE id = ?1 AND user_id = ?2").bind(str(b.id, 30), u.id).first();
+  if (!r || r.game !== "lieordie") return json({ ok: false, error: "run" }, 404);
+  if (r.status === "completed" || r.status === "abandoned") return json({ ok: false, error: "closed" }, 409);
+  const K = await lodKey(env, r.chapter); if (!K) return json({ ok: false, error: "stage" }, 404);
+  const step = String(int(b.step, -1)), k = K.steps[step]; if (!k) return json({ ok: false, error: "step" }, 400);
+  let S; try { S = JSON.parse(r.srv || "null") || {}; } catch { S = {}; }
+  S.steps = S.steps || {}; S.hints = S.hints || 0; S.wrong = S.wrong || 0; S.t0 = S.t0 || Date.now();
+  const s = (S.steps[step] = S.steps[step] || { tries: 0, pts: 0, done: false });
+  const used = Math.max(0, Math.min(5, int(b.hints, 0))); if (used > (s.hints || 0)) { S.hints += used - (s.hints || 0); s.hints = used; }
+  const out = { ok: true, step: +step };
+  if (k.type === "rhythm") {
+    s.st = s.st || {}; s.att = s.att || 1;
+    if (b.reset) { if (!s.done) { s.att++; s.st = {}; } out.attempt = s.att; }
+    else {
+      const id = str(b.stmt, 20), want = k.answers[id]; if (!want) return json({ ok: false, error: "stmt" }, 400);
+      if (s.done) return json({ ok: true, step: +step, done: true, correct: !!(s.st[id] && s.st[id].ok), answer: want, why: (k.whys || {})[id] || null });
+      if (!s.st[id]) { const ok = String(b.answer || "").toUpperCase() === want; s.st[id] = { ok }; if (!ok) S.wrong++; }
+      out.correct = s.st[id].ok; out.answer = want; out.why = (k.whys || {})[id] || null;
+      if (Object.keys(k.answers).every((x) => s.st[x])) {
+        const right = Object.values(s.st).filter((x) => x.ok).length, per = k.pts / Object.keys(k.answers).length;
+        s.pts = Math.round(right * per * (s.att > 1 ? 0.5 : 1)); s.done = true; out.done = true; out.pts = s.pts; out.right = right;
+      }
+    }
+  } else if (s.done) { Object.assign(out, { done: true, correct: s.pts > 0, pts: s.pts, answer: k.answer ?? null, why: k.why }); }
+  else {
+    let ok;
+    if (k.type === "interview") { const asked = String(b.answer || "").split(",").filter(Boolean); ok = new Set(asked).size >= (k.need || 1); }
+    else ok = lodNorm(k.type, b.answer) === lodNorm(k.type, k.answer);
+    s.tries++;
+    if (ok) { s.pts = s.tries === 1 ? k.pts : s.tries === 2 ? Math.round(k.pts / 2) : 0; s.done = true; Object.assign(out, { correct: true, done: true, pts: s.pts, why: k.why }); }
+    else {
+      S.wrong++; out.correct = false; out.tries = s.tries;
+      if (s.tries >= 3) { s.done = true; s.pts = 0; Object.assign(out, { done: true, pts: 0, answer: k.answer, why: k.why }); }
+    }
+  }
+  // all judged steps finished: the result is final (score out of 100) and the run is closed
+  if (Object.keys(K.steps).every((x) => S.steps[x] && S.steps[x].done)) {
+    const earned = Object.keys(K.steps).reduce((a, x) => a + (S.steps[x].pts || 0), 0);
+    const clean = Math.max(0, 10 - 2 * S.hints - S.wrong), score = Math.min(100, Math.round(90 * earned / Math.max(1, K.total)) + clean);
+    const secs = Math.max(1, Math.round((Date.now() - S.t0) / 1000)), wk = isoWeek(), t = now();
+    S.final = { score, earned, total: K.total, clean, hints: S.hints, wrong: S.wrong, secs, stars: score >= 90 ? 3 : score >= 70 ? 2 : score >= 40 ? 1 : 0 };
+    await DB.prepare(`INSERT INTO arcade_best (user_id, game, chapter, best, secs, week, week_best, week_secs, updated) VALUES (?1,'lieordie',?2,?3,?4,?5,?3,?4,?6)
+      ON CONFLICT(user_id, game, chapter) DO UPDATE SET
+        secs = CASE WHEN excluded.best > best OR (excluded.best = best AND excluded.secs < secs) THEN excluded.secs ELSE secs END,
+        best = MAX(best, excluded.best),
+        week_secs = CASE WHEN week <> excluded.week OR excluded.week_best > week_best OR (excluded.week_best = week_best AND excluded.week_secs < week_secs) THEN excluded.week_secs ELSE week_secs END,
+        week_best = CASE WHEN week <> excluded.week THEN excluded.week_best ELSE MAX(week_best, excluded.week_best) END,
+        week = excluded.week, updated = excluded.updated`).bind(u.id, r.chapter, score, secs, wk, t).run();
+    await DB.prepare("UPDATE arcade_runs SET srv = ?2, status = 'completed', updated = ?3 WHERE id = ?1").bind(r.id, JSON.stringify(S), t).run();
+    out.final = S.final;
+    if (score >= 40) await addPoints(env, u.id, Math.round(score / 10), "arcade lieordie " + r.chapter).catch(() => {});
+    return json(out);
+  }
+  await DB.prepare("UPDATE arcade_runs SET srv = ?2, updated = ?3 WHERE id = ?1").bind(r.id, JSON.stringify(S), now()).run();
+  out.score = Object.values(S.steps).reduce((a, x) => a + (x.pts || 0), 0);
+  return json(out);
 }
 // premium media: /arcade/media/<game>/<chapter>/… only for an account that may open that chapter (cookie session)
 async function arcadeMedia(req, env, p) {
-  const m = p.match(/^\/arcade\/media\/([a-z0-9]+)\/([a-z0-9]+)\/[\w.-]+$/); if (!m) return new Response("not found", { status: 404 });
+  const m = p.match(/^\/arcade\/media\/([a-z0-9]+)\/([a-z0-9]+)\/([\w.-]+)$/); if (!m || /^key/i.test(m[3])) return new Response("not found", { status: 404 });   // key.json = answers, read by the Worker only
   const u = await userSession(env, req).catch(() => null);
   const A = u ? await arcadeAccess(env, req, u, today()) : (await adminSession(env, req).catch(() => null)) ? await arcadeAccess(env, req, null, today()) : null;
   if (!A || !arcadeMay(A, m[1], m[2])) return new Response(JSON.stringify({ ok: false, error: "locked" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });

@@ -316,7 +316,7 @@
           <div class="card" style="margin-top:12px"><div class="eyebrow">Teil 5 · Sprechen</div><div class="text">${esc(E.speaking)}</div><button class="btn soft sm" id="exRec">${X.rec}</button> <span class="muted" id="exRs"></span><audio id="exPb" controls class="hide" style="width:100%;margin-top:8px"></audio></div>
           <button class="btn navy block" id="exSend" style="margin-top:14px">${X.exSubmit}</button><div class="msg" id="exM"></div>`;
         const plays = {}; let rec = null;
-        const end = Date.now() + 60 * 60e3, iv = setInterval(() => { const s2 = Math.max(0, Math.round((end - Date.now()) / 1000)); $("#clk").textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (!s2) { clearInterval(iv); $("#exSend").click(); } }, 1000);
+        const end = Date.now() + 60 * 60e3, iv = setInterval(() => { const ck = $("#clk"); if (!ck) return clearInterval(iv); const s2 = Math.max(0, Math.round((end - Date.now()) / 1000)); ck.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (!s2) { clearInterval(iv); $("#exSend").click(); } }, 1000);
         V.onclick = async (ev) => {
           const t = ev.target.closest("button"); if (!t) return;
           if (t.dataset.play) { const ci = t.dataset.play; plays[ci] = (plays[ci] || 0) + 1; if (plays[ci] > 2) return; DSpeak.speak(E.listening[ci].lines, E.level === "A1" ? 0.85 : E.level === "A2" ? 0.92 : 1); $(`[data-pl="${ci}"]`).textContent = plays[ci] >= 2 ? X.left0 : X.left1; if (plays[ci] >= 2) t.disabled = true; }
