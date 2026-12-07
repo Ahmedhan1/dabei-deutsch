@@ -50,6 +50,7 @@
       const rel = (A.released[g.id] || []), mine = A.staff || A.games.includes(g.id) || (A.trial && A.trial.active && A.trial.game === g.id);
       // LIE OR DIE has its own level map (lod.js); its picture comes from the private media, so only when the account may open it
       if (g.id === "lieordie" && (rel.length || A.staff) && window.LOD) return `<article class="game"><div class="art" style="${mine ? `background-image:url('/arcade/media/lieordie/${rel[0] || "s0101"}/sc01d.webp')` : "background:linear-gradient(135deg,#3A0D14,#0B1222)"}"><span class="tag">7 × 5</span></div><div class="bd"><h3>${esc(L(g.title))}</h3><p>${esc(L(g.x))}</p><div class="act">${mine ? `<button class="abtn" data-lod>${T.play} ▸</button>` : `<span>🔒 ${T.sub}</span>`}</div></div></article>`;
+      if (g.id === "germanlife" && (rel.length || A.staff) && window.LIFE) return `<article class="game"><div class="art" style="${mine ? `background-image:url('/arcade/media/germanlife/${rel[0] || "s01e01"}/BYGL_S01_E01_ENV_01_s.webp')` : "background:linear-gradient(135deg,#1F3A2A,#0B1222)"}"><span class="tag">7 × 5</span></div><div class="bd"><h3>${esc(L(g.title))}</h3><p>${esc(L(g.x))}</p><div class="act">${mine ? `<button class="abtn" data-life>${T.play} ▸</button>` : `<span>🔒 ${T.sub}</span>`}</div></div></article>`;
       if (!rel.length && !A.staff || !Object.keys(g.ch).length) return `<article class="game soon"><div class="art" style="${g.art ? `background-image:url('${g.art}')` : "background:linear-gradient(135deg,#1A2340,#2B1940)"}"><span class="tag">${T.soon}</span></div><div class="bd"><h3>${esc(L(g.title))}</h3><p>${esc(L(g.x))}</p></div></article>`;
       const chs = Object.entries(g.ch).filter(([c]) => A.staff || rel.includes(c)).map(([c, t], i) => {
         const r = runs.find((x) => x.game === g.id && x.chapter === c && (x.status === "active" || x.status === "paused")), fin = runs.some((x) => x.game === g.id && x.chapter === c && x.status === "completed");
@@ -61,6 +62,7 @@
     const tb = $("#trial"); if (tb) tb.onclick = async () => { tb.disabled = true; const r = await api("/api/me/arcade/trial", {}).catch(() => ({})); if (!r.ok) toast(r.error === "used" ? T.trialUsed : T.err, true); hub(); };
     $$("[data-play]").forEach((b) => (b.onclick = () => startRun(b.dataset.play, b.dataset.run, b)));
     const lb = $("[data-lod]"); if (lb) lb.onclick = () => window.LOD.home(M, hub);
+    const gb = $("[data-life]"); if (gb) gb.onclick = () => window.LIFE.home(M, hub);
   }
   function confirmBox(msg) {
     return new Promise((res) => {

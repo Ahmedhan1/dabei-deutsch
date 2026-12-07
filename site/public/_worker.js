@@ -2098,6 +2098,24 @@ async function arcadeApi(req, env, p, Mth, u) {
     return json({ ok: true, ver });
   }
   if (p === "/api/me/arcade/lod" && Mth === "GET") return lodHome(env, req, u, new URL(req.url).searchParams);
+  if (p === "/api/me/arcade/life" && Mth === "GET") return lifeHome(env, req, u, new URL(req.url).searchParams);
+  if (p === "/api/me/arcade/life/act" && Mth === "POST") {
+    if (await limited(env, "arcl:" + u.id, 400, 600)) return json({ ok: false, error: "rate" }, 429);
+    let b; try { b = await body(req, 2000); } catch { return json({ ok: false, error: "too large" }, 413); }
+    return lifeAct(env, req, u, b);
+  }
+  if (p === "/api/me/arcade/life/prefs" && Mth === "POST") {
+    if (await limited(env, "arcp:" + u.id, 60, 600)) return json({ ok: false, error: "rate" }, 429);
+    return lifePrefs(env, req, u, await body(req, 1000));
+  }
+  // the admin's preview account only: start the life again (testing); a student's life is never deleted
+  if (p === "/api/me/arcade/life/reset" && Mth === "POST") {
+    if (u.role !== "preview") return json({ ok: false, error: "preview account only" }, 403);   // never a real student's life
+    await lifeTables(env);
+    await DB.batch([DB.prepare("DELETE FROM life_state WHERE user_id = ?1").bind(u.id), DB.prepare("DELETE FROM life_log WHERE user_id = ?1").bind(u.id),
+      DB.prepare("UPDATE arcade_runs SET status = 'abandoned', updated = ?2 WHERE user_id = ?1 AND game = 'germanlife' AND status IN ('active','paused')").bind(u.id, now())]);
+    return json({ ok: true });
+  }
   if (p === "/api/me/arcade/answer" && Mth === "POST") {
     if (await limited(env, "arca:" + u.id, 400, 600)) return json({ ok: false, error: "rate" }, 429);
     let b; try { b = await body(req, 4000); } catch { return json({ ok: false, error: "too large" }, 413); }
@@ -2216,6 +2234,182 @@ async function lodAnswer(env, u, b) {
   await DB.prepare("UPDATE arcade_runs SET srv = ?2, updated = ?3 WHERE id = ?1").bind(r.id, JSON.stringify(S), now()).run();
   out.score = Object.values(S.steps).reduce((a, x) => a + (x.pts || 0), 0);
   return json(out);
+}
+// ---- BUILD YOUR GERMAN LIFE: a persistent life simulation. The server owns the life (money, time, energy, stress,
+// confidence, relationships, inventory, deadlines, flags, clues, journal, checklist) and the place in every episode.
+// The browser only sends what the player did (next / inspect / say / decide / finish) with an idempotency key; the
+// effects come from the episode file in the private bucket. Every accepted action is written to life_log (audit).
+// All money is fictional game money; stress/energy/confidence are game values only.
+const LIFE_EPS = new Map();
+async function lifeFile(env, k) {
+  const c = LIFE_EPS.get(k); if (c && c.t > Date.now() - 300e3) return c.v;
+  const o = await env.UPLOADS.get(`arcade/germanlife/${k}`); const v = o ? await o.json() : null;
+  if (v) LIFE_EPS.set(k, { v, t: Date.now() }); return v;
+}
+const lifeEp = (env, id) => (/^s\d\de\d\d$/.test(id) ? lifeFile(env, `${id}/episode.json`) : null);
+const lifeIndex = async (env) => (await lifeFile(env, "index.json")) || { episodes: [] };
+let lifeReady = false;
+async function lifeTables(env) {
+  if (lifeReady) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS life_state (user_id INTEGER PRIMARY KEY, ver INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL, updated TEXT NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS life_log (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, idem TEXT NOT NULL, ep TEXT, beat TEXT, act TEXT, delta TEXT, at TEXT NOT NULL)"),
+    env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS life_log_idem ON life_log(user_id, idem)"),
+  ]);
+  lifeReady = true;
+}
+const LIFE_LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2"];
+// seeded, reproducible randomness (same player + same episode = same surprise, for fair play and QA)
+const lifeHash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const lifeRng = (seed) => () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function lifeNew(uid, start, level) {
+  const s = start || {};
+  return { v: 1, seed: lifeHash("bygl:" + uid), day: s.day || 1, block: s.block ?? 0, money: s.money ?? 0, energy: s.energy ?? 60, stress: s.stress ?? 30, confidence: s.confidence ?? 30,
+    level: LIFE_LEVELS.includes(level) ? level : "A1.1", housing: s.housing || "temporary", employment: s.employment || "none",
+    rel: { lina: 0, jonas: 0, neumann: 0, amira: 0, becker: 0, sofia: 0 }, inv: [...(s.inv || [])], deadlines: [], flags: {}, clues: [], journal: [], learned: [], check: {},
+    expenses: [...(s.expenses || [])], ev: {}, ep: {}, prefs: { tr: true, speed: 1 } };
+}
+function lifeWhen(w, st, ep) {
+  if (!w) return true;
+  const ev = (st.ev && st.ev[ep]) || {};
+  return Object.entries(w).every(([k, v]) => k === "nflag" ? !st.flags[v] : k === "ev" ? !!ev[v] : k === "nev" ? !ev[v] : st.flags[k] === v);
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function lifeFx(st, fx, ep) {
+  if (!fx) return;
+  if (fx.money) st.money = Math.max(0, st.money + int(fx.money));
+  if (fx.price) { const ev = st.ev[ep] || {}, k = Object.keys(fx.price).find((x) => x !== "base" && ev[x]); st.money = Math.max(0, st.money - int(k ? fx.price[k] : fx.price.base)); }
+  for (const k of ["energy", "stress", "confidence"]) if (fx[k]) st[k] = clamp(st[k] + int(fx[k]), 0, 100);
+  if (fx.time) { st.block += int(fx.time); while (st.block > 3) { st.block -= 4; st.day++; } }
+  for (const [k, v] of Object.entries(fx.rel || {})) st.rel[k] = clamp((st.rel[k] || 0) + int(v), -10, 10);
+  Object.assign(st.flags, fx.flags || {});
+  for (const c of fx.clues || []) if (!st.clues.includes(c)) st.clues.push(c);
+  for (const x of fx.inv || []) { const n = x.slice(1); if (x[0] === "+" && !st.inv.includes(n)) st.inv.push(n); if (x[0] === "-") st.inv = st.inv.filter((y) => y !== n); }
+  if (fx.deadline) st.deadlines = [...st.deadlines.filter((d) => d.id !== fx.deadline.id), { ...fx.deadline, ep }];
+  if (fx.housing) st.housing = fx.housing;
+  if (fx.employment) st.employment = fx.employment;
+  if (fx.journal) st.journal.push({ ...fx.journal, ep, day: st.day, block: st.block });
+  for (const l of fx.learn || []) if (!st.learned.some((x) => x.de === l.de)) st.learned.push({ ...l, ep });
+  for (const [k, v] of Object.entries(fx.check || {})) if (st.check[k] !== "done") st.check[k] = v;
+}
+// the next beat whose condition holds (beats with "when" are branches)
+const lifeNext = (E, st, from) => { for (let j = from; j < E.beats.length; j++) if (lifeWhen(E.beats[j].when, st, E.id)) return j; return E.beats.length - 1; };
+const LIFE_NUM = ["money", "energy", "stress", "confidence", "day", "block"];
+function lifeDelta(a, b) {
+  const d = {};
+  for (const k of LIFE_NUM) if (a[k] !== b[k]) d[k] = b[k] - a[k];
+  for (const k of Object.keys(b.rel)) if ((a.rel[k] || 0) !== b.rel[k]) (d.rel = d.rel || {})[k] = b.rel[k] - (a.rel[k] || 0);
+  const nw = (k) => b[k].filter((x) => !a[k].includes(x)); if (nw("clues").length) d.clues = nw("clues"); if (nw("inv").length) d.inv = nw("inv");
+  if (b.learned.length > a.learned.length) d.learned = b.learned.length - a.learned.length;
+  if (b.journal.length > a.journal.length) d.journal = true;
+  if (a.housing !== b.housing) d.housing = b.housing;
+  if (b.deadlines.length !== a.deadlines.length) d.deadline = true;
+  return d;
+}
+async function lifeLoad(env, uid) {
+  const r = await env.DB.prepare("SELECT ver, state FROM life_state WHERE user_id = ?1").bind(uid).first();
+  if (!r) return null; try { return { ver: r.ver, st: JSON.parse(r.state) }; } catch { return null; }
+}
+async function lifeHome(env, req, u, q) {
+  const A = await arcadeAccess(env, req, u, arcadeDay(q.get("day")));
+  if (!A.open) return json({ ok: true, open: false }, 200, { "Cache-Control": "no-store" });
+  await lifeTables(env);
+  const rel = A.released.germanlife || [], idx = await lifeIndex(env), L = await lifeLoad(env, u.id), st = L && L.st;
+  const eps = idx.episodes.filter((e) => A.staff || rel.includes(e.id));
+  const done = (id) => !!(st && st.ep[id] && st.ep[id].done);
+  const unlocked = eps.filter((e, i) => A.staff || i === 0 || done(eps[i - 1].id)).map((e) => e.id);
+  const runs = (await env.DB.prepare("SELECT id, chapter, status, updated FROM arcade_runs WHERE user_id = ?1 AND game = 'germanlife' AND status IN ('active','paused') ORDER BY updated DESC LIMIT 10").bind(u.id).all()).results || [];
+  return json({ ok: true, open: true, staff: A.staff, may: A.staff || A.games.includes("germanlife") || !!(A.trial && A.trial.active && A.trial.game === "germanlife"), paid: A.paid, mission: A.mission,
+    left: Math.max(0, A.daily - A.used), daily: A.daily, reason: A.reason, episodes: eps, unlocked, state: st || null, ver: L ? L.ver : 0, runs }, 200, { "Cache-Control": "no-store" });
+}
+async function lifeAct(env, req, u, b) {
+  const DB = env.DB, epId = str(b.ep, 10), act = str(b.act, 10), id = str(b.id, 30), idem = str(b.idem, 64).replace(/[^\w-]/g, "");
+  if (!idem || idem.length < 8) return json({ ok: false, error: "idem" }, 400);
+  if (!["next", "inspect", "say", "decide", "finish"].includes(act)) return json({ ok: false, error: "act" }, 400);
+  const A = await arcadeAccess(env, req, u, today());
+  if (!arcadeMay(A, "germanlife", epId)) return json({ ok: false, error: A.open ? "locked" : "closed" }, 403);
+  await lifeTables(env);
+  const E = await lifeEp(env, epId); if (!E) return json({ ok: false, error: "episode" }, 404);
+  // the same action sent twice (double tap, network retry) changes nothing the second time
+  const seen = await DB.prepare("SELECT id FROM life_log WHERE user_id = ?1 AND idem = ?2").bind(u.id, idem).first();
+  if (seen) { const L = await lifeLoad(env, u.id); return json({ ok: true, repeat: true, state: L && L.st, ver: L ? L.ver : 0 }); }
+  // play happens inside an Arcade session (daily mission + allowance are checked when the session starts)
+  const run = await DB.prepare("SELECT id FROM arcade_runs WHERE user_id = ?1 AND game = 'germanlife' AND chapter = ?2 AND status IN ('active','paused') ORDER BY updated DESC LIMIT 1").bind(u.id, epId).first();
+  if (!run) return json({ ok: false, error: "session" }, 409);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let L = await lifeLoad(env, u.id);
+    if (!L) {
+      const first = await lifeEp(env, ((await lifeIndex(env)).episodes[0] || {}).id || epId);
+      await DB.prepare("INSERT OR IGNORE INTO life_state (user_id, ver, state, updated) VALUES (?1, 0, ?2, ?3)").bind(u.id, JSON.stringify(lifeNew(u.id, (first || E).start, b.level)), now()).run();
+      L = await lifeLoad(env, u.id);
+    }
+    const st = L.st, before = JSON.parse(JSON.stringify(st));
+    if (!st.ev[epId]) { const r = lifeRng(st.seed ^ lifeHash(epId)); st.ev[epId] = Object.fromEntries((E.events || []).map((x) => [x.id, r() < x.p])); }
+    const e = (st.ep[epId] = st.ep[epId] || { i: lifeNext(E, st, 0), seen: [], said: {}, choice: {}, done: false, started: now() });
+    if (e.done) return json({ ok: false, error: "done", state: st, ver: L.ver }, 409);
+    const beat = E.beats[e.i], bad = (why) => json({ ok: false, error: why, beat: beat.id, state: st, ver: L.ver }, 409);
+    // the action belongs to the beat the player saw; if the story has moved on (second tab, double tap), it is refused
+    if (b.at && str(b.at, 30) !== beat.id) return bad("moved");
+    let out = {};
+    if (act === "next") {
+      if (beat.kind === "explore") { if (e.seen.filter((x) => x.startsWith(beat.id + ":")).length < (beat.need || 0)) return bad("explore"); }
+      else if (beat.kind !== "shot") return bad("wrong");
+      if (beat.kind === "shot") { lifeFx(st, beat.fx, epId); for (const x of beat.fx_if || []) if (lifeWhen(x.when, st, epId)) lifeFx(st, x.fx, epId); }
+      e.i = lifeNext(E, st, e.i + 1);
+    } else if (act === "inspect") {
+      const sp = beat.kind === "explore" ? (beat.spots || []).find((x) => x.id === id) : beat.hot && beat.hot.id === id ? beat.hot : null;
+      if (!sp) return bad("wrong");
+      const k = beat.id + ":" + id; if (!e.seen.includes(k)) { e.seen.push(k); lifeFx(st, sp.fx, epId); }
+    } else if (act === "say") {
+      const o = beat.kind === "talk" && (beat.opts || []).find((x) => x.id === id && lifeWhen(x.when, st, epId));
+      if (!o) return bad("wrong");
+      const said = (e.said[beat.id] = e.said[beat.id] || []), first = !said.includes(id); if (first) said.push(id);
+      if (first) lifeFx(st, o.fx, epId);
+      out = { said: id };
+      if (!o.keep) { e.choice[beat.id] = id; e.i = o.goto ? Math.max(0, E.beats.findIndex((x) => x.id === o.goto)) : lifeNext(E, st, e.i + 1); }
+    } else if (act === "decide") {
+      const o = beat.kind === "decide" && (beat.opts || []).find((x) => x.id === id);
+      if (!o) return bad("wrong");
+      if (o.need && o.need.money && st.money < o.need.money) return bad("money");
+      lifeFx(st, o.fx, epId); if (o.plus && lifeWhen(o.plus.when, st, epId)) lifeFx(st, o.plus.fx, epId);
+      e.choice[beat.id] = id; e.i = lifeNext(E, st, e.i + 1);
+    } else if (act === "finish") {
+      if (beat.kind !== "recap") return bad("wrong");
+      e.done = true; e.finished = now();
+    }
+    const delta = lifeDelta(before, st);
+    // the log row is written first: it is the idempotency guard; the state only replaces the version it was read from
+    const lg = await DB.prepare("INSERT OR IGNORE INTO life_log (user_id, idem, ep, beat, act, delta, at) VALUES (?1,?2,?3,?4,?5,?6,?7)").bind(u.id, idem, epId, beat.id, act + (id ? ":" + id : ""), JSON.stringify(delta), now()).run();
+    if (!lg.meta.changes) { const L2 = await lifeLoad(env, u.id); return json({ ok: true, repeat: true, state: L2 && L2.st, ver: L2 ? L2.ver : 0 }); }
+    const w = await DB.prepare("UPDATE life_state SET state = ?2, ver = ver + 1, updated = ?3 WHERE user_id = ?1 AND ver = ?4").bind(u.id, JSON.stringify(st), now(), L.ver).run();
+    if (!w.meta.changes) { await DB.prepare("DELETE FROM life_log WHERE user_id = ?1 AND idem = ?2").bind(u.id, idem).run(); continue; }
+    if (act === "finish") {
+      await DB.prepare("UPDATE arcade_runs SET status = 'completed', updated = ?2 WHERE id = ?1").bind(run.id, now()).run();
+      await addPoints(env, u.id, 10, "arcade germanlife " + epId).catch(() => {});
+    }
+    return json({ ok: true, state: st, ver: L.ver + 1, delta, ...out });
+  }
+  return json({ ok: false, error: "busy" }, 503);
+}
+async function lifePrefs(env, req, u, b) {
+  const A = await arcadeAccess(env, req, u, today());
+  if (!A.open || !(A.staff || A.games.includes("germanlife"))) return json({ ok: false, error: "locked" }, 403);
+  await lifeTables(env);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let L = await lifeLoad(env, u.id);
+    if (!L) {
+      const first = await lifeEp(env, ((await lifeIndex(env)).episodes[0] || {}).id || "s01e01");
+      await env.DB.prepare("INSERT OR IGNORE INTO life_state (user_id, ver, state, updated) VALUES (?1, 0, ?2, ?3)").bind(u.id, JSON.stringify(lifeNew(u.id, first && first.start, b.level)), now()).run();
+      L = await lifeLoad(env, u.id);
+    }
+    const st = L.st;
+    if (LIFE_LEVELS.includes(b.level)) st.level = b.level;
+    if (typeof b.tr === "boolean") st.prefs.tr = b.tr;
+    if ([0.8, 0.9, 1].includes(+b.speed)) st.prefs.speed = +b.speed;
+    const w = await env.DB.prepare("UPDATE life_state SET state = ?2, ver = ver + 1, updated = ?3 WHERE user_id = ?1 AND ver = ?4").bind(u.id, JSON.stringify(st), now(), L.ver).run();
+    if (w.meta.changes) return json({ ok: true, state: st, ver: L.ver + 1 });
+  }
+  return json({ ok: false, error: "busy" }, 503);
 }
 // premium media: /arcade/media/<game>/<chapter>/… only for an account that may open that chapter (cookie session)
 async function arcadeMedia(req, env, p) {
