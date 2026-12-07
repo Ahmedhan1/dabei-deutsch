@@ -379,9 +379,50 @@ var pubTiles = /* @__PURE__ */ __name(async (env, req, lic, lang) => {
 var pubBook = /* @__PURE__ */ __name((b) => b.n ? { ...b, t: LIB[b.n].t, lv: LIB[b.n].lv, href: `/band${b.n}/` } : { ...b, href: `/buch/${b.c.toLowerCase()}` }, "pubBook");
 var pubOf = /* @__PURE__ */ __name((c) => PUBS.find((p) => (p.books || []).some((b) => b.c === c)), "pubOf");
 var realCover = /* @__PURE__ */ __name((b, pub, open, lockTxt) => `<a class="bk${open ? "" : " lock"}"${b.n ? ` data-lib="${b.n}"` : ` data-book="${b.c}"`} href="${open ? b.href : "#"}"${open ? "" : ' aria-disabled="true" tabindex="-1"'}>${open ? "" : `<span class="lk">\u{1F512} ${esc(lockTxt)}</span>`}<span class="cvw real"><img src="/_dabei/covers/${b.c}.webp" alt="${esc(b.t)}" loading="lazy" decoding="async"></span><span class="meta"><b><bdi lang="de" dir="ltr">${esc(b.t)}</bdi></b><span>${esc(pub)} \xB7 ${b.lv}</span></span></a>`, "realCover");
+// the free trial (licence written by the platform with note …:trial) opens book A1.1 only: no extra books, no Compass
+var isTrialLic = (lic) => /:trial$/.test(String(lic && lic.note || ""));
+// the free trial reads only the first TRIAL_CHAPTERS chapters: the other chapters are not sent at all,
+// the book knows how many there are (BOOK.trial) so the reader can show the locked ones and the subscribe step
+var TRIAL_CHAPTERS = 2;
+var trialBook = (js) => {
+  const a = js.indexOf("{"), b = js.lastIndexOf("}");
+  try {
+    const d = JSON.parse(js.slice(a, b + 1)), all = d.chapters || [];
+    d.trial = { open: Math.min(TRIAL_CHAPTERS, all.length), total: all.length, locked: all.slice(TRIAL_CHAPTERS).map((c) => ({ kap: c.kap, title_de: c.title_de, title_en: c.title_en })) };
+    d.chapters = all.slice(0, TRIAL_CHAPTERS);
+    return js.slice(0, a) + JSON.stringify(d) + js.slice(b + 1);
+  } catch { return "window.BOOK=null;"; }   // never send the full book to a trial if it cannot be cut
+};
+// what students see of a book is cleaned when it is served (the book in KV stays untouched):
+// - no "Pilot edition … (pre-QA)" label (audit #11)
+// - no "unklar" marks on transcript lines: the text was already edited, the mark was a note for the editors (audit #12)
+// - no advertising in the transcripts: sponsor reads (WERBUNG, NordVPN, …) and the channel's membership plugs (audit #13);
+//   lines between two ad lines less than 90 s apart belong to the same ad block and go too
+// - two chapters with the same title get "· Teil 2" so they can be told apart (audit #10)
+var AD_UP = /\bWERBUNG\b|\bANZEIGE\b/, AD_RE = /NordVPN|Lingopi|Incogni|Seedlang|italki|Babbel|Rabattcode|Gutscheincode|Patreon|Mitgliedschaft|Mitglied (?:von|bei) Easy German|Euro im Monat|in der Infobox|unten in der Beschreibung/i;
+var cleanBook = (js) => {
+  const a = js.indexOf("{"), b = js.lastIndexOf("}");
+  let d;
+  try { d = JSON.parse(js.slice(a, b + 1)); } catch { return js; }
+  if (!d || !Array.isArray(d.chapters)) return js;
+  if (/pilot|pre-qa|\(pre/i.test(String(d.edition || ""))) d.edition = "dabei Deutsch";
+  const seen = {};
+  for (const c of d.chapters) {
+    const k = String(c.title_de || "").trim().toLowerCase();
+    if (k) { seen[k] = (seen[k] || 0) + 1; if (seen[k] > 1) c.title_de += " \xB7 Teil " + seen[k]; }
+    if (!Array.isArray(c.transcript)) continue;
+    const T = c.transcript, ad = T.map((x) => { const t = String(x && x.text || ""); return AD_UP.test(t) || AD_RE.test(t); });
+    for (let i = 0; i < T.length; i++) if (ad[i]) for (let j = i + 1; j < T.length && (+T[j].t || 0) - (+T[i].t || 0) < 90; j++) if (ad[j]) { for (let m = i + 1; m < j; m++) ad[m] = true; break; }
+    c.transcript = T.filter((x, i) => !ad[i]).map((x) => { if (x && x.flag) { const y = { ...x }; delete y.flag; delete y.note; return y; } return x; });
+  }
+  return js.slice(0, a) + JSON.stringify(d) + js.slice(b + 1);
+};
+// the Grammar Compass of a level opens with a paid book of that level (same rule as the books)
+var kompassOpen = (lic, bs) => !isTrialLic(lic) && bs.some((b) => (lic.books || []).includes(b.no));
 async function canOpen(env, req, lic, n) {
   const own = lic.books || [];
   if (own.includes(n)) return true;
+  if (isTrialLic(lic)) return false;
   const L = LIB[n];
   if (!L) return false;
   return (await books(env, req)).some((b) => b.level === L.lv && own.includes(b.no));
@@ -542,6 +583,8 @@ async function handle(req, env) {
         await log(env, "activate_fail", { ip }); await rlFail(env, ip);
         return json({ ok: false, code: "key", error: AT.errKey }, 403);
       }
+      // a key that belongs to a platform account opens only through that account (sign-in link), never by typing it
+      if (!b.sso && /^dabei:user:/.test(String(lic.note || ""))) { await log(env, "activate_bound_key", { ip }); return json({ ok: false, code: "account", error: AT.errAcct || AT.errKey }, 403); }
       if (lic.expires && Date.parse(lic.expires) < Date.now()) return json({ ok: false, code: "expired", error: AT.errExp }, 403);
       const dev = { id: String(b.id || "").replace(/[^\w-]/g, "").slice(0, 64) || newKey(), fp: String(b.fp || "").slice(0, 64), hw: String(b.hw || "").slice(0, 64), ua: (req.headers.get("User-Agent") || "").slice(0, 200), name: String(b.name || "").slice(0, 60) };
       let d = lic.devices.find((x) => x.id === dev.id) || dev.hw && lic.devices.find((x) => x.hw === dev.hw) || dev.fp && lic.devices.find((x) => x.fp === dev.fp && x.ua === dev.ua);
@@ -662,11 +705,11 @@ async function handle(req, env) {
       const mx = s.lic.maxDevices || maxDev(env), d10 = (x) => esc((x || "").slice(0, 10));
       const devs = s.lic.devices.map((x) => `<li><span class="n">${esc(x.name || "?")}</span><span class="muted">${t.lastUsed}: <bdi>${d10(x.last || x.first)}</bdi></span>${x.id === s.dev.id ? `<span class="tag">${t.thisDev}</span>` : `<button type="button" class="btn danger sm" data-rm="${String(x.id).replace(/[^\w-]/g, "")}">${t.remove}</button>`}</li>`).join("");
       return P({ title: "dabei Deutsch – " + t.acct, crumbs: [["/", t.lib], [null, t.acct]], body: `<h1 style="font-size:28px;margin-bottom:18px">${t.acct}</h1><div class="cols">
-        <section class="card"><h2 style="font-size:19px">${t.key}</h2><p class="muted">${t.keyUse}</p><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><code id="lk" class="key">${esc(s.lic.key)}</code><button type="button" class="btn sm" id="cp">${t.copy}</button></div>
+        <section class="card"><h2 style="font-size:19px">${t.key}</h2>${/^dabei:user:/.test(String(s.lic.note || "")) ? `<p class="muted">${t.keyAcct || t.keyUse}</p>` : `<p class="muted">${t.keyUse}</p><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><code id="lk" class="key">${esc(s.lic.key)}</code><button type="button" class="btn sm" id="cp">${t.copy}</button></div>`}
         <p style="margin:16px 0 0">${t.licFor} <b>${esc(s.lic.name)}</b><br><span class="muted">${t.valid}: <bdi>${s.lic.expires ? d10(s.lic.expires) : t.forever}</bdi></span></p></section>
         <section class="card"><h2 style="font-size:19px">${t.devices}</h2><p class="muted">${t.devN(s.lic.devices.length, mx)}</p><ul class="devs">${devs}</ul><p class="muted" style="margin-top:12px">${t.devX(IDLE_DAYS)}</p></section></div>
         <p style="margin-top:22px"><a class="btn ghost" href="/logout">${t.out}</a></p>
-        <script>document.getElementById('cp').onclick=function(){var b=this,k=document.getElementById('lk'),done=function(){b.textContent=${JSON.stringify(t.copied)}},old=function(){var r=document.createRange();r.selectNodeContents(k);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')}catch(x){}done()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(k.textContent.trim()).then(done,old):old()};
+        <script>if(document.getElementById('cp'))document.getElementById('cp').onclick=function(){var b=this,k=document.getElementById('lk'),done=function(){b.textContent=${JSON.stringify(t.copied)}},old=function(){var r=document.createRange();r.selectNodeContents(k);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')}catch(x){}done()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(k.textContent.trim()).then(done,old):old()};
         document.addEventListener('click',async function(e){var b=e.target.closest('[data-rm]');if(!b||!confirm(${JSON.stringify(t.rmQ)}))return;b.disabled=true;try{var r=await fetch('/api/device/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.rm})});var j=await r.json();if(j.ok)b.closest('li').remove();else{alert(j.error||'Error');b.disabled=false}}catch(x){alert(${JSON.stringify(t.noConn)});b.disabled=false}});<\/script>` });
     }
     const lv = p.match(/^\/(a1|a2|b1|b2)\/?$/);
@@ -678,11 +721,11 @@ async function handle(req, env) {
         const ok = s.lic.books.includes(b.no);
         return `<a class="bk${ok ? "" : " lock"}" href="${ok ? `/band${b.no}/` : "#"}"${ok ? "" : ' aria-disabled="true" tabindex="-1"'}>${ok ? "" : `<span class="lk">\u{1F512} ${t.locked}</span>`}${cover(L.name, b.code, b.subtitle, `${t.band} ${b.no}`, `/band${b.no}/img/cover.jpg`)}<span class="meta"><b lang="de">${esc(b.subtitle || b.label)}</b><span>${esc(b.label)} \xB7 ${esc(b.code)}</span></span></a>`;
       }).join("");
-      const open = bs.some((b) => s.lic.books.includes(b.no)), ls = Object.entries(LIB).filter(([, b]) => b.lv === L.name);
+      const open = !isTrialLic(s.lic) && bs.some((b) => s.lic.books.includes(b.no)), kOpen = kompassOpen(s.lic, bs), ls = Object.entries(LIB).filter(([, b]) => b.lv === L.name);
       const extra = PUBS.flatMap((pb) => (pb.books || []).map((b) => [pb.name, pubBook(b)])).filter(([, b]) => b.lv === L.name);
-      const lib = extra.length ? `<div class="sec" style="margin-top:34px"><h2>${t.more}</h2><span class="muted">${open ? t.moreOpen : t.moreLock}</span></div><div class="grid">${extra.map(([pn, b]) => realCover(b, pn, open || (b.bands || []).some((n) => s.lic.books.includes(n)), t.locked)).join("")}</div>` : "";
+      const lib = extra.length ? `<div class="sec" style="margin-top:34px"><h2>${t.more}</h2><span class="muted">${open ? t.moreOpen : t.moreLock}</span></div><div class="grid">${extra.map(([pn, b]) => realCover(b, pn, open || (!isTrialLic(s.lic) && (b.bands || []).some((n) => s.lic.books.includes(n))), t.locked)).join("")}</div>` : "";
       return P({ title: `dabei Deutsch ${L.name} – ${t.lib}`, lv: L.name, crumbs: [["/", t.lib], [null, L.name]], body: `<div class="hero" style="--c:${c[0]};--d:${c[1]};--a:${c[2]}"><span class="big">${L.name}</span><div><h1>${esc(lvName(L))}</h1><p>${t.nBooks(bs.length)}${lang === "de" ? "" : ` \xB7 <span lang="de">${esc(L.de)}</span>`}</p></div></div>
-        ${hasK ? `<a class="kcard" href="/kompass/${lv[1]}" style="--c:${c[0]}"><span class="ic" aria-hidden="true">\u{1F9ED}</span><span><b>${t.kompass} ${L.name}</b><span class="muted">${t.kompassX}</span></span><span class="go" aria-hidden="true">→</span></a>` : ""}
+        ${hasK && kOpen ? `<a class="kcard" href="/kompass/${lv[1]}" style="--c:${c[0]}"><span class="ic" aria-hidden="true">\u{1F9ED}</span><span><b>${t.kompass} ${L.name}</b><span class="muted">${t.kompassX}</span></span><span class="go" aria-hidden="true">→</span></a>` : ""}
         <div class="sec"><h2>${t.yourBooks}</h2></div><div class="grid">${list || `<p class="muted">${t.noBooks}</p>`}</div>${lib}` });
     }
     const vg = p.match(/^\/verlag\/([a-z-]+)\/?$/), vpb = vg && PUBS.find((x) => x.id === vg[1]);
@@ -690,14 +733,14 @@ async function handle(req, env) {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
       if (!vpb.books) return new Response(null, { status: 302, headers: { Location: "/a1" } });
       const X = PT[lang] || PT.en, all = await books(env, req), own = s.lic.books || [];
-      const cards = vpb.books.map(pubBook).map((b) => realCover(b, vpb.name, b.bands ? b.bands.some((n) => own.includes(n)) : own.includes(b.n) || all.some((x) => x.level === b.lv && own.includes(x.no)), t.locked)).join("");
+      const cards = vpb.books.map(pubBook).map((b) => realCover(b, vpb.name, !isTrialLic(s.lic) && (b.bands ? b.bands.some((n) => own.includes(n)) : own.includes(b.n) || all.some((x) => x.level === b.lv && own.includes(x.no))), t.locked)).join("");
       return P({ title: `${vpb.name} – dabei Deutsch`, crumbs: [["/", t.lib], [null, vpb.name]], body: `<h1 style="font-size:30px;margin:0 0 6px">${esc(vpb.name)}</h1><p class="muted" style="margin:0 0 20px">${X.books(vpb.books.length)}</p><div class="grid">${cards}</div>` });
     }
     const bu = p.match(/^\/buch\/([a-z0-9-]+)\/?$/), bpb = bu && pubOf(bu[1].toUpperCase()), bb = bpb && bpb.books.find((x) => x.c === bu[1].toUpperCase());
     if (bb && bb.n) return new Response(null, { status: 302, headers: { Location: `/band${bb.n}/` } });
     if (bb) {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
-      const X = PT[lang] || PT.en, own = s.lic.books || [], kbs = bb.kb.split(","), rows = [];
+      const X = PT[lang] || PT.en, own = isTrialLic(s.lic) ? [] : s.lic.books || [], kbs = bb.kb.split(","), rows = [];
       for (const n of bb.bands) {
         const kb = await kbBand(env, n);
         if (!kb) continue;
@@ -713,6 +756,7 @@ async function handle(req, env) {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
       const L = LEVELS[kp[1].toUpperCase()], K = await env.BOOKS.get("dabei:kompass:" + L.name, { type: "json", cacheTtl: 300 });
       if (!K) return new Response(null, { status: 302, headers: { Location: "/" + kp[1] } });
+      if (!kompassOpen(s.lic, (await books(env, req)).filter((b) => b.level === L.name))) return P({ title: "dabei Deutsch \u2013 " + t.forbidden, body: `<div class="card msg"><div class="ic" aria-hidden="true">\u{1F512}</div><h1>${t.forbidden}</h1><p class="muted">${t.forbX}</p><p><a class="btn" href="/">${t.back}</a></p></div>` }, 403);
       const V = withVideos(Object.fromEntries((K.topics || []).map((x) => [x.id, x.vids || []])), await videoOverrides(env));
       return P({ title: `dabei Deutsch ${L.name} – ${t.kompass}`, lv: L.name, crumbs: [["/", t.lib], [`/${kp[1]}`, L.name], [null, t.kompass]], body: kompassPage(K, L, s.lic, lang, V) });
     }
@@ -772,8 +816,10 @@ async function handle(req, env) {
         return new Response(bookPage(h), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, max-age=300", ...H } });
       }
       if (rest === "/book-data.js") {
-        const js = await assetText(env, `/band${n}/book-data.js`);
+        let js = await assetText(env, `/band${n}/book-data.js`);
         if (!js) return new Response("Not found", { status: 404 });
+        js = cleanBook(js);
+        if (isTrialLic(s.lic)) js = trialBook(js);
         return new Response(js + `
 window.LICENSEE=${JSON.stringify({ name: s.lic.name, device: s.dev.name })};
 `, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-store", ...H } });

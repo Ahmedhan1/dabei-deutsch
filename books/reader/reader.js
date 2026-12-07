@@ -21,6 +21,46 @@
   try { var st = localStorage.getItem(LKEY); if (LANGS.indexOf(st) >= 0) lang = st; } catch (e) {}
   var qs = new URLSearchParams(location.search); if (LANGS.indexOf(qs.get("lang")) >= 0) { lang = qs.get("lang"); try { localStorage.setItem(LKEY, lang); } catch (e) {} }
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  // a way out of every book page: back to the library and back to the learning platform (always visible)
+  (function homeBar() {
+    var h = location.hostname, main = /^books\./.test(h) ? "https://" + h.slice(6) + "/app/" : "https://dabeideutsch.com/app/";
+    var L = { en: ["Library", "My course"], ar: ["المكتبة", "رجوع للمنصة"], de: ["Bibliothek", "Mein Kurs"] }[lang] || ["Library", "My course"];
+    var n = document.createElement("nav"); n.className = "dabei-home"; n.setAttribute("aria-label", "dabei Deutsch");
+    n.innerHTML = '<a href="/">📚 ' + L[0] + '</a><a href="' + main + '">← ' + L[1] + "</a>";
+    var css = document.createElement("style");
+    css.textContent = ".dabei-home{position:fixed;z-index:9990;bottom:14px;inset-inline-start:14px;display:flex;gap:6px;font:600 14px/1 system-ui,sans-serif}" +
+      ".dabei-home a{background:#14213D;color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);min-height:44px;display:flex;align-items:center}" +
+      ".dabei-home a:focus-visible{outline:3px solid #F5B700;outline-offset:2px}@media print{.dabei-home{display:none}}";
+    document.head.appendChild(css);
+    (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener("DOMContentLoaded", r); })).then(function () { document.body.appendChild(n); });
+  })();
+  // free trial: the server sends only the open chapters (BOOK.trial = {open, total, locked}); a reminder bar on every visit
+  var SUB = (/^books\./.test(location.hostname) ? "https://" + location.hostname.slice(6) : "https://dabeideutsch.com") + "/app/#shop";
+  var TT = { ar: ["تجربة مجانية: أول %o فصول من %t مفتوحين", "اشترك عشان تكمّل", "الفصول الباقية مقفولة في التجربة المجانية. اشترك وكمّل الكتاب كله وكل المستويات."],
+    en: ["Free trial: first %o of %t chapters open", "Subscribe to continue", "The other chapters are locked in the free trial. Subscribe to read the whole book and every level."],
+    de: ["Kostenloser Test: die ersten %o von %t Kapiteln", "Abonnieren und weiterlernen", "Die anderen Kapitel sind im Test gesperrt. Mit einem Abo liest du das ganze Buch und alle Niveaus."] }[lang] || [];
+  (function trialBar() {
+    var B0 = window.BOOK; if (!B0 || !B0.trial) return;
+    var n = document.createElement("div"); n.className = "dabei-trial"; n.setAttribute("role", "note");
+    n.innerHTML = "<span>🎁 " + TT[0].replace("%o", B0.trial.open).replace("%t", B0.trial.total) + '</span><a href="' + SUB + '">' + TT[1] + " →</a>";
+    var css = document.createElement("style");
+    css.textContent = ".dabei-trial{position:sticky;top:0;z-index:9991;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#FFF4CC;border-bottom:2px solid #F5B700;padding:8px 12px;font:600 14px/1.3 system-ui,sans-serif;color:#14213D}" +
+      ".dabei-trial a{background:#F5B700;color:#14213D;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:800;min-height:40px;display:inline-flex;align-items:center}" +
+      ".dabei-locked{margin:18px auto;max-width:760px;border:2px dashed #F5B700;border-radius:14px;padding:16px;background:#FFFBEA;font:15px/1.5 system-ui,sans-serif;color:#14213D}.dabei-locked li{opacity:.7}" +
+      ".dabei-locked a{display:inline-block;margin-top:8px;background:#14213D;color:#fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700}";
+    document.head.appendChild(css);
+    (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener("DOMContentLoaded", r); })).then(function () {
+      document.body.insertBefore(n, document.body.firstChild);
+      // the locked chapters under the chapter cards of the book home, with the subscribe step
+      var lockBox = function () {
+        var cards = document.querySelector(".chapter-cards"); if (!cards || document.querySelector(".dabei-locked")) return;
+        var box = document.createElement("div"); box.className = "dabei-locked";
+        box.innerHTML = "<b>🔒 " + TT[2] + "</b><ul>" + B0.trial.locked.map(function (c) { return '<li lang="de">Kapitel ' + esc(c.kap) + ": " + esc(c.title_de) + "</li>"; }).join("") + '</ul><a href="' + SUB + '">' + TT[1] + " →</a>";
+        cards.parentNode.insertBefore(box, cards.nextSibling);
+      };
+      lockBox(); new MutationObserver(lockBox).observe(document.body, { childList: true, subtree: true });
+    });
+  })();
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var T = {
     en: { next: "Next", back: "Back", nextCh: "Next chapter", prevCh: "Previous chapter", nextBook: "Next book", lib: "Library", done: "Book finished – well done!", yg: "Hear it in real videos (YouGlish)", kompass: "Grammar Compass: this topic step by step", expl: "Explanations",
@@ -219,6 +259,7 @@
       var nxt, oi = ORDER.indexOf(NO);
       if (ti < TABS.length - 1) nxt = { href: "#k" + ch.kap + "/" + TABS[ti + 1], txt: t("next") + ": " + TABN[TABS[ti + 1]] + " →" };
       else if (i < B.chapters.length - 1) nxt = { href: "#k" + B.chapters[i + 1].kap + "/start", txt: t("nextCh") + " " + B.chapters[i + 1].kap + ": " + B.chapters[i + 1].title_de + " →" };
+      else if (B.trial && B.trial.locked && B.trial.locked.length) nxt = { href: SUB, txt: "🔒 " + t("nextCh") + " " + B.trial.locked[0].kap + " – " + TT[1], ext: true };
       else if (oi >= 0 && oi < ORDER.length - 1) nxt = { href: bookHref(ORDER[oi + 1]), txt: "" + t("done") + " " + t("nextBook") + " →", ext: true };
       else nxt = { href: "/", txt: "" + t("done") + " ⌂ " + t("lib"), ext: true };
       var bar = document.createElement("nav"); bar.className = "dabei-next"; bar.setAttribute("aria-label", "Kapitel-Navigation");

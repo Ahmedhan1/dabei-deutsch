@@ -16,7 +16,7 @@ export function shellLang(req, u) {
 
 export const T = {
   en: {
-    errMany: "Too many attempts. Please try again later.", errLink: "This link has expired. Please open your books again from your account.", errKey: "This licence key is not valid. Please check it and try again.", errExp: "This licence has expired.", errFull: (n) => `This licence is already active on ${n} devices. Remove a device under «Account & devices» on a device where you are signed in, or contact us.`, 
+    errMany: "Too many attempts. Please try again later.", errLink: "This link has expired. Please open your books again from your account.", errKey: "This licence key is not valid. Please check it and try again.", keyAcct: "Your books are linked to your dabei Deutsch account. On another device, sign in to dabeideutsch.com with the same account and open the books from there.", errAcct: "This code belongs to a dabei Deutsch account. Use the button above and sign in with that account.", errExp: "This licence has expired.", errFull: (n) => `This licence is already active on ${n} devices. Remove a device under «Account & devices» on a device where you are signed in, or contact us.`, 
     books: "Books", lib: "Library", main: "dabeideutsch.com", acct: "Account", out: "Sign out", lang: "Language",
     gateK: "Interactive textbooks", gateH: "Learn German with your interactive books", gateP: "Real video chapters with transcripts, vocabulary, grammar, exercises and speaking practice – from A1 to B2.",
     feats: ["Video chapters with transcript", "Grammar Compass for every level", "Progress on all your devices"],
@@ -35,7 +35,7 @@ export const T = {
     notFound: "Page not found", notFoundX: "The page you were looking for does not exist.", back: "Back to the library", lv: "Level", steps: "steps", toc: "Contents",
   },
   de: {
-    errMany: "Zu viele Versuche. Bitte versuche es später noch einmal.", errLink: "Der Link ist abgelaufen. Öffne deine Bücher bitte noch einmal aus deinem Konto.", errKey: "Dieser Lizenzschlüssel ist ungültig. Bitte prüfe ihn und versuche es noch einmal.", errExp: "Diese Lizenz ist abgelaufen.", errFull: (n) => `Diese Lizenz ist bereits auf ${n} Geräten aktiv. Entferne ein Gerät unter «Konto & Geräte» auf einem angemeldeten Gerät oder schreib uns.`, 
+    errMany: "Zu viele Versuche. Bitte versuche es später noch einmal.", errLink: "Der Link ist abgelaufen. Öffne deine Bücher bitte noch einmal aus deinem Konto.", errKey: "Dieser Lizenzschlüssel ist ungültig. Bitte prüfe ihn und versuche es noch einmal.", keyAcct: "Deine Bücher sind mit deinem dabei-Deutsch-Konto verbunden. Auf einem anderen Gerät meldest du dich mit demselben Konto auf dabeideutsch.com an und öffnest die Bücher dort.", errAcct: "Dieser Code gehört zu einem dabei-Deutsch-Konto. Nutze den Button oben und melde dich mit diesem Konto an.", errExp: "Diese Lizenz ist abgelaufen.", errFull: (n) => `Diese Lizenz ist bereits auf ${n} Geräten aktiv. Entferne ein Gerät unter «Konto & Geräte» auf einem angemeldeten Gerät oder schreib uns.`, 
     books: "Bücher", lib: "Bibliothek", main: "dabeideutsch.com", acct: "Konto", out: "Abmelden", lang: "Sprache",
     gateK: "Interaktive Lehrbücher", gateH: "Deutsch lernen mit deinen interaktiven Büchern", gateP: "Echte Video-Kapitel mit Transkript, Wortschatz, Grammatik, Übungen und Sprechtraining – von A1 bis B2.",
     feats: ["Video-Kapitel mit Transkript", "Grammatik-Kompass für jedes Niveau", "Fortschritt auf allen Geräten"],
@@ -54,7 +54,7 @@ export const T = {
     notFound: "Seite nicht gefunden", notFoundX: "Diese Seite gibt es nicht.", back: "Zurück zur Bibliothek", lv: "Niveau", steps: "Schritte", toc: "Inhalt",
   },
   ar: {
-    errMany: "محاولات كتير. جرّب تاني بعد شوية.", errLink: "اللينك خلص. افتح كتبك تاني من حسابك.", errKey: "كود الكتب ده مش صحيح. راجعه وجرّب تاني.", errExp: "الاشتراك ده خلص.", errFull: (n) => `الكود ده شغّال بالفعل على ${n} أجهزة. شيل جهاز من «الحساب والأجهزة» من جهاز داخل بيه، أو كلمنا.`, 
+    errMany: "محاولات كتير. جرّب تاني بعد شوية.", errLink: "اللينك خلص. افتح كتبك تاني من حسابك.", errKey: "كود الكتب ده مش صحيح. راجعه وجرّب تاني.", keyAcct: "كتبك مربوطة بحسابك على dabei Deutsch. على أي جهاز تاني ادخل على dabeideutsch.com بنفس الحساب وافتح الكتب من هناك.", errAcct: "الكود ده مربوط بحساب على dabei Deutsch. ادخل بالزرار اللي فوق بنفس الحساب.", errExp: "الاشتراك ده خلص.", errFull: (n) => `الكود ده شغّال بالفعل على ${n} أجهزة. شيل جهاز من «الحساب والأجهزة» من جهاز داخل بيه، أو كلمنا.`, 
     books: "الكتب", lib: "المكتبة", main: "dabeideutsch.com", acct: "حسابي", out: "خروج", lang: "اللغة",
     gateK: "كتب تفاعلية", gateH: "اتعلّم ألماني بكتبك التفاعلية", gateP: "فصول فيديو حقيقية مع النص والمفردات والقواعد والتمارين وتدريب الكلام – من A1 لحد B2.",
     feats: ["فصول فيديو مع النص", "بوصلة القواعد لكل مستوى", "تقدّمك على كل أجهزتك"],

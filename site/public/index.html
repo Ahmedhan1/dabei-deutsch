@@ -38,7 +38,7 @@
   <div class="shot">
     <div class="browser"><div class="bar"><i></i><i></i><i></i><span>dabeideutsch.com</span></div><img src="/assets/shots/book.webp" alt="درس تفاعلي في dabei Deutsch" width="1300" height="812" fetchpriority="high"></div>
     <div class="float f2"><div class="ico"><svg class="ic"><use href="/assets/icons.svg#i-player-play"/></svg></div><div><b data-i18n="badge_sync">فيديو + تفريغ متزامن</b><small class="de">Ich habe gute Laune!</small></div></div>
-    <div class="float f1"><div class="ring"><i>86%</i></div><div><b data-i18n="badge_ai">تصحيح فوري في ثواني</b><small class="de">weil ich keine Zeit <u>habe</u> ✓</small></div></div>
+    <div class="float f1"><div class="ring"><i>86%</i></div><div><b data-i18n="badge_ai">تصحيح فوري في ثواني</b><small class="de">weil ich keine Zeit&nbsp;<u>habe</u>&nbsp;✓</small></div></div>
   </div>
 </div></section>
 
@@ -122,18 +122,18 @@
     if (p.coming_soon) return `<div class="card pk soon"><span class="tag navy">${icon("lock")} ${t("soon")}</span><h3>${esc(name)}</h3><div class="tl">${esc(L(p.tagline))}</div><ul>${feats.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul><a class="btn soft block" href="${wa(salesNumber(c), `${L(c.wa_ask)} (${name})`)}" target="_blank" rel="noopener">${t("notify")}</a></div>`;
     return `<div class="card pk${p.highlight ? " hl" : ""}">${tag}<h3>${esc(name)}</h3><div class="tl">${esc(L(p.tagline))}</div>
       <div class="price"><span class="new">${fmt(p.price_new)}</span><span class="cur">${esc(C)}</span>${off ? `<span class="old">${fmt(p.price_old)}</span><span class="off">${t("save")} ${off}%</span>` : ""}</div>
-      <div class="dur">${icon("clock")} ${t("duration")}: ${esc(L(p.duration))}</div><ul>${feats.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>
+      <div class="dur">${icon("clock")} ${t("duration")}: ${esc(L(p.duration))}</div><ul>${feats.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}${(p.category || "bundle") !== "special" ? `<li class="certl"><span><b>${t("certInc")}</b> <a href="/verify/" style="font-size:13px">↗</a></span></li>` : ""}</ul>
       <a class="btn ${p.highlight ? "gold" : "navy"} block" href="${wa(salesNumber(c), msg)}" target="_blank" rel="noopener">${icon("brand-whatsapp")} ${t("subscribe")}</a></div>`;
   };
   const cats = [["level", "cat_level", "school"], ["bundle", "cat_bundle", "rocket"], ["special", "cat_special", "bolt"], ["builder", "cat_builder", "adjustments"]].filter(([k]) => k === "builder" || (c.packages || []).some((p) => (p.category || "bundle") === k));
-  $("#cats").innerHTML = cats.map(([k, lbl, ic], i) => `<button data-c="${k}" class="${k === "bundle" || (i === 0 && !cats.some((x) => x[0] === "bundle")) ? "on" : ""}">${icon(ic)} ${t(lbl)}</button>`).join("");
+  $("#cats").innerHTML = cats.map(([k, lbl, ic], i) => `<button type="button" data-c="${k}" aria-pressed="${i === 0}" class="${i === 0 ? "on" : ""}">${icon(ic)} ${t(lbl)}</button>`).join("");
   const showCat = (k) => {
-    $$("#cats button").forEach((b) => b.classList.toggle("on", b.dataset.c === k));
+    $$("#cats button").forEach((b) => { b.classList.toggle("on", b.dataset.c === k); b.setAttribute("aria-pressed", String(b.dataset.c === k)); });
     $("#builder").classList.toggle("hide", k !== "builder"); $("#pkGrid").classList.toggle("hide", k === "builder");
     if (k !== "builder") $("#pkGrid").innerHTML = (c.packages || []).filter((p) => (p.category || "bundle") === k).map(card).join("");
   };
   $("#cats").onclick = (e) => { const b = e.target.closest("button"); if (b) showCat(b.dataset.c); };
-  showCat($("#cats button.on")?.dataset.c || "bundle");
+  showCat($("#cats button.on")?.dataset.c || "level");
   // builder
   const B = c.builder || { levels: {}, addons: [], discounts: {} };
   $("#builder").innerHTML = `<div class="builder"><div class="card"><h3>${t("b_title")}</h3><p class="muted mt0">${t("b_lead")}</p><h4>${t("b_levels")}</h4>

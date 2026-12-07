@@ -37,7 +37,7 @@ const DEFAULT_SETTINGS = {
   flash: { active: true, label: tri("عرض الافتتاح", "Launch offer", "Eröffnungsangebot"), ends_at: "", note: tri("الأسعار دي لأول 100 مشترك", "These prices are for the first 100 students", "Diese Preise gelten für die ersten 100 Teilnehmenden") },
   hero: { title: tri("اتعلّم ألماني بجد… وكمّل لحد ما توصل", "Learn German for real… and keep going until you make it", "Deutsch lernen – richtig. Und dranbleiben, bis du es schaffst"),
     sub: tri("دروس مبنية على فيديوهات حقيقية من ألمانيا، ترينرز بيتابعوك 24 ساعة، واجبات بتصحيح فوري، سيشن كلام كل أسبوع، محاكاة مقابلات، وامتحانات بنظام جوته وtelc وشهادة.", "Lessons built on real videos from Germany, trainers who follow you 24/7, homework with instant feedback, weekly speaking sessions, interview simulations, Goethe/telc-style exams and a certificate.", "Lektionen mit echten Videos aus Deutschland, Trainer, die dich rund um die Uhr begleiten, Hausaufgaben mit Sofortkorrektur, wöchentliche Sprechstunden, Interview-Simulationen, Prüfungen im Goethe-/telc-Format und Zertifikat.") },
-  stats: [{ n: "217", t: tri("درس فيديو تفاعلي", "interactive video lessons", "interaktive Video-Lektionen") }, { n: "23", t: tri("كتاب من A1 لـ B2", "books from A1 to B2", "Bücher von A1 bis B2") }, { n: "12", t: tri("سيشن كلام في الكورس", "speaking sessions per course", "Sprechstunden pro Kurs") }, { n: "24/7", t: tri("ترينرز للمشتركين", "trainers for subscribers", "Trainer für Abonnenten") }],
+  stats: [{ n: "217", t: tri("درس فيديو تفاعلي", "interactive video lessons", "interaktive Video-Lektionen") }, { n: "23", t: tri("كتاب من A1 لـ B2", "books from A1 to B2", "Bücher von A1 bis B2") }, { n: "12", t: tri("سيشن كلام في باقة الـ3 شهور", "speaking sessions in a 3-month package", "Sprechstunden im 3-Monats-Paket") }, { n: "24/7", t: tri("ترينرز للمشتركين", "trainers for subscribers", "Trainer für Abonnenten") }],
   faqs: [
     { q: tri("أبدأ منين لو مش عارف مستوايا؟", "Where do I start if I don't know my level?", "Wo fange ich an, wenn ich mein Niveau nicht kenne?"), a: tri("اعمل اختبار تحديد المستوى المجاني. هيطلعلك مستواك في كل مهارة، ومنين تبدأ، والباقة المناسبة، وكمان تقدر تجرّب أول وحدة A1.1 ببلاش.", "Take the free placement test. You get your level per skill, where to start, the right package – and you can try the first unit (A1.1) for free.", "Mach den kostenlosen Einstufungstest. Du bekommst dein Niveau pro Fertigkeit, deinen Startpunkt, das passende Paket – und du kannst die erste Einheit (A1.1) gratis testen.") },
     { q: tri("الشهادة معتمدة؟", "Is the certificate official?", "Ist das Zertifikat offiziell?"), a: tri("الشهادة صادرة من dabei Deutsch برقم تحقق أونلاين، وبتثبت إنك خلصت المستوى ونجحت في امتحانه. الامتحانات الرسمية (جوته / telc / ÖSD) بتتعمل في مراكزها، وإحنا بنجهزك ليها بنفس الشكل.", "It is issued by dabei Deutsch with an online verification ID and proves you completed and passed the level. Official exams (Goethe / telc / ÖSD) are taken at their centres – we prepare you in exactly that format.", "Es wird von dabei Deutsch mit Online-Prüfnummer ausgestellt und bestätigt Abschluss und bestandene Prüfung. Offizielle Prüfungen (Goethe / telc / ÖSD) legst du in deren Zentren ab – wir bereiten dich im gleichen Format vor.") },
@@ -52,7 +52,7 @@ const DEFAULT_SETTINGS = {
     levels: { A1: 999, A2: 1199, B1: 1599, B2: 1799 },
     addons: [
       { id: "trainer", per_level: true, price: 1200, name: tri("ترينر خاص يتابعك ويصحح", "Personal trainer & corrections", "Persönlicher Trainer & Korrekturen") },
-      { id: "speaking", per_level: true, price: 900, name: tri("12 سيشن كلام أسبوعية", "12 weekly speaking sessions", "12 wöchentliche Sprechstunden") },
+      { id: "speaking", per_level: true, price: 900, name: tri("12 سيشن كلام على 3 شهور (سيشن كل أسبوع)", "12 speaking sessions over 3 months (one a week)", "12 Sprechstunden in 3 Monaten (eine pro Woche)") },
       { id: "exam", per_level: false, price: 1200, name: tri("تحضير امتحان جوته / telc", "Goethe / telc exam preparation", "Prüfungsvorbereitung Goethe / telc") },
       { id: "career", per_level: false, price: 900, name: tri("CV ومقابلات شغل بالألماني", "German CV & job interviews", "Lebenslauf & Vorstellungsgespräch") },
       { id: "travel", per_level: false, price: 700, name: tri("مساعدة السفر والأوراق", "Moving & paperwork support", "Hilfe bei Umzug & Unterlagen") },
@@ -601,7 +601,11 @@ async function api(req, env, ctx, p) {
     const extra = await staffApi(req, env, p, staff); if (extra) return extra;
     const ROUTE_PERM = { overview: "overview", capacity: "overview", "client-errors": "overview", questions: "questions", slots: "slots", leads: "slots", packages: "packages" };
     if (staff.role !== "admin" && p !== "/api/admin/logout" && !staff.can(ROUTE_PERM[p.slice(11)] || "-")) return json({ ok: false, error: "مش مسموحلك بالصفحة دي. اطلب الصلاحية من الأدمن." }, 403);
-    if (p === "/api/admin/logout") return json({ ok: true }, 200, { "Set-Cookie": "dda=; Path=/; Max-Age=0" });
+    if (p === "/api/admin/logout") {   // also ends the preview («view as student») in this browser (audit #23)
+      const r = json({ ok: true }, 200, { "Set-Cookie": "dda=; Path=/; Max-Age=0" }), su = await userSession(env, req).catch(() => null);
+      if (su && su.role === "preview") r.headers.append("Set-Cookie", "dds=; Path=/; Max-Age=0");
+      return r;
+    }
     if (p === "/api/admin/password" && Mth === "POST") {
       const b = await body(req, 2000), pw = String(b.password || "");
       if (pw.length < 10) return json({ ok: false, error: "الباسورد لازم 10 حروف على الأقل." }, 400);
@@ -861,7 +865,7 @@ async function userCookie(env, uid) {
   return `dds=${exp}.${uid}.${await hmac(env.SECRET, `user:${exp}:${uid}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${180 * 86400}`;
 }
 const PROFILE = ["first_name", "last_name", "birth_date", "birth_place", "country", "city"];
-const pub = (u) => ({ id: u.id, name: u.name, email: u.email, email_verified: !!u.email_verified, phone: u.phone, status: u.status, role: u.role, lang: u.lang, lic_key: u.status === "active" ? u.lic_key : null, ...Object.fromEntries(PROFILE.map((k) => [k, u[k] || ""])), complete: u.role === "preview" || !!(u.phone && u.first_name && u.last_name && u.birth_date && u.country) });
+const pub = (u) => ({ id: u.id, name: u.name, email: u.email, email_verified: !!u.email_verified, phone: u.phone, status: u.status, role: u.role, lang: u.lang, lic_key: u.status === "active" ? u.lic_key : null, ...Object.fromEntries(PROFILE.map((k) => [k, u[k] || ""])), complete: u.role === "preview" || !!(u.phone && u.first_name && u.last_name && u.birth_date && u.country), basics: u.role === "preview" || !!(u.phone && u.first_name && u.last_name) });
 const cleanDate = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : "");
 const profileVals = (b) => ({ first_name: str(b.first_name, 50), last_name: str(b.last_name, 50), birth_date: cleanDate(b.birth_date), birth_place: str(b.birth_place, 60), country: str(b.country, 60), city: str(b.city, 60) });
 async function hashPw(pw) { const salt = crypto.randomUUID(); return salt + ":" + (await pbkdf2(pw, salt)); }
@@ -885,7 +889,9 @@ async function entitlements(env, req, u) {
   if (u && u.role === "preview") return { all: true, paid: true, trial: false, levels: LEVELS.slice() };
   if (u && u.status === "active") { const e = await enrollment(env, u.id); if (e) { let lv = []; try { lv = JSON.parse(e.levels).filter((l) => LEVELS.includes(l)); } catch {}
     const ended = await subEnded(env, e); if (ended) return { all: false, paid: false, trial: false, levels: [], expired: e.end, was: lv };   // nothing is deleted: renewing opens the same account again
-    return { all: false, paid: true, trial: false, levels: lv, until: e.end || null }; } }
+    // past the end date but inside the grace days: still open, and the app says clearly until when (audit #98)
+    const grace = e.end && Date.parse(e.end) < Date.now() ? await graceEnd(env, e) : null;
+    return { all: false, paid: true, trial: false, levels: lv, until: e.end || null, ...(grace ? { grace } : {}) }; } }
   const t = (u && (await trialOf(env, u))) || (await trialPass(env, req));
   if (t && t.exp > Date.now()) return { all: false, paid: false, trial: true, levels: [], until: t.exp };
   return { all: false, paid: false, trial: false, levels: [], used: !!t };
@@ -896,6 +902,11 @@ async function subEnded(env, e) {
   if (!e || !e.end || !(Date.parse(e.end) < Date.now())) return false;
   let a = DEFAULT_SETTINGS.access; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'access'").first(); if (r) a = { ...a, ...JSON.parse(r.value) }; } catch {}
   return a.enforce_end !== false && Date.parse(e.end) + Math.max(0, int(a.grace_days, 7)) * 864e5 < Date.now();
+}
+// the last day of access of a subscription past its end date (end + grace days), or null if the team switched the rule off
+async function graceEnd(env, e) {
+  let a = DEFAULT_SETTINGS.access; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'access'").first(); if (r) a = { ...a, ...JSON.parse(r.value) }; } catch {}
+  return a.enforce_end === false ? null : new Date(Date.parse(e.end) + Math.max(0, int(a.grace_days, 7)) * 864e5).toISOString();
 }
 // may this request read a content bucket (public/learn/lv/<bucket>/…)?
 function mayRead(E, bucket) {
@@ -1213,6 +1224,9 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/placement" && Mth === "POST") {
     if (u.role === "preview") return json({ ok: false, error: "ده وضع معاينة: الاختبار مش بيتسجل ولا بيروح للمراجعة. جرّبه بحساب طالب لو عاوز تشوف النتيجة." }, 400);
     if (await limited(env, "pl:" + u.id, 4, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    // one result at a time: while the trainer reviews a result, a new test is not sent in on top of it (audit #87)
+    if (await DB.prepare("SELECT id FROM leads WHERE user_id = ?1 AND review = 'pending' LIMIT 1").bind(u.id).first())
+      return json({ ok: false, code: "pending", error: { ar: "نتيجتك اللي فاتت لسه عند الترينر للمراجعة. هتلاقي التقرير والشهادة في حسابك أول ما تتراجع، وبعدها تقدر تعيد الاختبار.", en: "Your last result is still with the trainer for review. The report and certificate appear in your account once it is reviewed; after that you can take the test again.", de: "Dein letztes Ergebnis wird gerade von der Trainerin geprüft. Bericht und Zertifikat erscheinen danach in deinem Konto; dann kannst du den Test wiederholen." }[lang(u.lang)] || "pending" }, 409);
     const b = await body(req, 60000), s0 = await getSettings(env), hours = +(s0.trial?.hours || 24);
     const prev = await DB.prepare("SELECT trial_until FROM leads WHERE (phone = ?1 OR user_id = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.phone || "-", u.id).first();
     const until = prev ? Date.parse(prev.trial_until) : Date.now() + hours * 3600e3, trial = until > Date.now() ? "active" : "used";
@@ -1343,7 +1357,9 @@ async function studentApi(req, env, p, ctx) {
     }
     const open = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level FROM slots WHERE kind = 'session' AND starts_at > ?1 AND (level IS NULL OR level = '' OR level = ?2) ORDER BY starts_at LIMIT 40").bind(now(), level).all()).results;
     const mine = (await DB.prepare("SELECT s.id, s.starts_at, s.minutes, s.title, s.link, b.attended FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' ORDER BY s.starts_at DESC").bind(u.id).all()).results;
-    return json({ ok: true, open, mine: mine.map((m) => ({ ...m, link: Date.parse(m.starts_at) - Date.now() < 3600e3 ? m.link : null })), total: enr.sessions_total });
+    // used = the same count the booking rule uses (booked since the start of this subscription), with the period it covers (audit #93)
+    const used = (await DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2").bind(u.id, enr.start).first()).n;
+    return json({ ok: true, open, mine: mine.map((m) => ({ ...m, link: Date.parse(m.starts_at) - Date.now() < 3600e3 ? m.link : null })), total: enr.sessions_total, used, start: enr.start, end: enr.end || null });
   }
   if (p === "/api/me/files") {
     const lvls = JSON.parse(enr.levels);
@@ -1776,8 +1792,7 @@ function orderText(o, S, L = "ar") {
     en: ["New order – dabei Deutsch PDF book shop", "Order", "Name", "Phone", "Email", "Items", "Total", "Payment", "Transfer reference", "Receipt", "uploaded on the website ✓", "I will send it here", "Review and activation link (staff)"],
     de: ["Neue Bestellung – PDF-Buchshop von dabei Deutsch", "Bestellung", "Name", "Telefon", "E-Mail", "Artikel", "Summe", "Zahlung", "Überweisungsreferenz", "Beleg", "auf der Website hochgeladen ✓", "schicke ich hier", "Prüfen und freischalten (Team)"] }[L] || [];
   return [T[0], `${T[1]}: ${o.id}`, `${T[2]}: ${o.name || ""}`, `${T[3]}: ${o.phone || ""}`, o.email ? `${T[4]}: ${o.email}` : "", `${T[5]}:\n${lines}`, `${T[6]}: ${o.total} ${cur}`,
-    `${T[7]}: ${o.method === "instapay" ? "InstaPay" : o.method === "wallet" ? "Wallet" : "WhatsApp"}`, o.payer_ref ? `${T[8]}: ${o.payer_ref}` : "", `${T[9]}: ${o.receipt_key ? T[10] : T[11]}`,
-    `${T[12]}: ${SITE}/admin/#order=${o.id}`].filter(Boolean).join("\n");
+    `${T[7]}: ${o.method === "instapay" ? "InstaPay" : o.method === "wallet" ? "Wallet" : "WhatsApp"}`, o.payer_ref ? `${T[8]}: ${o.payer_ref}` : "", `${T[9]}: ${o.receipt_key ? T[10] : T[11]}`].filter(Boolean).join("\n");   // no admin link: the team opens the order by its number inside the admin
 }
 const shopWa = (S, cfg) => String(S.whatsapp || ((cfg.phones?.sales || []).find((p) => p.whatsapp) || (cfg.phones?.sales || [])[0] || {}).number || "").replace(/\D/g, "").replace(/^0/, "20");
 const pubOrder = (o, S, cfg, L) => { const t = orderText(o, S, L); return { id: o.id, created: o.created, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
@@ -1792,7 +1807,7 @@ async function shopApi(req, env, p) {
     const owned = u ? (await DB.prepare("SELECT band FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results.map((r) => r.band) : [];
     return json({ ok: true, active: S.active !== false, ...c, currency: cfg.currency, note: S.note, owned, wa: shopWa(S, cfg),
       instapay: { handle: S.instapay.handle || "", phone: S.instapay.phone || "", link: /^https:\/\//.test(S.instapay.link || "") ? S.instapay.link : "", name: S.instapay.name || "" },
-      user: u ? { name: u.name, phone: u.phone || "", email: u.email || "" } : null });
+      user: u ? { id: u.id, name: u.name, phone: u.phone || "", email: u.email || "" } : null });
   }
   if (!u) return json({ ok: false, error: "login" }, 401);
   const cfg = await getSettings(env);

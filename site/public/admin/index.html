@@ -25,14 +25,23 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 .langbar{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-bottom:14px;width:fit-content}.langbar button{font:600 14px var(--f);border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer}.langbar button.on{background:var(--navy2);color:#fff}
 .ok-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#C9CED8;margin-inline-end:6px}.ok-dot.on{background:var(--ok)}
 .aimini{font-size:13px;background:#F7F5FF;border:1px solid #DCD6FF;border-radius:10px;padding:8px;margin-top:6px}
+#mMenu{display:none}
+@media(max-width:860px){.side{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;overflow:visible;padding:8px 10px}.side>*:not(#mMenu){display:none!important}.side.open>*:not(#mMenu):not(img){display:flex!important}.side.open{max-height:calc(100vh - 10px);overflow:auto}
+  #mMenu{display:flex!important;grid-column:1/-1;justify-content:space-between;align-items:center;font:700 16px var(--f);color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:10px;padding:12px 14px;cursor:pointer;width:100%}
+  .side.open button,.side.open .sideLink{white-space:normal!important;width:auto!important;min-height:48px;font-size:14.5px;background:rgba(255,255,255,.05)}
+  .mainA .btn,.mainA button{min-height:40px}.mainA input,.mainA select,.mainA textarea{font-size:16px;max-width:100%}}
+@media(max-width:700px){table.t{display:block;background:none;overflow:visible}table.t thead,table.t tr:has(>th){display:none}table.t tbody{display:block}
+  table.t tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:6px 0}
+  table.t td{display:grid;grid-template-columns:34% 1fr;gap:8px;border:0;padding:6px 12px;word-break:break-word}table.t td::before{content:attr(data-label);font-size:12.5px;color:var(--muted);font-weight:600}
+  table.t td:not([data-label]),table.t td[data-label=""]{display:block}table.t td:not([data-label])::before,table.t td[data-label=""]::before{display:none}}
 </style>
 </head>
 <body>
 <div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" style="height:46px"><h3>لوحة التحكم</h3><form method="post" action="#" id="lf"><label class="f">إيميل الترينر <small class="muted">(سيبه فاضي لو إنت الأدمن)</small></label><input class="f de" type="email" id="em" autocomplete="username"><label class="f">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><div id="lts" style="margin-top:12px"></div><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
 <div id="ui" class="hide">
-  <aside class="side"><img src="/assets/logo-dark.svg">
-    <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات PDF</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
-    <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="shop">🛒 متجر كتب PDF <span class="cnt" id="cShop"></span></button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
+  <aside class="side"><button type="button" id="mMenu" aria-expanded="false">☰ <span>القائمة</span></button><img src="/assets/logo-dark.svg">
+    <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات المستويات للطلاب</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
+    <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="shop">🛒 طلبات متجر الكتب <span class="cnt" id="cShop"></span></button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
     <button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
@@ -672,6 +681,12 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   // never paint over the page you opened after it (that used to leave buttons without a click handler)
   { let q = Promise.resolve(), last = 0;
     for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
+  const labelTables = () => $$("#view table.t").forEach((t) => { const head = t.querySelector("tr"); if (!head || !head.querySelector("th")) return; const L = [...head.children].map((c) => c.innerText.trim());
+    t.querySelectorAll("tr").forEach((r) => { if (r === head) return; let i = 0; [...r.children].forEach((c) => { if (c.tagName === "TD" && !c.hasAttribute("data-label")) c.setAttribute("data-label", L[i] || ""); i += +c.colSpan || 1; }); }); });
+  let lbT = 0; new MutationObserver(() => { cancelAnimationFrame(lbT); lbT = requestAnimationFrame(labelTables); }).observe(V, { childList: true, subtree: true });
+  const side = $(".side"), mm = $("#mMenu");
+  mm.onclick = () => { const o = side.classList.toggle("open"); mm.setAttribute("aria-expanded", String(o)); };
+  side.addEventListener("click", (e) => { const b = e.target.closest("button[data-v], #pvGo, .sideLink"); if (!b) return; side.classList.remove("open"); mm.setAttribute("aria-expanded", "false"); if (b.dataset.v) { mm.querySelector("span").textContent = b.childNodes[0].textContent.trim(); scrollTo(0, 0); } });
   $$(".side button[data-v]").forEach((b) => b.onclick = () => { $$(".side button").forEach((x) => x.classList.toggle("on", x === b)); V.onclick = null; V.innerHTML = '<p class="muted">بيحمّل…</p>'; views[b.dataset.v]().catch((e) => { if (!/^(login|offline|refused|bad response)$/.test(e.message)) { notify("✗ الصفحة دي محمّلتش: " + e.message, false); window.DDERR && DDERR("admin view " + b.dataset.v + ": " + e.message, true); } }); });
   // open the student platform as a student subscribed to every level and all books (hidden preview account)
   $("#pvGo").onclick = async () => { const w = window.open("about:blank", "_blank");
