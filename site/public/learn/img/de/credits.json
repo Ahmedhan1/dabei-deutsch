@@ -1,0 +1,114 @@
+{
+ "berlin": {
+  "file": "Berlin, Brandenburger Tor -- 2008 -- 0153.jpg",
+  "author": "Dietmar Rabich",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Berlin,_Brandenburger_Tor_--_2008_--_0153.jpg"
+ },
+ "frankfurt": {
+  "file": "20230103 Skylines of Frankfurt am Main 01.jpg",
+  "author": "Flocci Nivis",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20230103_Skylines_of_Frankfurt_am_Main_01.jpg"
+ },
+ "hamburg": {
+  "file": "Hamburg, Speicherstadt, Wasserschloss -- 2016 -- 2890.jpg",
+  "author": "Dietmar Rabich",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hamburg,_Speicherstadt,_Wasserschloss_--_2016_--_2890.jpg"
+ },
+ "muenchen": {
+  "file": "November 2007, Marienplatz 2.jpg",
+  "author": "Syced",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:November_2007,_Marienplatz_2.jpg"
+ },
+ "airport": {
+  "file": "Flughafen Frankfurt, Terminal 1, Abflug.jpg",
+  "author": "Wikisaar",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flughafen_Frankfurt,_Terminal_1,_Abflug.jpg"
+ },
+ "train": {
+  "file": "Berlin 20260627 Hauptbahnhof ICE 542.jpg",
+  "author": "NutzerAusBerlin",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Berlin_20260627_Hauptbahnhof_ICE_542.jpg"
+ },
+ "tram": {
+  "file": "Straßenbahn Leipzig 11 1338 Hauptbahnhof 2002181100.jpg",
+  "author": "Clic",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Leipzig_11_1338_Hauptbahnhof_2002181100.jpg"
+ },
+ "rathaus": {
+  "file": "20150421 xl 3706-Bezirksamt von Mitte Rathausstandort Tiergarten Mathilde-Jacob-Platz 1 an der Turmstrasse 10551-Berlin.JPG",
+  "author": "Molgreen",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20150421_xl_3706-Bezirksamt_von_Mitte_Rathausstandort_Tiergarten_Mathilde-Jacob-Platz_1_an_der_Turmstrasse_10551-Berlin.JPG"
+ },
+ "lea": {
+  "file": "Berlin Landesamt für Einwanderung 01.jpg",
+  "author": "Nicbou",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Berlin_Landesamt_f%C3%BCr_Einwanderung_01.jpg"
+ },
+ "wohnung": {
+  "file": "D-5-64-000-2360 Tuchergartenstraße 3 Nürnberg 20241027 0264.jpg",
+  "author": "Tilman2007",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:D-5-64-000-2360_Tuchergartenstra%C3%9Fe_3_N%C3%BCrnberg_20241027_0264.jpg"
+ },
+ "markt": {
+  "file": "Münster, Domplatz, Wochenmarkt -- 2019 -- 2659.jpg",
+  "author": "Dietmar Rabich",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Domplatz,_Wochenmarkt_--_2019_--_2659.jpg"
+ },
+ "uni": {
+  "file": "GER Wuppertal Universität 021 2016 - Hörsaal 33.jpg",
+  "author": "Der-wuppertaler",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:GER_Wuppertal_Universit%C3%A4t_021_2016_-_H%C3%B6rsaal_33.jpg"
+ },
+ "klinik": {
+  "file": "Charite 2008 01.JPG",
+  "author": "Werneuchen",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Charite_2008_01.JPG"
+ },
+ "pflege": {
+  "file": "Nurse administering medicine using a spoon in a healthcare setting during the day.jpg",
+  "author": "Shixart1985",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nurse_administering_medicine_using_a_spoon_in_a_healthcare_setting_during_the_day.jpg"
+ },
+ "schule": {
+  "file": "Berufsschule am Hermelinweg in Hamburg-Farmsen (1).JPG",
+  "author": "Minderbinder",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Berufsschule_am_Hermelinweg_in_Hamburg-Farmsen_(1).JPG"
+ },
+ "reichstag": {
+  "file": "Berlin, Reichstag 2012 05.jpg",
+  "author": "Dk0704",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Berlin,_Reichstag_2012_05.jpg"
+ }
+}

@@ -1,1 +1,1 @@
-{ "version": 1, "include": ["/api/*", "/trial/book-data.js"], "exclude": [] }
+{"version": 1, "include": ["/api/*", "/trial/book-data.js", "/learn/*", "/app/videos.json", "/arcade/media/*"], "exclude": ["/learn/img/*", "/learn/voice.json"]}

@@ -41,19 +41,26 @@ window.DD = (() => {
   const cur = (c) => L(c.currency) || "EGP";
 
   function header(active) {
-    const links = [["/#features", "nav_features"], ["/#tour", "nav_tour"], ["/#levels", "nav_levels"], ["/#packages", "nav_packages"], ["/test/", "nav_test"], ["/contact", "nav_contact"]];
+    const links = [["/#features", "nav_features"], ["/#tour", "nav_tour"], ["/#levels", "nav_levels"], ["/#packages", "nav_packages"], ["/test/", "nav_test"], ["/shop/", "nav_shop"], ["/contact", "nav_contact"]];
     const names = { ar: "العربية", en: "English", de: "Deutsch" };
     return `<div class="flash hide" id="flash"></div><header class="top"><div class="wrap"><a class="logo" href="/" aria-label="dabei Deutsch"><img src="/assets/logo.svg" alt="dabei Deutsch" width="190" height="42"></a>
       <nav id="mainnav">${links.map(([h, k]) => `<a href="${h}"${active === h ? ' class="on"' : ""}>${t(k)}</a>`).join("")}</nav>
       <div class="end"><div class="langsw" id="langsw"><button type="button" aria-label="${lang.toUpperCase()} – Language">${icon("world")}<span>${lang.toUpperCase()}</span></button><ul>${I18N.langs.map((l) => `<li><a href="#" data-l="${l}"${l === lang ? ' class="on"' : ""}>${names[l]}</a></li>`).join("")}</ul></div>
       <a class="btn soft sm" href="/app/" aria-label="${t("nav_login")}">${icon("user-check")}<span class="hide-sm">${t("nav_login")}</span></a><a class="btn gold sm cta" href="/test/">${t("cta_trial")}</a><button class="burger" aria-label="Menu" onclick="document.getElementById('mainnav').classList.toggle('open')">${icon("menu-2")}</button></div></div></header>`;
   }
+  // social pages from the admin (links.facebook …); only https links to these sites are shown
+  function soc(c) {
+    const L0 = c.links || {}, ok = { facebook: /^https:\/\/(www\.|m\.)?(facebook|fb)\.com\//, instagram: /^https:\/\/(www\.)?instagram\.com\//, tiktok: /^https:\/\/(www\.)?tiktok\.com\/@/, youtube: /^https:\/\/(www\.)?youtube\.com\// };
+    const N = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
+    const a = Object.keys(ok).filter((k) => typeof L0[k] === "string" && ok[k].test(L0[k])).map((k) => `<a class="de" href="${esc(L0[k])}" target="_blank" rel="noopener me">${N[k]}</a>`);
+    return a.length ? `<p class="fh" style="margin-top:14px">${t("f_follow")}</p>` + a.join("") : "";
+  }
   function footer(c) {
     const ph = (list) => (list || []).map((p) => `<a class="de" href="${p.whatsapp ? wa(p.number, L(c.wa_ask)) : "tel:" + esc(p.number)}" target="_blank" rel="noopener">${esc(p.number)}</a>`).join("");
     return `<footer><div class="wrap"><div class="cols"><div><img src="/assets/logo-dark.svg" alt="dabei Deutsch"><p>${t("footer_tag")}</p></div>
-      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a></div>
+      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a></div>
       <div><p class="fh">${t("g_sales")}</p>${ph(c.phones?.sales)}<p class="fh" style="margin-top:14px">${t("g_trainer")}</p>${ph(c.phones?.trainer)}</div>
-      <div><p class="fh">${t("g_support")}</p>${ph(c.phones?.support)}<p class="fh" style="margin-top:14px">${t("f_help")}</p><a href="/contact">${t("nav_contact")}</a><a href="/privacy">Privacy · الخصوصية</a></div></div>
+      <div><p class="fh">${t("g_support")}</p>${ph(c.phones?.support)}<p class="fh" style="margin-top:14px">${t("f_help")}</p><a href="/contact">${t("nav_contact")}</a><a href="/privacy">${({ ar: "الخصوصية", en: "Privacy", de: "Datenschutz" })[(document.documentElement.lang || "ar").slice(0, 2)] || "Privacy"}</a>${soc(c)}</div></div>
       <div class="bottom"><span>© ${new Date().getFullYear()} dabei Deutsch · ${t("rights")}</span><span class="de">Ich bin dabei.</span></div></div></footer>
       <a class="fab" href="${wa(salesNumber(c), L(c.wa_ask))}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("brand-whatsapp")}</a>`;
   }
@@ -71,6 +78,15 @@ window.DD = (() => {
     if (I18N.forced && I18N.pref !== I18N.forced) {
       const N = { en: ["This page is in Arabic.", "Open the English site"], de: ["Diese Seite ist auf Arabisch.", "Zur deutschen Website"] }[I18N.pref];
       if (N) $("header.top").insertAdjacentHTML("afterend", `<div class="langnote" dir="ltr" lang="${I18N.pref}">${icon("world")} <span>${N[0]}</span> <a href="/">${N[1]} →</a></div>`);
+    }
+    // pages written in Arabic only (SEO guides): in English / German every link to them says so before the click (audit #53)
+    if (I18N.pref !== "ar") {
+      const AR_ONLY = /^\/(ausbildung-germany|courses\/(a1|a2|b1|b2)|german-family-reunion|german-for-nursing|german-for-work|german-online-egypt|goethe-telc|guide\/[a-z-]+|learn-german-from-zero)\/?$|^\/privacy\.html$/;
+      const tag = { en: "Arabic page", de: "Seite auf Arabisch" }[I18N.pref] || "العربية";
+      const mark = () => document.querySelectorAll("a[href]:not([data-arpg])").forEach((a) => { let u; try { u = new URL(a.getAttribute("href"), location.href); } catch { return; }
+        if (u.origin !== location.origin || !AR_ONLY.test(u.pathname)) return; a.dataset.arpg = "1"; a.hreflang = "ar"; a.title = tag;
+        a.insertAdjacentHTML("beforeend", ` <span class="arpg" lang="${I18N.pref}" style="font:600 11px/1.6 system-ui,sans-serif;background:#EEF2FF;color:#14213D;border-radius:999px;padding:1px 7px;white-space:nowrap">${tag}</span>`); });
+      mark(); new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
     }
     $("#langsw > button").onclick = () => $("#langsw").classList.toggle("open");
     $("#langsw ul").onclick = (e) => { const a = e.target.closest("a[data-l]"); if (a) { e.preventDefault(); I18N.set(a.dataset.l); } };

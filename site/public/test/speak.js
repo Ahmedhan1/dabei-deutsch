@@ -5,7 +5,7 @@
 //   DSpeak.stop()   DSpeak.split(text) -> sentences   DSpeak.has(text, who)
 window.DSpeak = (() => {
   const base = (document.currentScript && /^https?:/.test(document.currentScript.src) ? new URL("/voice/", document.currentScript.src).href : "/voice/");
-  const VO = { A: "f", B: "m", N: "m" };
+  const VO = { A: "f", B: "m", N: "m", C: "r", D: "k" };
   // sentence split — the same rules as tools/voice_build.py (keep both in step)
   const AB = /^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$/;
   const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
@@ -30,7 +30,7 @@ window.DSpeak = (() => {
   const sayTTS = (who, txt, rate, done) => {
     if (!tts) return done();
     const vs = voices(), fem = vs.find((v) => /female|anna|petra|katja|helena|hedda|google deutsch/i.test(v.name)) || vs[0], mal = vs.find((v) => v !== fem && /male|markus|yannick|stefan|conrad|killian/i.test(v.name)) || vs.find((v) => v !== fem) || fem;
-    const u = new SpeechSynthesisUtterance(txt); u.lang = "de-DE"; u.rate = rate; u.voice = who === "B" ? mal : who === "A" ? fem : mal || fem; u.pitch = who === "B" && mal === fem ? 0.8 : 1;
+    const u = new SpeechSynthesisUtterance(txt); u.lang = "de-DE"; u.rate = rate; u.voice = who === "B" || who === "D" ? mal : who === "A" || who === "C" ? fem : mal || fem; u.pitch = (who === "B" || who === "D") && mal === fem ? 0.8 : who === "C" || who === "D" ? 0.92 : 1;
     u.onend = u.onerror = () => done(); speechSynthesis.speak(u);
   };
   const au = new Audio(); au.preload = "auto"; let run = 0;

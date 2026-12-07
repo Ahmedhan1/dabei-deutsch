@@ -124,6 +124,11 @@ def patch(js: str) -> str:
         js = js.replace("updateDue(); route();", "window.__eg = { B, CH, get S() { return S; }, save, route, nav }; updateDue(); route();")
     # every book of every level said "der A1-Playlist"
     js = js.replace("der A1-Playlist", "der ${String(B.book.code).slice(0, 2)}-Playlist")
+    # natural recorded voices instead of the browser voice (book_voice.py + reader.js DabeiSay); the platform voice when a text has no recording
+    js = js.replace('const canTTS = "speechSynthesis" in window;', 'const canTTS = true;')
+    js = js.replace("function speak(t) {\n    if (!canTTS) return; speechSynthesis.cancel();",
+                    "function speak(t) {\n    if (window.DabeiSay && window.DabeiSay(t)) return; if (window.DSpeak) return DSpeak.speak([[\"N\", t.replace(/\\(.*?\\)/g, \"\")]], 0.9); if (!(\"speechSynthesis\" in window)) return; speechSynthesis.cancel();")
+    js = js.replace('aria-label="Aussprache (Computerstimme)"', 'aria-label="Aussprache anhören"')
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
 
 

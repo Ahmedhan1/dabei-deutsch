@@ -7,7 +7,7 @@
 <meta name="description" content="سجّل دخول أو اعمل حسابك في منصة dabei Deutsch لتعلم الألماني.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0B1222"><link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://dabeideutsch.com/account/">
 <link rel="alternate" hreflang="ar" href="https://dabeideutsch.com/account/"><link rel="alternate" hreflang="en" href="https://dabeideutsch.com/account/?lang=en"><link rel="alternate" hreflang="de" href="https://dabeideutsch.com/account/?lang=de"><link rel="alternate" hreflang="x-default" href="https://dabeideutsch.com/account/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="dabei Deutsch"><meta property="og:url" content="https://dabeideutsch.com/account/"><meta property="og:title" content="دخول الطلاب – dabei Deutsch"><meta property="og:description" content="سجّل دخول أو اعمل حسابك في منصة dabei Deutsch لتعلم الألماني.">
@@ -31,7 +31,7 @@
 </head>
 <body>
 <div class="auth">
-  <div class="side"><img src="/assets/logo-dark.svg" alt="" style="height:44px;margin-bottom:26px"><h2 id="sTitle"></h2><ul style="list-style:none;padding:0;margin:0" id="sList"></ul></div>
+  <div class="side"><img src="/assets/logo-dark.svg" alt="" style="height:44px;margin-bottom:26px"><h1 id="sTitle" style="font-size:clamp(28px,3.4vw,42px)">منصة dabei Deutsch لتعلم الألماني</h1><ul style="list-style:none;padding:0;margin:0" id="sList"></ul></div>
   <div class="form"><div class="card">
     <div class="sw"><button id="tL" class="on"></button><button id="tR"></button></div>
     <div id="gbox" class="hide"><div id="gbtn" style="display:flex;justify-content:center"></div><div class="or" id="orT"></div></div>
@@ -50,7 +50,7 @@
     de: { st: "Lernbereich", list: ["Lektionen und Bücher an einem Ort", "Hausaufgaben mit Sofortkorrektur und Trainer", "Wöchentliche Sprechstunde buchen", "Prüfungen bestehen, Zertifikat erhalten", "Punkte, Wettbewerbe und Monatspreise"], tL: "Einloggen", tR: "Konto erstellen", login: "Handynummer oder E-Mail", pw: "Passwort", bL: "Einloggen", forgot: "Zurücksetzen per E-Mail ist gerade nicht verfügbar. Schreib dem Support per WhatsApp – wir setzen ein neues Passwort.", fgLink: "Passwort vergessen?", fgT: "Passwort zurücksetzen", fgP: "Gib die E-Mail oder Handynummer deines Kontos ein. Wir schicken dir einen Link, um ein neues Passwort zu wählen.", fgL: "E-Mail oder Handynummer", fgB: "Link senden", fgBack: "Zurück zum Login", fgOk: "Falls es dazu ein Konto mit E-Mail gibt, ist ein Link unterwegs. Schau auch im Spam-Ordner. Der Link gilt eine Stunde.", vFail: "Dieser Bestätigungslink ist abgelaufen oder wurde schon benutzt. Logge dich ein und fordere einen neuen an.", name: "Vollständiger Name (steht auf dem Zertifikat)", phone: "Handy (WhatsApp)", mail: "E-Mail (optional)", rpw: "Passwort (mind. 8 Zeichen)", bR: "Konto erstellen", or: "oder", first: "Vorname", last: "Nachname", country: "Land", city: "Stadt", bd: "Geburtsdatum", bp: "Geburtsort" } }[lang];
   const c = await DD.mount();
   const me = await fetch("/api/me").then((r) => r.json()).catch(() => ({}));
-  const nxt = new URLSearchParams(location.search).get("next"), dest = nxt && /^\/[\w\/-]*$/.test(nxt) ? nxt : "/app/", isTrial = new URLSearchParams(location.search).has("trial");
+  const nxt = new URLSearchParams(location.search).get("next"), dest = nxt && /^\/(?!\/)[\w\/-]*$/.test(nxt) ? nxt : "/app/", isTrial = new URLSearchParams(location.search).has("trial");
   if (me.ok) return location.replace(dest);
   $("#sTitle").textContent = X.st; $("#sList").innerHTML = X.list.map((x) => `<li>${icon("check")}<span>${x}</span></li>`).join("");
   [["tL", "tL"], ["tR", "tR"], ["lLogin", "login"], ["lPw", "pw"], ["bL", "bL"], ["forgot", "forgot"], ["rFirst", "first"], ["rLast", "last"], ["rCountry", "country"], ["rCity", "city"], ["rBd", "bd"], ["rBp", "bp"], ["rPhone", "phone"], ["rMail", "mail"], ["rPw", "rpw"], ["bR", "bR"], ["orT", "or"]].forEach(([id, k]) => ($("#" + id).textContent = X[k]));
@@ -68,7 +68,7 @@
   if (new URLSearchParams(location.search).get("verify") === "failed") { $("#m").className = "msg err"; $("#m").textContent = X.vFail; }
   const tab = (r) => { $("#fF").classList.add("hide"); $("#tL").classList.toggle("on", !r); $("#tR").classList.toggle("on", r); $("#fL").classList.toggle("hide", r); $("#fR").classList.toggle("hide", !r); $("#m").textContent = ""; };
   $("#tL").onclick = () => tab(false); $("#tR").onclick = () => tab(true); if (location.hash === "#register" || isTrial) tab(true);
-  if (isTrial) { const TB = { ar: "🎁 اعمل حساب مجاني في دقيقة (أو ادخل بحسابك / بجوجل) ويتفتحلك فصل A1.2 كامل مجانًا لمدة 24 ساعة: فيديوهات وتفريغ، شادوينج، وواجب بيتصحح فورًا.", en: "🎁 Create a free account in a minute (or log in / use Google) and the full A1.2 chapter unlocks for 24 hours: videos with transcript, shadowing and homework with instant feedback.", de: "🎁 Erstelle in einer Minute ein Gratis-Konto (oder logge dich ein / mit Google) – dann ist Kapitel A1.2 24 Stunden komplett frei: Videos mit Transkript, Shadowing und Hausaufgabe mit Sofortkorrektur." };
+  if (isTrial) { const TB = { ar: "اعمل حساب مجاني في دقيقة (أو ادخل بحسابك / بجوجل) وجرّب أول وحدة A1.1 ببلاش: دروس وتمارين، وكتاب A1.1 التفاعلي.", en: "Create a free account in a minute (or log in / use Google) and try the first unit (A1.1) for free: lessons, exercises and the interactive A1.1 book.", de: "Erstelle in einer Minute ein Gratis-Konto (oder logge dich ein / mit Google) – und teste die erste Einheit (A1.1) gratis: Lektionen, Übungen und das interaktive Buch A1.1." };
     $("#fL").insertAdjacentHTML("beforebegin", `<div style="margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#FFF4CC;color:#5A4300;font-weight:600;line-height:1.6">${esc(TB[lang] || TB.ar)}</div>`); }
   const ts = await DD.turnstile($("#ts"));
   const done = (r) => { if (r.ok) location.replace(dest); else { $("#m").className = "msg err"; $("#m").textContent = r.error || "…"; } };

@@ -37,12 +37,12 @@ const DEFAULT_SETTINGS = {
   flash: { active: true, label: tri("عرض الافتتاح", "Launch offer", "Eröffnungsangebot"), ends_at: "", note: tri("الأسعار دي لأول 100 مشترك", "These prices are for the first 100 students", "Diese Preise gelten für die ersten 100 Teilnehmenden") },
   hero: { title: tri("اتعلّم ألماني بجد… وكمّل لحد ما توصل", "Learn German for real… and keep going until you make it", "Deutsch lernen – richtig. Und dranbleiben, bis du es schaffst"),
     sub: tri("دروس مبنية على فيديوهات حقيقية من ألمانيا، ترينرز بيتابعوك 24 ساعة، واجبات بتصحيح فوري، سيشن كلام كل أسبوع، محاكاة مقابلات، وامتحانات بنظام جوته وtelc وشهادة.", "Lessons built on real videos from Germany, trainers who follow you 24/7, homework with instant feedback, weekly speaking sessions, interview simulations, Goethe/telc-style exams and a certificate.", "Lektionen mit echten Videos aus Deutschland, Trainer, die dich rund um die Uhr begleiten, Hausaufgaben mit Sofortkorrektur, wöchentliche Sprechstunden, Interview-Simulationen, Prüfungen im Goethe-/telc-Format und Zertifikat.") },
-  stats: [{ n: "217", t: tri("درس فيديو تفاعلي", "interactive video lessons", "interaktive Video-Lektionen") }, { n: "23", t: tri("كتاب من A1 لـ B2", "books from A1 to B2", "Bücher von A1 bis B2") }, { n: "12", t: tri("سيشن كلام في الكورس", "speaking sessions per course", "Sprechstunden pro Kurs") }, { n: "24/7", t: tri("ترينرز للمشتركين", "trainers for subscribers", "Trainer für Abonnenten") }],
+  stats: [{ n: "217", t: tri("درس فيديو تفاعلي", "interactive video lessons", "interaktive Video-Lektionen") }, { n: "23", t: tri("كتاب من A1 لـ B2", "books from A1 to B2", "Bücher von A1 bis B2") }, { n: "12", t: tri("سيشن كلام في باقة الـ3 شهور", "speaking sessions in a 3-month package", "Sprechstunden im 3-Monats-Paket") }, { n: "24/7", t: tri("ترينرز للمشتركين", "trainers for subscribers", "Trainer für Abonnenten") }],
   faqs: [
-    { q: tri("أبدأ منين لو مش عارف مستوايا؟", "Where do I start if I don't know my level?", "Wo fange ich an, wenn ich mein Niveau nicht kenne?"), a: tri("اعمل اختبار تحديد المستوى المجاني. هيطلعلك مستواك في كل مهارة، ومنين تبدأ، والباقة المناسبة، وكمان فصل مجاني تجربه 24 ساعة.", "Take the free placement test. You get your level per skill, where to start, the right package – and a free chapter for 24 hours.", "Mach den kostenlosen Einstufungstest. Du bekommst dein Niveau pro Fertigkeit, deinen Startpunkt, das passende Paket – und ein Gratis-Kapitel für 24 Stunden.") },
+    { q: tri("أبدأ منين لو مش عارف مستوايا؟", "Where do I start if I don't know my level?", "Wo fange ich an, wenn ich mein Niveau nicht kenne?"), a: tri("اعمل اختبار تحديد المستوى المجاني. هيطلعلك مستواك في كل مهارة، ومنين تبدأ، والباقة المناسبة، وكمان تقدر تجرّب أول وحدة A1.1 ببلاش.", "Take the free placement test. You get your level per skill, where to start, the right package – and you can try the first unit (A1.1) for free.", "Mach den kostenlosen Einstufungstest. Du bekommst dein Niveau pro Fertigkeit, deinen Startpunkt, das passende Paket – und du kannst die erste Einheit (A1.1) gratis testen.") },
     { q: tri("الشهادة معتمدة؟", "Is the certificate official?", "Ist das Zertifikat offiziell?"), a: tri("الشهادة صادرة من dabei Deutsch برقم تحقق أونلاين، وبتثبت إنك خلصت المستوى ونجحت في امتحانه. الامتحانات الرسمية (جوته / telc / ÖSD) بتتعمل في مراكزها، وإحنا بنجهزك ليها بنفس الشكل.", "It is issued by dabei Deutsch with an online verification ID and proves you completed and passed the level. Official exams (Goethe / telc / ÖSD) are taken at their centres – we prepare you in exactly that format.", "Es wird von dabei Deutsch mit Online-Prüfnummer ausgestellt und bestätigt Abschluss und bestandene Prüfung. Offizielle Prüfungen (Goethe / telc / ÖSD) legst du in deren Zentren ab – wir bereiten dich im gleichen Format vor.") },
     { q: tri("مين بيصحح الواجبات؟", "Who corrects my homework?", "Wer korrigiert meine Hausaufgaben?"), a: tri("الواجب بيتصحح فورًا مع شرح كل غلطة، والترينر بتاعك بيراجع ويتابع معاك.", "Homework is corrected instantly with every mistake explained, and your trainer reviews it and follows up.", "Hausaufgaben werden sofort korrigiert, jeder Fehler wird erklärt, und dein Trainer prüft nach und begleitet dich.") },
-    { q: tri("الدفع إزاي؟", "How do I pay?", "Wie bezahle ich?"), a: tri("اختار الباقة أو صمّم باقتك، ودوس اشترك. هيفتح معاك واتساب على فريق المبيعات، ونكمل معاك طرق الدفع المتاحة.", "Pick or build a package and press subscribe – WhatsApp opens with our sales team and we arrange payment.", "Paket wählen oder selbst zusammenstellen, auf Buchen tippen – WhatsApp öffnet sich und wir klären die Zahlung.") },
+    { q: tri("الدفع إزاي؟", "How do I pay?", "Wie bezahle ich?"), a: tri("اختار الباقة من حسابك ودوس «اشترك»، وحوّل المبلغ بـ InstaPay وارفع صورة الإيصال. فريقنا بيراجع التحويل وبيفعّل اشتراكك، وتقدر تتابع حالة الطلب من حسابك. لو عندك سؤال كلّمنا على واتساب.", "Choose a package in your account and press subscribe, pay by InstaPay and upload the receipt. Our team checks the transfer and activates your subscription – you can follow the status in your account. Questions? Message us on WhatsApp.", "Paket in deinem Konto wählen, auf Buchen tippen, per InstaPay bezahlen und den Beleg hochladen. Unser Team prüft die Überweisung und schaltet dein Abo frei – den Status siehst du in deinem Konto. Fragen? Schreib uns auf WhatsApp.") },
     { q: tri("فيه C1؟", "Is there C1?", "Gibt es C1?"), a: tri("حاليًا من A1 لـ B2، وC1 جاي قريب. ابعتلنا على واتساب ونبلغك أول ما ينزل.", "Currently A1 to B2; C1 is coming soon – message us and we'll notify you.", "Aktuell A1 bis B2; C1 kommt bald – schreib uns und wir melden uns.") },
   ],
   testimonials: [],
@@ -52,7 +52,7 @@ const DEFAULT_SETTINGS = {
     levels: { A1: 999, A2: 1199, B1: 1599, B2: 1799 },
     addons: [
       { id: "trainer", per_level: true, price: 1200, name: tri("ترينر خاص يتابعك ويصحح", "Personal trainer & corrections", "Persönlicher Trainer & Korrekturen") },
-      { id: "speaking", per_level: true, price: 900, name: tri("12 سيشن كلام أسبوعية", "12 weekly speaking sessions", "12 wöchentliche Sprechstunden") },
+      { id: "speaking", per_level: true, price: 900, name: tri("12 سيشن كلام على 3 شهور (سيشن كل أسبوع)", "12 speaking sessions over 3 months (one a week)", "12 Sprechstunden in 3 Monaten (eine pro Woche)") },
       { id: "exam", per_level: false, price: 1200, name: tri("تحضير امتحان جوته / telc", "Goethe / telc exam preparation", "Prüfungsvorbereitung Goethe / telc") },
       { id: "career", per_level: false, price: 900, name: tri("CV ومقابلات شغل بالألماني", "German CV & job interviews", "Lebenslauf & Vorstellungsgespräch") },
       { id: "travel", per_level: false, price: 700, name: tri("مساعدة السفر والأوراق", "Moving & paperwork support", "Hilfe bei Umzug & Unterlagen") },
@@ -63,16 +63,18 @@ const DEFAULT_SETTINGS = {
   signature: { img: "", name: "", title: "" },
   links: { books: "https://books.dabeideutsch.com/" },
   alerts: { email: "" },
-  trial: { hours: 24, book: "A1.2" },
+  trial: { hours: 24, book: "A1.1" },
+  // paid access ends with the subscription (enrolment end date) plus a few grace days; the team can switch this off
+  access: { enforce_end: true, grace_days: 7 },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
-const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts"];
+const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade"];
 
 const P = (id, category, name, tagline, price_old, price_new, duration, features, extra = {}) => ({ id, category, name, tagline, price_old, price_new, duration, features, highlight: 0, coming_soon: 0, badge: "", ...extra });
 const DEFAULT_PACKAGES = [
   P("a1", "level", "A1 · Start", tri("من الصفر لأول جملة", "From zero to your first conversations", "Von null zu den ersten Gesprächen"), 1500, 999, tri("شهرين", "2 months", "2 Monate"),
     tri(["5 كتب A1 تفاعلية (فيديو + تفريغ + تمارين)", "فلاش كاردز واستوديو شادوينج", "واجباتك بتتصحح فورًا", "امتحان A1 بنظام Start Deutsch 1", "شهادة إتمام برقم تحقق"], ["5 interactive A1 books (video, transcript, exercises)", "Flashcards & shadowing studio", "Homework corrected instantly", "A1 exam in Start Deutsch 1 format", "Completion certificate with verification ID"], ["5 interaktive A1-Bücher (Video, Transkript, Übungen)", "Karteikarten & Shadowing-Studio", "Hausaufgaben sofort korrigiert", "A1-Prüfung im Format Start Deutsch 1", "Zertifikat mit Prüfnummer"])),
-  P("a2", "level", "A2 · Alltag", tri("تتعامل في الحياة اليومية", "Handle everyday life", "Den Alltag meistern"), 1800, 1199, tri("شهرين ونص", "10 weeks", "10 Wochen"),
+  P("a2", "level", "A2 · Alltag", tri("تتعامل في الحياة اليومية", "Handle everyday life", "Den Alltag meistern"), 1800, 1199, tri("3 شهور", "3 months", "3 Monate"),
     tri(["6 كتب A2 تفاعلية", "فلاش كاردز واستوديو شادوينج", "واجبات بتصحيح فوري", "امتحان A2 بنظام جوته", "شهادة إتمام برقم تحقق"], ["6 interactive A2 books", "Flashcards & shadowing studio", "Homework with instant feedback", "A2 exam in Goethe format", "Completion certificate"], ["6 interaktive A2-Bücher", "Karteikarten & Shadowing-Studio", "Hausaufgaben mit Sofortkorrektur", "A2-Prüfung im Goethe-Format", "Zertifikat"])),
   P("b1", "level", "B1 · Selbstständig", tri("المستوى المطلوب للسفر والشغل", "The level for visas and jobs", "Das Niveau für Visum und Job"), 2400, 1599, tri("3 شهور", "3 months", "3 Monate"),
     tri(["7 كتب B1 تفاعلية", "شادوينج وفلاش كاردز", "تصحيح فوري للكتابة والكلام + مراجعة الترينر", "امتحان B1 بنظام جوته وtelc", "شهادة إتمام برقم تحقق"], ["7 interactive B1 books", "Shadowing & flashcards", "Instant feedback on writing and speaking + trainer review", "B1 exam in Goethe/telc format", "Completion certificate"], ["7 interaktive B1-Bücher", "Shadowing & Karteikarten", "Sofortkorrektur für Schreiben und Sprechen + Trainer", "B1-Prüfung im Goethe-/telc-Format", "Zertifikat"]), { badge: tri("الأكثر طلبًا للسفر", "Top for moving abroad", "Beliebt fürs Ausland") }),
@@ -114,10 +116,21 @@ async function getSettings(env) {
   if (/llama-3\.3|^gemini-2\.5-flash$/.test(String(s.ai.groq_model) + "|" + String(s.ai.gemini_model))) { s.ai.groq_model = DEFAULT_SETTINGS.ai.groq_model; s.ai.gemini_model = DEFAULT_SETTINGS.ai.gemini_model; }
   return s;
 }
+// what each package gives (the entitlement behind the price): levels (or a list the student picks one level from),
+// months of access, speaking sessions, a personal trainer. «manual» = the team sets the levels when approving (club, 1:1).
+const PKG_ENT = {
+  a1: { levels: ["A1"], months: 2, sessions: 0 }, a2: { levels: ["A2"], months: 3, sessions: 0 }, b1: { levels: ["B1"], months: 3, sessions: 0 }, b2: { levels: ["B2"], months: 3, sessions: 0 },
+  pro: { pick: ["A1", "A2", "B1", "B2"], months: 3, sessions: 12, trainer: 1 }, ziel: { levels: ["A1", "A2", "B1"], months: 9, sessions: 36, trainer: 1 },
+  komplett: { levels: ["A1", "A2", "B1", "B2"], months: 12, sessions: 48, trainer: 1 }, exam: { pick: ["B1", "B2"], months: 2, sessions: 4, trainer: 1 },
+  club: { manual: 1, months: 1, sessions: 4 }, private: { manual: 1, months: 3, sessions: 10, trainer: 1 },
+};
+const pkgEnt = (pk) => { const d = PKG_ENT[pk.id] || { manual: 1, months: 3, sessions: 0 }, o = pk.ent || {};
+  const lv = (a) => (Array.isArray(a) ? a.filter((l) => LEVELS.includes(l)) : null);
+  return { levels: lv(o.levels) || d.levels || [], pick: lv(o.pick) || d.pick || null, months: Math.max(1, int(o.months, d.months || 3)), sessions: Math.max(0, int(o.sessions, d.sessions || 0)), trainer: o.trainer != null ? !!o.trainer : !!d.trainer, manual: o.manual != null ? !!o.manual : !!d.manual }; };
 async function getPackages(env, all = false) {
   const r = (await env.DB.prepare(`SELECT * FROM packages2 ${all ? "" : "WHERE active = 1"} ORDER BY sort`).all()).results || [];
-  if (!r.length) return DEFAULT_PACKAGES.map((p) => ({ ...p, active: 1 }));
-  return r.map((x) => ({ ...JSON.parse(x.data), id: x.id, active: x.active }));
+  if (!r.length) return DEFAULT_PACKAGES.map((p) => ({ ...p, active: 1, ent: pkgEnt(p) }));
+  return r.map((x) => { const d = { ...JSON.parse(x.data), id: x.id, active: x.active }; return { ...d, ent: pkgEnt(d) }; });
 }
 
 // ---------- helpers ----------
@@ -140,12 +153,27 @@ async function learnTable(DB) {
   await DB.prepare("CREATE TABLE IF NOT EXISTS learn_progress (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, summary TEXT, updated INTEGER NOT NULL)").run();
   learnReady = true;
 }
+let adminReady = false;
+async function adminTables(DB) {
+  if (adminReady) return;
+  await DB.prepare("CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, actor TEXT, action TEXT NOT NULL, target TEXT, detail TEXT)").run();
+  try { await DB.prepare("ALTER TABLE users ADD COLUMN is_test INTEGER DEFAULT 0").run(); } catch {}
+  adminReady = true;
+}
+async function audit(env, staff, action, target, detail) {
+  await adminTables(env.DB);
+  await env.DB.prepare("INSERT INTO audit (created, actor, action, target, detail) VALUES (?1,?2,?3,?4,?5)").bind(now(), staff ? (staff.role === "admin" ? "admin" : staff.role + ":" + staff.uid) : "system", action, String(target || ""), JSON.stringify(detail || {}).slice(0, 4000)).run();
+}
+const maskMail = (e) => String(e || "").replace(/^(.).*?(@.*)$/, "$1***$2");
+const maskPhone = (p) => String(p || "").replace(/^(.*)(\d{3})$/, (m, a, b) => "*".repeat(Math.max(0, a.length)) + b);
+// looks like a test account (shown as a hint in the admin; only the admin's own mark counts for deleting)
+const looksTest = (u) => /@(example\.(com|org|net)|test\.|mailinator)/i.test(u.email || "") || /\b(test|qa|demo|تجرب|تست)\b/i.test([u.name, u.first_name, u.last_name, u.note].join(" "));
 function learnSummary(d) {
   const n = (o) => Object.keys((o && typeof o === "object") ? o : {}).length;
   const tests = Object.values(d.test || {}).filter((v) => typeof v === "number");
   const days = Object.keys(d.days || {}).sort();
   let streak = 0; for (let t = Date.now(); (d.days || {})[new Date(t).toISOString().slice(0, 10)] || (streak === 0 && (d.days || {})[new Date(t - 864e5).toISOString().slice(0, 10)]); t -= 864e5) { if ((d.days || {})[new Date(t).toISOString().slice(0, 10)]) streak++; else if (streak) break; if (streak > 400) break; }
-  return { read: n(d.read), tests: tests.length, avg: tests.length ? Math.round(tests.reduce((a, b) => a + b, 0) / tests.length) : null, write: n(d.write), fun: n(d.fun), words: n(d.words), dict: n(d.dict), speak: n(d.speak), hear: n(d.hear), streak, last: days[days.length - 1] || null };
+  return { read: n(d.read), tests: tests.length, avg: tests.length ? Math.round(tests.reduce((a, b) => a + b, 0) / tests.length) : null, write: n(d.write), fun: n(d.fun), words: n(d.words), dict: n(d.dict), speak: n(d.speak), hear: n(d.hear), beruf: n(d.beruf), gram: n(d.gram), voc: n(d.voc), streak, last: days[days.length - 1] || null };
 }
 async function body(req, max = 200000) { const t = await req.text(); if (t.length > max) throw new Error("too large"); return JSON.parse(t || "{}"); }
 const M = {
@@ -162,6 +190,18 @@ async function trialPass(env, req) {
   const [exp, id, s] = c.split(".");
   if (!exp || !s || !safeEq(await hmac(env.SECRET, `trial:${exp}:${id}`), s)) return null;
   return +exp > Date.now() ? { exp: +exp, id: +id } : null;
+}
+// Start (or continue) the free trial of an account: the A1.1 sample in the app plus a key for book A1.1 only.
+// Paid students and the preview account keep what they have. { ent, cookie?, used? }
+async function startTrial(env, req, u) {
+  if (u.role === "preview") return { ent: await entitlements(env, req, u) };
+  const E0 = await entitlements(env, req, u); if (E0.paid) return { ent: E0 };
+  const t = await accountTrial(env, req, u);
+  if (!(t.exp > Date.now())) return { ent: E0, used: true };
+  if (!u.lic_key && env.LIC) {   // a trial key that opens book A1.1 only; never replaces a key the student already has
+    const key = await grantTrialBook(env, u, t.exp); if (key) await env.DB.prepare("UPDATE users SET lic_key = ?2 WHERE id = ?1 AND lic_key IS NULL").bind(u.id, key).run();
+  }
+  return { ent: await entitlements(env, req, u), cookie: await trialCookie(env, t.exp, t.id) };
 }
 // A logged-in account gets the free chapter once (24 h from the first open), on any device.
 async function accountTrial(env, req, u) {
@@ -371,8 +411,13 @@ const PERMS = {
   questions: "أسئلة الزوار",
   slots: "مواعيد مكالمة التعارف والحجوزات",
   packages: "الباقات والأسعار",
+  shop: "متجر كتب الـ PDF: مراجعة الطلبات والإيصالات وتفعيلها",
   overview: "نظرة عامة والإحصائيات",
+  export: "تصدير بيانات الطلاب (Excel)",
+  staff_only: "مساعد إدارة، مش ترينر: مش بيظهر في اختيار الترينر للطلاب",
 };
+// ready-made roles for team members (the admin can still tick single permissions)
+const ROLE_PRESETS = { payments: ["shop", "overview"], support: ["all_students", "questions", "slots", "staff_only"], homework: ["all_students", "assign"], content: ["files", "assign", "packages", "staff_only"], progress: ["all_students", "overview", "export", "staff_only"] };
 const DEFAULT_PERMS = ["placements"];
 async function trainerPerms(env) { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'trainer_perms'").first(); try { return r ? JSON.parse(r.value) : {}; } catch { return {}; } }
 async function adminSession(env, req) {
@@ -394,21 +439,16 @@ async function api(req, env, ctx, p) {
   const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method;
 
   if (p === "/trial/book-data.js") {
-    const js = (b, x = {}) => new Response(b, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", ...x } });
-    let t = await trialPass(env, req), extra = {};
-    if (!t) {
-      const u = await userSession(env, req);
-      if (!u) return js(`location.replace("/account/?trial=1&next="+encodeURIComponent(location.pathname));`);
-      t = await accountTrial(env, req, u);
-      if (!(t.exp > Date.now())) return js(`location.replace("/app/#home");`);
-      extra = { "Set-Cookie": await trialCookie(env, t.exp, t.id) };
-    }
-    const o = await env.UPLOADS.get("private/trial-book-data.js");
-    // the chapter file is missing in R2 (see the readiness checklist): back to the dashboard instead of a broken page
-    if (!o) return js(`window.BOOK_MISSING=1;location.replace("/app/#home");`, { ...H, ...extra });
-    return js(await o.text() + `\nwindow.TRIAL_UNTIL=${t.exp};\n`, { ...H, ...extra });
+    const js = (b, x = {}) => new Response(b, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", ...x } });
+    // The free trial is the A1.1 sample only (app + book A1.1). This old address of the A1.2 free chapter now signs in or
+    // registers, starts that trial and opens it in the app; the A1.2 chapter is no longer handed out for free.
+    const u = await userSession(env, req);
+    if (!u) return js(`location.replace("/account/?trial=1&next="+encodeURIComponent("/trial/"));`);
+    const r = await startTrial(env, req, u);
+    return js(`location.replace(${JSON.stringify(r.used ? "/app/#home" : "/app/#learn")});`, r.cookie ? { "Set-Cookie": r.cookie } : {});
   }
 
+  if (p.startsWith("/api/shop/")) return shopApi(req, env, p);
   if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, env, p, ctx);
 
   // errors seen in visitors' browsers (site.js reports them); kept: the last 100
@@ -557,10 +597,15 @@ async function api(req, env, ctx, p) {
     const staff = await adminSession(env, req);
     if (!staff) return json({ ok: false, error: "login" }, 401);
     const DB = env.DB;
+    if (p.startsWith("/api/admin/shop/")) return staff.can("shop") ? adminShop(req, env, p, staff) : json({ ok: false, error: "متجر الـ PDF محتاج صلاحية من الأدمن." }, 403);
     const extra = await staffApi(req, env, p, staff); if (extra) return extra;
     const ROUTE_PERM = { overview: "overview", capacity: "overview", "client-errors": "overview", questions: "questions", slots: "slots", leads: "slots", packages: "packages" };
     if (staff.role !== "admin" && p !== "/api/admin/logout" && !staff.can(ROUTE_PERM[p.slice(11)] || "-")) return json({ ok: false, error: "مش مسموحلك بالصفحة دي. اطلب الصلاحية من الأدمن." }, 403);
-    if (p === "/api/admin/logout") return json({ ok: true }, 200, { "Set-Cookie": "dda=; Path=/; Max-Age=0" });
+    if (p === "/api/admin/logout") {   // also ends the preview («view as student») in this browser (audit #23)
+      const r = json({ ok: true }, 200, { "Set-Cookie": "dda=; Path=/; Max-Age=0" }), su = await userSession(env, req).catch(() => null);
+      if (su && su.role === "preview") r.headers.append("Set-Cookie", "dds=; Path=/; Max-Age=0");
+      return r;
+    }
     if (p === "/api/admin/password" && Mth === "POST") {
       const b = await body(req, 2000), pw = String(b.password || "");
       if (pw.length < 10) return json({ ok: false, error: "الباسورد لازم 10 حروف على الأقل." }, 400);
@@ -577,6 +622,7 @@ async function api(req, env, ctx, p) {
         leads_7d: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", week)).n, leads_new: (await q("SELECT COUNT(*) n FROM leads WHERE status = 'new'")).n,
         won: (await q("SELECT COUNT(DISTINCT e.user_id) n FROM enrollments e JOIN users u ON u.id = e.user_id WHERE e.status = 'active' AND u.role = 'student'")).n, trials_active: (await q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now())).n,
         questions_new: (await q("SELECT COUNT(*) n FROM questions WHERE status = 'new'")).n,
+        shop_review: await shopTables(DB).then(() => q("SELECT COUNT(*) n FROM shop_orders WHERE status = 'review'")).then((r) => r.n).catch(() => 0),
         bookings_next: (await q("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE s.starts_at > ?1 AND b.status = 'booked'", now())).n,
         ai_today: ((await q("SELECT n FROM hits WHERE k = ?1", "ai:" + today)) || { n: 0 }).n,
         ready: await readiness(env),
@@ -809,7 +855,7 @@ async function userSession(env, req) {
   const [exp, uid, s] = c.split(".");
   if (!exp || !s || !safeEq(await hmac(env.SECRET, `user:${exp}:${uid}`), s) || +exp < Date.now()) return null;
   const u = await env.DB.prepare("SELECT * FROM users WHERE id = ?1").bind(+uid).first();
-  if (!u || u.status === "blocked" || u.role === "trainer" || u.role === "admin") return null;
+  if (!u || u.status === "blocked" || u.status === "archived" || u.role === "trainer" || u.role === "admin") return null;
   // a session started before the last password change is no longer valid (issued = exp - 180 days)
   if (u.pw_changed && +exp - 180 * 864e5 < Date.parse(u.pw_changed) - 2000) return null;
   return u;
@@ -819,7 +865,7 @@ async function userCookie(env, uid) {
   return `dds=${exp}.${uid}.${await hmac(env.SECRET, `user:${exp}:${uid}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${180 * 86400}`;
 }
 const PROFILE = ["first_name", "last_name", "birth_date", "birth_place", "country", "city"];
-const pub = (u) => ({ id: u.id, name: u.name, email: u.email, email_verified: !!u.email_verified, phone: u.phone, status: u.status, role: u.role, lang: u.lang, lic_key: u.status === "active" ? u.lic_key : null, ...Object.fromEntries(PROFILE.map((k) => [k, u[k] || ""])), complete: u.role === "preview" || !!(u.phone && u.first_name && u.last_name && u.birth_date && u.country) });
+const pub = (u) => ({ id: u.id, name: u.name, email: u.email, email_verified: !!u.email_verified, phone: u.phone, status: u.status, role: u.role, lang: u.lang, lic_key: u.status === "active" ? u.lic_key : null, ...Object.fromEntries(PROFILE.map((k) => [k, u[k] || ""])), complete: u.role === "preview" || !!(u.phone && u.first_name && u.last_name && u.birth_date && u.country), basics: u.role === "preview" || !!(u.phone && u.first_name && u.last_name) });
 const cleanDate = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : "");
 const profileVals = (b) => ({ first_name: str(b.first_name, 50), last_name: str(b.last_name, 50), birth_date: cleanDate(b.birth_date), birth_place: str(b.birth_place, 60), country: str(b.country, 60), city: str(b.city, 60) });
 async function hashPw(pw) { const salt = crypto.randomUUID(); return salt + ":" + (await pbkdf2(pw, salt)); }
@@ -827,14 +873,79 @@ async function checkPw(pw, stored) { if (!stored) return false; const [salt, h] 
 const normPhone = (v) => str(v, 30).replace(/[^\d+]/g, "");
 const normEmail = (v) => str(v, 120).toLowerCase();
 async function addPoints(env, uid, pts, reason) { await env.DB.prepare("INSERT INTO points (user_id, created, pts, reason) SELECT ?1,?2,?3,?4 WHERE EXISTS (SELECT 1 FROM users WHERE id = ?1 AND role = 'student')").bind(uid, now(), pts, reason).run(); }
+// ---------- entitlements: the one place that says who may open which learning content ----------
+// all   : admin/staff session or the admin's preview account – everything
+// paid  : active student with an active enrolment – the levels of that enrolment (+ features of every paid package: job German)
+// trial : signed-in visitor (or placement-test visitor with the trial cookie) inside the free-trial window – only the
+//         A1.1 sample (content/learn/trial.json) and book A1.1 (band 1)
+// The same answer drives the content gate (end of this file), /api/me (the app), the videos list and the books licence.
+const TRIAL_BAND = 1;
+async function trialOf(env, u) {
+  const r = await env.DB.prepare("SELECT id, trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
+  return r ? { id: r.id, exp: Date.parse(r.trial_until) } : null;
+}
+async function entitlements(env, req, u) {
+  if (u === undefined) { if (await adminSession(env, req).catch(() => null)) return { all: true, paid: true, trial: false, levels: LEVELS.slice() }; u = await userSession(env, req); }
+  if (u && u.role === "preview") return { all: true, paid: true, trial: false, levels: LEVELS.slice() };
+  if (u && u.status === "active") { const e = await enrollment(env, u.id); if (e) { let lv = []; try { lv = JSON.parse(e.levels).filter((l) => LEVELS.includes(l)); } catch {}
+    const ended = await subEnded(env, e); if (ended) return { all: false, paid: false, trial: false, levels: [], expired: e.end, was: lv };   // nothing is deleted: renewing opens the same account again
+    // past the end date but inside the grace days: still open, and the app says clearly until when (audit #98)
+    const grace = e.end && Date.parse(e.end) < Date.now() ? await graceEnd(env, e) : null;
+    return { all: false, paid: true, trial: false, levels: lv, until: e.end || null, ...(grace ? { grace } : {}) }; } }
+  const t = (u && (await trialOf(env, u))) || (await trialPass(env, req));
+  if (t && t.exp > Date.now()) return { all: false, paid: false, trial: true, levels: [], until: t.exp };
+  return { all: false, paid: false, trial: false, levels: [], used: !!t };
+}
+// has the subscription run out? (end date + grace days passed and the team has not switched the rule off). The setting
+// is read only for subscriptions past their end date, so active students cost no extra query.
+async function subEnded(env, e) {
+  if (!e || !e.end || !(Date.parse(e.end) < Date.now())) return false;
+  let a = DEFAULT_SETTINGS.access; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'access'").first(); if (r) a = { ...a, ...JSON.parse(r.value) }; } catch {}
+  return a.enforce_end !== false && Date.parse(e.end) + Math.max(0, int(a.grace_days, 7)) * 864e5 < Date.now();
+}
+// the last day of access of a subscription past its end date (end + grace days), or null if the team switched the rule off
+async function graceEnd(env, e) {
+  let a = DEFAULT_SETTINGS.access; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'access'").first(); if (r) a = { ...a, ...JSON.parse(r.value) }; } catch {}
+  return a.enforce_end === false ? null : new Date(Date.parse(e.end) + Math.max(0, int(a.grace_days, 7)) * 864e5).toISOString();
+}
+// may this request read a content bucket (public/learn/lv/<bucket>/…)?
+function mayRead(E, bucket) {
+  if (!E) return false; if (E.all) return true;
+  if (bucket === "teaser") return true;   // titles only (no content): the locked preview for the trial
+  if (bucket === "common" || bucket === "trial") return E.paid || E.trial;
+  if (bucket === "paid") return E.paid;
+  return E.levels.includes(bucket);
+}
 async function enrollment(env, uid) { return env.DB.prepare("SELECT * FROM enrollments WHERE user_id = ?1 AND status = 'active' ORDER BY id DESC LIMIT 1").bind(uid).first(); }
+// Homework: week, skill (lesen/hoeren/schreiben/sprechen/pruefung), model answer (shown after handing in), link to the
+// exercise in the app (ref), required (counts for the level exam; practice items do not) and src ('plan' = weekly plan).
+let hwReady = false;
+async function hwTables(env) {
+  if (hwReady) return;
+  for (const c of ["week INTEGER", "skill TEXT", "model TEXT", "ref TEXT", "required INTEGER DEFAULT 1", "src TEXT"]) await env.DB.prepare(`ALTER TABLE assignments ADD COLUMN ${c}`).run().catch(() => {});
+  await env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS asg_plan ON assignments(level, ref) WHERE src = 'plan'").run().catch(() => {});
+  hwReady = true;
+}
+// the weekly plan (public/learn/hwplan.json, built by tools/hw_plan.py from the platform's own content) is added once per
+// level; items the team switched off stay off, edited ones keep the team's text (INSERT OR IGNORE on level + ref)
+async function hwPlan(env, level) {
+  if ((await env.DB.prepare("SELECT COUNT(*) n FROM assignments WHERE level = ?1 AND src = 'plan'").bind(level).first()).n) return;
+  const r = await env.ASSETS.fetch(new Request("https://assets.local/learn/hwplan.json")).catch(() => null); if (!r || !r.ok) return;
+  const plan = ((await r.json().catch(() => ({})))[level]) || []; if (!plan.length) return;
+  await env.DB.batch(plan.map((a, i) => env.DB.prepare("INSERT OR IGNORE INTO assignments (level, sort, title, task, kind, due_days, week, skill, model, ref, required, src) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,'plan')")
+    .bind(level, 100 + i, a.title, a.task, a.kind || "both", 7 * a.week, a.week, a.skill, a.model || null, JSON.stringify(a.ref), a.required ? 1 : 0)));
+}
 async function assignmentsFor(env, level) {
+  await hwTables(env);
   let r = (await env.DB.prepare("SELECT * FROM assignments WHERE level = ?1 AND active = 1 ORDER BY sort, id").bind(level).all()).results || [];
   if (!r.length && DEFAULT_ASSIGNMENTS[level]) {
     await env.DB.batch(DEFAULT_ASSIGNMENTS[level].map(([t, task], i) => env.DB.prepare("INSERT INTO assignments (level, sort, title, task, kind, due_days) VALUES (?1,?2,?3,?4,'both',?5)").bind(level, i, t, task, 7 * (i + 1))));
-    r = (await env.DB.prepare("SELECT * FROM assignments WHERE level = ?1 AND active = 1 ORDER BY sort, id").bind(level).all()).results || [];
+    r = [];
   }
-  return r;
+  if (!r.some((a) => a.src === "plan")) { await hwPlan(env, level).catch(() => {}); r = []; }
+  if (!r.length) r = (await env.DB.prepare("SELECT * FROM assignments WHERE level = ?1 AND active = 1 ORDER BY sort, id").bind(level).all()).results || [];
+  // the team's own assignments without a week: the week follows from the deadline
+  return r.map((a) => ({ ...a, week: a.week || Math.max(1, Math.ceil((a.due_days || 7) / 7)), required: a.required === 0 ? 0 : 1 }));
 }
 const LIC_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function newLicKey() { const b = crypto.getRandomValues(new Uint8Array(16)); let s = ""; for (const x of b) s += LIC_ALPHA[x % LIC_ALPHA.length]; return s.replace(/(.{4})(?=.)/g, "$1-"); }
@@ -852,6 +963,24 @@ async function grantBooks(env, u, levels, end, maxDevices = 3) {
   await env.LIC.put("lic:" + key, JSON.stringify(lic));
   return key;
 }
+async function grantTrialBook(env, u, exp) {
+  let key; for (let i = 0; i < 5; i++) { key = newLicKey(); if (!(await env.LIC.get("lic:" + key))) break; }
+  const lic = { key, name: String(u.name || "").slice(0, 80), email: (u.email || "").slice(0, 120), note: `dabei:user:${u.id}:trial`, books: [TRIAL_BAND], maxDevices: 2, expires: new Date(exp).toISOString(), active: true, created: now(), devices: [] };
+  await env.LIC.put("lic:" + key, JSON.stringify(lic));
+  return key;
+}
+// enrol a student: ends the running enrolment, opens the levels' books on the same key, activates the account
+async function enrollUser(env, u, b) {
+  const DB = env.DB, levels = (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return { ok: false, error: "اختار مستوى" };
+  if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return { ok: false, error: "الترينر اللي اخترته موقوف. اختار ترينر شغال." };
+  const start = b.start ? new Date(b.start).toISOString() : now(), end = new Date(Date.parse(start) + Math.max(1, int(b.months, 3)) * 30 * 864e5).toISOString();
+  await DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id).run();
+  await DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), levels[0], start, end, int(b.sessions, 12)).run();
+  let lic = u.lic_key; try { lic = await grantBooks(env, u, levels, end); } catch {}
+  const tr = "trainer_id" in b ? (b.trainer_id ? int(b.trainer_id) : null) : u.trainer_id || null;
+  await DB.prepare("UPDATE users SET status = 'active', trainer_id = ?2, lic_key = ?3 WHERE id = ?1").bind(u.id, tr, lic).run();
+  return { ok: true, lic_key: lic, levels, end };
+}
 // what must be in place before selling (shown at the top of the admin overview)
 async function readiness(env) {
   const DB = env.DB, q = async (sql, ...a) => ((await DB.prepare(sql).bind(...a).first()) || {}).n || 0, s = await getSettings(env), nowIso = now(), out = [];
@@ -859,6 +988,10 @@ async function readiness(env) {
   if (!trainers) out.push({ level: "bad", text: "مفيش ولا ترينر متسجل. باقات «Pro + Trainer» والسيشنز وتصحيح الترينر بتعتمد عليه: ضيف ترينر من «الترينرز» قبل ما تبيعها." });
   const noTrainer = await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active' AND (trainer_id IS NULL OR trainer_id NOT IN (SELECT id FROM users WHERE role = 'trainer' AND status = 'active'))");
   if (noTrainer) out.push({ level: "warn", text: `${noTrainer} طالب مفعّل من غير ترينر. اختار لهم ترينر من «الطلاب».` });
+  { const S = await shopSettings(env);
+    if (S.active !== false && !S.instapay.handle && !S.instapay.phone && !S.instapay.link) out.push({ level: "warn", text: "متجر كتب الـ PDF: بيانات InstaPay لسه فاضية، فالعميل هيدفع عن طريق واتساب بس. اكتبها من «متجر كتب PDF ← الدفع والتواصل»." });
+    const pend = await shopTables(DB).then(() => q("SELECT COUNT(*) n FROM shop_orders WHERE status = 'review'")).catch(() => 0);
+    if (pend) out.push({ level: "warn", text: `${pend} طلب كتب PDF مستني مراجعة الإيصال والتفعيل (من «متجر كتب PDF»).` }); }
   if (!(s.signature || {}).img) out.push({ level: "bad", text: "مفيش توقيع إلكتروني مرفوع. شهادات اختبار المستوى مش هتطلع لحد ما ترفعه من «التوقيع على الشهادات»." });
   const consult = await q("SELECT COUNT(*) n FROM slots WHERE kind = 'consult' AND starts_at > ?1 AND booked < capacity", nowIso);
   if (!consult) out.push({ level: "warn", text: "مفيش مواعيد فاضية لمكالمة التعارف المجانية. الزوار بيشوفوا «مفيش مواعيد». ضيف مواعيد من «المواعيد والحجوزات»." });
@@ -867,7 +1000,6 @@ async function readiness(env) {
   if (s.flash && s.flash.active && !s.flash.ends_at) out.push({ level: "info", text: "عرض الافتتاح شغال من غير تاريخ انتهاء، فمفيش عدّاد تنازلي. حط تاريخ من «نصوص وإعدادات الموقع» لو عايز عدّاد." });
   if (!mailProvider(env)) out.push({ level: "info", text: "الإيميلات مش متفعّلة: تأكيد الإيميل واسترجاع الباسورد الأوتوماتيك مستنيين مفتاح خدمة الإيميل. لحد ما يتفعّل، استرجاع الباسورد بيتم من الدعم على واتساب." });
   else { const f = await q("SELECT COUNT(*) n FROM mail_log WHERE status = 'failed' AND created > ?1", new Date(Date.now() - 864e5).toISOString()); if (f) out.push({ level: "warn", text: `${f} إيميل فشل إرساله آخر 24 ساعة. راجع إعدادات خدمة الإيميل.` }); }
-  if (await (async () => !(await env.UPLOADS.head("private/trial-book-data.js")))().catch(() => false)) out.push({ level: "bad", text: "ملف الفصل المجاني (private/trial-book-data.js) مش موجود في R2، فالفصل المجاني مش هيفتح. اعمله بـ tools/build_trial.py وارفعه." });
   if (!out.length) out.push({ level: "ok", text: "كل حاجة جاهزة للبيع ✓" });
   return out;
 }
@@ -895,8 +1027,8 @@ async function setBooksActive(env, key, active) {
   lic.active = active; await env.LIC.put("lic:" + key, JSON.stringify(lic));
 }
 async function examStatus(env, uid, level) {
-  const as = await assignmentsFor(env, level);
-  const done = (await env.DB.prepare("SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1").bind(uid).all()).results.map((x) => x.assignment_id);
+  const as = (await assignmentsFor(env, level)).filter((a) => a.required);
+  const done = (await env.DB.prepare("SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1 AND status <> 'redo'").bind(uid).all()).results.map((x) => x.assignment_id);
   const open = as.filter((a) => !done.includes(a.id)).length;
   const last = await env.DB.prepare("SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 ORDER BY id DESC LIMIT 1").bind(uid, level).first();
   const pending = !!(last && last.passed === 2), passed = !!(last && last.passed === 1);
@@ -1011,18 +1143,28 @@ async function studentApi(req, env, p, ctx) {
     await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(enr.id, lv).run(); return json({ ok: true });
   }
 
+  if (p.startsWith("/api/me/arcade")) { const r = await arcadeApi(req, env, p, Mth, u); if (r) return r; }
+  // the free trial (A1.1 sample + book A1.1), once per account/phone; the window comes from settings «trial.hours»
+  if (p === "/api/me/trial" && Mth === "POST") {
+    const r = await startTrial(env, req, u);
+    if (r.used) return json({ ok: false, error: msg(req, "trialUsed"), ent: r.ent }, 409);
+    return json({ ok: true, ent: r.ent }, 200, r.cookie ? { "Set-Cookie": r.cookie } : {});
+  }
   // one click from the student area into the books: a signed 2-minute link, the books site registers the device itself
   if (p === "/api/me/books" && Mth === "GET") {
     const base = String(((await getSettings(env)).links || {}).books || "https://books.dabeideutsch.com/").replace(/\/?$/, "/");
-    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,2}\/(#k\d{1,3}|\?review=1)?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
+    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
     const go = (loc) => new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
-    if (!u.lic_key || u.status !== "active" || !env.LIC) return go(base.replace(/\/$/, "") + to);
+    const E = await entitlements(env, req, u);
+    if (!u.lic_key || !(E.paid || E.trial) || !env.LIC) return go(base.replace(/\/$/, "") + to);
     return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to));
   }
   // «continue where you left off»: the books save their progress per licence key (table book_progress, written by the books site)
   if (p === "/api/me/videos" && Mth === "GET") {
-    const { topics } = await videoList(env, req);
-    return json({ ok: true, topics: topics.map(({ def, ...t }) => t) }, 200, { "Cache-Control": "private, max-age=120" });
+    const { topics } = await videoList(env, req), E = await entitlements(env, req, u);
+    const TV = E.trial ? new Set((await env.ASSETS.fetch(new Request(new URL("/learn/lv/trial/videos.json", req.url))).then((r) => r.json()).catch(() => ({ topics: [] }))).topics.map((t) => t.id)) : null;
+    const ok = (t) => E.all || E.levels.includes(t.level) || (TV && TV.has(t.id));
+    return json({ ok: true, topics: topics.filter(ok).map(({ def, ...t }) => t) }, 200, { "Cache-Control": "private, max-age=120" });
   }
   if (p === "/api/me/continue" && Mth === "GET") {
     if (!u.lic_key || u.status !== "active") return json({ ok: true, items: [] });
@@ -1045,7 +1187,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/learn" && Mth === "POST") {
     let d; try { d = (await body(req, 120000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
-    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "goal"]) if (d[k] != null) keep[k] = d[k];
+    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock"]) if (d[k] != null) keep[k] = d[k];
     const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
     await learnTable(DB);
     const t = Date.now();
@@ -1077,11 +1219,15 @@ async function studentApi(req, env, p, ctx) {
     let st = 0; for (let i = 0; i < streak.length; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); if (streak.includes(d)) st++; else if (i > 0) break; }
     const pl = await q("SELECT id, created, level, review, final, cert_id FROM leads WHERE user_id = ?1 AND COALESCE(review, '') <> 'trial' ORDER BY id DESC LIMIT 1", u.id);
     const tr = await DB.prepare("SELECT trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
-    return json({ ok: true, trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
+    const ent = await entitlements(env, req, u);
+    return json({ ok: true, ent, trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
   }
   if (p === "/api/placement" && Mth === "POST") {
     if (u.role === "preview") return json({ ok: false, error: "ده وضع معاينة: الاختبار مش بيتسجل ولا بيروح للمراجعة. جرّبه بحساب طالب لو عاوز تشوف النتيجة." }, 400);
     if (await limited(env, "pl:" + u.id, 4, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    // one result at a time: while the trainer reviews a result, a new test is not sent in on top of it (audit #87)
+    if (await DB.prepare("SELECT id FROM leads WHERE user_id = ?1 AND review = 'pending' LIMIT 1").bind(u.id).first())
+      return json({ ok: false, code: "pending", error: { ar: "نتيجتك اللي فاتت لسه عند الترينر للمراجعة. هتلاقي التقرير والشهادة في حسابك أول ما تتراجع، وبعدها تقدر تعيد الاختبار.", en: "Your last result is still with the trainer for review. The report and certificate appear in your account once it is reviewed; after that you can take the test again.", de: "Dein letztes Ergebnis wird gerade von der Trainerin geprüft. Bericht und Zertifikat erscheinen danach in deinem Konto; dann kannst du den Test wiederholen." }[lang(u.lang)] || "pending" }, 409);
     const b = await body(req, 60000), s0 = await getSettings(env), hours = +(s0.trial?.hours || 24);
     const prev = await DB.prepare("SELECT trial_until FROM leads WHERE (phone = ?1 OR user_id = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.phone || "-", u.id).first();
     const until = prev ? Date.parse(prev.trial_until) : Date.now() + hours * 3600e3, trial = until > Date.now() ? "active" : "used";
@@ -1105,9 +1251,23 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, placement: { id: pl.id, created: pl.created, review: pl.review, level: pl.level, scores: JSON.parse(pl.scores || "{}"), detail: JSON.parse(pl.detail || "{}"), final: JSON.parse(pl.final || "{}"), ai: pl.ai ? JSON.parse(pl.ai) : null, cert_id: pl.cert_id, note: pl.note } });
   }
   if (p === "/api/me/profile" && Mth === "POST") {
-    const b = await body(req, 3000), phone = normPhone(b.phone);
+    const b = await body(req, 3000), phone = normPhone(b.phone), L0 = u.lang || "ar";
+    const CUR = { ar: "اكتب الباسورد الحالي صح عشان تغيّر الباسورد أو الإيميل.", en: "Enter your current password correctly to change your password or email.", de: "Gib dein aktuelles Passwort richtig ein, um Passwort oder E-Mail zu ändern." }[L0] || "";
+    const BADMAIL = { ar: "الإيميل ده مش صحيح.", en: "This email address is not valid.", de: "Diese E-Mail-Adresse ist ungültig." }[L0] || "";
     let newCookie = null;
-    if (b.password) { if (String(b.password).length < 8) return json({ ok: false, error: M[u.lang || "ar"].reg }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(String(b.password)), now()).run(); newCookie = await userCookie(env, u.id); }
+    const email = b.email !== undefined ? normEmail(b.email) : u.email || "", emailChanged = !!email && email !== (u.email || "");
+    // changing the password or the email needs the current password (a stolen session alone can't take the account over);
+    // an account made with Google has no password yet and sets its first one without it
+    if ((b.password || emailChanged) && u.pass) {
+      if (await limited(env, "cur:" + u.id, 10, 900)) return json({ ok: false, error: M[L0].many }, 429);   // no password guessing through this form
+      if (!(await checkPw(String(b.current || ""), u.pass))) return json({ ok: false, error: CUR, code: "current" }, 403);
+    }
+    if (emailChanged) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: BADMAIL }, 400);
+      if (await DB.prepare("SELECT id FROM users WHERE email = ?1 AND id <> ?2").bind(email, u.id).first()) return json({ ok: false, error: M[L0].exists }, 409);
+    }
+    if (b.password) { if (String(b.password).length < 8) return json({ ok: false, error: M[L0].reg }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(String(b.password)), now()).run(); newCookie = await userCookie(env, u.id); }
+    if (emailChanged) { await DB.prepare("UPDATE users SET email = ?2, email_verified = 0 WHERE id = ?1").bind(u.id, email).run(); ctx.waitUntil(sendVerify(env, { ...u, email, email_verified: 0 }, L0).catch(() => {})); }
     if (phone && phone.length >= 8 && phone !== u.phone) { const ex = await DB.prepare("SELECT id FROM users WHERE phone = ?1 AND id <> ?2").bind(phone, u.id).first(); if (ex) return json({ ok: false, error: M[u.lang || "ar"].exists }, 409); await DB.prepare("UPDATE users SET phone = ?2 WHERE id = ?1").bind(u.id, phone).run(); }
     if (b.lang) await DB.prepare("UPDATE users SET lang = ?2 WHERE id = ?1").bind(u.id, lang(b.lang)).run();
     if (b.profile) { const pv = profileVals(b); if (!pv.first_name || !pv.last_name) return json({ ok: false, error: M[u.lang || "ar"].reg }, 400);
@@ -1122,8 +1282,8 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/me/leaderboard") {
     const month = new Date().toISOString().slice(0, 7);
-    const r = (await DB.prepare("SELECT u.id, u.name, SUM(p.pts) s FROM points p JOIN users u ON u.id = p.user_id WHERE p.created >= ?1 GROUP BY u.id ORDER BY s DESC LIMIT 10").bind(month).all()).results;
-    return json({ ok: true, top: r.map((x) => ({ name: x.name.split(" ")[0] + (x.name.split(" ")[1] ? " " + x.name.split(" ")[1][0] + "." : ""), pts: x.s, me: x.id === u.id })) });
+    const r = (await DB.prepare("SELECT u.id, u.name, u.email, u.first_name, u.last_name, u.note, SUM(p.pts) s FROM points p JOIN users u ON u.id = p.user_id WHERE p.created >= ?1 AND u.role = 'student' GROUP BY u.id ORDER BY s DESC LIMIT 30").bind(month).all()).results;
+    return json({ ok: true, top: r.filter((x) => x.id === u.id || !looksTest(x)).slice(0, 10).map((x) => ({ name: x.name.split(" ")[0] + (x.name.split(" ")[1] ? " " + x.name.split(" ")[1][0] + "." : ""), pts: x.s, me: x.id === u.id })) });
   }
   if (p === "/api/me/messages") {
     if (Mth === "POST") {
@@ -1139,13 +1299,20 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/assignments") {
     const as = await assignmentsFor(env, level), start = Date.parse(enr.start);
     const subs = (await DB.prepare("SELECT * FROM submissions WHERE user_id = ?1 ORDER BY id").bind(u.id).all()).results;
-    return json({ ok: true, level, items: as.map((a) => { const s = subs.filter((x) => x.assignment_id === a.id).pop(); const due = new Date(start + a.due_days * 864e5).toISOString();
-      return { id: a.id, title: a.title, task: a.task, kind: a.kind, due, status: s ? s.status : Date.parse(due) < Date.now() ? "late" : "open", submission: s ? { ...s, ai: s.ai ? JSON.parse(s.ai) : null } : null }; }) });
+    const week = Math.max(1, Math.floor((Date.now() - start) / (7 * 864e5)) + 1);
+    const ref = (x) => { try { const r = JSON.parse(x || "null"); return Array.isArray(r) ? r : null; } catch { return null; } };
+    return json({ ok: true, level, week, start: enr.start, items: as.map((a) => { const mine = subs.filter((x) => x.assignment_id === a.id), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
+      const status = s ? (s.status === "redo" && Date.parse(due) < Date.now() ? "redo" : s.status) : Date.parse(due) < Date.now() ? "late" : "open";
+      return { id: a.id, title: a.title, task: a.task, kind: a.kind, week: a.week, skill: a.skill || (a.kind === "audio" ? "sprechen" : "schreiben"), required: a.required, ref: ref(a.ref), due, status,
+        model: s && s.status !== "redo" ? a.model || null : null, has_model: !!a.model,
+        submission: s ? { ...s, ai: s.ai ? JSON.parse(s.ai) : null } : null,
+        history: mine.slice(0, -1).reverse().map((x) => ({ id: x.id, created: x.created, status: x.status, grade: x.grade, feedback: x.feedback, late: x.late, text: (x.text || "").slice(0, 600), audio: !!x.audio_key })) }; }) });
   }
   if (p === "/api/me/submit" && Mth === "POST") {
-    if (await limited(env, "sub:" + u.id, 20, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "sub:" + u.id, 40, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    await hwTables(env);
     const b = await body(req, 20000), a = await DB.prepare("SELECT * FROM assignments WHERE id = ?1").bind(int(b.assignment_id)).first();
-    if (!a || a.level !== level) return json({ ok: false }, 400);
+    if (!a || a.level !== level || !a.active) return json({ ok: false }, 400);
     const text = str(b.text, 5000), key = new RegExp(`^hw/[\\w.-]+$`).test(b.audio_key || "") ? b.audio_key : null;
     if (text.length < 10 && !key) return json({ ok: false, error: Mfor(req, b).empty }, 400);
     const due = Date.parse(enr.start) + a.due_days * 864e5, late = Date.now() > due ? 1 : 0;
@@ -1156,9 +1323,9 @@ async function studentApi(req, env, p, ctx) {
       try { if (text.length >= 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), a.task, level, text); } catch {}
       try { if (key) { const o = await env.UPLOADS.get(key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), a.task, level, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
     }
-    await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, ai, late) VALUES (?1,?2,?3,?4,?5,?6,?7)").bind(u.id, a.id, now(), text, key, ai ? JSON.stringify(ai) : null, late).run();
+    await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, ai, late, status) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, a.id, now(), text, key, ai ? JSON.stringify(ai) : null, late, a.required === 0 ? "done" : "submitted").run();
     if (first) { await addPoints(env, u.id, PTS.homework + (late ? 0 : PTS.ontime), "homework"); }
-    return json({ ok: true, ai, points: first ? PTS.homework + (late ? 0 : PTS.ontime) : 0 });
+    return json({ ok: true, ai, points: first ? PTS.homework + (late ? 0 : PTS.ontime) : 0, model: a.model || null });
   }
   if (p === "/api/me/exam") {
     const lv = level, stt0 = await exStatus(lv);
@@ -1205,7 +1372,9 @@ async function studentApi(req, env, p, ctx) {
     }
     const open = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level FROM slots WHERE kind = 'session' AND starts_at > ?1 AND (level IS NULL OR level = '' OR level = ?2) ORDER BY starts_at LIMIT 40").bind(now(), level).all()).results;
     const mine = (await DB.prepare("SELECT s.id, s.starts_at, s.minutes, s.title, s.link, b.attended FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' ORDER BY s.starts_at DESC").bind(u.id).all()).results;
-    return json({ ok: true, open, mine: mine.map((m) => ({ ...m, link: Date.parse(m.starts_at) - Date.now() < 3600e3 ? m.link : null })), total: enr.sessions_total });
+    // used = the same count the booking rule uses (booked since the start of this subscription), with the period it covers (audit #93)
+    const used = (await DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2").bind(u.id, enr.start).first()).n;
+    return json({ ok: true, open, mine: mine.map((m) => ({ ...m, link: Date.parse(m.starts_at) - Date.now() < 3600e3 ? m.link : null })), total: enr.sessions_total, used, start: enr.start, end: enr.end || null });
   }
   if (p === "/api/me/files") {
     const lvls = JSON.parse(enr.levels);
@@ -1343,30 +1512,41 @@ async function staffApi(req, env, p, staff) {
   }
   if (p === "/api/admin/students") {
     if (Mth === "GET") {
-      await learnTable(DB);
+      await learnTable(DB); await adminTables(DB);
+      const arch = new URL(req.url).searchParams.get("archived") === "1" ? " AND u.status = 'archived'" : " AND u.status <> 'archived'";
       const r = (await DB.prepare(`SELECT u.*, e.id eid, e.levels, e.current_level, e.start, e.end, e.package, e.sessions_total,
         (SELECT COALESCE(SUM(pts),0) FROM points WHERE user_id = u.id) pts, (SELECT COUNT(*) FROM submissions WHERE user_id = u.id) subs,
         (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
         (SELECT summary FROM learn_progress WHERE user_id = u.id) learn,
         (SELECT name FROM users t WHERE t.id = u.trainer_id AND t.role = 'trainer' AND t.status = 'active') trainer_name
-        FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1) WHERE u.role = 'student'${mineOnly} ORDER BY u.id DESC LIMIT 1000`).all()).results;
+        FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1) WHERE u.role = 'student'${mineOnly}${arch} ORDER BY u.id DESC LIMIT 1000`).all()).results;
       const trainers = (await DB.prepare("SELECT id, name, phone, email FROM users WHERE role = 'trainer' AND status = 'active' ORDER BY name").all()).results;
-      return json({ students: r.map((x) => { delete x.pass; delete x.google_sub; return x; }), trainers });
+      const P0 = await trainerPerms(env), tr2 = trainers.filter((t) => !(P0[t.id] || []).includes("staff_only"));
+      return json({ students: r.map((x) => { x.looks_test = looksTest(x); delete x.pass; delete x.google_sub; return x; }), trainers: tr2 });
     }
     if (Mth === "POST") {
-      const b = await body(req, 8000), u = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(int(b.id)).first();
+      const b = await body(req, 8000);
+      // audit #25: create a student account from the admin (manual sale, walk-in, QA). It gets NO access by itself –
+      // the admin enrols it afterwards like any other student.
+      if (b.action === "create") {
+        if (!staff.can("manage_students")) return json({ ok: false, error: "العملية دي محتاجة صلاحية من الأدمن." }, 403);
+        const pv = profileVals(b), phone = normPhone(b.phone), email = normEmail(b.email);
+        const first = pv.first_name || str(b.name, 80).split(" ")[0] || "", last = pv.last_name || str(b.name, 80).split(" ").slice(1).join(" ");
+        if (!first || phone.length < 8 || (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) return json({ ok: false, error: "اكتب الاسم الأول ورقم موبايل صحيح (والإيميل لو موجود يكون صحيح)." }, 400);
+        if (await DB.prepare("SELECT id FROM users WHERE phone = ?1 OR (email <> '' AND email = ?2)").bind(phone, email || "-").first()) return json({ ok: false, error: "الرقم أو الإيميل ده عليه حساب قبل كده – دوّر عليه في القائمة." }, 409);
+        let pw = String(b.password || ""); if (pw && pw.length < 8) return json({ ok: false, error: "الباسورد 8 حروف على الأقل (أو سيبه فاضي ويتعمل تلقائي)." }, 400);
+        if (!pw) { const A = "abcdefghjkmnpqrstuvwxyz23456789", R = crypto.getRandomValues(new Uint8Array(10)); pw = [...R].map((x) => A[x % A.length]).join(""); }
+        const name = `${first} ${last}`.trim();
+        const r = await DB.prepare("INSERT INTO users (created, name, phone, email, pass, lang, first_name, last_name, country, city, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11) RETURNING id").bind(now(), name, phone, email || null, await hashPw(pw), lang(b.lang), first, last, pv.country || null, pv.city || null, "أنشأه " + (staff.name || "الأدمن") + " من لوحة الإدارة").first();
+        await audit(env, staff, "student_create", r.id, { phone: maskPhone(phone), email: maskMail(email) }).catch(() => {});
+        return json({ ok: true, id: r.id, login: email || phone, password: pw });
+      }
+      const u = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(int(b.id)).first();
       if (!u) return json({ ok: false }, 404);
       if (!staff.can(b.action === "trainer" ? "assign_students" : "manage_students")) return json({ ok: false, error: "العملية دي محتاجة صلاحية من الأدمن." }, 403);
       if (b.action === "enroll" && !staff.can("assign_students") && String(b.trainer_id || "") !== String(u.trainer_id || "")) return json({ ok: false, error: "تغيير الترينر محتاج صلاحية «توزيع الطلاب»." }, 403);
       if (b.action === "enroll") {
-        const levels = (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return json({ ok: false, error: "اختار مستوى" }, 400);
-        if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return json({ ok: false, error: "الترينر اللي اخترته موقوف. اختار ترينر شغال." }, 400);
-        const start = b.start ? new Date(b.start).toISOString() : now(), end = new Date(Date.parse(start) + Math.max(1, int(b.months, 3)) * 30 * 864e5).toISOString();
-        await DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id).run();
-        await DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), levels[0], start, end, int(b.sessions, 12)).run();
-        let lic = u.lic_key; try { lic = await grantBooks(env, u, levels, end); } catch {}
-        await DB.prepare("UPDATE users SET status = 'active', trainer_id = ?2, lic_key = ?3 WHERE id = ?1").bind(u.id, b.trainer_id ? int(b.trainer_id) : null, lic).run();
-        return json({ ok: true, lic_key: lic });
+        const r = await enrollUser(env, u, b); return json(r, r.ok ? 200 : 400);
       }
       if (b.action === "status") { const st = ["active", "paused", "blocked", "pending"].includes(b.status) ? b.status : "paused"; await DB.prepare("UPDATE users SET status = ?2 WHERE id = ?1").bind(u.id, st).run(); try { await setBooksActive(env, u.lic_key, st === "active"); } catch {} return json({ ok: true }); }
       if (b.action === "trainer") { if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return json({ ok: false, error: "الترينر ده موقوف أو مش موجود" }, 400);
@@ -1374,14 +1554,73 @@ async function staffApi(req, env, p, staff) {
       if (b.action === "level") { const e = await enrollment(env, u.id); if (e && LEVELS.includes(b.level)) await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(e.id, b.level).run(); return json({ ok: true }); }
       if (b.action === "password") { const pw = String(b.password || ""); if (pw.length < 8) return json({ ok: false, error: "8 حروف على الأقل" }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(pw), now()).run(); return json({ ok: true }); }
       if (b.action === "note") { await DB.prepare("UPDATE users SET note = ?2 WHERE id = ?1").bind(u.id, str(b.note, 2000)).run(); return json({ ok: true }); }
+      if (b.action === "test") { await adminTables(DB); await DB.prepare("UPDATE users SET is_test = ?2 WHERE id = ?1").bind(u.id, b.value ? 1 : 0).run(); await audit(env, staff, b.value ? "mark_test" : "unmark_test", "user:" + u.id, { name: u.name }); return json({ ok: true }); }
+      if (b.action === "archive") {
+        if (u.status === "archived") return json({ ok: true });
+        await DB.prepare("UPDATE users SET status = 'archived', note = ?2 WHERE id = ?1").bind(u.id, (`[أرشيف ${now().slice(0, 10)} – كان: ${u.status}] ` + (u.note || "")).slice(0, 2000)).run();
+        try { await setBooksActive(env, u.lic_key, false); } catch {}
+        await audit(env, staff, "archive", "user:" + u.id, { name: u.name, was: u.status }); return json({ ok: true });
+      }
+      if (b.action === "restore") {
+        if (u.status !== "archived") return json({ ok: true });
+        const was = (String(u.note || "").match(/^\[أرشيف [^\]]*كان: (\w+)\]/) || [])[1], st = ["active", "paused", "pending"].includes(was) ? was : "pending";
+        await DB.prepare("UPDATE users SET status = ?2, note = ?3 WHERE id = ?1").bind(u.id, st, String(u.note || "").replace(/^\[أرشيف [^\]]*\] /, "")).run();
+        if (st === "active") { try { await setBooksActive(env, u.lic_key, true); } catch {} }
+        await audit(env, staff, "restore", "user:" + u.id, { name: u.name, to: st }); return json({ ok: true, status: st });
+      }
+      if (b.action === "delete") {
+        // owner only; typed confirmation; never when money or certificates are attached (those stay for the records: archive instead)
+        if (staff.role !== "admin") return json({ ok: false, error: "الحذف النهائي للأدمن (صاحب المنصة) بس. استخدم «أرشفة»." }, 403);
+        await adminTables(DB); await shopTables(DB);
+        const want = String(b.confirm || "").trim(), keys = [u.phone, u.email, u.name].filter(Boolean).map(String);
+        if (!want || !keys.includes(want)) return json({ ok: false, error: "اكتب رقم الموبايل أو الإيميل بتاع الطالب بالظبط عشان تأكد الحذف." }, 400);
+        const q1 = async (sql) => ((await DB.prepare(sql).bind(u.id).first()) || {}).n || 0;
+        const paid = await q1("SELECT COUNT(*) n FROM shop_orders WHERE user_id = ?1 AND status = 'approved'"), certs = await q1("SELECT COUNT(*) n FROM certificates WHERE user_id = ?1");
+        const enr = await q1("SELECT COUNT(*) n FROM enrollments WHERE user_id = ?1 AND status = 'active' AND package NOT IN ('test','qa','demo','')");
+        if (paid || certs || (enr && !u.is_test)) return json({ ok: false, error: `مينفعش يتحذف نهائي: عليه ${paid ? paid + " دفع متأكد" : ""}${paid && certs ? " و" : ""}${certs ? certs + " شهادة" : ""}${!paid && !certs ? "اشتراك شغال" : ""}. السجلات دي لازم تفضل. استخدم «أرشفة» بدل الحذف.` }, 409);
+        const counts = {}; for (const t of ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "leads"]) counts[t] = await q1(`SELECT COUNT(*) n FROM ${t} WHERE user_id = ?1`).catch(() => 0);
+        const receipts = (await DB.prepare("SELECT receipt_key FROM shop_orders WHERE user_id = ?1 AND receipt_key IS NOT NULL").bind(u.id).all()).results.map((r) => r.receipt_key);
+        const del = ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "pdf_grants", "leads"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
+        if (u.lic_key) del.push(DB.prepare("DELETE FROM book_progress WHERE lic_key = ?1").bind(u.lic_key));
+        del.push(DB.prepare("DELETE FROM users WHERE id = ?1 AND role = 'student'").bind(u.id));
+        await DB.batch(del);
+        for (const k of receipts) { try { await env.UPLOADS.delete(k); } catch {} }
+        try { await setBooksActive(env, u.lic_key, false); } catch {}
+        await audit(env, staff, "delete", "user:" + u.id, { name: u.name, phone: maskPhone(u.phone), email: maskMail(u.email), test: !!u.is_test, counts });
+        return json({ ok: true, deleted: counts });
+      }
     }
   }
+  if (p === "/api/admin/students/export" && Mth === "GET") {
+    if (!staff.can("export")) return json({ ok: false, error: "التصدير محتاج صلاحية «تصدير بيانات الطلاب»." }, 403);
+    await learnTable(DB); await adminTables(DB); await shopTables(DB);
+    const sp = new URL(req.url).searchParams, from = /^\d{4}-\d{2}-\d{2}$/.test(sp.get("from") || "") ? sp.get("from") : "0000", to = /^\d{4}-\d{2}-\d{2}$/.test(sp.get("to") || "") ? sp.get("to") + "T99" : "9999";
+    const rows = (await DB.prepare(`SELECT u.id, u.created, u.name, u.first_name, u.last_name, u.email, u.phone, u.country, u.city, u.status, u.last_seen, u.note, u.is_test,
+        e.package, e.levels, e.start, e.end, e.status estatus,
+        (SELECT trial_until FROM leads WHERE (user_id = u.id OR (u.phone IS NOT NULL AND phone = u.phone)) AND trial_until IS NOT NULL ORDER BY id LIMIT 1) trial_until,
+        (SELECT level FROM leads WHERE user_id = u.id AND review = 'released' ORDER BY id DESC LIMIT 1) placement,
+        (SELECT summary FROM learn_progress WHERE user_id = u.id) learn,
+        (SELECT COUNT(*) FROM submissions WHERE user_id = u.id) hw, (SELECT COUNT(*) FROM submissions WHERE user_id = u.id AND status = 'reviewed') hw_done,
+        (SELECT COUNT(*) FROM exams WHERE user_id = u.id) exams, (SELECT MAX(score) FROM exams WHERE user_id = u.id) exam_best,
+        (SELECT COUNT(*) FROM book_progress WHERE lic_key = u.lic_key) books_used,
+        (SELECT status || '|' || total || '|' || created FROM shop_orders WHERE user_id = u.id AND status <> 'cancelled' ORDER BY created DESC LIMIT 1) last_order,
+        (SELECT COALESCE(SUM(total),0) FROM shop_orders WHERE user_id = u.id AND status = 'approved') paid_total
+      FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1)
+      WHERE u.role = 'student' AND u.created >= ?1 AND u.created <= ?2 ORDER BY u.created DESC LIMIT 5000`).bind(from, to).all()).results;
+    await audit(env, staff, "export", "students", { n: rows.length, from: sp.get("from") || "", to: sp.get("to") || "" });
+    return json({ ok: true, rows: rows.map((r) => ({ ...r, looks_test: looksTest(r) })) });
+  }
+  if (p === "/api/admin/audit" && Mth === "GET" && isAdmin) {
+    await adminTables(DB);
+    return json({ ok: true, rows: (await DB.prepare("SELECT * FROM audit ORDER BY id DESC LIMIT 300").all()).results });
+  }
   if (p === "/api/admin/trainers" && isAdmin) {
-    if (Mth === "GET") { const P = await trainerPerms(env); return json((await DB.prepare("SELECT id, name, phone, email, status, (SELECT COUNT(*) FROM users s WHERE s.trainer_id = users.id AND s.role = 'student') students FROM users WHERE role = 'trainer'").all()).results.map((t) => ({ ...t, perms: P[t.id] || DEFAULT_PERMS, catalog: PERMS }))); }
+    if (Mth === "GET") { const P = await trainerPerms(env); return json((await DB.prepare("SELECT id, name, phone, email, status, (SELECT COUNT(*) FROM users s WHERE s.trainer_id = users.id AND s.role = 'student') students FROM users WHERE role = 'trainer'").all()).results.map((t) => ({ ...t, perms: P[t.id] || DEFAULT_PERMS, catalog: PERMS, presets: ROLE_PRESETS }))); }
     const b = await body(req, 4000);
     if (b.perms) {
       const t = await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer'").bind(int(b.perms)).first(); if (!t) return json({ ok: false, error: "الترينر ده مش موجود" }, 404);
-      const P = await trainerPerms(env); P[t.id] = [...new Set((b.list || []).filter((k) => k in PERMS))];
+      const P = await trainerPerms(env), before = P[t.id] || DEFAULT_PERMS; P[t.id] = [...new Set((b.list || []).filter((k) => k in PERMS))];
+      await audit(env, staff, "perms", "staff:" + t.id, { before, after: P[t.id] });
       await DB.prepare("INSERT INTO settings (key, value) VALUES ('trainer_perms', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(P)).run();
       return json({ ok: true, perms: P[t.id] });
     }
@@ -1421,16 +1660,23 @@ async function staffApi(req, env, p, staff) {
   }
   if (p === "/api/admin/queue") {
     if (Mth === "GET") {
-      const r = (await DB.prepare(`SELECT s.*, a.title, a.task, a.level, u.name, u.phone FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted'${mineOnly} ORDER BY s.id LIMIT 200`).all()).results;
+      await hwTables(env);
+      const r = (await DB.prepare(`SELECT s.*, a.title, a.task, a.level, a.model, a.week, a.skill, u.name, u.phone, (SELECT COUNT(*) FROM submissions p WHERE p.user_id = s.user_id AND p.assignment_id = s.assignment_id AND p.id < s.id) tries FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted'${mineOnly} ORDER BY s.id LIMIT 200`).all()).results;
       const late = (await DB.prepare(`SELECT u.id, u.name, u.phone, e.current_level, e.start FROM users u JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' WHERE u.status = 'active'${mineOnly}`).all()).results;
       const overdue = [];
       for (const st of late) { const as = await assignmentsFor(env, st.current_level); const done = (await DB.prepare("SELECT DISTINCT assignment_id a FROM submissions WHERE user_id = ?1").bind(st.id).all()).results.map((x) => x.a);
-        const od = as.filter((a) => !done.includes(a.id) && Date.parse(st.start) + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ ...st, overdue: od.map((a) => a.title) }); }
+        const od = as.filter((a) => a.required && !done.includes(a.id) && Date.parse(st.start) + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ ...st, overdue: od.map((a) => a.title) }); }
       return json({ items: r.map((x) => ({ ...x, ai: x.ai ? JSON.parse(x.ai) : null })), overdue });
     }
     const b = await body(req, 8000);
     const sub = await DB.prepare("SELECT user_id FROM submissions WHERE id = ?1").bind(int(b.id)).first();
     if (!sub || !(await canSee(sub.user_id))) return json({ ok: false, error: "الواجب ده مش لطالب من طلابك" }, 403);
+    if (b.redo) {   // «اطلب تعديل»: the student gets the feedback and hands in a new version; it does not count as done
+      if (str(b.feedback, 3000).trim().length < 5) return json({ ok: false, error: "اكتب للطالب يعدّل إيه بالظبط" }, 400);
+      await DB.prepare("UPDATE submissions SET grade = ?2, feedback = ?3, status = 'redo', reviewed = ?4 WHERE id = ?1").bind(int(b.id), typeof b.grade === "number" ? Math.max(0, Math.min(100, int(b.grade))) : null, str(b.feedback, 3000), now()).run();
+      await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(sub.user_id, now(), "🔁 " + str(b.feedback, 3000)).run();
+      return json({ ok: true });
+    }
     if (typeof b.grade !== "number" || !(b.grade >= 0 && b.grade <= 100)) return json({ ok: false, error: "اكتب الدرجة من 0 لـ 100 الأول" }, 400);
     await DB.prepare("UPDATE submissions SET grade = ?2, feedback = ?3, status = 'reviewed', reviewed = ?4 WHERE id = ?1").bind(int(b.id), Math.max(0, Math.min(100, int(b.grade))), str(b.feedback, 3000), now()).run();
     const s = await DB.prepare("SELECT user_id FROM submissions WHERE id = ?1").bind(int(b.id)).first();
@@ -1485,12 +1731,20 @@ async function staffApi(req, env, p, staff) {
     return json({ ok: true, added: list.length });
   }
   if (p === "/api/admin/assignments") {
-    if (Mth === "GET") { const lv = new URL(req.url).searchParams.get("level") || "A1"; await assignmentsFor(env, lv); return json((await DB.prepare("SELECT * FROM assignments WHERE level = ?1 ORDER BY sort, id").bind(lv).all()).results); }
+    if (Mth === "GET") { const lv = new URL(req.url).searchParams.get("level") || "A1"; await assignmentsFor(env, lv); return json((await DB.prepare("SELECT * FROM assignments WHERE level = ?1 ORDER BY COALESCE(week, (due_days + 6) / 7), sort, id").bind(lv).all()).results); }
     if (!staff.can("assign")) return json({ ok: false, error: "تعديل الواجبات محتاج صلاحية من الأدمن." }, 403);
     const b = await body(req, 10000);
     if (str(b.title, 120).trim().length < 2 || str(b.task, 2000).trim().length < 5) return json({ ok: false, error: "اكتب عنوان الواجب والمطلوب فيه الأول" }, 400);
-    if (b.id) await DB.prepare("UPDATE assignments SET title = ?2, task = ?3, due_days = ?4, active = ?5, sort = ?6 WHERE id = ?1").bind(int(b.id), str(b.title, 120), str(b.task, 2000), int(b.due_days, 7), b.active ? 1 : 0, int(b.sort)).run();
-    else await DB.prepare("INSERT INTO assignments (level, sort, title, task, due_days) VALUES (?1,?2,?3,?4,?5)").bind(LEVELS.includes(b.level) ? b.level : "A1", int(b.sort, 99), str(b.title, 120), str(b.task, 2000), int(b.due_days, 7)).run();
+    await hwTables(env);
+    // fields that are not sent keep their stored value (an older admin page or a partial edit never wipes week/model/required)
+    const old = b.id ? (await DB.prepare("SELECT * FROM assignments WHERE id = ?1").bind(int(b.id)).first()) || {} : {};
+    const SK = ["lesen", "hoeren", "schreiben", "sprechen", "pruefung"], sk = SK.includes(b.skill) ? b.skill : old.skill || null;
+    const wk = b.week === undefined ? old.week || null : b.week ? Math.max(1, Math.min(52, int(b.week))) : null;
+    const dd = b.due_days === undefined || b.due_days === "" ? (wk ? wk * 7 : old.due_days || 7) : int(b.due_days, 7);
+    const req1 = b.required === undefined ? (old.required === 0 ? 0 : 1) : b.required === false || b.required === 0 ? 0 : 1;
+    const model = b.model === undefined ? old.model || null : str(b.model, 4000).trim() || null;
+    if (b.id) await DB.prepare("UPDATE assignments SET title = ?2, task = ?3, due_days = ?4, active = ?5, sort = ?6, week = ?7, skill = ?8, required = ?9, model = ?10 WHERE id = ?1").bind(int(b.id), str(b.title, 120), str(b.task, 2000), dd, b.active ? 1 : 0, int(b.sort), wk, sk, req1, model).run();
+    else await DB.prepare("INSERT INTO assignments (level, sort, title, task, due_days, week, skill, required, model, kind) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)").bind(LEVELS.includes(b.level) ? b.level : "A1", int(b.sort, 99), str(b.title, 120), str(b.task, 2000), dd, wk, sk, req1, model, sk === "sprechen" ? "audio" : "both").run();
     return json({ ok: true });
   }
   if (p === "/api/admin/files" && staff.can("files")) {
@@ -1508,9 +1762,740 @@ async function staffApi(req, env, p, staff) {
   return null;
 }
 
+// ---------- PDF shop: the PDF edition of the 23 books, cart → order → InstaPay / WhatsApp → receipt → admin approves → download ----------
+// Prices, bundles and payment details are editable in the admin (settings key "shop"); the server always computes the total itself.
+// The PDFs live in the private R2 bucket (pdf/band<N>.pdf, built by the check-and-deploy workflow) and are only streamed to buyers.
+const SHOP_BOOKS = [[1, "A1.1", "Erste Schritte", 13], [2, "A1.2", "Alltag & Verben", 13], [3, "A1.3", "Essen, Haus & Leute", 13], [4, "A1.4", "Unterwegs", 13], [5, "A1.5", "Fälle & Präpositionen", 12],
+  [6, "A2.1", "Menschen & Alltag", 32], [7, "A2.2", "Verben, Orte & Gesundheit", 32], [8, "A2.3", "Zuhause, Freizeit & Gesundheit", 32], [9, "A2.4", "Unterwegs & im Alltag", 32], [10, "A2.5", "Leben in Deutschland", 33], [11, "A2.6", "Grammatik, Aussprache & Kultur", 42],
+  [21, "B1.1", "Leben, Lernen und Alltag", 25], [22, "B1.2", "Stadt, Land, Leute", 36], [23, "B1.3", "Meinungen & Gewohnheiten", 43], [24, "B1.4", "Sprache im Alltag", 41], [25, "B1.5", "Beziehungen & Werte", 28], [26, "B1.6", "Unterwegs in Deutschland", 20], [27, "B1.7", "Deutsch wie es wirklich ist", 24],
+  [12, "B2.1", "Arbeit, Geld & Glück", 23], [13, "B2.2", "Gesellschaft & Meinungen", 23], [14, "B2.3", "Freiheit, Gefühle & Partikeln", 21], [15, "B2.4", "Kultur, Österreich & Schweiz", 23], [16, "B2.5", "Leben, Liebe & Aussprache", 23]]
+  .map(([band, code, title, ch]) => ({ band, code, title, ch, level: code.slice(0, 2) }));
+const SHOP_BAND = Object.fromEntries(SHOP_BOOKS.map((b) => [b.band, b]));
+const DEFAULT_SHOP = {
+  active: true, price_book: 85, books: {},   // books: { "<band>": { price, active } } overrides
+  bundles: [
+    { id: "A1", bands: BANDS.A1, price: 299, old: 425, active: true, name: tri("باقة A1 كاملة (5 كتب)", "Full A1 bundle (5 books)", "A1-Paket (5 Bücher)") },
+    { id: "A2", bands: BANDS.A2, price: 349, old: 510, active: true, name: tri("باقة A2 كاملة (6 كتب)", "Full A2 bundle (6 books)", "A2-Paket (6 Bücher)") },
+    { id: "B1", bands: BANDS.B1, price: 399, old: 595, active: true, name: tri("باقة B1 كاملة (7 كتب)", "Full B1 bundle (7 books)", "B1-Paket (7 Bücher)") },
+    { id: "B2", bands: BANDS.B2, price: 299, old: 425, active: true, name: tri("باقة B2 كاملة (5 كتب)", "Full B2 bundle (5 books)", "B2-Paket (5 Bücher)") },
+    { id: "ALL", bands: SHOP_BOOKS.map((b) => b.band), price: 999, old: 1955, active: true, best: true, name: tri("المكتبة كاملة: 23 كتاب من A1 لـ B2", "The whole library: 23 books, A1 to B2", "Die ganze Bibliothek: 23 Bücher, A1 bis B2") },
+  ],
+  instapay: { handle: "", phone: "", link: "", name: "" },   // shown to the buyer after the order
+  whatsapp: "",            // number that gets the order messages (empty = first sales number with WhatsApp)
+  dl_per_day: 8,           // downloads per book and buyer per day
+  note: tri("", "", ""),
+};
+async function shopSettings(env) {
+  const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'shop'").first().catch(() => null);
+  let o = {}; try { o = r ? JSON.parse(r.value) || {} : {}; } catch {}
+  return { ...structuredClone(DEFAULT_SHOP), ...o, instapay: { ...DEFAULT_SHOP.instapay, ...(o.instapay || {}) } };
+}
+async function shopTables(DB) {
+  await DB.batch([
+    DB.prepare("CREATE TABLE IF NOT EXISTS shop_orders (id TEXT PRIMARY KEY, created TEXT NOT NULL, user_id INTEGER NOT NULL, name TEXT, phone TEXT, email TEXT, items TEXT NOT NULL, bands TEXT NOT NULL, total INTEGER NOT NULL, currency TEXT, method TEXT, status TEXT NOT NULL DEFAULT 'awaiting_payment', receipt_key TEXT, payer_ref TEXT, paid_at TEXT, note TEXT, admin_note TEXT, decided_at TEXT, decided_by TEXT)"),
+    DB.prepare("CREATE INDEX IF NOT EXISTS shop_orders_user ON shop_orders(user_id)"),
+    DB.prepare("CREATE INDEX IF NOT EXISTS shop_orders_status ON shop_orders(status)"),
+    DB.prepare("CREATE TABLE IF NOT EXISTS pdf_grants (user_id INTEGER NOT NULL, band INTEGER NOT NULL, order_id TEXT, created TEXT NOT NULL, downloads INTEGER DEFAULT 0, last_dl TEXT, PRIMARY KEY (user_id, band))"),
+  ]);
+}
+let PDF_MAN = null, PDF_MAN_AT = 0;
+async function pdfManifest(env) {     // which PDFs are uploaded (pages, size); cached for 10 minutes per isolate
+  if (PDF_MAN && Date.now() - PDF_MAN_AT < 600e3) return PDF_MAN;
+  const o = await env.UPLOADS.get("pdf/manifest.json").catch(() => null);
+  let m = {}; try { m = o ? Object.fromEntries((JSON.parse(await o.text()).bands || []).map((b) => [b.band, b])) : {}; } catch {}
+  PDF_MAN = m; PDF_MAN_AT = Date.now(); return m;
+}
+function shopCatalog(S, man) {
+  const books = SHOP_BOOKS.map((b) => { const o = S.books[b.band] || {}, m = man[b.band];
+    return { ...b, price: int(o.price, 0) > 0 ? int(o.price) : int(S.price_book, 85), active: o.active !== false, available: !!m, pages: m ? m.pages : null, mb: m ? Math.round(m.bytes / 1e5) / 10 : null }; })
+    .filter((b) => b.active);
+  const ok = new Set(books.map((b) => b.band));
+  const bundles = (S.bundles || []).filter((x) => x.active !== false && (x.bands || []).length && x.bands.every((n) => ok.has(+n)))
+    .map((x) => ({ id: String(x.id), name: x.name, bands: x.bands.map(Number), price: int(x.price), old: int(x.old) || books.filter((b) => x.bands.includes(b.band)).reduce((a, b) => a + b.price, 0), best: !!x.best, available: x.bands.every((n) => books.find((b) => b.band === +n)?.available) }));
+  return { books, bundles };
+}
+const orderId = () => "DD" + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("");
+const SHOP_ST = { awaiting_payment: "مستني الدفع", review: "الإيصال وصل – مستني المراجعة", info: "محتاجين بيانات أو إيصال تاني", approved: "اتفعّل ✓", rejected: "اترفض", cancelled: "اتلغى" };
+function orderText(o, S, L = "ar") {
+  const it = JSON.parse(o.items || "[]"), cur = L === "ar" ? "ج.م" : "EGP";
+  const lines = it.map((x) => `• ${x.title} – ${x.price} ${cur}`).join("\n");
+  const T = { ar: ["طلب جديد – متجر كتب PDF من dabei Deutsch", "رقم الطلب", "الاسم", "الموبايل", "الإيميل", "الطلب", "الإجمالي", "طريقة الدفع", "مرجع التحويل", "الإيصال", "اترفع على الموقع ✓", "هبعته هنا في الشات", "لينك المراجعة والتفعيل (للإدارة)"],
+    en: ["New order – dabei Deutsch PDF book shop", "Order", "Name", "Phone", "Email", "Items", "Total", "Payment", "Transfer reference", "Receipt", "uploaded on the website ✓", "I will send it here", "Review and activation link (staff)"],
+    de: ["Neue Bestellung – PDF-Buchshop von dabei Deutsch", "Bestellung", "Name", "Telefon", "E-Mail", "Artikel", "Summe", "Zahlung", "Überweisungsreferenz", "Beleg", "auf der Website hochgeladen ✓", "schicke ich hier", "Prüfen und freischalten (Team)"] }[L] || [];
+  return [T[0], `${T[1]}: ${o.id}`, `${T[2]}: ${o.name || ""}`, `${T[3]}: ${o.phone || ""}`, o.email ? `${T[4]}: ${o.email}` : "", `${T[5]}:\n${lines}`, `${T[6]}: ${o.total} ${cur}`,
+    `${T[7]}: ${o.method === "instapay" ? "InstaPay" : o.method === "wallet" ? "Wallet" : "WhatsApp"}`, o.payer_ref ? `${T[8]}: ${o.payer_ref}` : "", `${T[9]}: ${o.receipt_key ? T[10] : T[11]}`].filter(Boolean).join("\n");   // no admin link: the team opens the order by its number inside the admin
+}
+const shopWa = (S, cfg) => String(S.whatsapp || ((cfg.phones?.sales || []).find((p) => p.whatsapp) || (cfg.phones?.sales || [])[0] || {}).number || "").replace(/\D/g, "").replace(/^0/, "20");
+const pubOrder = (o, S, cfg, L) => { const t = orderText(o, S, L); return { id: o.id, created: o.created, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
+  status: o.status, paid_at: o.paid_at || null, decided_at: ["approved", "rejected", "info"].includes(o.status) ? o.decided_at || null : null, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
+
+async function shopApi(req, env, p) {
+  const DB = env.DB, Mth = req.method, ip = req.headers.get("CF-Connecting-IP") || "0", q = new URL(req.url).searchParams;
+  await shopTables(DB);
+  const S = await shopSettings(env), u = await userSession(env, req), L = lang(q.get("lang"));
+  if (p === "/api/shop/catalog" && Mth === "GET") {
+    const cfg = await getSettings(env), c = shopCatalog(S, await pdfManifest(env));
+    const owned = u ? (await DB.prepare("SELECT band FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results.map((r) => r.band) : [];
+    return json({ ok: true, active: S.active !== false, ...c, currency: cfg.currency, note: S.note, owned, wa: shopWa(S, cfg),
+      instapay: { handle: S.instapay.handle || "", phone: S.instapay.phone || "", link: /^https:\/\//.test(S.instapay.link || "") ? S.instapay.link : "", name: S.instapay.name || "" },
+      user: u ? { id: u.id, name: u.name, phone: u.phone || "", email: u.email || "" } : null });
+  }
+  if (!u) return json({ ok: false, error: "login" }, 401);
+  const cfg = await getSettings(env);
+  if (p === "/api/shop/orders" && Mth === "GET") {
+    const o = (await DB.prepare("SELECT * FROM shop_orders WHERE user_id = ?1 ORDER BY created DESC LIMIT 50").bind(u.id).all()).results;
+    const man = await pdfManifest(env), g = (await DB.prepare("SELECT band, created, downloads FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results;
+    return json({ ok: true, orders: o.map((x) => pubOrder(x, S, cfg, L)), books: g.map((x) => ({ ...SHOP_BAND[x.band], band: x.band, since: x.created, downloads: x.downloads, ready: !!man[x.band], pages: man[x.band]?.pages || null })).filter((x) => x.code) });
+  }
+  // a subscription package, paid by InstaPay like the books: request → receipt → the team approves → enrolment opens
+  if (p === "/api/shop/package" && Mth === "POST") {
+    if (await limited(env, "so:" + u.id, 12, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const b = await body(req, 4000), pk = (await getPackages(env)).find((x) => x.id === str(b.id, 40) && !x.coming_soon && x.active !== 0);
+    const E3 = { ar: ["الباقة دي مش متاحة دلوقتي.", "اختار المستوى اللي عايز تبدأه.", "عندك طلب اشتراك بإيصال مستني المراجعة. هنرد عليك قريب.", "اكتب رقم موبايل/واتساب صحيح عشان نتواصل معاك."],
+      en: ["This package is not available right now.", "Choose the level you want to start.", "You already have a subscription request with a receipt under review. We'll get back to you soon.", "Please enter a valid mobile / WhatsApp number."],
+      de: ["Dieses Paket ist gerade nicht verfügbar.", "Wähle das Niveau, mit dem du starten willst.", "Du hast schon eine Abo-Anfrage mit Beleg in Prüfung. Wir melden uns bald.", "Bitte gib eine gültige Handy-/WhatsApp-Nummer an."] }[L];
+    if (!pk || !(int(pk.price_new) > 0)) return json({ ok: false, error: E3[0] }, 400);
+    const en = pk.ent; let levels = en.levels;
+    if (en.pick) { if (!en.pick.includes(b.level)) return json({ ok: false, error: E3[1], pick: en.pick }, 400); levels = [b.level]; }
+    if (await DB.prepare("SELECT id FROM shop_orders WHERE user_id = ?1 AND bands = '[]' AND status IN ('review','info')").bind(u.id).first()) return json({ ok: false, error: E3[2] }, 409);
+    const name = str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
+    if (phone.length < 8) return json({ ok: false, error: E3[3] }, 400);
+    const nm = typeof pk.name === "string" ? pk.name : (pk.name || {})[L] || (pk.name || {}).en || (pk.name || {}).ar || pk.id, dur = (pk.duration || {})[L] || (pk.duration || {}).en || "";
+    const item = { t: "p", id: pk.id, title: `${nm}${levels.length ? " · " + levels.join(" + ") : ""}${dur ? " · " + dur : ""}`, price: int(pk.price_new), levels, months: en.months, sessions: en.sessions, trainer: en.trainer, manual: en.manual };
+    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND bands = '[]' AND status = 'awaiting_payment'").bind(u.id).run();
+    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify([item]), bands: "[]", total: item.price, currency: "EGP", method: b.method === "whatsapp" ? "whatsapp" : "instapay", note: str(b.note, 500) };
+    await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
+      .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
+    return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment" }, S, cfg, L) });
+  }
+  if (p === "/api/shop/order" && Mth === "POST") {
+    if (S.active === false) return json({ ok: false, error: { ar: "المتجر متوقف مؤقتًا.", en: "The shop is paused.", de: "Der Shop ist pausiert." }[L] }, 403);
+    if (await limited(env, "so:" + u.id, 12, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const b = await body(req, 8000), { books, bundles } = shopCatalog(S, await pdfManifest(env));
+    const owned = new Set((await DB.prepare("SELECT band FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results.map((r) => r.band));
+    const items = [], bands = new Set();
+    for (const x of (Array.isArray(b.items) ? b.items : []).slice(0, 40)) {
+      if (x.t === "k") { const k = bundles.find((y) => y.id === String(x.id)); if (k && k.available && !items.some((i) => i.t === "k" && i.id === k.id)) { items.push({ t: "k", id: k.id, title: L === "ar" ? k.name.ar : k.name[L] || k.name.en, price: k.price, bands: k.bands }); k.bands.forEach((n) => bands.add(n)); } }
+      else { const bk = books.find((y) => y.band === int(x.id)); if (bk && bk.available && !items.some((i) => i.t === "b" && i.id === bk.band)) items.push({ t: "b", id: bk.band, title: `${bk.code} – ${bk.title}`, price: bk.price, bands: [bk.band] }); }
+    }
+    // a single book that a bundle in the same order already has is dropped; books the buyer already owns are not sold again
+    const fin = items.filter((i) => i.t === "k" || !items.some((k) => k.t === "k" && k.bands.includes(i.id))).filter((i) => i.t === "k" || !owned.has(i.id));
+    fin.filter((i) => i.t === "b").forEach((i) => bands.add(i.id));
+    const newBands = [...bands].filter((n) => !owned.has(n));
+    if (!fin.length || !newBands.length) return json({ ok: false, error: { ar: "السلة فاضية أو الكتب دي عندك بالفعل.", en: "Your cart is empty or you already own these books.", de: "Der Warenkorb ist leer oder du hast diese Bücher schon." }[L] }, 400);
+    const name = str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
+    if (phone.length < 8) return json({ ok: false, error: { ar: "اكتب رقم موبايل/واتساب صحيح عشان نتواصل معاك.", en: "Please enter a valid mobile / WhatsApp number.", de: "Bitte gib eine gültige Handy-/WhatsApp-Nummer an." }[L] }, 400);
+    const total = fin.reduce((a, i) => a + i.price, 0), method = ["instapay", "wallet", "whatsapp"].includes(b.method) ? b.method : "instapay";
+    // one open order at a time: a new checkout replaces the unpaid one
+    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND status = 'awaiting_payment' AND bands <> '[]'").bind(u.id).run();
+    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify(fin), bands: JSON.stringify(newBands.sort((a, c) => a - c)), total, currency: "EGP", method, note: str(b.note, 500) };
+    await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
+      .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
+    return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment" }, S, cfg, L) });
+  }
+  if (p === "/api/shop/receipt" && Mth === "POST") {
+    if (await limited(env, "sr:" + u.id, 20, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+    const o = await DB.prepare("SELECT * FROM shop_orders WHERE id = ?1 AND user_id = ?2").bind(str(q.get("id"), 20), u.id).first();
+    if (!o || !["awaiting_payment", "review", "rejected", "info"].includes(o.status)) return json({ ok: false, error: "order" }, 404);
+    const type = (req.headers.get("Content-Type") || "").split(";")[0], ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "application/pdf": "pdf" }[type];
+    if (!ext) return json({ ok: false, error: { ar: "ارفع صورة (JPG / PNG) أو PDF.", en: "Upload a picture (JPG / PNG) or a PDF.", de: "Lade ein Bild (JPG / PNG) oder ein PDF hoch." }[L] }, 415);
+    const buf = await req.arrayBuffer();
+    if (buf.byteLength > 8e6 || buf.byteLength < 2000) return json({ ok: false, error: { ar: "حجم الملف لازم يكون أقل من 8 ميجا.", en: "The file must be smaller than 8 MB.", de: "Die Datei muss kleiner als 8 MB sein." }[L] }, 413);
+    const key = `receipts/${o.id}/${Date.now()}.${ext}`;
+    await env.UPLOADS.put(key, buf, { httpMetadata: { contentType: type }, customMetadata: { order: o.id, user: String(u.id) } });
+    await DB.prepare("UPDATE shop_orders SET receipt_key = ?2, payer_ref = ?3, paid_at = ?4, status = 'review' WHERE id = ?1").bind(o.id, key, str(q.get("ref"), 80) || o.payer_ref, now()).run();
+    const n = await DB.prepare("SELECT * FROM shop_orders WHERE id = ?1").bind(o.id).first();
+    return json({ ok: true, order: pubOrder(n, S, cfg, L) });
+  }
+  if (p === "/api/shop/cancel" && Mth === "POST") {
+    const b = await body(req, 500);
+    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE id = ?1 AND user_id = ?2 AND status = 'awaiting_payment'").bind(str(b.id, 20), u.id).run();
+    return json({ ok: true });
+  }
+  if (p === "/api/shop/pdf" && Mth === "GET") {
+    const band = int(q.get("band")), g = await DB.prepare("SELECT * FROM pdf_grants WHERE user_id = ?1 AND band = ?2").bind(u.id, band).first();
+    if (!g || !SHOP_BAND[band]) return json({ ok: false, error: "not yours" }, 403);
+    if (await limited(env, `pdl:${u.id}:${band}`, Math.max(1, int(S.dl_per_day, 8)), 86400)) return json({ ok: false, error: { ar: "وصلت لحد التحميل النهارده للكتاب ده. جرّب بكرة.", en: "Daily download limit for this book reached. Try again tomorrow.", de: "Tageslimit für dieses Buch erreicht. Versuch es morgen wieder." }[L] }, 429);
+    const f = await env.UPLOADS.get(`pdf/band${band}.pdf`);
+    if (!f) return json({ ok: false, error: { ar: "الملف بيتجهز، جرّب كمان شوية.", en: "The file is being prepared, please try again later.", de: "Die Datei wird vorbereitet, bitte später erneut versuchen." }[L] }, 404);
+    await DB.prepare("UPDATE pdf_grants SET downloads = downloads + 1, last_dl = ?3 WHERE user_id = ?1 AND band = ?2").bind(u.id, band, now()).run();
+    const b = SHOP_BAND[band], fn = `dabei-Deutsch_${b.code}_${b.title.replace(/[^\w]+/g, "-")}.pdf`.replace(/-+/g, "-");
+    return new Response(f.body, { headers: { "Content-Type": "application/pdf", "Content-Length": String(f.size), "Content-Disposition": `attachment; filename="${fn}"`, "Cache-Control": "private, no-store", ...H } });
+  }
+  return json({ ok: false }, 404);
+}
+
+async function adminShop(req, env, p, staff) {
+  const DB = env.DB, Mth = req.method, q = new URL(req.url).searchParams;
+  await shopTables(DB);
+  const S = await shopSettings(env), cfg = await getSettings(env);
+  if (p === "/api/admin/shop/settings") {
+    if (Mth === "GET") { const man = await pdfManifest(env); return json({ ok: true, shop: S, books: SHOP_BOOKS.map((b) => ({ ...b, pdf: man[b.band] || null })), defaults: DEFAULT_SHOP }); }
+    if (Mth === "PUT" && staff.role === "admin") {
+      const b = (await body(req, 60000)).shop || {}, clean = {
+        active: b.active !== false, price_book: Math.max(1, int(b.price_book, 85)), dl_per_day: Math.min(50, Math.max(1, int(b.dl_per_day, 8))),
+        books: Object.fromEntries(Object.entries(b.books || {}).filter(([k]) => SHOP_BAND[+k]).map(([k, v]) => [k, { price: int(v.price, 0) > 0 ? int(v.price) : null, active: v.active !== false }])),
+        bundles: (b.bundles || []).slice(0, 20).map((x, i) => ({ id: str(x.id, 20).replace(/[^\w-]/g, "") || "K" + i, bands: [...new Set((x.bands || []).map(Number).filter((n) => SHOP_BAND[n]))], price: Math.max(1, int(x.price, 1)), old: int(x.old, 0) || null,
+          active: x.active !== false, best: !!x.best, name: { ar: str(x.name?.ar, 120), en: str(x.name?.en, 120), de: str(x.name?.de, 120) } })).filter((x) => x.bands.length),
+        instapay: { handle: str(b.instapay?.handle, 80), phone: str(b.instapay?.phone, 30), link: /^https:\/\//.test(b.instapay?.link || "") ? str(b.instapay.link, 300) : "", name: str(b.instapay?.name, 80) },
+        whatsapp: str(b.whatsapp, 30).replace(/[^\d+]/g, ""), note: { ar: str(b.note?.ar, 400), en: str(b.note?.en, 400), de: str(b.note?.de, 400) },
+      };
+      await DB.prepare("INSERT INTO settings (key, value) VALUES ('shop', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(clean)).run();
+      return json({ ok: true });
+    }
+  }
+  if (p === "/api/admin/shop/orders" && Mth === "GET") {
+    const st = q.get("status") || "", id = str(q.get("id"), 20);
+    const rows = (await DB.prepare(`SELECT o.*, u.name uname, u.phone uphone, u.email uemail FROM shop_orders o LEFT JOIN users u ON u.id = o.user_id
+      WHERE (?1 = '' OR o.status = ?1) AND (?2 = '' OR o.id = ?2) ORDER BY CASE o.status WHEN 'review' THEN 0 WHEN 'awaiting_payment' THEN 1 ELSE 2 END, o.created DESC LIMIT 300`).bind(st, id).all()).results;
+    const sum = (await DB.prepare("SELECT status, COUNT(*) n, SUM(total) t FROM shop_orders GROUP BY status").all()).results;
+    return json({ ok: true, orders: rows.map((o) => ({ ...o, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}` : "" })), summary: sum });
+  }
+  if (p === "/api/admin/shop/receipt" && Mth === "GET") {
+    const o = await DB.prepare("SELECT receipt_key FROM shop_orders WHERE id = ?1").bind(str(q.get("id"), 20)).first();
+    const f = o && o.receipt_key ? await env.UPLOADS.get(o.receipt_key) : null;
+    if (!f) return json({ ok: false, error: "مفيش إيصال مرفوع للطلب ده." }, 404);
+    return new Response(f.body, { headers: { "Content-Type": f.httpMetadata?.contentType || "application/octet-stream", "Cache-Control": "private, no-store", "Content-Disposition": "inline", ...H } });
+  }
+  if (p === "/api/admin/shop/order" && Mth === "POST") {
+    const b = await body(req, 4000), o = await DB.prepare("SELECT * FROM shop_orders WHERE id = ?1").bind(str(b.id, 20)).first();
+    if (!o) return json({ ok: false, error: "الطلب مش موجود." }, 404);
+    const by = staff.role === "admin" ? "admin" : "trainer:" + staff.uid, bands = JSON.parse(o.bands || "[]");
+    const pit = JSON.parse(o.items || "[]").find((i) => i.t === "p");
+    if (b.action === "approve" && pit) {
+      if (o.status === "approved") return json({ ok: true, already: true });
+      if (o.status === "cancelled") return json({ ok: false, error: "الطلب ده اتلغى من العميل. خليه يعمل طلب جديد." }, 400);
+      if (!staff.can("manage_students")) return json({ ok: false, error: "تفعيل الاشتراك محتاج صلاحية «تفعيل وإيقاف الطلاب»." }, 403);
+      const su = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(o.user_id).first(); if (!su) return json({ ok: false, error: "الطالب مش موجود." }, 404);
+      const levels = (Array.isArray(b.levels) && b.levels.length ? b.levels : pit.levels || []).filter((l) => LEVELS.includes(l));
+      if (!levels.length) return json({ ok: false, error: "اختار المستوى اللي هيتفتح للطالب." }, 400);
+      // the same order can never enrol twice: the status flips first, only if it is still open
+      const lock = await DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1 AND status IN ('review','awaiting_payment','rejected','info')").bind(o.id, now(), by, str(b.note, 500)).run();
+      if (!lock.meta || !lock.meta.changes) return json({ ok: true, already: true });
+      const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), ...(b.trainer_id ? { trainer_id: b.trainer_id } : {}) });
+      if (!r.ok) { await DB.prepare("UPDATE shop_orders SET status = ?2 WHERE id = ?1").bind(o.id, o.status).run(); return json(r, 400); }
+      await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) اتفعّل – المستويات المفتوحة: ${levels.join(" + ")} لحد ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();
+      return json({ ok: true, enrolled: levels, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) اتفعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
+    }
+    if (b.action === "info") {
+      if (!["review", "awaiting_payment", "rejected"].includes(o.status)) return json({ ok: false, error: "الطلب ده مش مستني مراجعة." }, 400);
+      const note = str(b.note, 500) || "محتاجين إيصال أوضح أو رقم العملية.";
+      await DB.batch([DB.prepare("UPDATE shop_orders SET status = 'info', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, note),
+        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `🧾 طلبك ${o.id}: ${note} – ارفع الإيصال تاني من ${SITE}/shop/orders/?id=${o.id}`)]);
+      return json({ ok: true });
+    }
+    if (b.action === "approve") {
+      if (o.status === "approved") return json({ ok: true, already: true });
+      if (o.status === "cancelled") return json({ ok: false, error: "الطلب ده اتلغى من العميل. خليه يعمل طلب جديد." }, 400);
+      await DB.batch([...bands.map((n) => DB.prepare("INSERT INTO pdf_grants (user_id, band, order_id, created) VALUES (?1,?2,?3,?4) ON CONFLICT(user_id, band) DO NOTHING").bind(o.user_id, n, o.id, now())),
+        DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500)),
+        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `📚 طلبك ${o.id} اتفعّل ✓ – الكتب PDF جاهزة للتحميل من ${SITE}/shop/orders/?id=${o.id}`)]);
+      return json({ ok: true, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nطلبك رقم ${o.id} من متجر كتب dabei Deutsch اتفعّل ✓\nحمّل الكتب PDF من هنا (بنفس حسابك): ${SITE}/shop/orders/?id=${o.id}\nبالتوفيق!`)}` : "" });
+    }
+    if (b.action === "reject") {
+      if (o.status === "approved") return json({ ok: false, error: pit ? "الاشتراك متفعّل. لإيقافه استخدم «الطلاب» ← إيقاف." : "الطلب متفعّل. لو عايز تسحب الكتب استخدم «سحب التفعيل»." }, 400);
+      await DB.prepare("UPDATE shop_orders SET status = 'rejected', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500) || "الإيصال مش واضح أو المبلغ مش مطابق.").run();
+      return json({ ok: true });
+    }
+    if (b.action === "revoke" && staff.role === "admin" && !pit) {
+      await DB.batch([DB.prepare("DELETE FROM pdf_grants WHERE user_id = ?1 AND order_id = ?2").bind(o.user_id, o.id), DB.prepare("UPDATE shop_orders SET status = 'rejected', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500) || "اتسحب التفعيل.")]);
+      return json({ ok: true });
+    }
+    if (b.action === "note") { await DB.prepare("UPDATE shop_orders SET admin_note = ?2 WHERE id = ?1").bind(o.id, str(b.note, 500)).run(); return json({ ok: true }); }
+    return json({ ok: false }, 400);
+  }
+  return json({ ok: false }, 404);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// DABEI ARCADE – three story games for subscribers (docs/arcade). Everything that decides access is here, on the
+// server: the feature flag, which games a package opens, the daily learning mission that unlocks play, the daily
+// session allowance (one atomic counter row per student and day), the one-time 24-hour demo, checkpoints and the
+// premium media. Nothing here deletes progress; an ended subscription only stops new sessions.
+const ARCADE_GAMES = ["last60", "lieordie", "germanlife"];
+const ARCADE_DEFAULT = {
+  enabled: false, staff_only: true,                       // off for everyone until the team switches it on; then staff only until staff_only = false
+  released: { last60: ["c1"], lieordie: Array.from({ length: 35 }, (_, i) => `s0${1 + Math.floor(i / 5)}0${1 + (i % 5)}`), germanlife: [] },
+  demo: { game: "last60", chapter: "c1", hours: 24 },
+  tiers: { entry: { games: ["last60"], daily: 2 }, middle: { games: ["last60", "lieordie"], daily: 2 }, top: { games: ARCADE_GAMES, daily: 3 } },
+  plan_tier: { a1: "entry", a2: "entry", b1: "entry", b2: "entry", exam: "entry", pro: "middle", ziel: "top", komplett: "top" },
+  default_tier: "entry", mission_goal: 3,
+};
+let arcadeReady = false;
+async function arcadeTables(env) {
+  if (arcadeReady) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_runs (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, game TEXT NOT NULL, chapter TEXT NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, ver INTEGER DEFAULT 0, state TEXT, idem TEXT NOT NULL)"),
+    env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS arcade_runs_idem ON arcade_runs(user_id, idem)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS arcade_runs_user ON arcade_runs(user_id, game, chapter)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_daily (user_id INTEGER NOT NULL, day TEXT NOT NULL, allowance INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0, plan TEXT, updated TEXT, PRIMARY KEY (user_id, day))"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_trial (user_id INTEGER PRIMARY KEY, game TEXT NOT NULL, chapter TEXT NOT NULL, started TEXT NOT NULL, expires TEXT NOT NULL)"),
+    // best result per stage (all time + this week); the weekly ranking sums week_best of the current ISO week
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_best (user_id INTEGER NOT NULL, game TEXT NOT NULL, chapter TEXT NOT NULL, best INTEGER NOT NULL, secs INTEGER, week TEXT NOT NULL, week_best INTEGER NOT NULL, week_secs INTEGER, updated TEXT NOT NULL, PRIMARY KEY (user_id, game, chapter))"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS arcade_best_week ON arcade_best(game, week)"),
+  ]);
+  // server-side scoring state of a run (answers already judged, points, tries); added later, so ALTER once
+  await env.DB.prepare("ALTER TABLE arcade_runs ADD COLUMN srv TEXT").run().catch(() => {});
+  arcadeReady = true;
+}
+async function arcadeSettings(env) {
+  const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'arcade'").first().catch(() => null);
+  let s = {}; try { s = r ? JSON.parse(r.value) || {} : {}; } catch {}
+  return { ...ARCADE_DEFAULT, ...s, tiers: Object.fromEntries(Object.keys(ARCADE_DEFAULT.tiers).map((k) => [k, { ...ARCADE_DEFAULT.tiers[k], ...((s.tiers || {})[k] || {}) }])), plan_tier: { ...ARCADE_DEFAULT.plan_tier, ...(s.plan_tier || {}) }, released: { ...ARCADE_DEFAULT.released, ...(s.released || {}) }, demo: { ...ARCADE_DEFAULT.demo, ...(s.demo || {}) } };
+}
+// the student's own calendar day (sent by the app), accepted only within a day of the server's date
+function arcadeDay(d) {
+  const t = Date.parse(String(d || "") + "T12:00:00Z"); if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d)) || !t) return today();
+  return Math.abs(t - Date.now()) <= 36 * 36e5 ? String(d) : today();
+}
+// who may play what today. staff = the admin's preview account or a signed-in admin (testing, no mission gate)
+async function arcadeAccess(env, req, u, day) {
+  const S = await arcadeSettings(env); await arcadeTables(env);
+  const staff = (u && u.role === "preview") || !!(await adminSession(env, req).catch(() => null));
+  const open = staff || (S.enabled && !S.staff_only);
+  const A = { open, staff, flag: { enabled: !!S.enabled, staff_only: !!S.staff_only }, day, released: S.released, demo: S.demo, games: [], daily: 0, used: 0, tier: null, mission: null, trial: null, paid: false, reason: "" };
+  if (!open) { A.reason = "closed"; return A; }
+  if (staff) { A.games = ARCADE_GAMES.slice(); A.daily = 99; A.tier = "staff"; A.paid = true; A.mission = { done: true, n: 0, goal: 0 }; }
+  else if (u) {
+    const E = await entitlements(env, req, u);
+    if (E.paid) {
+      const e = await enrollment(env, u.id), tier = S.plan_tier[String((e && e.package) || "").toLowerCase()] || S.default_tier, T = S.tiers[tier] || S.tiers.entry;
+      A.paid = true; A.tier = tier; A.games = (T.games || []).filter((g) => ARCADE_GAMES.includes(g)); A.daily = Math.max(0, int(T.daily, 2));
+      // the daily learning mission: the platform's own daily goal (activities finished today, synced from the app)
+      await learnTable(env.DB);
+      const r = await env.DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first();
+      let d = {}; try { d = r ? JSON.parse(r.data) : {}; } catch {}
+      const goal = Math.max(1, int(d.goal, S.mission_goal)), n = int((d.days || {})[day], 0);
+      A.mission = { done: n >= goal, n, goal };
+    } else if (E.expired) A.reason = "expired";
+    const t = await env.DB.prepare("SELECT * FROM arcade_trial WHERE user_id = ?1").bind(u.id).first();
+    if (t) A.trial = { game: t.game, chapter: t.chapter, expires: t.expires, active: Date.parse(t.expires) > Date.now() };
+    else if (!A.paid) A.trial = { available: true, game: S.demo.game, chapter: S.demo.chapter, hours: S.demo.hours };
+    const L = await env.DB.prepare("SELECT used FROM arcade_daily WHERE user_id = ?1 AND day = ?2").bind(u.id, day).first();
+    A.used = L ? L.used : 0;
+    if (!A.paid && !(A.trial && A.trial.active)) A.reason = A.reason || (A.trial && A.trial.available ? "trial" : "subscribe");
+  }
+  return A;
+}
+// may this account open this chapter right now? (kind: "paid" | "trial" | "staff")
+function arcadeMay(A, game, chapter) {
+  if (!A.open || !ARCADE_GAMES.includes(game) || !((A.released[game] || []).includes(chapter) || A.staff)) return null;
+  if (A.staff) return "staff";
+  if (A.paid && A.games.includes(game)) return "paid";
+  if (A.trial && A.trial.active && A.trial.game === game && A.trial.chapter === chapter) return "trial";
+  return null;
+}
+const arcadeRun = (r) => r && { id: r.id, game: r.game, chapter: r.chapter, day: r.day, kind: r.kind, status: r.status, created: r.created, updated: r.updated, ver: r.ver, state: (() => { try { return JSON.parse(r.state || "null"); } catch { return null; } })(), srv: (() => { try { return JSON.parse(r.srv || "null"); } catch { return null; } })() };
+async function arcadeApi(req, env, p, Mth, u) {
+  const DB = env.DB;
+  if (p === "/api/me/arcade" && Mth === "GET") {
+    const A = await arcadeAccess(env, req, u, arcadeDay(new URL(req.url).searchParams.get("day")));
+    if (!A.open) return json({ ok: true, arcade: { open: false } }, 200, { "Cache-Control": "no-store" });
+    const runs = (await DB.prepare("SELECT * FROM arcade_runs WHERE user_id = ?1 ORDER BY updated DESC LIMIT 30").bind(u.id).all()).results || [];
+    return json({ ok: true, arcade: { ...A, left: Math.max(0, A.daily - A.used), runs: runs.map(arcadeRun) } }, 200, { "Cache-Control": "no-store" });
+  }
+  if (p === "/api/me/arcade/trial" && Mth === "POST") {
+    if (await limited(env, "arct:" + u.id, 10, 3600)) return json({ ok: false, error: "rate" }, 429);
+    const A = await arcadeAccess(env, req, u, today());
+    if (!A.open) return json({ ok: false, error: "closed" }, 403);
+    if (A.paid) return json({ ok: false, error: "paid" }, 409);
+    const S = await arcadeSettings(env), hrs = Math.min(72, Math.max(1, int(S.demo.hours, 24))), st = new Date(), ex = new Date(st.getTime() + hrs * 36e5);
+    // once per account, ever: the row is never deleted, so refreshing, another device or a cleared browser change nothing
+    const r = await DB.prepare("INSERT OR IGNORE INTO arcade_trial (user_id, game, chapter, started, expires) VALUES (?1,?2,?3,?4,?5)").bind(u.id, S.demo.game, S.demo.chapter, st.toISOString(), ex.toISOString()).run();
+    if (!r.meta.changes) return json({ ok: false, error: "used" }, 409);
+    return json({ ok: true, trial: { game: S.demo.game, chapter: S.demo.chapter, expires: ex.toISOString(), active: true } });
+  }
+  if (p === "/api/me/arcade/start" && Mth === "POST") {
+    if (await limited(env, "arcs:" + u.id, 30, 600)) return json({ ok: false, error: "rate" }, 429);
+    const b = await body(req, 1000), game = str(b.game, 20), chapter = str(b.chapter, 20), idem = str(b.idem, 64).replace(/[^\w-]/g, "");
+    if (!idem || idem.length < 8) return json({ ok: false, error: "idem" }, 400);
+    const day = arcadeDay(b.day), A = await arcadeAccess(env, req, u, day), kind = arcadeMay(A, game, chapter);
+    if (!kind) return json({ ok: false, error: A.open ? (A.reason || "locked") : "closed" }, 403);
+    if (game === "lieordie" && !(await lodOpen(env, u, A, chapter))) return json({ ok: false, error: "order" }, 403);
+    const same = await DB.prepare("SELECT * FROM arcade_runs WHERE user_id = ?1 AND idem = ?2").bind(u.id, idem).first();
+    if (same) return json({ ok: true, run: arcadeRun(same), resumed: true });
+    // an unfinished run of this chapter is continued, never charged again
+    const open = await DB.prepare("SELECT * FROM arcade_runs WHERE user_id = ?1 AND game = ?2 AND chapter = ?3 AND status IN ('active','paused') ORDER BY updated DESC LIMIT 1").bind(u.id, game, chapter).first();
+    if (open && !b.fresh) return json({ ok: true, run: arcadeRun(open), resumed: true });
+    if (kind === "paid" && !A.mission.done) return json({ ok: false, error: "mission", mission: A.mission }, 403);
+    const id = "r" + crypto.randomUUID().replace(/-/g, "").slice(0, 20), t = now();
+    const ins = await DB.prepare("INSERT OR IGNORE INTO arcade_runs (id, user_id, game, chapter, day, kind, status, created, updated, ver, state, idem) VALUES (?1,?2,?3,?4,?5,?6,'active',?7,?7,0,NULL,?8)").bind(id, u.id, game, chapter, day, kind, t, idem).run();
+    if (!ins.meta.changes) { const r = await DB.prepare("SELECT * FROM arcade_runs WHERE user_id = ?1 AND idem = ?2").bind(u.id, idem).first(); return json({ ok: true, run: arcadeRun(r), resumed: true }); }
+    if (kind === "paid") {
+      // one conditional UPDATE: two requests at the same moment can never both take the last session of the day
+      await DB.prepare("INSERT OR IGNORE INTO arcade_daily (user_id, day, allowance, used, plan, updated) VALUES (?1,?2,?3,0,?4,?5)").bind(u.id, day, A.daily, A.tier, t).run();
+      const c = await DB.prepare("UPDATE arcade_daily SET used = used + 1, updated = ?3 WHERE user_id = ?1 AND day = ?2 AND used < allowance RETURNING used").bind(u.id, day, t).first();
+      if (!c) { await DB.prepare("DELETE FROM arcade_runs WHERE id = ?1 AND ver = 0").bind(id).run(); return json({ ok: false, error: "limit", daily: A.daily }, 429); }
+      if (open) await DB.prepare("UPDATE arcade_runs SET status = 'abandoned', updated = ?2 WHERE id = ?1").bind(open.id, t).run();
+    }
+    return json({ ok: true, run: arcadeRun(await DB.prepare("SELECT * FROM arcade_runs WHERE id = ?1").bind(id).first()) });
+  }
+  if (p === "/api/me/arcade/save" && Mth === "POST") {
+    if (await limited(env, "arcv:" + u.id, 120, 600)) return json({ ok: false, error: "rate" }, 429);
+    let b; try { b = await body(req, 24000); } catch { return json({ ok: false, error: "too large" }, 413); }
+    const r = await DB.prepare("SELECT * FROM arcade_runs WHERE id = ?1 AND user_id = ?2").bind(str(b.id, 30), u.id).first();
+    if (!r) return json({ ok: false, error: "run" }, 404);
+    if (r.status === "completed" || r.status === "abandoned") return json({ ok: false, error: "closed", run: arcadeRun(r) }, 409);
+    const ver = int(b.ver, 0), st = JSON.stringify(b.state ?? null); if (st.length > 16000) return json({ ok: false, error: "too large" }, 413);
+    const status = ["active", "paused", "completed"].includes(b.status) ? b.status : "active";
+    // a checkpoint only replaces an older one: another device with an older copy gets the newer state back
+    const w = await DB.prepare("UPDATE arcade_runs SET state = ?3, ver = ?4, status = ?5, updated = ?6 WHERE id = ?1 AND user_id = ?2 AND ver < ?4").bind(r.id, u.id, st, ver, status, now()).run();
+    if (!w.meta.changes) return json({ ok: false, error: "stale", run: arcadeRun(await DB.prepare("SELECT * FROM arcade_runs WHERE id = ?1").bind(r.id).first()) }, 409);
+    return json({ ok: true, ver });
+  }
+  if (p === "/api/me/arcade/lod" && Mth === "GET") return lodHome(env, req, u, new URL(req.url).searchParams);
+  if (p === "/api/me/arcade/life" && Mth === "GET") return lifeHome(env, req, u, new URL(req.url).searchParams);
+  if (p === "/api/me/arcade/life/act" && Mth === "POST") {
+    if (await limited(env, "arcl:" + u.id, 400, 600)) return json({ ok: false, error: "rate" }, 429);
+    let b; try { b = await body(req, 2000); } catch { return json({ ok: false, error: "too large" }, 413); }
+    return lifeAct(env, req, u, b);
+  }
+  if (p === "/api/me/arcade/life/prefs" && Mth === "POST") {
+    if (await limited(env, "arcp:" + u.id, 60, 600)) return json({ ok: false, error: "rate" }, 429);
+    return lifePrefs(env, req, u, await body(req, 1000));
+  }
+  // the admin's preview account only: start the life again (testing); a student's life is never deleted
+  if (p === "/api/me/arcade/life/reset" && Mth === "POST") {
+    if (u.role !== "preview") return json({ ok: false, error: "preview account only" }, 403);   // never a real student's life
+    await lifeTables(env);
+    await DB.batch([DB.prepare("DELETE FROM life_state WHERE user_id = ?1").bind(u.id), DB.prepare("DELETE FROM life_log WHERE user_id = ?1").bind(u.id),
+      DB.prepare("UPDATE arcade_runs SET status = 'abandoned', updated = ?2 WHERE user_id = ?1 AND game = 'germanlife' AND status IN ('active','paused')").bind(u.id, now())]);
+    return json({ ok: true });
+  }
+  if (p === "/api/me/arcade/answer" && Mth === "POST") {
+    if (await limited(env, "arca:" + u.id, 400, 600)) return json({ ok: false, error: "rate" }, 429);
+    let b; try { b = await body(req, 4000); } catch { return json({ ok: false, error: "too large" }, 413); }
+    return lodAnswer(env, u, b);
+  }
+  return null;
+}
+
+// ---- LIE OR DIE: answers are judged here, never in the browser. key.json (answers + explanations) is read from the
+// private bucket and is never served (arcadeMedia refuses key*). Points: right at the first try = full, second = half,
+// later = nothing; after three wrong tries the answer is shown with its reason. Rhythm statements: one try each; if
+// credibility runs out the student restarts the round (reset) and the round then counts half.
+const LOD_KEYS = new Map();
+async function lodKey(env, ch) {
+  const c = LOD_KEYS.get(ch); if (c && c.t > Date.now() - 300e3) return c.k;
+  const o = await env.UPLOADS.get(`arcade/lieordie/${ch}/key.json`); if (!o) return null;
+  const k = await o.json(); LOD_KEYS.set(ch, { k, t: Date.now() }); return k;
+}
+async function lodIndex(env) {
+  const c = LOD_KEYS.get("#index"); if (c && c.t > Date.now() - 300e3) return c.k;
+  const o = await env.UPLOADS.get("arcade/lieordie/index.json"); const k = o ? await o.json() : { stages: [] };
+  LOD_KEYS.set("#index", { k, t: Date.now() }); return k;
+}
+function isoWeek(d = new Date()) {
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())), n = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - n); const y = t.getUTCFullYear();
+  return y + "-W" + String(Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7)).padStart(2, "0");
+}
+const lodNorm = (t, a) => {
+  const v = String(a ?? "").trim().toLowerCase().slice(0, 300);
+  if (t === "order") return v.split(",").map((x) => x.trim()).join(",");
+  if (t === "match") return v.split(",").map((x) => x.replace(/\s/g, "")).sort().join(",");
+  return v;
+};
+// stage order = index.json; a stage is open when the one before it was solved (staff: everything)
+async function lodOpen(env, u, A, ch) {
+  if (A.staff) return true;
+  const st = (await lodIndex(env)).stages.map((x) => x.id).filter((x) => (A.released.lieordie || []).includes(x)), i = st.indexOf(ch);
+  if (i <= 0) return i === 0;
+  return !!(await env.DB.prepare("SELECT 1 FROM arcade_best WHERE user_id = ?1 AND game = 'lieordie' AND chapter = ?2").bind(u.id, st[i - 1]).first());
+}
+async function lodHome(env, req, u, q) {
+  const A = await arcadeAccess(env, req, u, arcadeDay(q.get("day")));
+  if (!A.open) return json({ ok: true, open: false }, 200, { "Cache-Control": "no-store" });
+  const idx = await lodIndex(env), rel = A.released.lieordie || [], wk = isoWeek();
+  const stages = idx.stages.filter((x) => A.staff || rel.includes(x.id));
+  const mine = (await env.DB.prepare("SELECT chapter, best, secs, week, week_best FROM arcade_best WHERE user_id = ?1 AND game = 'lieordie'").bind(u.id).all()).results || [];
+  const best = Object.fromEntries(mine.map((r) => [r.chapter, { best: r.best, secs: r.secs, week: r.week === wk ? r.week_best : 0 }]));
+  const unlocked = stages.filter((x, i) => A.staff || i === 0 || best[stages[i - 1].id]).map((x) => x.id);
+  const lv = int(q.get("level"), 0), ids = stages.filter((x) => !lv || +x.level === lv).map((x) => x.id);
+  let board = [], me = null;
+  if (ids.length) {
+    const ph = ids.map((_, i) => "?" + (i + 3)).join(",");
+    const rows = (await env.DB.prepare(`SELECT b.user_id, SUM(b.week_best) AS pts, SUM(b.week_secs) AS secs, COUNT(*) AS n, u.first_name, u.last_name, u.name FROM arcade_best b JOIN users u ON u.id = b.user_id WHERE b.game = ?1 AND b.week = ?2 AND b.chapter IN (${ph}) GROUP BY b.user_id ORDER BY pts DESC, secs ASC LIMIT 200`).bind("lieordie", wk, ...ids).all()).results || [];
+    const nm = (r) => { const f = String(r.first_name || r.name || "").trim().split(/\s+/)[0] || "–", l = String(r.last_name || String(r.name || "").trim().split(/\s+/)[1] || "").trim(); return f + (l ? " " + l[0] + "." : ""); };
+    board = rows.slice(0, 20).map((r, i) => ({ rank: i + 1, name: nm(r), pts: r.pts, n: r.n, me: r.user_id === u.id }));
+    const k = rows.findIndex((r) => r.user_id === u.id); if (k >= 0) me = { rank: k + 1, pts: rows[k].pts, n: rows[k].n };
+  }
+  const runs = (await env.DB.prepare("SELECT id, chapter, status, updated FROM arcade_runs WHERE user_id = ?1 AND game = 'lieordie' AND status IN ('active','paused') ORDER BY updated DESC LIMIT 10").bind(u.id).all()).results || [];
+  return json({ ok: true, open: true, staff: A.staff, games: A.games, paid: A.paid, mission: A.mission, left: Math.max(0, A.daily - A.used), daily: A.daily, reason: A.reason, stages, unlocked, best, week: wk, level: lv, board, me, runs }, 200, { "Cache-Control": "no-store" });
+}
+async function lodAnswer(env, u, b) {
+  const DB = env.DB, r = await DB.prepare("SELECT * FROM arcade_runs WHERE id = ?1 AND user_id = ?2").bind(str(b.id, 30), u.id).first();
+  if (!r || r.game !== "lieordie") return json({ ok: false, error: "run" }, 404);
+  if (r.status === "completed" || r.status === "abandoned") return json({ ok: false, error: "closed" }, 409);
+  const K = await lodKey(env, r.chapter); if (!K) return json({ ok: false, error: "stage" }, 404);
+  const step = String(int(b.step, -1)), k = K.steps[step]; if (!k) return json({ ok: false, error: "step" }, 400);
+  let S; try { S = JSON.parse(r.srv || "null") || {}; } catch { S = {}; }
+  S.steps = S.steps || {}; S.hints = S.hints || 0; S.wrong = S.wrong || 0; S.t0 = S.t0 || Date.now();
+  const s = (S.steps[step] = S.steps[step] || { tries: 0, pts: 0, done: false });
+  const used = Math.max(0, Math.min(5, int(b.hints, 0))); if (used > (s.hints || 0)) { S.hints += used - (s.hints || 0); s.hints = used; }
+  const out = { ok: true, step: +step };
+  if (k.type === "rhythm") {
+    s.st = s.st || {}; s.att = s.att || 1;
+    if (b.reset) { if (!s.done) { s.att++; s.st = {}; } out.attempt = s.att; }
+    else {
+      const id = str(b.stmt, 20), want = k.answers[id]; if (!want) return json({ ok: false, error: "stmt" }, 400);
+      if (s.done) return json({ ok: true, step: +step, done: true, correct: !!(s.st[id] && s.st[id].ok), answer: want, why: (k.whys || {})[id] || null });
+      if (!s.st[id]) { const ok = String(b.answer || "").toUpperCase() === want; s.st[id] = { ok }; if (!ok) S.wrong++; }
+      out.correct = s.st[id].ok; out.answer = want; out.why = (k.whys || {})[id] || null;
+      if (Object.keys(k.answers).every((x) => s.st[x])) {
+        const right = Object.values(s.st).filter((x) => x.ok).length, per = k.pts / Object.keys(k.answers).length;
+        s.pts = Math.round(right * per * (s.att > 1 ? 0.5 : 1)); s.done = true; out.done = true; out.pts = s.pts; out.right = right;
+      }
+    }
+  } else if (s.done) { Object.assign(out, { done: true, correct: s.pts > 0, pts: s.pts, answer: k.answer ?? null, why: k.why }); }
+  else {
+    let ok;
+    if (k.type === "interview") { const asked = String(b.answer || "").split(",").filter(Boolean); ok = new Set(asked).size >= (k.need || 1); }
+    else ok = lodNorm(k.type, b.answer) === lodNorm(k.type, k.answer);
+    s.tries++;
+    if (ok) { s.pts = s.tries === 1 ? k.pts : s.tries === 2 ? Math.round(k.pts / 2) : 0; s.done = true; Object.assign(out, { correct: true, done: true, pts: s.pts, why: k.why }); }
+    else {
+      S.wrong++; out.correct = false; out.tries = s.tries;
+      if (s.tries >= 3) { s.done = true; s.pts = 0; Object.assign(out, { done: true, pts: 0, answer: k.answer, why: k.why }); }
+    }
+  }
+  // all judged steps finished: the result is final (score out of 100) and the run is closed
+  if (Object.keys(K.steps).every((x) => S.steps[x] && S.steps[x].done)) {
+    const earned = Object.keys(K.steps).reduce((a, x) => a + (S.steps[x].pts || 0), 0);
+    const clean = Math.max(0, 10 - 2 * S.hints - S.wrong), score = Math.min(100, Math.round(90 * earned / Math.max(1, K.total)) + clean);
+    const secs = Math.max(1, Math.round((Date.now() - S.t0) / 1000)), wk = isoWeek(), t = now();
+    S.final = { score, earned, total: K.total, clean, hints: S.hints, wrong: S.wrong, secs, stars: score >= 90 ? 3 : score >= 70 ? 2 : score >= 40 ? 1 : 0 };
+    await DB.prepare(`INSERT INTO arcade_best (user_id, game, chapter, best, secs, week, week_best, week_secs, updated) VALUES (?1,'lieordie',?2,?3,?4,?5,?3,?4,?6)
+      ON CONFLICT(user_id, game, chapter) DO UPDATE SET
+        secs = CASE WHEN excluded.best > best OR (excluded.best = best AND excluded.secs < secs) THEN excluded.secs ELSE secs END,
+        best = MAX(best, excluded.best),
+        week_secs = CASE WHEN week <> excluded.week OR excluded.week_best > week_best OR (excluded.week_best = week_best AND excluded.week_secs < week_secs) THEN excluded.week_secs ELSE week_secs END,
+        week_best = CASE WHEN week <> excluded.week THEN excluded.week_best ELSE MAX(week_best, excluded.week_best) END,
+        week = excluded.week, updated = excluded.updated`).bind(u.id, r.chapter, score, secs, wk, t).run();
+    await DB.prepare("UPDATE arcade_runs SET srv = ?2, status = 'completed', updated = ?3 WHERE id = ?1").bind(r.id, JSON.stringify(S), t).run();
+    out.final = S.final;
+    if (score >= 40) await addPoints(env, u.id, Math.round(score / 10), "arcade lieordie " + r.chapter).catch(() => {});
+    return json(out);
+  }
+  await DB.prepare("UPDATE arcade_runs SET srv = ?2, updated = ?3 WHERE id = ?1").bind(r.id, JSON.stringify(S), now()).run();
+  out.score = Object.values(S.steps).reduce((a, x) => a + (x.pts || 0), 0);
+  return json(out);
+}
+// ---- BUILD YOUR GERMAN LIFE: a persistent life simulation. The server owns the life (money, time, energy, stress,
+// confidence, relationships, inventory, deadlines, flags, clues, journal, checklist) and the place in every episode.
+// The browser only sends what the player did (next / inspect / say / decide / finish) with an idempotency key; the
+// effects come from the episode file in the private bucket. Every accepted action is written to life_log (audit).
+// All money is fictional game money; stress/energy/confidence are game values only.
+const LIFE_EPS = new Map();
+async function lifeFile(env, k) {
+  const c = LIFE_EPS.get(k); if (c && c.t > Date.now() - 300e3) return c.v;
+  const o = await env.UPLOADS.get(`arcade/germanlife/${k}`); const v = o ? await o.json() : null;
+  if (v) LIFE_EPS.set(k, { v, t: Date.now() }); return v;
+}
+const lifeEp = (env, id) => (/^s\d\de\d\d$/.test(id) ? lifeFile(env, `${id}/episode.json`) : null);
+const lifeIndex = async (env) => (await lifeFile(env, "index.json")) || { episodes: [] };
+let lifeReady = false;
+async function lifeTables(env) {
+  if (lifeReady) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS life_state (user_id INTEGER PRIMARY KEY, ver INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL, updated TEXT NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS life_log (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, idem TEXT NOT NULL, ep TEXT, beat TEXT, act TEXT, delta TEXT, at TEXT NOT NULL)"),
+    env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS life_log_idem ON life_log(user_id, idem)"),
+  ]);
+  lifeReady = true;
+}
+const LIFE_LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2"];
+// seeded, reproducible randomness (same player + same episode = same surprise, for fair play and QA)
+const lifeHash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const lifeRng = (seed) => () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function lifeNew(uid, start, level) {
+  const s = start || {};
+  return { v: 1, seed: lifeHash("bygl:" + uid), day: s.day || 1, block: s.block ?? 0, money: s.money ?? 0, energy: s.energy ?? 60, stress: s.stress ?? 30, confidence: s.confidence ?? 30,
+    level: LIFE_LEVELS.includes(level) ? level : "A1.1", housing: s.housing || "temporary", employment: s.employment || "none",
+    rel: { lina: 0, jonas: 0, neumann: 0, amira: 0, becker: 0, sofia: 0 }, inv: [...(s.inv || [])], deadlines: [], flags: {}, clues: [], journal: [], learned: [], check: {},
+    expenses: [...(s.expenses || [])], ev: {}, ep: {}, prefs: { tr: true, speed: 1 } };
+}
+function lifeWhen(w, st, ep) {
+  if (!w) return true;
+  const ev = (st.ev && st.ev[ep]) || {};
+  return Object.entries(w).every(([k, v]) => k === "nflag" ? !st.flags[v] : k === "ev" ? !!ev[v] : k === "nev" ? !ev[v] : st.flags[k] === v);
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function lifeFx(st, fx, ep) {
+  if (!fx) return;
+  if (fx.money) st.money = Math.max(0, st.money + int(fx.money));
+  if (fx.price) { const ev = st.ev[ep] || {}, k = Object.keys(fx.price).find((x) => x !== "base" && ev[x]); st.money = Math.max(0, st.money - int(k ? fx.price[k] : fx.price.base)); }
+  for (const k of ["energy", "stress", "confidence"]) if (fx[k]) st[k] = clamp(st[k] + int(fx[k]), 0, 100);
+  if (fx.time) { st.block += int(fx.time); while (st.block > 3) { st.block -= 4; st.day++; } }
+  for (const [k, v] of Object.entries(fx.rel || {})) st.rel[k] = clamp((st.rel[k] || 0) + int(v), -10, 10);
+  Object.assign(st.flags, fx.flags || {});
+  for (const c of fx.clues || []) if (!st.clues.includes(c)) st.clues.push(c);
+  for (const x of fx.inv || []) { const n = x.slice(1); if (x[0] === "+" && !st.inv.includes(n)) st.inv.push(n); if (x[0] === "-") st.inv = st.inv.filter((y) => y !== n); }
+  if (fx.deadline) st.deadlines = [...st.deadlines.filter((d) => d.id !== fx.deadline.id), { ...fx.deadline, ep }];
+  if (fx.housing) st.housing = fx.housing;
+  if (fx.employment) st.employment = fx.employment;
+  if (fx.journal) st.journal.push({ ...fx.journal, ep, day: st.day, block: st.block });
+  for (const l of fx.learn || []) if (!st.learned.some((x) => x.de === l.de)) st.learned.push({ ...l, ep });
+  for (const [k, v] of Object.entries(fx.check || {})) if (st.check[k] !== "done") st.check[k] = v;
+}
+// the next beat whose condition holds (beats with "when" are branches)
+const lifeNext = (E, st, from) => { for (let j = from; j < E.beats.length; j++) if (lifeWhen(E.beats[j].when, st, E.id)) return j; return E.beats.length - 1; };
+const LIFE_NUM = ["money", "energy", "stress", "confidence", "day", "block"];
+function lifeDelta(a, b) {
+  const d = {};
+  for (const k of LIFE_NUM) if (a[k] !== b[k]) d[k] = b[k] - a[k];
+  for (const k of Object.keys(b.rel)) if ((a.rel[k] || 0) !== b.rel[k]) (d.rel = d.rel || {})[k] = b.rel[k] - (a.rel[k] || 0);
+  const nw = (k) => b[k].filter((x) => !a[k].includes(x)); if (nw("clues").length) d.clues = nw("clues"); if (nw("inv").length) d.inv = nw("inv");
+  if (b.learned.length > a.learned.length) d.learned = b.learned.length - a.learned.length;
+  if (b.journal.length > a.journal.length) d.journal = true;
+  if (a.housing !== b.housing) d.housing = b.housing;
+  if (b.deadlines.length !== a.deadlines.length) d.deadline = true;
+  return d;
+}
+async function lifeLoad(env, uid) {
+  const r = await env.DB.prepare("SELECT ver, state FROM life_state WHERE user_id = ?1").bind(uid).first();
+  if (!r) return null; try { return { ver: r.ver, st: JSON.parse(r.state) }; } catch { return null; }
+}
+async function lifeHome(env, req, u, q) {
+  const A = await arcadeAccess(env, req, u, arcadeDay(q.get("day")));
+  if (!A.open) return json({ ok: true, open: false }, 200, { "Cache-Control": "no-store" });
+  await lifeTables(env);
+  const rel = A.released.germanlife || [], idx = await lifeIndex(env), L = await lifeLoad(env, u.id), st = L && L.st;
+  const eps = idx.episodes.filter((e) => A.staff || rel.includes(e.id));
+  const done = (id) => !!(st && st.ep[id] && st.ep[id].done);
+  const unlocked = eps.filter((e, i) => A.staff || i === 0 || done(eps[i - 1].id)).map((e) => e.id);
+  const runs = (await env.DB.prepare("SELECT id, chapter, status, updated FROM arcade_runs WHERE user_id = ?1 AND game = 'germanlife' AND status IN ('active','paused') ORDER BY updated DESC LIMIT 10").bind(u.id).all()).results || [];
+  return json({ ok: true, open: true, staff: A.staff, may: A.staff || A.games.includes("germanlife") || !!(A.trial && A.trial.active && A.trial.game === "germanlife"), paid: A.paid, mission: A.mission,
+    left: Math.max(0, A.daily - A.used), daily: A.daily, reason: A.reason, episodes: eps, unlocked, state: st || null, ver: L ? L.ver : 0, runs }, 200, { "Cache-Control": "no-store" });
+}
+async function lifeAct(env, req, u, b) {
+  const DB = env.DB, epId = str(b.ep, 10), act = str(b.act, 10), id = str(b.id, 30), idem = str(b.idem, 64).replace(/[^\w-]/g, "");
+  if (!idem || idem.length < 8) return json({ ok: false, error: "idem" }, 400);
+  if (!["next", "inspect", "say", "decide", "finish"].includes(act)) return json({ ok: false, error: "act" }, 400);
+  const A = await arcadeAccess(env, req, u, today());
+  if (!arcadeMay(A, "germanlife", epId)) return json({ ok: false, error: A.open ? "locked" : "closed" }, 403);
+  await lifeTables(env);
+  const E = await lifeEp(env, epId); if (!E) return json({ ok: false, error: "episode" }, 404);
+  // the same action sent twice (double tap, network retry) changes nothing the second time
+  const seen = await DB.prepare("SELECT id FROM life_log WHERE user_id = ?1 AND idem = ?2").bind(u.id, idem).first();
+  if (seen) { const L = await lifeLoad(env, u.id); return json({ ok: true, repeat: true, state: L && L.st, ver: L ? L.ver : 0 }); }
+  // play happens inside an Arcade session (daily mission + allowance are checked when the session starts)
+  const run = await DB.prepare("SELECT id FROM arcade_runs WHERE user_id = ?1 AND game = 'germanlife' AND chapter = ?2 AND status IN ('active','paused') ORDER BY updated DESC LIMIT 1").bind(u.id, epId).first();
+  if (!run) return json({ ok: false, error: "session" }, 409);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let L = await lifeLoad(env, u.id);
+    if (!L) {
+      const first = await lifeEp(env, ((await lifeIndex(env)).episodes[0] || {}).id || epId);
+      await DB.prepare("INSERT OR IGNORE INTO life_state (user_id, ver, state, updated) VALUES (?1, 0, ?2, ?3)").bind(u.id, JSON.stringify(lifeNew(u.id, (first || E).start, b.level)), now()).run();
+      L = await lifeLoad(env, u.id);
+    }
+    const st = L.st, before = JSON.parse(JSON.stringify(st));
+    if (!st.ev[epId]) { const r = lifeRng(st.seed ^ lifeHash(epId)); st.ev[epId] = Object.fromEntries((E.events || []).map((x) => [x.id, r() < x.p])); }
+    const e = (st.ep[epId] = st.ep[epId] || { i: lifeNext(E, st, 0), seen: [], said: {}, choice: {}, done: false, started: now() });
+    if (e.done) return json({ ok: false, error: "done", state: st, ver: L.ver }, 409);
+    const beat = E.beats[e.i], bad = (why) => json({ ok: false, error: why, beat: beat.id, state: st, ver: L.ver }, 409);
+    // the action belongs to the beat the player saw; if the story has moved on (second tab, double tap), it is refused
+    if (b.at && str(b.at, 30) !== beat.id) return bad("moved");
+    let out = {};
+    if (act === "next") {
+      if (beat.kind === "explore") { if (e.seen.filter((x) => x.startsWith(beat.id + ":")).length < (beat.need || 0)) return bad("explore"); }
+      else if (beat.kind !== "shot") return bad("wrong");
+      if (beat.kind === "shot") { lifeFx(st, beat.fx, epId); for (const x of beat.fx_if || []) if (lifeWhen(x.when, st, epId)) lifeFx(st, x.fx, epId); }
+      e.i = lifeNext(E, st, e.i + 1);
+    } else if (act === "inspect") {
+      const sp = beat.kind === "explore" ? (beat.spots || []).find((x) => x.id === id) : beat.hot && beat.hot.id === id ? beat.hot : null;
+      if (!sp) return bad("wrong");
+      const k = beat.id + ":" + id; if (!e.seen.includes(k)) { e.seen.push(k); lifeFx(st, sp.fx, epId); }
+    } else if (act === "say") {
+      const o = beat.kind === "talk" && (beat.opts || []).find((x) => x.id === id && lifeWhen(x.when, st, epId));
+      if (!o) return bad("wrong");
+      const said = (e.said[beat.id] = e.said[beat.id] || []), first = !said.includes(id); if (first) said.push(id);
+      if (first) lifeFx(st, o.fx, epId);
+      out = { said: id };
+      if (!o.keep) { e.choice[beat.id] = id; e.i = o.goto ? Math.max(0, E.beats.findIndex((x) => x.id === o.goto)) : lifeNext(E, st, e.i + 1); }
+    } else if (act === "decide") {
+      const o = beat.kind === "decide" && (beat.opts || []).find((x) => x.id === id);
+      if (!o) return bad("wrong");
+      if (o.need && o.need.money && st.money < o.need.money) return bad("money");
+      lifeFx(st, o.fx, epId); if (o.plus && lifeWhen(o.plus.when, st, epId)) lifeFx(st, o.plus.fx, epId);
+      e.choice[beat.id] = id; e.i = lifeNext(E, st, e.i + 1);
+    } else if (act === "finish") {
+      if (beat.kind !== "recap") return bad("wrong");
+      e.done = true; e.finished = now();
+    }
+    const delta = lifeDelta(before, st);
+    // the log row is written first: it is the idempotency guard; the state only replaces the version it was read from
+    const lg = await DB.prepare("INSERT OR IGNORE INTO life_log (user_id, idem, ep, beat, act, delta, at) VALUES (?1,?2,?3,?4,?5,?6,?7)").bind(u.id, idem, epId, beat.id, act + (id ? ":" + id : ""), JSON.stringify(delta), now()).run();
+    if (!lg.meta.changes) { const L2 = await lifeLoad(env, u.id); return json({ ok: true, repeat: true, state: L2 && L2.st, ver: L2 ? L2.ver : 0 }); }
+    const w = await DB.prepare("UPDATE life_state SET state = ?2, ver = ver + 1, updated = ?3 WHERE user_id = ?1 AND ver = ?4").bind(u.id, JSON.stringify(st), now(), L.ver).run();
+    if (!w.meta.changes) { await DB.prepare("DELETE FROM life_log WHERE user_id = ?1 AND idem = ?2").bind(u.id, idem).run(); continue; }
+    if (act === "finish") {
+      await DB.prepare("UPDATE arcade_runs SET status = 'completed', updated = ?2 WHERE id = ?1").bind(run.id, now()).run();
+      await addPoints(env, u.id, 10, "arcade germanlife " + epId).catch(() => {});
+    }
+    return json({ ok: true, state: st, ver: L.ver + 1, delta, ...out });
+  }
+  return json({ ok: false, error: "busy" }, 503);
+}
+async function lifePrefs(env, req, u, b) {
+  const A = await arcadeAccess(env, req, u, today());
+  if (!A.open || !(A.staff || A.games.includes("germanlife"))) return json({ ok: false, error: "locked" }, 403);
+  await lifeTables(env);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let L = await lifeLoad(env, u.id);
+    if (!L) {
+      const first = await lifeEp(env, ((await lifeIndex(env)).episodes[0] || {}).id || "s01e01");
+      await env.DB.prepare("INSERT OR IGNORE INTO life_state (user_id, ver, state, updated) VALUES (?1, 0, ?2, ?3)").bind(u.id, JSON.stringify(lifeNew(u.id, first && first.start, b.level)), now()).run();
+      L = await lifeLoad(env, u.id);
+    }
+    const st = L.st;
+    if (LIFE_LEVELS.includes(b.level)) st.level = b.level;
+    if (typeof b.tr === "boolean") st.prefs.tr = b.tr;
+    if ([0.8, 0.9, 1].includes(+b.speed)) st.prefs.speed = +b.speed;
+    const w = await env.DB.prepare("UPDATE life_state SET state = ?2, ver = ver + 1, updated = ?3 WHERE user_id = ?1 AND ver = ?4").bind(u.id, JSON.stringify(st), now(), L.ver).run();
+    if (w.meta.changes) return json({ ok: true, state: st, ver: L.ver + 1 });
+  }
+  return json({ ok: false, error: "busy" }, 503);
+}
+// premium media: /arcade/media/<game>/<chapter>/… only for an account that may open that chapter (cookie session)
+async function arcadeMedia(req, env, p) {
+  const m = p.match(/^\/arcade\/media\/([a-z0-9]+)\/([a-z0-9]+)\/([\w.-]+)$/); if (!m || /^key/i.test(m[3])) return new Response("not found", { status: 404 });   // key.json = answers, read by the Worker only
+  const u = await userSession(env, req).catch(() => null);
+  const A = u ? await arcadeAccess(env, req, u, today()) : (await adminSession(env, req).catch(() => null)) ? await arcadeAccess(env, req, null, today()) : null;
+  if (!A || !arcadeMay(A, m[1], m[2])) return new Response(JSON.stringify({ ok: false, error: "locked" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+  // the files live in the private bucket (arcade/<game>/<chapter>/<file>), never in the public site files
+  const key = "arcade/" + p.slice("/arcade/media/".length), ext = key.split(".").pop();
+  const type = { mp3: "audio/mpeg", webp: "image/webp", json: "application/json; charset=utf-8", png: "image/png" }[ext] || "application/octet-stream";
+  const H = { "Content-Type": type, "Cache-Control": ext === "json" ? "private, no-store" : "private, max-age=86400", "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff" };
+  const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("Range") || "");
+  if (rg && (rg[1] || rg[2])) {
+    // audio on Safari/iOS is only played from partial responses
+    const head = await env.UPLOADS.head(key); if (!head) return new Response("not found", { status: 404 });
+    const size = head.size; let a = rg[1] ? +rg[1] : Math.max(0, size - +rg[2]), b = rg[1] && rg[2] ? Math.min(+rg[2], size - 1) : size - 1;
+    if (a >= size || a > b) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+    const o = await env.UPLOADS.get(key, { range: { offset: a, length: b - a + 1 } }); if (!o) return new Response("not found", { status: 404 });
+    return new Response(o.body, { status: 206, headers: { ...H, "Content-Range": `bytes ${a}-${b}/${size}`, "Content-Length": String(b - a + 1) } });
+  }
+  const o = await env.UPLOADS.get(key); if (!o) return new Response("not found", { status: 404 });
+  return new Response(o.body, { headers: { ...H, "Content-Length": String(o.size) } });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const p = new URL(req.url).pathname;
+    // the learning content (texts, dialogues, exercises, video lists) is for subscribers only: active student with an
+    // active enrolment, the admin's preview account, or staff. Pictures and voice.json (only the list of recorded
+    // sentences, used by the open placement test) stay public.
+    // per-level files (tools/learn_split.py): each bucket checked against the student's entitlements. The whole files
+    // (/learn/<name>.json, /app/videos.json) hold every level and are only for the admin and the preview account.
+    const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2)\/[\w-]+\.json$/);
+    if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
+      const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
+      if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+      const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set("Cache-Control", "private, no-store");
+      return new Response(r.body, { status: r.status, headers: h });
+    }
+    if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }
     if (!p.startsWith("/api/") && p !== "/trial/book-data.js") return env.ASSETS.fetch(req);
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
     if (Math.random() < 0.1) ctx.waitUntil(meter(env, "req", 10).catch(() => {}));

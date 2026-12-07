@@ -6,9 +6,8 @@
    - native-speaker videos at every grammar rule, played inside the page with German subtitles, speed,
      A–B loop and record & compare (shadowing). The admin can change the videos in the platform.
    - Weiter / Zurück bar under every chapter tab: next tab, next chapter, next book
-   - YouGlish link on every word (opens youglish.com in a new tab: real people saying the word)
    - Grammatik-Kompass link on every grammar box (the level's grammar in exam order, with every chapter that uses it)
-   - my word bank: ☆ on every word, 🧠 review with spaced repetition (listen, speak, YouGlish, DWDS), export for Anki;
+   - my word bank: ☆ on every word, review with spaced repetition (listen, speak), export for Anki;
      synced per licence across all books and devices (/api/words)
    Everything is optional: if the extra file is missing the book works exactly as before. */
 (function () {
@@ -21,6 +20,46 @@
   try { var st = localStorage.getItem(LKEY); if (LANGS.indexOf(st) >= 0) lang = st; } catch (e) {}
   var qs = new URLSearchParams(location.search); if (LANGS.indexOf(qs.get("lang")) >= 0) { lang = qs.get("lang"); try { localStorage.setItem(LKEY, lang); } catch (e) {} }
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  // a way out of every book page: back to the library and back to the learning platform (always visible)
+  (function homeBar() {
+    var h = location.hostname, main = /^books\./.test(h) ? "https://" + h.slice(6) + "/app/" : "https://dabeideutsch.com/app/";
+    var L = { en: ["Library", "My course"], ar: ["المكتبة", "رجوع للمنصة"], de: ["Bibliothek", "Mein Kurs"] }[lang] || ["Library", "My course"];
+    var n = document.createElement("nav"); n.className = "dabei-home"; n.setAttribute("aria-label", "dabei Deutsch");
+    n.innerHTML = '<a href="/">📚 ' + L[0] + '</a><a href="' + main + '">← ' + L[1] + "</a>";
+    var css = document.createElement("style");
+    css.textContent = ".dabei-home{position:fixed;z-index:9990;bottom:14px;inset-inline-start:14px;display:flex;gap:6px;font:600 14px/1 system-ui,sans-serif}" +
+      ".dabei-home a{background:#14213D;color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);min-height:44px;display:flex;align-items:center}" +
+      ".dabei-home a:focus-visible{outline:3px solid #F5B700;outline-offset:2px}@media print{.dabei-home{display:none}}";
+    document.head.appendChild(css);
+    (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener("DOMContentLoaded", r); })).then(function () { document.body.appendChild(n); });
+  })();
+  // free trial: the server sends only the open chapters (BOOK.trial = {open, total, locked}); a reminder bar on every visit
+  var SUB = (/^books\./.test(location.hostname) ? "https://" + location.hostname.slice(6) : "https://dabeideutsch.com") + "/app/#shop";
+  var TT = { ar: ["تجربة مجانية: أول %o فصول من %t مفتوحين", "اشترك عشان تكمّل", "الفصول الباقية مقفولة في التجربة المجانية. اشترك وكمّل الكتاب كله وكل المستويات."],
+    en: ["Free trial: first %o of %t chapters open", "Subscribe to continue", "The other chapters are locked in the free trial. Subscribe to read the whole book and every level."],
+    de: ["Kostenloser Test: die ersten %o von %t Kapiteln", "Abonnieren und weiterlernen", "Die anderen Kapitel sind im Test gesperrt. Mit einem Abo liest du das ganze Buch und alle Niveaus."] }[lang] || [];
+  (function trialBar() {
+    var B0 = window.BOOK; if (!B0 || !B0.trial) return;
+    var n = document.createElement("div"); n.className = "dabei-trial"; n.setAttribute("role", "note");
+    n.innerHTML = "<span>🎁 " + TT[0].replace("%o", B0.trial.open).replace("%t", B0.trial.total) + '</span><a href="' + SUB + '">' + TT[1] + " →</a>";
+    var css = document.createElement("style");
+    css.textContent = ".dabei-trial{position:sticky;top:0;z-index:9991;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#FFF4CC;border-bottom:2px solid #F5B700;padding:8px 12px;font:600 14px/1.3 system-ui,sans-serif;color:#14213D}" +
+      ".dabei-trial a{background:#F5B700;color:#14213D;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:800;min-height:40px;display:inline-flex;align-items:center}" +
+      ".dabei-locked{margin:18px auto;max-width:760px;border:2px dashed #F5B700;border-radius:14px;padding:16px;background:#FFFBEA;font:15px/1.5 system-ui,sans-serif;color:#14213D}.dabei-locked li{opacity:.7}" +
+      ".dabei-locked a{display:inline-block;margin-top:8px;background:#14213D;color:#fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700}";
+    document.head.appendChild(css);
+    (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener("DOMContentLoaded", r); })).then(function () {
+      document.body.insertBefore(n, document.body.firstChild);
+      // the locked chapters under the chapter cards of the book home, with the subscribe step
+      var lockBox = function () {
+        var cards = document.querySelector(".chapter-cards"); if (!cards || document.querySelector(".dabei-locked")) return;
+        var box = document.createElement("div"); box.className = "dabei-locked";
+        box.innerHTML = "<b>🔒 " + TT[2] + "</b><ul>" + B0.trial.locked.map(function (c) { return '<li lang="de">Kapitel ' + esc(c.kap) + ": " + esc(c.title_de) + "</li>"; }).join("") + '</ul><a href="' + SUB + '">' + TT[1] + " →</a>";
+        cards.parentNode.insertBefore(box, cards.nextSibling);
+      };
+      lockBox(); new MutationObserver(lockBox).observe(document.body, { childList: true, subtree: true });
+    });
+  })();
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var T = {
     en: { next: "Next", back: "Back", nextCh: "Next chapter", prevCh: "Previous chapter", nextBook: "Next book", lib: "Library", done: "Book finished – well done!", yg: "Hear it in real videos (YouGlish)", kompass: "Grammar Compass: this topic step by step", expl: "Explanations",
@@ -154,7 +193,7 @@
         stream.getTracks().forEach(function (x) { x.stop(); }); c.stream = null;
         if (c.url) URL.revokeObjectURL(c.url);
         c.blob = new Blob(parts, { type: r.mimeType || "audio/webm" }); c.url = URL.createObjectURL(c.blob);
-        btn.textContent = "🎙 " + t("rec"); btn.classList.remove("on"); status(c);
+        btn.textContent = "" + t("rec"); btn.classList.remove("on"); status(c);
       };
       r.start(); btn.textContent = "■ " + t("stop"); btn.classList.add("on"); status(c, t("recOn"));
       if (c.a != null && c.b != null) { c.loop = false; c.p.seekTo(c.a, true); c.p.playVideo(); c.until = c.b + 0.6; c.after = function () { if (r.state === "recording") r.stop(); }; }
@@ -163,11 +202,11 @@
   }
   function videoBox(list, topic) {
     var d = document.createElement("div"); d.className = "dabei-vid"; d.dataset.topic = topic;
-    d.innerHTML = '<div class="dv-h"><b>🎬 ' + esc(t("vids")) + "</b>" + (list.length > 1 ? '<span class="dv-tabs" role="tablist">' + list.map(function (v, i) { return '<button type="button" role="tab" data-i="' + i + '" aria-selected="' + (i ? "false" : "true") + '">' + (i + 1) + " · " + esc(v.c) + (v.d ? " · " + esc(v.d) : "") + "</button>"; }).join("") + "</span>" : "") + "</div>" +
+    d.innerHTML = '<div class="dv-h"><b>' + esc(t("vids")) + "</b>" + (list.length > 1 ? '<span class="dv-tabs" role="tablist">' + list.map(function (v, i) { return '<button type="button" role="tab" data-i="' + i + '" aria-selected="' + (i ? "false" : "true") + '">' + (i + 1) + " · " + esc(v.c) + (v.d ? " · " + esc(v.d) : "") + "</button>"; }).join("") + "</span>" : "") + "</div>" +
       '<div class="dv-stage"></div>' +
       '<div class="dv-tools" hidden><span class="dv-sp" role="group" aria-label="' + esc(t("speed")) + '">' + [0.5, 0.75, 1, 1.25].map(function (r) { return '<button type="button" data-act="rate" data-r="' + r + '">' + r + "×</button>"; }).join("") + "</span>" +
       '<button type="button" data-act="back" title="' + esc(t("back5")) + '">⟲ 5s</button><button type="button" data-act="a" title="' + esc(t("a")) + '">A</button><button type="button" data-act="b" title="' + esc(t("b")) + '">B</button><button type="button" data-act="loop" title="' + esc(t("loop")) + '">🔁</button>' +
-      '<button type="button" data-act="rec" class="dv-rec">🎙 ' + esc(t("rec")) + '</button><button type="button" data-act="me" disabled>▶ ' + esc(t("me")) + '</button><button type="button" data-act="cmp" disabled>⇄ ' + esc(t("cmp")) + '</button><span class="dv-st" role="status" aria-live="polite"></span>' +
+      '<button type="button" data-act="rec" class="dv-rec">' + esc(t("rec")) + '</button><button type="button" data-act="me" disabled>▶ ' + esc(t("me")) + '</button><button type="button" data-act="cmp" disabled>⇄ ' + esc(t("cmp")) + '</button><span class="dv-st" role="status" aria-live="polite"></span>' +
       '<p class="dv-help">' + esc(t("recNote")) + "</p></div>" +
       '<p class="dv-cc">CC · ' + esc(t("cc")) + ' <span class="dv-by"></span></p>';
     var sel = 0;
@@ -181,19 +220,37 @@
   function here() { var m = (location.hash || "").match(/^#k(\d+)\/?(\w+)?/); if (!m) return null; var ch = B.chapters.filter(function (c) { return String(c.kap) === m[1]; })[0]; if (!ch) return null;
     var tab = ({ grammatik: "grammar", wortschatz: "words", uebungen: "practice", sprechen: "speak", transkript: "video" })[(m[2] || "").toLowerCase()] || m[2] || "start"; if (TABS.indexOf(tab) < 0) tab = "start"; return { ch: ch, tab: tab }; }
   function bookHref(no) { return "/band" + no + "/"; }
+  // audit #37 / #66: the fixed headings of the book pages follow the chosen language (German stays next to it,
+  // because it is the language being learned); the English-only "Editorial introduction" / "Format" labels too
+  var UIL = {
+    "Editorial introduction": { en: "About this video", ar: "عن الفيديو ده", de: "Über dieses Video" },
+    "Format:": { en: "Format:", ar: "الشكل:", de: "Format:" },
+    "Original video dialogue": { en: "Original video dialogue", ar: "حوار الفيديو الأصلي", de: "Originaldialog aus dem Video" },
+    "Sprech-Mission": { en: "Sprech-Mission · Speaking mission", ar: "Sprech-Mission · مهمة الكلام", de: "Sprech-Mission" },
+    "Vorbereitung": { en: "Vorbereitung · Preparation", ar: "Vorbereitung · التحضير", de: "Vorbereitung" },
+    "Satzanfänge": { en: "Satzanfänge · Sentence starters", ar: "Satzanfänge · بدايات جمل", de: "Satzanfänge" },
+    "Checkliste": { en: "Checkliste · Checklist", ar: "Checkliste · قائمة المراجعة", de: "Checkliste" },
+    "Aus dem Video": { en: "Aus dem Video · From the video", ar: "Aus dem Video · من الفيديو", de: "Aus dem Video" },
+    "Neu geschrieben": { en: "Neu geschrieben · New examples", ar: "Neu geschrieben · أمثلة جديدة", de: "Neu geschrieben" },
+    "Weitere Beispiele": { en: "Weitere Beispiele · More examples", ar: "Weitere Beispiele · أمثلة أكتر", de: "Weitere Beispiele" },
+    "Im Video:": { en: "Im Video · In the video:", ar: "Im Video · في الفيديو:", de: "Im Video:" },
+    "Hören & nachsprechen:": { en: "Hören & nachsprechen · Listen and repeat:", ar: "Hören & nachsprechen · اسمع وكرّر:", de: "Hören & nachsprechen:" }
+  };
+  function uiLabels() {
+    $$(".tag, .mission h3, .mission h4, .notice > b, .card > b, p > b").forEach(function (e) {
+      if (e.dataset.dl) return; var k = e.textContent.trim(), m = UIL[k]; if (!m) return;
+      e.dataset.dl = "1"; e.textContent = m[lang] || m.en;
+    });
+  }
   function decorate() {
+    try { uiLabels(); } catch (e) {}
     var h = here(), body = $("#tabBody");
     if (!h || !body) return;
     var ch = h.ch, i = B.chapters.indexOf(ch), ti = TABS.indexOf(h.tab);
     if (cur && !document.body.contains(cur.box)) stopVideo();
     // words: save to my word bank, YouGlish
     if (h.tab === "words") wDecorate(ch, body);
-    if (h.tab === "words") $$(".vcard", body).forEach(function (c, j) {
-      var v = ch.vocabulary[j]; if (!v || $(".dabei-yg", c)) return;
-      var a = document.createElement("a"); a.className = "btn sm sec dabei-yg"; a.target = "_blank"; a.rel = "noopener"; a.title = t("yg"); a.setAttribute("aria-label", t("yg") + ": " + v.de);
-      a.href = "https://youglish.com/pronounce/" + encodeURIComponent(String(v.de).replace(/^(sich|der|die|das)\s+/i, "").split(/[ ,/(]/)[0]) + "/german"; a.textContent = "🎧 YouGlish";
-      var acts = $(".acts", c); (acts || c).appendChild(a);
-    });
+    // (no links to outside sites: the 🔊 on every word plays our own recording)
     // grammar: short-explanation note, compass link, native-speaker videos (once per topic and chapter)
     if (h.tab === "grammar" && X) {
       var seen = {};
@@ -204,11 +261,11 @@
         if (!topic) return;
         if (!$(".dabei-kp", box)) {
           var a = document.createElement("a"); a.className = "dabei-kp"; a.href = "/kompass/" + LEVEL.toLowerCase() + "?lang=" + lang + "#" + topic; a.target = "_blank"; a.rel = "noopener";
-          a.textContent = "🧭 " + t("kompass"); inner.appendChild(a);
+          a.textContent = "" + t("kompass"); inner.appendChild(a);
         }
         var list = X.vids && X.vids[topic];
         if (!list || !list.length) return;
-        if (seen[topic]) { if (!$(".dabei-vid,.dabei-vsame", box)) { var s = document.createElement("p"); s.className = "dabei-vsame"; s.textContent = "🎬 " + t("vidSame"); inner.appendChild(s); } return; }
+        if (seen[topic]) { if (!$(".dabei-vid,.dabei-vsame", box)) { var s = document.createElement("p"); s.className = "dabei-vsame"; s.textContent = "" + t("vidSame"); inner.appendChild(s); } return; }
         seen[topic] = 1;
         if (!$(".dabei-vid", box)) inner.appendChild(videoBox(list, topic));
       });
@@ -219,12 +276,23 @@
       var nxt, oi = ORDER.indexOf(NO);
       if (ti < TABS.length - 1) nxt = { href: "#k" + ch.kap + "/" + TABS[ti + 1], txt: t("next") + ": " + TABN[TABS[ti + 1]] + " →" };
       else if (i < B.chapters.length - 1) nxt = { href: "#k" + B.chapters[i + 1].kap + "/start", txt: t("nextCh") + " " + B.chapters[i + 1].kap + ": " + B.chapters[i + 1].title_de + " →" };
-      else if (oi >= 0 && oi < ORDER.length - 1) nxt = { href: bookHref(ORDER[oi + 1]), txt: "🎉 " + t("done") + " " + t("nextBook") + " →", ext: true };
-      else nxt = { href: "/", txt: "🎉 " + t("done") + " ⌂ " + t("lib"), ext: true };
+      else if (B.trial && B.trial.locked && B.trial.locked.length) nxt = { href: SUB, txt: "🔒 " + t("nextCh") + " " + B.trial.locked[0].kap + " – " + TT[1], ext: true };
+      else if (oi >= 0 && oi < ORDER.length - 1) nxt = { href: bookHref(ORDER[oi + 1]), txt: "" + t("done") + " " + t("nextBook") + " →", ext: true };
+      else nxt = { href: "/", txt: "" + t("done") + " ⌂ " + t("lib"), ext: true };
       var bar = document.createElement("nav"); bar.className = "dabei-next"; bar.setAttribute("aria-label", "Kapitel-Navigation");
       bar.innerHTML = (prev ? '<a class="btn sec" href="' + prev.href + '">' + esc(prev.txt) + "</a>" : "<span></span>") +
         '<span class="dabei-dots" aria-hidden="true">' + TABS.map(function (x, k) { return '<i class="' + (k === ti ? "on" : k < ti ? "past" : "") + '"></i>'; }).join("") + "</span>" +
         '<a class="btn" href="' + nxt.href + '">' + esc(nxt.txt) + "</a>";
+      // audit #16: a question about this chapter goes straight to the trainer chat on the platform, chapter already named
+      if (!$(".dabei-ask", body)) {
+        var AQ = { en: ["Stuck on something in this chapter?", "Ask your trainer", "Your trainer answers in the chat on the platform."], ar: ["في حاجة مش واضحة في الفصل ده؟", "اسأل الترينر", "الترينر بيرد عليك في الشات على المنصة."], de: ["Etwas in diesem Kapitel unklar?", "Frag deinen Trainer", "Dein Trainer antwortet im Chat auf der Plattform."] }[lang] || [];
+        var hs = location.hostname, mainA = /^books\./.test(hs) ? "https://" + hs.slice(6) + "/app/" : "https://dabeideutsch.com/app/";
+        var ref = (B.book.code || ("Band " + NO)) + " · Kapitel " + ch.kap + " (" + (ch.title_de || "") + ") · " + (TABN[TABS[ti]] || "") + ": ";
+        var ask = document.createElement("aside"); ask.className = "dabei-ask";
+        ask.style.cssText = "margin:22px 0 8px;padding:14px 16px;border:1.5px dashed #9bb59b;border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f7faf7";
+        ask.innerHTML = '<span style="font-size:24px" aria-hidden="true">💬</span><span style="flex:1;min-width:180px"><b>' + esc(AQ[0]) + "</b><br><small>" + esc(AQ[2]) + '</small></span><a class="btn" href="' + mainA + "?ask=" + encodeURIComponent(ref) + '#msgs">' + esc(AQ[1]) + " →</a>";
+        body.appendChild(ask);
+      }
       body.appendChild(bar);
       $$("a", bar).forEach(function (a) { if (a.getAttribute("href").charAt(0) === "#") a.addEventListener("click", function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); }); });
     }
@@ -268,17 +336,22 @@
   function wShown(o) { return (o.art ? o.art + " " : "") + o.de; }
   function wBadge() {
     var b = $("#dabeiRev"); if (!b) return;
-    var n = dueList().length; b.innerHTML = "🧠 <span>" + esc(wt("review")) + "</span>" + (n ? " <b>" + n + "</b>" : "");
+    var n = dueList().length; b.innerHTML = "<span>" + esc(wt("review")) + "</span>" + (n ? " <b>" + n + "</b>" : "");
     b.title = wt("title") + " · " + live().length + " " + wt("total") + (n ? " · " + n + " " + wt("due") : "");
   }
   // Kursbuch: the licensed course book pages of this band (shown when the band has some)
   function kbButton() {
     var nav = $(".topnav"); if (!nav || !X || !X.kb || $("#dabeiKb")) return;
     var a = document.createElement("a"); a.id = "dabeiKb"; a.className = "dabei-rev dabei-kb"; a.href = "/band" + NO + "/kursbuch";
-    a.textContent = "📘 " + ({ en: "Course book", ar: "كتاب الكورس", de: "Kursbuch" }[lang] || "Course book");
-    a.title = X.kb + " " + ({ en: "units", ar: "وحدة", de: "Einheiten" }[lang] || "units");
+    // a separate book of its own publisher (Schubert-Verlag), not part of the Easy German book: say which one
+    var kbT = NO <= 5 ? "Begegnungen A1+" : NO <= 11 ? "Begegnungen A2+" : NO <= 16 ? "Erkundungen B2" : "Begegnungen B1+";
+    a.textContent = "" + kbT;
+    a.dir = "ltr";
+    a.title = kbT + " (Schubert-Verlag) · " + X.kb + " " + ({ en: "units", ar: "وحدة", de: "Einheiten" }[lang] || "units");
     nav.insertBefore(a, $("#dabeiRev") || $("#dabeiLang") || null);
   }
+  // one delegated handler: the review opens from whatever #dabeiRev is in the page now (a nav re-drawn after load included)
+  document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("#dabeiRev"); if (b && !b.onclick) review(); });
   function wButton() {
     var nav = $(".topnav"), ex = $("#dabeiRev");
     if (ex) { if (!ex.onclick) { ex.onclick = review; wBadge(); } return; }   // a button already in the page (saved page, re-drawn nav) gets its handler too
@@ -288,7 +361,34 @@
   }
   // natural German recordings from dabeideutsch.com (the same voices as the student app); browser voice when a word has none
   if (!window.DSpeak && /(^|\.)dabeideutsch\.com$/.test(location.hostname) && !document.getElementById("dabeiVoice")) { var vsc = document.createElement("script"); vsc.id = "dabeiVoice"; vsc.async = true; vsc.src = "https://dabeideutsch.com/test/speak.js"; document.head.appendChild(vsc); }
+  // the book's own recordings (book_voice.py): one MP3 per chapter + a map sentence -> [file, start, length]
+  (function () {
+    var bm = location.pathname.match(/^\/band(\d+)\//); if (!bm || window.DabeiSay) return;
+    var MAP = null, ctx = null, bufs = {}, run = 0, src = null;
+    fetch("/_dabei/v/band" + bm[1] + ".json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { MAP = j; }).catch(function () {});
+    var AB = /^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$/;
+    var clean = function (t) { return String(t || "").replace(/\s+/g, " ").trim(); };
+    var split = function (t) { t = clean(t); var out = [], re = /[.!?…]+["“”»«)']*(?= |$)/g, s = 0, m;
+      while ((m = re.exec(t))) { var end = m.index + m[0].length; if (m[0] === "." && AB.test(t.slice(s, m.index).split(" ").pop())) continue; out.push(t.slice(s, end).trim()); s = end; }
+      if (t.slice(s).trim()) out.push(t.slice(s).trim()); return out.filter(function (x) { return /[A-Za-zÄÖÜäöüß0-9]/.test(x); }); };
+    var key = function (t) { var h = 0x811c9dc5; for (var c of clean(t)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, "0"); };
+    var buf = function (f) { return bufs[f] || (bufs[f] = fetch("/_dabei/v/band" + bm[1] + "/" + f).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { return new Promise(function (ok, no) { ctx.decodeAudioData(a, ok, no); }); }).catch(function (e) { delete bufs[f]; throw e; })); };
+    var stop = function () { run++; try { src && src.stop(); } catch (e) {} src = null; };
+    window.DabeiSayStop = stop;
+    window.DabeiSay = function (t) {
+      if (!MAP || !window.AudioContext && !window.webkitAudioContext) return false;
+      var segs = split(t).map(function (p) { return MAP.k[key(p)]; }); if (!segs.length || segs.some(function (x) { return !x; })) return false;
+      try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); } catch (e) { return false; }
+      stop(); try { window.speechSynthesis && speechSynthesis.cancel(); window.DSpeak && DSpeak.stop(); } catch (e) {}
+      var my = run, i = 0;
+      var next = function () { if (my !== run || i >= segs.length) return; var g = segs[i++];
+        buf(MAP.f[g[0]]).then(function (b) { if (my !== run) return; src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination);
+          src.onended = function () { setTimeout(next, 160); }; src.start(0, Math.max(0, g[1] - 0.04), g[2] + 0.1); }).catch(function () {}); };
+      next(); return true;
+    };
+  })();
   function speak(txt) {
+    if (window.DabeiSay && window.DabeiSay(txt)) return;
     if (window.DSpeak) return window.DSpeak.speak([["N", txt]], 0.9);
     try { var s = window.speechSynthesis; if (!s) return; s.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = "de-DE"; u.rate = 0.9;
       var de = (s.getVoices() || []).filter(function (x) { return /^de(-|_|$)/i.test(x.lang); })[0]; if (de) u.voice = de; s.speak(u); } catch (e) {}
@@ -297,11 +397,11 @@
   function listen(o, out) {
     var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
     var r = new R(); r.lang = "de-DE"; r.maxAlternatives = 5; r.interimResults = false;
-    out.textContent = "🎙 …";
+    out.textContent = "…";
     r.onresult = function (e) {
       var alts = Array.prototype.slice.call(e.results[0]).map(function (a) { return a.transcript; }), want = norm(o.de).split(/[ ,/(]/)[0];
       var hit = alts.some(function (a) { return norm(a).split(" ").indexOf(want) >= 0 || norm(a) === norm(o.de); });
-      out.textContent = (hit ? "✅ " + wt("ok") : "🔁 " + wt("notQuite")) + " · " + wt("heard") + ": „" + alts[0] + "“";
+      out.textContent = (hit ? "✓ " + wt("ok") : "🔁 " + wt("notQuite")) + " · " + wt("heard") + ": „" + alts[0] + "“";
       if (!hit) speak(o.de);
     };
     r.onerror = function () { out.textContent = ""; };
@@ -322,7 +422,7 @@
   function review() {
     if ($("#dabeiReview")) return;
     var d = document.createElement("div"); d.id = "dabeiReview"; d.className = "dabei-rv"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", wt("title"));
-    d.innerHTML = '<div class="rv-box"><div class="rv-h"><b>🧠 ' + esc(wt("title")) + '</b><span class="rv-stat"></span><button type="button" class="rv-x" aria-label="' + esc(wt("close")) + '">✕</button></div><div class="rv-body"></div>' +
+    d.innerHTML = '<div class="rv-box"><div class="rv-h"><b>' + esc(wt("title")) + '</b><span class="rv-stat"></span><button type="button" class="rv-x" aria-label="' + esc(wt("close")) + '">✕</button></div><div class="rv-body"></div>' +
       '<div class="rv-f"><button type="button" class="rv-anki">⬇ ' + esc(wt("anki")) + '</button><small>' + esc(wt("keys")) + "</small></div></div>";
     document.body.appendChild(d);
     var body = $(".rv-body", d), q = dueList(), cur2 = null, shown = false, prevFocus = document.activeElement;
@@ -335,8 +435,8 @@
       var mean = lang === "ar" ? (o.ar || o.en) : o.en;
       body.innerHTML = '<div class="rv-card"><p class="rv-src">' + esc(wt("from")) + " " + esc(LBL[o.b] || "Band " + o.b) + " · Kap. " + esc(o.k) + "</p>" +
         '<p class="rv-de" lang="de">' + esc(wShown(o)) + (o.pl ? ' <small>(Pl. ' + esc(o.pl) + ")</small>" : "") + "</p>" +
-        '<div class="rv-tools"><button type="button" data-a="hear">🔊</button>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" data-a="say">🎙 ' + esc(wt("say")) + "</button>" : "") +
-        '<a href="https://youglish.com/pronounce/' + encodeURIComponent(word) + '/german" target="_blank" rel="noopener">🎧 YouGlish</a><a href="https://www.dwds.de/wb/' + encodeURIComponent(word) + '" target="_blank" rel="noopener">📖 ' + esc(wt("dict")) + "</a></div>" +
+        '<div class="rv-tools"><button type="button" data-a="hear">🔊</button>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" data-a="say">' + esc(wt("say")) + "</button>" : "") +
+        "</div>" +
         '<p class="rv-said" role="status" aria-live="polite"></p>' +
         '<div class="rv-back" hidden><p class="rv-m"' + (lang === "ar" && o.ar ? ' dir="rtl" lang="ar"' : "") + ">" + esc(mean) + "</p>" + (o.ex ? '<p class="rv-ex" lang="de">„' + esc(o.ex) + "“</p>" : "") + "</div>" +
         '<div class="rv-act"><button type="button" class="btn rv-show">' + esc(wt("show")) + "</button></div>" +
@@ -375,7 +475,7 @@
     });
     if (!$(".dabei-wbar", body) && ch.vocabulary && ch.vocabulary.length) {
       var bar = document.createElement("div"); bar.className = "dabei-wbar";
-      bar.innerHTML = '<button type="button" class="btn sm sec" data-a="all">★ ' + esc(wt("saveAll")) + '</button><button type="button" class="btn sm" data-a="rev">🧠 ' + esc(wt("review")) + "</button>";
+      bar.innerHTML = '<button type="button" class="btn sm sec" data-a="all">★ ' + esc(wt("saveAll")) + '</button><button type="button" class="btn sm" data-a="rev">' + esc(wt("review")) + "</button>";
       $("[data-a=all]", bar).onclick = function () { ch.vocabulary.forEach(function (v) { wAdd(ch, v); }); wStore(true); wDecorate(ch, body); };
       $("[data-a=rev]", bar).onclick = review;
       var first = $(".vcard", body); if (first && first.parentNode) first.parentNode.insertBefore(bar, first); else body.insertBefore(bar, body.firstChild);
@@ -384,7 +484,64 @@
   wSync().then(wBadge);
   if (qs.get("review") === "1") setTimeout(function () { wButton(); review(); }, 600);
 
+  // ---------- phones and tablets (audit #63, #64, #72) ----------
+  // 1) up to 1100 px the chapter list becomes the ☰ drawer, so the video and the transcript keep a readable width;
+  // 2) up to 900 px the transcript moves directly under the video (its own scroll box, can be folded) instead of
+  //    below all the exercises; 3) a fixed bottom bar keeps "Next" in reach on every screen.
+  var MT = { en: ["Transcript", "Show", "Hide", "Next"], ar: ["الترانسكريبت", "اعرض", "اخفي", "التالي"], de: ["Transkript", "zeigen", "ausblenden", "Weiter"] }[lang] || ["Transcript", "Show", "Hide", "Next"];
+  (function () {
+    var css = document.createElement("style");
+    css.textContent = "@media (max-width:1100px) and (min-width:901px){.layout{grid-template-columns:1fr!important}.sidebar{position:fixed!important;left:0;top:52px;width:86vw;max-width:330px;z-index:30;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.3);max-height:calc(100vh - 60px);overflow:auto}.sidebar.open{transform:none}.menu-btn{display:inline-block!important}}" +
+      ".dabei-txm{margin:12px 0;border:1.5px solid #cfd8cf;border-radius:12px;background:#fff;overflow:hidden}.dabei-txm>.dabei-txh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-weight:700;background:#f4f7f4}" +
+      ".dabei-txm>.dabei-txh button{font:600 14px system-ui,sans-serif;border:1px solid #1E5631;background:#fff;color:#1E5631;border-radius:999px;padding:6px 14px;min-height:36px}" +
+      ".dabei-txm .transcript{max-height:46vh!important;overflow:auto!important;padding:0 10px}.dabei-txm.fold .transcript,.dabei-txm.fold .toggles,.dabei-txm.fold .notice{display:none}" +
+      ".dabei-txm .seg{opacity:1!important}.dabei-dock{display:flex}.dabei-dock .dabei-nx{background:#F5B700!important;color:#0B1222!important;margin-inline-start:auto;max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+      "@media (max-width:900px){.dabei-home{left:0;right:0;bottom:0;inset-inline-start:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -2px 12px rgba(0,0,0,.12);border-radius:0}.dabei-home a{padding:10px 12px;font-size:13px}body{padding-bottom:76px}}";
+    document.head.appendChild(css);
+  })();
+  function mobileLayout() {
+    var wrap = $(".player-wrap"), pl = wrap && $(".player", wrap), col = wrap && wrap.children[1];
+    if (wrap && pl && col && !col.classList.contains("dabei-txm") && $(".transcript", col) && matchMedia("(max-width:900px)").matches) {
+      var anchor = $(".pctl", pl) || $(".ratio", pl);
+      col.classList.add("dabei-txm");
+      var h = document.createElement("div"); h.className = "dabei-txh"; h.innerHTML = "<span>📜 " + esc(MT[0]) + '</span><button type="button" aria-expanded="true">' + esc(MT[2]) + "</button>";
+      col.insertBefore(h, col.firstChild);
+      $("button", h).onclick = function () { var f = col.classList.toggle("fold"); this.textContent = f ? MT[1] : MT[2]; this.setAttribute("aria-expanded", String(!f)); };
+      if (anchor && anchor.nextSibling) pl.insertBefore(col, anchor.nextSibling); else pl.appendChild(col);
+    }
+    // the sticky "Next": a copy of the chapter navigation's next link in the bottom bar
+    var home = $(".dabei-home"), nx = $(".dabei-next a.btn:last-child");
+    if (home) {
+      var f = $(".dabei-nx", home);
+      if (!nx) { if (f) f.remove(); return; }
+      if (!f) { f = document.createElement("a"); f.className = "dabei-nx"; home.appendChild(f); home.classList.add("dabei-dock");
+        f.addEventListener("click", function () { if ((f.getAttribute("href") || "").charAt(0) === "#") setTimeout(function () { window.scrollTo(0, 0); }, 0); }); }
+      if (f.getAttribute("href") !== nx.getAttribute("href")) { f.setAttribute("href", nx.getAttribute("href")); f.textContent = nx.textContent.replace(/^(Next|Weiter|التالي)\s*:\s*/, MT[3] + ": "); f.title = nx.textContent; }
+    }
+  }
+  // ---------- scene links play here, not on YouTube (audit #65) ----------
+  function playHere(id, t) {
+    var old = $(".dabei-yt"); if (old) old.remove();
+    var m = document.createElement("div"); m.className = "dabei-yt"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    m.innerHTML = '<div class="dabei-yt-in"><button type="button" class="dabei-yt-x" aria-label="close">✕</button><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + "?start=" + Math.max(0, Math.floor(t)) + '&autoplay=1&rel=0&playsinline=1&cc_lang_pref=de" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" title="Video"></iframe></div></div>';
+    m.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:14px";
+    $(".dabei-yt-in", m).style.cssText = "width:min(960px,100%);position:relative";
+    $(".dabei-yt-x", m).style.cssText = "position:absolute;top:-44px;inset-inline-end:0;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:18px;cursor:pointer";
+    var close = function () { m.remove(); document.removeEventListener("keydown", esc2); };
+    var esc2 = function (e) { if (e.key === "Escape") close(); };
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.classList.contains("dabei-yt-x")) close(); });
+    document.addEventListener("keydown", esc2); document.body.appendChild(m); $(".dabei-yt-x", m).focus();
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest(".jump[data-t], a[href*='youtube.com/watch?v=']"); if (!el) return;
+    var m0 = (location.hash || "").match(/^#k(\d+)/), cur = m0 ? B.chapters.filter(function (c) { return String(c.kap) === m0[1]; })[0] : null, id = null, t = 0;
+    if (el.matches(".jump")) { id = cur && cur.video_id; t = +el.dataset.t || 0; }
+    else { var u; try { u = new URL(el.href); } catch (x) { return; } id = u.searchParams.get("v"); t = parseInt(u.searchParams.get("t") || "0", 10) || 0; }
+    if (!id) return;
+    e.preventDefault(); e.stopPropagation(); playHere(id, t);
+  }, true);
+
   var pend = 0;
-  new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { wButton(); kbButton(); decorate(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { wButton(); kbButton(); decorate(); mobileLayout(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("hashchange", function () { stopVideo(); });
 })();
