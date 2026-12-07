@@ -189,7 +189,7 @@
     el.innerHTML = `<h2>${X.mineT}</h2>${r.books.length ? `<h3>${X.myBooks}</h3><div class="mine">${r.books.sort((a, b) => a.code.localeCompare(b.code)).map((b) => `<div class="it"><img src="${cover(b.band)}" alt=""><div style="flex:1"><b class="ltr">${b.code}</b><div class="small de">${esc(b.title)}</div></div>${b.ready ? `<a class="btn gold sm" href="/api/shop/pdf?band=${b.band}&lang=${lang}" download>${X.dl}</a>` : `<span class="soon">${X.prep}</span>`}</div>`).join("")}</div>` : ""}
       ${orders.length ? `<h3 style="margin-top:18px">${X.orders}</h3>${orders.map((o) => `<div class="ord"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b class="ltr">${o.id}</b><span>${X.st[o.status] || o.status} · <b>${o.total} ${cur}</b></span></div>${track(o)}
         <div class="small muted" style="margin-top:6px">${o.items.map((i) => esc(i.title)).join(" · ")}</div>${["rejected", "info"].includes(o.status) && o.admin_note ? `<p class="small" style="color:#b42318">${X.rejWhy}: ${esc(o.admin_note)}</p>` : ""}
-        ${["awaiting_payment", "rejected", "info"].includes(o.status) ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn gold sm" data-pay="${o.id}">${X.payNow}</button>${o.status === "awaiting_payment" ? `<button class="btn sm soft" data-cancel="${o.id}">${X.cancel}</button>` : ""}</div>` : ""}</div>`).join("")}` : ""}`;
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${["awaiting_payment", "rejected", "info"].includes(o.status) ? `<button class="btn gold sm" data-pay="${o.id}">${X.payNow}</button>` : `<a class="btn navy sm" href="/shop/orders/?id=${encodeURIComponent(o.id)}">${{ ar: "تابع الطلب", en: "Track order", de: "Bestellung verfolgen" }[lang] || "Track order"}</a>`}${o.status === "awaiting_payment" ? `<button class="btn sm soft" data-cancel="${o.id}">${X.cancel}</button>` : ""}</div></div>`).join("")}<p><a href="/shop/orders/">${{ ar: "كل طلباتي ←", en: "All my orders →", de: "Alle Bestellungen →" }[lang] || "All my orders →"}</a></p>` : ""}`;
     r.books.forEach((b) => owned.add(b.band)); paintBooks(); paintBundles();
   }
   document.addEventListener("click", async (e) => { const t = e.target.closest("button,a"); if (!t) return;
@@ -198,18 +198,18 @@
     if (t.dataset.addk) { const id = t.dataset.addk; if (inCart("k", id)) cart = cart.filter((x) => !(x.t === "k" && x.id === id)); else { const k = C.bundles.find((y) => y.id === id); cart = cart.filter((x) => !(x.t === "b" && k.bands.includes(x.id))); cart.push({ t: "k", id }); } saveCart(); if (!$("#drawer").classList.contains("hide")) openCart(); else openCart(); }
     if (t.dataset.rm) { const [tt, id] = t.dataset.rm.split(":"); cart = cart.filter((x) => !(x.t === tt && String(x.id) === id)); saveCart(); openCart(); }
     if (t.id === "cartBtn") openCart();
-    if ("go" in t.dataset) openCart("form");
+    if ("go" in t.dataset) { location.href = "/shop/checkout/"; return; }   // the separate checkout page
     if ("close" in t.dataset) $("#drawer").classList.add("hide");
     if ("remember" in t.dataset) localStorage.setItem("dd_shop_checkout", "1");
     if (t.dataset.copy) { (copy ? copy(t.dataset.copy) : navigator.clipboard.writeText(t.dataset.copy)); t.textContent = "✓"; setTimeout(() => (t.textContent = "⧉"), 1500); }
-    if (t.dataset.pay) { const o = MINE.orders.find((x) => x.id === t.dataset.pay); if (o) showPay(o); }
+    if (t.dataset.pay) { location.href = "/shop/orders/?id=" + encodeURIComponent(t.dataset.pay); return; }
     if (t.dataset.cancel) { await api("cancel", { method: "POST", body: { id: t.dataset.cancel } }); $("#pay").hidden = true; loadMine(); }
   });
   $("#drawer").addEventListener("click", (e) => { if (e.target.id === "drawer") $("#drawer").classList.add("hide"); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#drawer").classList.add("hide"); });
   paintBundles(); paintBooks(); paintCart(); await loadMine();
-  { const pay = new URLSearchParams(location.search).get("pay"), o = pay && MINE && MINE.orders.find((x) => x.id === pay); if (o && ["awaiting_payment", "rejected", "info"].includes(o.status)) { showPay(o); history.replaceState(null, "", location.pathname + "#mine"); } }
-  if (C.user && localStorage.getItem("dd_shop_checkout") && lines().length) { localStorage.removeItem("dd_shop_checkout"); openCart("form"); }
+  { const pay = new URLSearchParams(location.search).get("pay"); if (pay) { location.replace("/shop/orders/?id=" + encodeURIComponent(pay)); return; } }
+  if (C.user && localStorage.getItem("dd_shop_checkout") && lines().length) { localStorage.removeItem("dd_shop_checkout"); location.href = "/shop/checkout/"; return; }
   else if (location.hash === "#cart" && lines().length) openCart();
   else if (location.hash === "#mine" && !$("#mine").hidden) $("#mine").scrollIntoView();
   else if (location.hash === "#mine" && !C.user) location.href = "/account/?next=/shop/";

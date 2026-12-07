@@ -615,7 +615,9 @@ async function handle(req, env) {
     }
     if (p === "/logout") return new Response(null, { status: 302, headers: { Location: "/", "Set-Cookie": "egs=; Path=/; Max-Age=0" } });
     if (p.startsWith("/admin")) {
-      if (!await adminOk(env, req)) return new Response("Admin login required", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Easy German Admin"' } });
+      // password guessing: a wrong admin password counts like a wrong key (20 per 15 min and address, then 429)
+      if (await rateLimited(env, ip)) return new Response("Too many attempts – try again in 15 minutes.", { status: 429 });
+      if (!await adminOk(env, req)) { if (req.headers.get("Authorization")) await rlFail(env, ip); return new Response("Admin login required", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Easy German Admin"' } }); }
       if (p === "/admin" || p === "/admin/") return html(ADMIN_HTML);
       if (p === "/admin/api/state") return json({ licences: await allLics(env), books: await books(env, req), defaultMax: maxDev(env), log: await recentLog(env) });
       if (p === "/admin/api/create" && req.method === "POST") {

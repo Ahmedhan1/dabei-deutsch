@@ -56,12 +56,20 @@ window.DDLearn = (ctx) => {
   // the rest is locked.
   const ENT = ctx.ent || { all: false, paid: false, trial: false, levels: [] };
   const isOpen = (l) => ENT.all || (ENT.levels || []).includes(l);
-  const KX = { ar: { lock: "المستوى ده مش في اشتراكك", lockX: "اشتراكك بيفتح {L}. عشان تفتح المستوى ده اختار باقة فيها.", trial: "إنت في التجربة المجانية", trialX: "مفتوح لك عينة A1.1 كاملة: قواعد، قراءة، استماع، كتابة، كلام، فيديوهات وكتاب A1.1. باقي A1 وكل المستويات التانية بتتفتح بالاشتراك.", none: "اللي هنا بيتفتح في التجربة المجانية أو بعد الاشتراك.", go: "شوف الباقات", start: "ابدأ التجربة المجانية", paidOnly: "ألمانية المهن والأوسبيلدونج جزء من الباقات المدفوعة." },
-    en: { lock: "This level is not in your plan", lockX: "Your plan opens {L}. Choose a package that includes this level to open it.", trial: "You are on the free trial", trialX: "A complete A1.1 sample is open for you: grammar, reading, listening, writing, speaking, videos and book A1.1. The rest of A1 and all other levels open with a subscription.", none: "This opens with the free trial or a subscription.", go: "See packages", start: "Start the free trial", paidOnly: "German for jobs and Ausbildung is part of the paid packages." },
-    de: { lock: "Dieses Niveau ist nicht in deinem Paket", lockX: "Dein Paket öffnet {L}. Wähle ein Paket mit diesem Niveau, um es zu öffnen.", trial: "Du testest gerade kostenlos", trialX: "Für dich ist ein komplettes A1.1-Beispiel offen: Grammatik, Lesen, Hören, Schreiben, Sprechen, Videos und Buch A1.1. Der Rest von A1 und alle anderen Niveaus öffnen sich mit einem Abo.", none: "Das öffnet sich mit dem kostenlosen Test oder einem Abo.", go: "Pakete ansehen", start: "Kostenlos testen", paidOnly: "Deutsch für Beruf und Ausbildung gehört zu den bezahlten Paketen." } }[lang];
-  const lockCard = (x) => `<div class="card lockc" style="border:2px solid var(--gold);background:#FFFBEA;margin-bottom:14px"><h3 class="mt0">🔒 ${x.t}</h3><p class="muted">${x.x}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${x.start ? `<button type="button" class="btn gold sm" data-trialstart>${KX.start}</button>` : ""}<a class="btn ${x.start ? "soft" : "gold"} sm" href="#shop">${KX.go}</a></div></div>`;
-  const trialNote = () => `<div class="card" style="border:1px dashed var(--gold);background:#FFFBEA;margin-bottom:14px"><b>⭐ ${KX.trial}</b><p class="muted small" style="margin:6px 0 0">${KX.trialX}</p><a class="btn gold sm" style="margin-top:8px" href="#shop">${KX.go}</a></div>`;
+  const KX = { ar: { lock: "المستوى ده مش في اشتراكك", lockX: "اشتراكك بيفتح {L}. عشان تفتح المستوى ده اختار باقة فيها.", trial: "إنت في التجربة المجانية", trialX: "مفتوح لك تذوّق صغير من A1: قاعدتين جرامر، شوية قراءة واستماع وكتابة، ٣ فيديوهات وكتاب A1.1. باقي A1 ظاهر لك مقفول 🔒، وهو وكل المستويات التانية بيتفتحوا بالاشتراك.", none: "اللي هنا بيتفتح في التجربة المجانية أو بعد الاشتراك.", go: "شوف الباقات", start: "ابدأ التجربة المجانية", paidOnly: "ألمانية المهن والأوسبيلدونج جزء من الباقات المدفوعة." },
+    en: { lock: "This level is not in your plan", lockX: "Your plan opens {L}. Choose a package that includes this level to open it.", trial: "You are on the free trial", trialX: "A small taste of A1 is open for you: 2 grammar rules, some reading, listening and writing, 3 videos and book A1.1. The rest of A1 is shown locked 🔒; it and all other levels open with a subscription.", none: "This opens with the free trial or a subscription.", go: "See packages", start: "Start the free trial", paidOnly: "German for jobs and Ausbildung is part of the paid packages." },
+    de: { lock: "Dieses Niveau ist nicht in deinem Paket", lockX: "Dein Paket öffnet {L}. Wähle ein Paket mit diesem Niveau, um es zu öffnen.", trial: "Du testest gerade kostenlos", trialX: "Für dich ist eine kleine A1-Kostprobe offen: 2 Grammatikregeln, etwas Lesen, Hören und Schreiben, 3 Videos und Buch A1.1. Der Rest von A1 ist gesperrt sichtbar 🔒 und öffnet sich wie alle anderen Niveaus mit einem Abo.", none: "Das öffnet sich mit dem kostenlosen Test oder einem Abo.", go: "Pakete ansehen", start: "Kostenlos testen", paidOnly: "Deutsch für Beruf und Ausbildung gehört zu den bezahlten Paketen." } }[lang];
+  const lockCard = (x) => `<div class="card lockc" style="border:2px solid var(--gold);background:#FFFBEA;margin-bottom:14px"><h3 class="mt0">🔒 ${x.t}</h3><p class="muted">${x.x}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${x.start ? `<button type="button" class="btn gold sm" data-trialstart>${KX.start}</button>` : ""}<a class="btn ${x.start ? "soft" : "gold"} sm" href="#shop" data-go="shop">${KX.go}</a></div></div>`;
+  const trialNote = () => `<div class="card" style="border:1px dashed var(--gold);background:#FFFBEA;margin-bottom:14px"><b>⭐ ${KX.trial}</b><p class="muted small" style="margin:6px 0 0">${KX.trialX}</p><a class="btn gold sm" style="margin-top:8px" href="#shop" data-go="shop">${KX.go}</a></div>`;
   const levelGate = (lv) => (isOpen(lv) ? "" : ENT.trial && lv === "A1" ? trialNote() : lockCard(ENT.paid ? { t: KX.lock, x: KX.lockX.replace("{L}", (ENT.levels || []).join(", ")) } : ENT.trial ? { t: KX.lock, x: KX.trialX } : { t: KX.lock, x: KX.none, start: true }));
+  // the trial sees the rest of A1 too – blurred, with a lock and the way to subscribe (titles only, bucket teaser)
+  const trialA1 = (lv) => ENT.trial && !ENT.all && !isOpen("A1") && lv === "A1";
+  const TQ = { ar: ["🔒 مقفول – بيتفتح بالاشتراك", "اشترك وافتح الكل", (n) => `+${n} درس كمان في A1 مستنيينك`], en: ["🔒 Locked – opens with a subscription", "Subscribe to open everything", (n) => `+${n} more A1 lessons are waiting`], de: ["🔒 Gesperrt – öffnet sich mit einem Abo", "Abo abschließen und alles öffnen", (n) => `+${n} weitere A1-Lektionen warten`] }[lang] || [];
+  const teaser = () => cache.__teaser || (cache.__teaser = Promise.all(["grammar", "reading", "listening", "writing", "speaking", "fun", "exams"].map((n) => fetch("/learn/lv/teaser/" + n + ".json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))))
+    .then(([g, r, h, w, sp, f, e]) => { const ti = (a, ...k) => (a || []).map((x) => k.map((q) => x[q]).find(Boolean)).filter(Boolean);
+      const rd = ti(r.texts, "title", "t"); return { gram: ti(g.topics, "de", "title"), voc: rd, read: rd, dict: rd, hear: ti(h.items, "t", "title"), write: ti(w.tasks, "exam", "title"), speak: ti(sp.units, "title", "t"), fun: ti(f.items, "t", "title"), test: ti(((e.tests || {}).A1), "t", "title") }; }));
+  const lockBtn = (t) => `<a class="btn soft sm paylock" href="#shop" data-go="shop" aria-label="${esc(TQ[0])}" title="${esc(TQ[0])}"><span class="pli" aria-hidden="true">🔒</span> <span class="plt">${esc(t)}</span></a>`;
+  const teaseCard = (list) => !list || !list.length ? "" : `<div class="card paycard" style="margin-top:14px"><div class="plg">${list.slice(0, 12).map(lockBtn).join("")}</div><div class="plcta"><b>${esc(TQ[2](list.length))}</b><span class="muted small">${esc(TQ[0])}</span><a class="btn gold" href="#shop" data-go="shop">${esc(TQ[1])} →</a></div></div>`;
   const fetchJ = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error("locked " + r.status))));
   const mergeJ = (parts) => { const o = {};
     for (const d of parts) for (const [k, v] of Object.entries(d || {})) {
@@ -76,7 +84,7 @@ window.DDLearn = (ctx) => {
   const canSee = (l) => isOpen(l) || (ENT.trial && l === "A1");
   const myLv = (lv) => { const c = String(ctx.level || "").slice(0, 2).toUpperCase(), first = LV.find(canSee) || "A1";
     return LV.includes(lv) && canSee(lv) ? lv : canSee(c) ? c : first; };
-  const lvBar = (lv, view) => `<div class="card" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="${L.lvl}">${LV.map((l) => canSee(l) ? `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-lv="${l}" data-view="${view}" aria-pressed="${l === lv}">${l}</button>` : `<button type="button" class="btn sm soft lvlock" disabled aria-disabled="true" title="${KX.lock}">🔒 ${l}</button>`).join("")}${LV.some((l) => !canSee(l)) ? `<a class="small" style="margin-inline-start:auto;align-self:center" href="#shop">🔒 ${KX.go}</a>` : ""}</div>` + levelGate(lv);
+  const lvBar = (lv, view) => `<div class="card" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="${L.lvl}">${LV.map((l) => canSee(l) ? `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-lv="${l}" data-view="${view}" aria-pressed="${l === lv}">${l}</button>` : `<button type="button" class="btn sm soft lvlock" disabled aria-disabled="true" title="${KX.lock}">🔒 ${l}</button>`).join("")}${LV.some((l) => !canSee(l)) ? `<a class="small" style="margin-inline-start:auto;align-self:center" href="#shop" data-go="shop">🔒 ${KX.go}</a>` : ""}</div>` + levelGate(lv);
   document.addEventListener("click", async (e) => { const b = e.target.closest && e.target.closest("[data-trialstart]"); if (!b) return; b.disabled = true;
     const r = await fetch("/api/me/trial", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).then((x) => x.json()).catch(() => ({}));
     if (r.ok) location.reload(); else { b.disabled = false; alert(r.error || "…"); } });
@@ -195,8 +203,39 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     const w = sc.filter((o) => o.avg !== null && o.avg < 75 && o.low).sort((a, b) => a.avg - b.avg)[0]; if (w) rec.push({ t: L.recLow(w.x.t, w.avg), it: w.low });
     const g = sk.map((x) => ({ x, r: x.items.filter((i) => i.done).length / x.items.length })).sort((a, b) => a.r - b.r)[0]; if (g && g.r < 1 && (!w || g.x.k !== w.x.k)) rec.push({ t: L.recGap(g.x.t), it: g.x.items.find((i) => !i.done) });
     const due = deck().filter(isDue).length; if (due) rec.push({ t: L.recDue(due), it: { t: L.review, go: ["words", lv] } });
+    if (trialA1(lv)) { const T = await teaser(); steps.forEach((x) => { if (T[x.k]) x.lock = T[x.k]; }); }
+    SEQ[lv] = Object.fromEntries(steps.filter((x) => x.items.length).map((x) => [x.k, x.items.map((i) => ({ id: i.id, t: i.t, go: i.go }))]));
     return { steps, pct: all.length ? Math.round((done / all.length) * 100) : 0, next, rec };
   }
+  // ---- one step after the other (like a course platform): inside every part of a level the next lesson opens when the
+  // one before it is done. Done lessons stay open for repetition. Series playlists, revision and the exam training stay free.
+  const SEQ = {};
+  const SQ = { ar: ["🔒 خلّص الدرس اللي قبله الأول", (t) => `الدروس بتتفتح واحد ورا التاني. الخطوة اللي عليك دلوقتي: «${t}».`, "روح للخطوة دي", "مش دلوقتي"],
+    en: ["🔒 Finish the lesson before this one first", (t) => `Lessons open one after the other. Your step now: “${t}”.`, "Go to that step", "Not now"],
+    de: ["🔒 Erst die Lektion davor abschließen", (t) => `Die Lektionen öffnen sich nacheinander. Dein Schritt jetzt: „${t}“.`, "Zu diesem Schritt", "Später"] }[lang] || [];
+  const seqKey = (v, id) => id == null ? null : v === "words" ? (String(id).startsWith("t:") ? ["voc", String(id).slice(2)] : null) : v === "prep" ? ["test", id] : ["gram", "read", "hear", "write", "speak", "dict", "fun"].includes(v) ? [v, id] : null;
+  // off for the admin preview and for automated test browsers (their scripts jump straight to any lesson); tests/seqgate.js
+  // switches it on with localStorage dd_seq=1. It is a guide for students, the server does not depend on it.
+  const SEQ_ON = !ENT.all && (!navigator.webdriver || (() => { try { return localStorage.getItem("dd_seq") === "1"; } catch { return false; } })());
+  const seqBlock = (v, lv, id) => {
+    if (!SEQ_ON) return null;
+    const m = seqKey(v, id), list = m && SEQ[lv] && SEQ[lv][m[0]]; if (!list) return null;
+    const i = list.findIndex((x) => String(x.id) === String(m[1])); if (i <= 0 || got(m[0], m[1])) return null;
+    const first = list.findIndex((x) => !got(m[0], x.id)); return first >= 0 && i > first ? list[first] : null;
+  };
+  const seqLoading = {};
+  const seqMark = () => SEQ_ON && document.querySelectorAll("#view [data-lgo]").forEach((b) => { let g; try { g = JSON.parse(b.dataset.lgo); } catch { return; }
+    if (g[1] && seqKey(g[0], g[2]) && !SEQ[g[1]] && !seqLoading[g[1]]) { seqLoading[g[1]] = plan(g[1]).then(seqMark).catch(() => {}); return; }
+    const bl = seqBlock(g[0], g[1], g[2]); b.classList.toggle("seqlock", !!bl); if (bl) { b.setAttribute("aria-disabled", "true"); b.title = SQ[0]; if (!b.querySelector(".sqi")) b.insertAdjacentHTML("afterbegin", '<span class="sqi" aria-hidden="true">🔒 </span>'); }
+    else { b.removeAttribute("aria-disabled"); const q = b.querySelector(".sqi"); if (q) q.remove(); } });
+  const seqAsk = (to) => { const old = document.getElementById("seqDlg"); if (old) old.remove();
+    document.body.insertAdjacentHTML("beforeend", `<div id="seqDlg" role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:300;background:rgba(11,18,34,.55);display:grid;place-items:center;padding:16px"><div class="card" style="max-width:420px;text-align:center"><h3 style="margin-top:0">${SQ[0]}</h3><p>${esc(SQ[1](to.t))}</p><p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:0"><button type="button" class="btn gold" id="seqGo" data-lgo='${esc(JSON.stringify(to.go))}'>${SQ[2]} →</button><button type="button" class="btn soft" id="seqNo">${SQ[3]}</button></p></div></div>`);
+    const d = document.getElementById("seqDlg"), close = () => d.remove(); document.getElementById("seqNo").onclick = close; d.onclick = (e) => { if (e.target === d || e.target.id === "seqGo") setTimeout(close, 0); }; document.getElementById("seqGo").focus(); };
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-lgo]"); if (!b || b.id === "seqGo") return; let g; try { g = JSON.parse(b.dataset.lgo); } catch { return; }
+    if (!SEQ_ON || !seqKey(g[0], g[2]) || !g[1]) return;
+    if (!SEQ[g[1]]) { e.preventDefault(); e.stopImmediatePropagation(); plan(g[1]).then(() => b.click()).catch(() => {}); return; }
+    const bl = seqBlock(g[0], g[1], g[2]); if (bl) { e.preventDefault(); e.stopImmediatePropagation(); seqAsk(bl); } }, true);
+  new MutationObserver(() => { clearTimeout(seqMark.t); seqMark.t = setTimeout(seqMark, 60); }).observe(V, { childList: true, subtree: true });
   // buttons with data-lgo='["view", level, id]' are opened by the app (one click handler for every page, see app.js)
   const goBtn = (g, label, cls = "gold") => `<button type="button" class="btn ${cls} sm" data-lgo='${esc(JSON.stringify(g))}'>${label}</button>`;
   const onLv = (e) => { const b = e.target.closest("[data-lv]"); if (!b) return false; views[b.dataset.view](b.dataset.lv); return true; };
@@ -358,7 +397,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
           const nd = s.items.filter((x) => x.done).length;
           // one module open at a time (the current one), the others folded with their count – like a course syllabus
           return `<details class="card lw${d ? " ok" : ""}${cur ? " cur" : ""}" style="margin-bottom:10px"${cur || (!p.next && i === 0) ? " open" : ""}><summary><div class="n">${d ? "✓" : i + 1}</div><div class="b"><h3>${icon(s.ic)} ${s.t}${s.items.length ? ` <span class="small muted" style="font-weight:600">· ${nd}/${s.items.length}</span>` : ""}</h3><p class="muted mt0" style="margin-bottom:0">${s.x}</p></div></summary><div class="b">
-          <div class="it">${s.link ? `<a class="btn navy sm" href="${esc(s.link)}">${L.open} →</a>` : ""}${s.go ? goBtn(s.go, L.open + (s.n ? ` · ${s.n} ${L.due}` : ""), "navy") : ""}${s.items.map((it) => goBtn(it.go, (it.done ? "✓ " : "") + esc(it.t), it.done ? "soft" : "soft")).join("")}</div></div></details>`; }).join("");
+          <div class="it">${s.link ? `<a class="btn navy sm" href="${esc(s.link)}">${L.open} →</a>` : ""}${s.go ? goBtn(s.go, L.open + (s.n ? ` · ${s.n} ${L.due}` : ""), "navy") : ""}${s.items.map((it) => goBtn(it.go, (it.done ? "✓ " : "") + esc(it.t), it.done ? "soft" : "soft")).join("")}${(s.lock || []).map(lockBtn).join("")}</div>${s.lock && s.lock.length ? `<p class="small" style="margin:10px 0 0"><a href="#shop" data-go="shop">🔒 ${esc(TQ[2](s.lock.length))} – ${esc(TQ[1])} →</a></p>` : ""}</div></details>`; }).join("");
       V.onclick = (e) => onLv(e);
     },
     async read(lv, id) {
@@ -469,7 +508,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         lv = LV.includes(lv) && canSee(lv) ? lv : "";
         const T = F.items.filter((t) => (!lv || t.lv === lv) && canSee(t.lv));
         V.innerHTML = top(L.fun) + `<p class="muted">${L.funX}</p>` +
-          `<div class="card" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${["", ...LV].map((l) => !l || canSee(l) ? `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-lv="${l}" data-view="fun">${l || L.all}</button>` : `<button type="button" class="btn sm soft lvlock" disabled aria-disabled="true" title="${KX.lock}">🔒 ${l}</button>`).join("")}${LV.some((l) => !canSee(l)) ? `<a class="small" style="margin-inline-start:auto;align-self:center" href="#shop">🔒 ${KX.go}</a>` : ""}</div>` +
+          `<div class="card" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${["", ...LV].map((l) => !l || canSee(l) ? `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-lv="${l}" data-view="fun">${l || L.all}</button>` : `<button type="button" class="btn sm soft lvlock" disabled aria-disabled="true" title="${KX.lock}">🔒 ${l}</button>`).join("")}${LV.some((l) => !canSee(l)) ? `<a class="small" style="margin-inline-start:auto;align-self:center" href="#shop" data-go="shop">🔒 ${KX.go}</a>` : ""}</div>` +
           `<div class="card" style="margin-bottom:14px"><b>${L.how}:</b> ${esc(tx(F.how))}${(F.playlists || []).length ? `<p style="margin:10px 0 0"><button type="button" class="btn navy sm" id="plJump">▶ ${L.plT} (${F.playlists.filter((x) => (!lv || x.lv === lv) && canSee(x.lv)).length})</button></p>` : ""}</div>` +
           F.series.map((s) => { const its = T.filter((t) => t.s === s.id); if (!its.length) return "";
             return `<h3>${icon("movie")} <span class="de">${esc(s.name)}</span> <span class="muted" style="font-weight:400">· ${esc(tx(s.kind))} · ${esc(s.by)}</span></h3><p class="muted mt0">${esc(tx(s.x))}</p><div class="grid g2" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">` +
@@ -482,7 +521,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (pl) {
         V.innerHTML = top(`<span class="de">${esc(pl.t)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["fun", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
           `<div style="max-width:960px">${ytBox(pl.pl ? "https://www.youtube-nocookie.com/embed/videoseries?list=" + pl.pl : "https://www.youtube-nocookie.com/embed/" + pl.yt, pl.t)}
-          <p class="muted small">${esc(pl.by)} · <span class="pill de">${pl.range || pl.lv}</span> · <a href="${pl.pl ? "https://www.youtube.com/playlist?list=" + esc(pl.pl) : "https://www.youtube.com/watch?v=" + esc(pl.yt)}" target="_blank" rel="noopener">${L.more} ↗</a></p>
+          <p class="muted small">${esc(pl.by)} · <span class="pill de">${pl.range || pl.lv}</span></p>
           <div class="card"><p class="mt0">${esc(tx(pl.x))}</p><p class="mt0">${L.plTip}</p><button type="button" class="btn ${got("fun", pl.id) ? "soft" : "gold"}" id="plOk">${L.plDone}</button> ${goBtn(["words", lv], "⭐ " + L.vocab, "soft")}</div></div>`;
         $("#plOk").onclick = (e) => { mark("fun", pl.id); tick(); e.target.className = "btn soft"; }; wireCC();
         V.onclick = null; return;
@@ -490,7 +529,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       const t = F.items.find((x) => x.id === id); if (!t) return views.fun(lv); const s = S[t.s];
       V.innerHTML = top(`<span class="de">${esc(s.name)} · ${esc(t.t)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["fun", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
         `<div class="grid g2"><div>${ytBox("https://www.youtube-nocookie.com/embed/" + t.yt, t.t)}
-        <p class="muted small">${esc(s.by)} · <a href="${esc(s.more)}" target="_blank" rel="noopener">${L.more} ↗</a></p>
+        <p class="muted small">${esc(s.by)}</p>
         <div class="card"><h3 class="mt0">👀 ${L.watchT}</h3><p class="mt0">${esc(tx(t.task))}</p></div></div>
         <div><div class="card"><h3 class="mt0">${L.wordsT}</h3><p class="mt0"><button type="button" class="btn gold sm" data-saveall="1">${L.saveAll}</button> <span class="small muted" id="saR"></span></p><table class="tb" style="width:100%">${t.words.map(([de, ar, en]) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(de)}</b> <button type="button" class="btn soft sm" data-say="${esc(de)}" aria-label="${L.say}" style="padding:2px 8px">🔊</button> <button type="button" class="btn soft sm" data-svw='${esc(JSON.stringify([de, ar, en]))}' style="padding:2px 8px">${(P.words || {})[de] ? "★" : "☆"} ${L.saveW}</button></td><td>${esc(lang === "ar" ? ar : en)}</td></tr>`).join("")}</table></div>
         <h3>${L.qT}</h3>${quiz(t.id, t.q.map(([q, o, a]) => ({ t: "mc", q, o, a })))}</div></div>`;
@@ -786,6 +825,11 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   async function todayCard(lv) {
     lv = myLv(lv); const p = await plan(lv);
     return `<div class="card" id="todayC" style="border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${icon("rocket")} ${L.today}: ${L.todayX}</h3>${p.next ? `<p class="mt0"><b>${esc(p.next.st)}</b> – <span class="de">${esc(p.next.t)}</span></p>` : ""}<div style="margin:8px 0 10px">${bar(p.pct)}<small class="muted">${L.progress} ${lv}: ${p.pct}%</small></div><p class="small" style="margin:0 0 10px">🔥 <b>${streak()}</b> ${streak() === 1 ? L.streak1 : L.streak} · ${L.goal}: <span class="dots">${Array.from({ length: P.goal || 3 }, (_, i) => `<i class="${i < Math.min(P.goal || 3, (P.days || {})[today()] || 0) ? "on" : ""}" style="width:10px;height:10px"></i>`).join("")}</span>${deck().filter(isDue).length ? ` · <button type="button" class="btn soft sm" data-lgo='["words"]'>${deck().filter(isDue).length} ${L.due}</button>` : ""}</p>${p.next ? goBtn(p.next.go, L.go + " →") + " " : ""}<button type="button" class="btn soft sm" data-go="learn">${L.learn}</button></div>`;
+  }
+  // list pages of the trial: the locked rest of A1 below the open items
+  for (const [v, k] of [["read", "read"], ["hear", "hear"], ["write", "write"], ["speak", "speak"], ["gram", "gram"], ["fun", "fun"], ["dict", "dict"], ["prep", "test"]]) {
+    const f = views[v]; views[v] = async function (lv, id) { const r = await f.apply(this, arguments);
+      if (id == null && trialA1(myLv(lv)) && !V.querySelector(".paycard")) { const T = await teaser(); V.insertAdjacentHTML("beforeend", teaseCard(T[k])); } return r; };
   }
   return { views, labels: L, todayCard };
 };

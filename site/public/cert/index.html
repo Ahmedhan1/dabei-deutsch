@@ -13,15 +13,15 @@
 .cp .band{position:absolute;left:0;right:0;top:142mm;height:92mm;background:linear-gradient(180deg,rgba(30,42,68,.045),rgba(30,42,68,.08))}
 .cp .in{position:absolute;inset:16mm 18mm 14mm;display:flex;flex-direction:column}
 .cp .head{display:flex;justify-content:space-between;align-items:flex-start}.cp .head img{height:15mm}
-.cp h1{font:700 23pt/1.12 Oswald,sans-serif;color:#1E2A44;margin:14mm 0 0;letter-spacing:.01em;text-transform:uppercase}.cp h1 small{display:block;font-size:15pt;color:#5B3A8E}
-.cp .scale{display:flex;gap:7mm;margin:7mm 0 0;font:700 13pt Oswald,sans-serif;color:#C3C8D4}.cp .scale b{color:#D7263D}
-.cp .grid{display:grid;grid-template-columns:1fr 1fr;gap:6mm 14mm;margin-top:13mm;font-family:"Source Serif 4",serif}.cp .grid div{font-size:13.5pt}.cp .grid small{display:block;font:500 7.5pt Inter;color:#5D6678;margin-top:1mm;letter-spacing:.02em}
-.cp .res{margin-top:16mm}.cp .res h3{font:700 11pt Oswald,sans-serif;letter-spacing:.04em;margin:0 0 5mm;display:flex;justify-content:space-between}.cp .res h3 span{font:500 7.5pt Inter;color:#5D6678;letter-spacing:0}
+.cp h1{font:700 26pt/1.1 Oswald,sans-serif;color:#1E2A44;margin:9mm 0 0;letter-spacing:.01em;text-transform:uppercase}.cp h1 small{display:block;font-size:15pt;color:#5B3A8E}
+.cp .scale{display:flex;gap:7mm;margin:5mm 0 0;font:700 13pt Oswald,sans-serif;color:#C3C8D4}.cp .scale b{color:#D7263D}
+.cp .grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm 14mm;margin-top:10mm;font-family:"Source Serif 4",serif}.cp .grid div{font-size:13.5pt}.cp .grid small{display:block;font:500 7.5pt Inter;color:#5D6678;margin-top:1mm;letter-spacing:.02em}
+.cp .res{margin-top:11mm;background:rgba(30,42,68,.055);border-radius:3mm;padding:6mm 7mm 4mm}.cp .res h3{font:700 11pt Oswald,sans-serif;letter-spacing:.04em;margin:0 0 5mm;display:flex;justify-content:space-between}.cp .res h3 span{font:500 7.5pt Inter;color:#5D6678;letter-spacing:0}
 .cp table{width:100%;border-collapse:collapse;font:700 11pt Oswald,sans-serif;letter-spacing:.03em}.cp td{padding:1.6mm 0}.cp td.v{text-align:right;width:40mm;font-variant-numeric:tabular-nums}
 .cp tr.sp td{padding-top:5mm}.cp .pr td.v{font:700 11pt Oswald,sans-serif;width:auto}
-.cp .foot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10mm;align-items:end;font-family:"Source Serif 4",serif}.cp .foot small{display:block;font:500 7.5pt Inter;color:#5D6678}
+.cp .foot{margin-top:12mm;display:grid;grid-template-columns:1fr 1fr;gap:10mm;align-items:end;font-family:"Source Serif 4",serif}.cp .foot small{display:block;font:500 7.5pt Inter;color:#5D6678}
 .cp .sig{border-top:.3mm solid #8A93A6;padding-top:1.5mm;font:500 8pt Inter;color:#5D6678;position:relative;min-height:16mm;display:flex;flex-direction:column;justify-content:flex-end}.cp .sig img{position:absolute;bottom:10mm;left:0;max-height:18mm;max-width:56mm}.cp .sig{padding-top:12mm}
-.cp .bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8mm}.cp .seal{width:27mm;height:27mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE07A,#F2B705 55%,#C99400);display:grid;place-items:center;font:900 17pt Inter;color:#0B1222;box-shadow:inset 0 0 0 2mm #fff,0 0 0 .5mm #F2B705}
+.cp .bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto}.cp .seal{width:27mm;height:27mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE07A,#F2B705 55%,#C99400);display:grid;place-items:center;font:900 17pt Inter;color:#0B1222;box-shadow:inset 0 0 0 2mm #fff,0 0 0 .5mm #F2B705}
 .cp .brand{font:800 15pt Inter;color:#1E2A44;text-align:right;line-height:1.1}.cp .brand span{display:block;font:600 7.5pt Inter;color:#8A93A6;letter-spacing:.2em}
 .cp .side{position:absolute;left:5mm;bottom:22mm;transform:rotate(-90deg);transform-origin:left bottom;font:600 7pt Inter;color:#9AA1B2;letter-spacing:.08em}
 .cp .qr{width:22mm;height:22mm}
@@ -76,9 +76,9 @@
   const exam = () => {
     const tot = isPl && pts ? Math.round(Object.values(pts).reduce((a, b) => a + b, 0)) : c.score, g = grade(tot);
     const rows = [["Grammatik", "SPRACHBAUSTEINE · LANGUAGE ELEMENTS"], ["Hören", "LISTENING"], ["Lesen", "READING"], ["Schreiben", "WRITING"], ["Sprechen", "SPEAKING"]].filter(([k]) => pts && pts[k] != null);
-    return `<div class="cp"><div class="gl"></div>${wm}<div class="band"></div>${micro("mt")}${micro("mb")}<div class="holo"></div><div class="side">dabei Deutsch · ${esc(c.id)}</div><div class="in">
+    return `<div class="cp"><div class="gl"></div>${wm}${micro("mt")}${micro("mb")}<div class="side">dabei Deutsch · ${esc(c.id)}</div><div class="in">
       <div class="head"><img src="/assets/logo.svg" alt="dabei Deutsch"><div id="qr" class="qr"></div></div>
-      <h1>${isPl ? `dabei Deutsch Einstufungstest<small>Placement test · Niveau ${esc(c.level)}</small>` : `dabei Deutsch Zertifikat ${esc(c.level)}<small>Abschlussprüfung · Final exam</small>`}</h1>
+      <h1>${isPl ? `dabei Deutsch Einstufungstest<small>Placement test · Niveau ${esc(c.level)}</small>` : `Zertifikat Deutsch ${esc(c.level)}<small>Abschlussprüfung · Final exam</small>`}</h1>
       <div class="scale">${["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => l === c.level ? `<b>${l}</b>` : `<span>${l}</span>`).join("")}</div>
       <div class="grid"><div>${esc(last || "—")}<small>Name · Surname</small></div><div>${esc(first)}<small>Vorname · First name</small></div>
         <div>${c.birth_date ? de(c.birth_date) : "—"}<small>Geburtsdatum · Date of birth</small></div><div>${esc(c.birth_place || "—")}<small>Geburtsort · Place of birth</small></div>

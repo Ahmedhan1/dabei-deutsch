@@ -419,6 +419,11 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       const stl = { pending: "⏳ مستني التفعيل", active: "✅ شغال", paused: "⏸ موقوف", blocked: "⛔ محظور", archived: "📦 في الأرشيف" };
       const today = new Date().toISOString().slice(0, 10), monthAgo = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
       V.innerHTML = `<h2>${arch ? "📦 أرشيف الطلاب" : "الطلاب"}</h2><p class="muted">الطالب بيعمل حساب من الموقع، وإنت بتفعّله هنا بعد الدفع: تختار المستويات والترينر والمدة، و<b>كود الكتب بيتعمل لوحده</b>. حسابات التجربة: علّم عليها 🧪، وبعدين أرشفها أو احذفها نهائي (الحذف للأدمن بس، ومستحيل لو عليه دفع متأكد أو شهادة).</p>
+        ${isA && !arch ? `<details class="card" id="newStu" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:700">➕ إنشاء حساب طالب (بيع يدوي أو تجربة)</summary>
+          <p class="muted small">الحساب بيتعمل <b>من غير أي اشتراك</b> – بعد ما يدفع فعّله من الجدول تحت زي أي طالب. لو سبت الباسورد فاضي هيتعمل باسورد تلقائي ويظهرلك مرة واحدة عشان تبعته للطالب.</p>
+          <form id="nsF" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">
+            <input class="f" name="first_name" placeholder="الاسم الأول *" required><input class="f" name="last_name" placeholder="اسم العائلة"><input class="f" name="phone" placeholder="الموبايل *" required dir="ltr"><input class="f" name="email" type="email" placeholder="الإيميل" dir="ltr"><input class="f" name="password" placeholder="باسورد (اختياري، 8 حروف+)" dir="ltr"><input class="f" name="country" placeholder="الدولة" value="Egypt">
+            <button class="btn">إنشاء الحساب</button></form><div id="nsOut" class="small" style="margin-top:8px"></div></details>` : ""}
         <div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
           <input class="f" id="flt" placeholder="بحث بالاسم أو الرقم أو الإيميل…" style="max-width:280px">
           ${[["all", "الكل"], ["trial", "تجربة مجانية / مش مشترك"], ["active", "مشترك"], ["test", "🧪 حسابات تجربة"]].map(([k, n]) => `<button class="btn sm ${k === "all" ? "navy" : "soft"}" data-sk="${k}">${n}</button>`).join("")}
@@ -440,6 +445,11 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
       let kind = "all"; const filt = () => { const q = $("#flt").value.toLowerCase(); $$("#stT tr[data-q]").forEach((r) => r.classList.toggle("hide", !r.dataset.q.includes(q) || (kind !== "all" && !r.dataset.k.split(" ").includes(kind)))); };
       $("#flt").oninput = filt;
       const act = (id, body) => api("students", { method: "POST", body: { id, ...body } });
+      const nsF = document.getElementById("nsF");
+      if (nsF) nsF.onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(nsF)); const r = await api("students", { method: "POST", body: { action: "create", ...d } });
+        const o = document.getElementById("nsOut"); if (!r.ok) { o.innerHTML = `<span style="color:#b00020">✗ ${esc(r.error || "فشل")}</span>`; return; }
+        o.innerHTML = `✓ الحساب اتعمل. الدخول: <b dir="ltr">${esc(r.login)}</b> · الباسورد: <b dir="ltr" id="nsPw">${esc(r.password)}</b> <button type="button" class="btn sm soft" id="nsCp">نسخ</button> – ابعتهم للطالب، وبعدين فعّله من الجدول.`;
+        document.getElementById("nsCp").onclick = () => navigator.clipboard && navigator.clipboard.writeText(`${r.login}\n${r.password}`); nsF.reset(); notify("✓ اتعمل حساب الطالب", true); };
       V.onclick = async (e) => { const t = e.target, id = t.dataset.enroll || t.dataset.st || t.dataset.pw || t.dataset.savenote;
         if (t.dataset.sk) { kind = t.dataset.sk; $$("[data-sk]").forEach((b) => { b.classList.toggle("navy", b === t); b.classList.toggle("soft", b !== t); }); filt(); return; }
         if ("arch" in t.dataset) return views.students(!!t.dataset.arch);

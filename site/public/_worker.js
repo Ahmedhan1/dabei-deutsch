@@ -911,6 +911,7 @@ async function graceEnd(env, e) {
 // may this request read a content bucket (public/learn/lv/<bucket>/…)?
 function mayRead(E, bucket) {
   if (!E) return false; if (E.all) return true;
+  if (bucket === "teaser") return true;   // titles only (no content): the locked preview for the trial
   if (bucket === "common" || bucket === "trial") return E.paid || E.trial;
   if (bucket === "paid") return E.paid;
   return E.levels.includes(bucket);
@@ -1250,9 +1251,23 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, placement: { id: pl.id, created: pl.created, review: pl.review, level: pl.level, scores: JSON.parse(pl.scores || "{}"), detail: JSON.parse(pl.detail || "{}"), final: JSON.parse(pl.final || "{}"), ai: pl.ai ? JSON.parse(pl.ai) : null, cert_id: pl.cert_id, note: pl.note } });
   }
   if (p === "/api/me/profile" && Mth === "POST") {
-    const b = await body(req, 3000), phone = normPhone(b.phone);
+    const b = await body(req, 3000), phone = normPhone(b.phone), L0 = u.lang || "ar";
+    const CUR = { ar: "اكتب الباسورد الحالي صح عشان تغيّر الباسورد أو الإيميل.", en: "Enter your current password correctly to change your password or email.", de: "Gib dein aktuelles Passwort richtig ein, um Passwort oder E-Mail zu ändern." }[L0] || "";
+    const BADMAIL = { ar: "الإيميل ده مش صحيح.", en: "This email address is not valid.", de: "Diese E-Mail-Adresse ist ungültig." }[L0] || "";
     let newCookie = null;
-    if (b.password) { if (String(b.password).length < 8) return json({ ok: false, error: M[u.lang || "ar"].reg }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(String(b.password)), now()).run(); newCookie = await userCookie(env, u.id); }
+    const email = b.email !== undefined ? normEmail(b.email) : u.email || "", emailChanged = !!email && email !== (u.email || "");
+    // changing the password or the email needs the current password (a stolen session alone can't take the account over);
+    // an account made with Google has no password yet and sets its first one without it
+    if ((b.password || emailChanged) && u.pass) {
+      if (await limited(env, "cur:" + u.id, 10, 900)) return json({ ok: false, error: M[L0].many }, 429);   // no password guessing through this form
+      if (!(await checkPw(String(b.current || ""), u.pass))) return json({ ok: false, error: CUR, code: "current" }, 403);
+    }
+    if (emailChanged) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: BADMAIL }, 400);
+      if (await DB.prepare("SELECT id FROM users WHERE email = ?1 AND id <> ?2").bind(email, u.id).first()) return json({ ok: false, error: M[L0].exists }, 409);
+    }
+    if (b.password) { if (String(b.password).length < 8) return json({ ok: false, error: M[L0].reg }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(String(b.password)), now()).run(); newCookie = await userCookie(env, u.id); }
+    if (emailChanged) { await DB.prepare("UPDATE users SET email = ?2, email_verified = 0 WHERE id = ?1").bind(u.id, email).run(); ctx.waitUntil(sendVerify(env, { ...u, email, email_verified: 0 }, L0).catch(() => {})); }
     if (phone && phone.length >= 8 && phone !== u.phone) { const ex = await DB.prepare("SELECT id FROM users WHERE phone = ?1 AND id <> ?2").bind(phone, u.id).first(); if (ex) return json({ ok: false, error: M[u.lang || "ar"].exists }, 409); await DB.prepare("UPDATE users SET phone = ?2 WHERE id = ?1").bind(u.id, phone).run(); }
     if (b.lang) await DB.prepare("UPDATE users SET lang = ?2 WHERE id = ?1").bind(u.id, lang(b.lang)).run();
     if (b.profile) { const pv = profileVals(b); if (!pv.first_name || !pv.last_name) return json({ ok: false, error: M[u.lang || "ar"].reg }, 400);
@@ -1267,8 +1282,8 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/me/leaderboard") {
     const month = new Date().toISOString().slice(0, 7);
-    const r = (await DB.prepare("SELECT u.id, u.name, SUM(p.pts) s FROM points p JOIN users u ON u.id = p.user_id WHERE p.created >= ?1 GROUP BY u.id ORDER BY s DESC LIMIT 10").bind(month).all()).results;
-    return json({ ok: true, top: r.map((x) => ({ name: x.name.split(" ")[0] + (x.name.split(" ")[1] ? " " + x.name.split(" ")[1][0] + "." : ""), pts: x.s, me: x.id === u.id })) });
+    const r = (await DB.prepare("SELECT u.id, u.name, u.email, u.first_name, u.last_name, u.note, SUM(p.pts) s FROM points p JOIN users u ON u.id = p.user_id WHERE p.created >= ?1 AND u.role = 'student' GROUP BY u.id ORDER BY s DESC LIMIT 30").bind(month).all()).results;
+    return json({ ok: true, top: r.filter((x) => x.id === u.id || !looksTest(x)).slice(0, 10).map((x) => ({ name: x.name.split(" ")[0] + (x.name.split(" ")[1] ? " " + x.name.split(" ")[1][0] + "." : ""), pts: x.s, me: x.id === u.id })) });
   }
   if (p === "/api/me/messages") {
     if (Mth === "POST") {
@@ -1510,7 +1525,23 @@ async function staffApi(req, env, p, staff) {
       return json({ students: r.map((x) => { x.looks_test = looksTest(x); delete x.pass; delete x.google_sub; return x; }), trainers: tr2 });
     }
     if (Mth === "POST") {
-      const b = await body(req, 8000), u = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(int(b.id)).first();
+      const b = await body(req, 8000);
+      // audit #25: create a student account from the admin (manual sale, walk-in, QA). It gets NO access by itself –
+      // the admin enrols it afterwards like any other student.
+      if (b.action === "create") {
+        if (!staff.can("manage_students")) return json({ ok: false, error: "العملية دي محتاجة صلاحية من الأدمن." }, 403);
+        const pv = profileVals(b), phone = normPhone(b.phone), email = normEmail(b.email);
+        const first = pv.first_name || str(b.name, 80).split(" ")[0] || "", last = pv.last_name || str(b.name, 80).split(" ").slice(1).join(" ");
+        if (!first || phone.length < 8 || (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) return json({ ok: false, error: "اكتب الاسم الأول ورقم موبايل صحيح (والإيميل لو موجود يكون صحيح)." }, 400);
+        if (await DB.prepare("SELECT id FROM users WHERE phone = ?1 OR (email <> '' AND email = ?2)").bind(phone, email || "-").first()) return json({ ok: false, error: "الرقم أو الإيميل ده عليه حساب قبل كده – دوّر عليه في القائمة." }, 409);
+        let pw = String(b.password || ""); if (pw && pw.length < 8) return json({ ok: false, error: "الباسورد 8 حروف على الأقل (أو سيبه فاضي ويتعمل تلقائي)." }, 400);
+        if (!pw) { const A = "abcdefghjkmnpqrstuvwxyz23456789", R = crypto.getRandomValues(new Uint8Array(10)); pw = [...R].map((x) => A[x % A.length]).join(""); }
+        const name = `${first} ${last}`.trim();
+        const r = await DB.prepare("INSERT INTO users (created, name, phone, email, pass, lang, first_name, last_name, country, city, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11) RETURNING id").bind(now(), name, phone, email || null, await hashPw(pw), lang(b.lang), first, last, pv.country || null, pv.city || null, "أنشأه " + (staff.name || "الأدمن") + " من لوحة الإدارة").first();
+        await audit(env, staff, "student_create", r.id, { phone: maskPhone(phone), email: maskMail(email) }).catch(() => {});
+        return json({ ok: true, id: r.id, login: email || phone, password: pw });
+      }
+      const u = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(int(b.id)).first();
       if (!u) return json({ ok: false }, 404);
       if (!staff.can(b.action === "trainer" ? "assign_students" : "manage_students")) return json({ ok: false, error: "العملية دي محتاجة صلاحية من الأدمن." }, 403);
       if (b.action === "enroll" && !staff.can("assign_students") && String(b.trainer_id || "") !== String(u.trainer_id || "")) return json({ ok: false, error: "تغيير الترينر محتاج صلاحية «توزيع الطلاب»." }, 403);
@@ -1796,7 +1827,7 @@ function orderText(o, S, L = "ar") {
 }
 const shopWa = (S, cfg) => String(S.whatsapp || ((cfg.phones?.sales || []).find((p) => p.whatsapp) || (cfg.phones?.sales || [])[0] || {}).number || "").replace(/\D/g, "").replace(/^0/, "20");
 const pubOrder = (o, S, cfg, L) => { const t = orderText(o, S, L); return { id: o.id, created: o.created, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
-  status: o.status, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
+  status: o.status, paid_at: o.paid_at || null, decided_at: ["approved", "rejected", "info"].includes(o.status) ? o.decided_at || null : null, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
 
 async function shopApi(req, env, p) {
   const DB = env.DB, Mth = req.method, ip = req.headers.get("CF-Connecting-IP") || "0", q = new URL(req.url).searchParams;
@@ -1950,7 +1981,7 @@ async function adminShop(req, env, p, staff) {
       if (!["review", "awaiting_payment", "rejected"].includes(o.status)) return json({ ok: false, error: "الطلب ده مش مستني مراجعة." }, 400);
       const note = str(b.note, 500) || "محتاجين إيصال أوضح أو رقم العملية.";
       await DB.batch([DB.prepare("UPDATE shop_orders SET status = 'info', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, note),
-        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `🧾 طلبك ${o.id}: ${note} – ارفع الإيصال تاني من ${SITE}/shop/#mine`)]);
+        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `🧾 طلبك ${o.id}: ${note} – ارفع الإيصال تاني من ${SITE}/shop/orders/?id=${o.id}`)]);
       return json({ ok: true });
     }
     if (b.action === "approve") {
@@ -1958,8 +1989,8 @@ async function adminShop(req, env, p, staff) {
       if (o.status === "cancelled") return json({ ok: false, error: "الطلب ده اتلغى من العميل. خليه يعمل طلب جديد." }, 400);
       await DB.batch([...bands.map((n) => DB.prepare("INSERT INTO pdf_grants (user_id, band, order_id, created) VALUES (?1,?2,?3,?4) ON CONFLICT(user_id, band) DO NOTHING").bind(o.user_id, n, o.id, now())),
         DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500)),
-        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `📚 طلبك ${o.id} اتفعّل ✓ – الكتب PDF جاهزة للتحميل من ${SITE}/shop/#mine`)]);
-      return json({ ok: true, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nطلبك رقم ${o.id} من متجر كتب dabei Deutsch اتفعّل ✓\nحمّل الكتب PDF من هنا (بنفس حسابك): ${SITE}/shop/#mine\nبالتوفيق!`)}` : "" });
+        DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `📚 طلبك ${o.id} اتفعّل ✓ – الكتب PDF جاهزة للتحميل من ${SITE}/shop/orders/?id=${o.id}`)]);
+      return json({ ok: true, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nطلبك رقم ${o.id} من متجر كتب dabei Deutsch اتفعّل ✓\nحمّل الكتب PDF من هنا (بنفس حسابك): ${SITE}/shop/orders/?id=${o.id}\nبالتوفيق!`)}` : "" });
     }
     if (b.action === "reject") {
       if (o.status === "approved") return json({ ok: false, error: pit ? "الاشتراك متفعّل. لإيقافه استخدم «الطلاب» ← إيقاف." : "الطلب متفعّل. لو عايز تسحب الكتب استخدم «سحب التفعيل»." }, 400);
@@ -2457,7 +2488,7 @@ export default {
     // sentences, used by the open placement test) stay public.
     // per-level files (tools/learn_split.py): each bucket checked against the student's entitlements. The whole files
     // (/learn/<name>.json, /app/videos.json) hold every level and are only for the admin and the preview account.
-    const lvm = p.match(/^\/learn\/lv\/(common|trial|paid|A1|A2|B1|B2)\/[\w-]+\.json$/);
+    const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2)\/[\w-]+\.json$/);
     if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
       const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
       if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });

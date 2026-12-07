@@ -85,9 +85,8 @@
     var r = sel.getRangeAt(0).getBoundingClientRect(), sent = (sel.anchorNode.parentElement || {}).textContent || w;
     pop.innerHTML = ""; pop.appendChild(el("b", "", w));
     var b1 = el("button", "", "🔊"); b1.onclick = function () { speak(w); };
-    var b2 = el("a", "", t("look")); b2.href = "https://www.dwds.de/wb/" + encodeURIComponent(w); b2.target = "_blank"; b2.rel = "noopener";
     var b3 = el("button", "", "☆ " + t("save")); b3.onclick = function () { saveWord(w, sent, b3); };
-    pop.appendChild(b1); pop.appendChild(b2); pop.appendChild(b3);
+    pop.appendChild(b1); pop.appendChild(b3);
     pop.style.top = (scrollY + r.bottom + 6) + "px"; pop.style.left = Math.max(6, Math.min(innerWidth - 260, scrollX + r.left)) + "px"; pop.hidden = false;
   }
 
